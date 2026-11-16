@@ -9,6 +9,7 @@ import { useSessao } from '../auth/sessao';
 import { useAcoesAtendimento, useAtendimento } from './api';
 import { EscolherClinicas } from './EscolherClinicas';
 import { EvolucaoEditor } from '../evolucoes/EvolucaoEditor';
+import { PtdEditor } from '../ptds/PtdEditor';
 
 function Remarcar({ atendimento, onFechar }) {
   const [dia, setDia] = useState(atendimento.data_hora_agendada.slice(0, 10));
@@ -188,7 +189,12 @@ export default function AtendimentoPage() {
         </Card>
       </div>
 
-      {pode('DOCUMENTO_LER') && <div className="mt-4"><EvolucaoEditor idAtendimento={a.id_atendimento} /></div>}
+      {pode('DOCUMENTO_LER') && (
+        <div className="mt-4 flex flex-col gap-4">
+          <EvolucaoEditor idAtendimento={a.id_atendimento} />
+          <PtdEditor idAtendimento={a.id_atendimento} />
+        </div>
+      )}
 
       {a.data_hora_atendimento && <p className="mt-4 text-sm text-texto-suave">Realizado em {dataHora(a.data_hora_atendimento)}.</p>}
       {a.data_hora_situacao && <p className="mt-1 text-sm text-texto-suave">Situação registrada em {data(a.data_hora_situacao)} {hora(a.data_hora_situacao)}.</p>}

@@ -8,6 +8,7 @@ import { dataHora, nomeCurto } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useModelosTexto } from '../sistema/api';
 import { useEvolucao, useSalvarEvolucao } from './api';
+import { aoInserirNaEvolucao } from './eventos';
 
 /** Evolução do atendimento: modelos de texto, aprovação, cópia para o Vivver, autores e versões. */
 export function EvolucaoEditor({ idAtendimento }) {
@@ -32,6 +33,18 @@ export function EvolucaoEditor({ idAtendimento }) {
     setTexto(evolucao?.texto || '');
     setAutores(equipe.filter((p) => p.autor_evolucao).map((p) => p.id_atendimento_participante));
   }, [consulta.data]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Texto vindo de outra parte da tela (ex.: resultado do PTD): entra onde está o cursor (ou no fim).
+  useEffect(() => aoInserirNaEvolucao((trecho) => {
+    const el = campo.current;
+    setTexto((atual) => {
+      const pos = el && document.activeElement === el ? el.selectionStart : atual.length;
+      const antes = atual.slice(0, pos);
+      const separador = antes && !/\s$/.test(antes) ? '\n' : '';
+      return `${antes}${separador}${trecho}${atual.slice(pos)}`;
+    });
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }), []);
 
   if (consulta.isPending) return <Card><LoadingState /></Card>;
   if (consulta.isError) return <Alert tom="perigo" titulo="Não foi possível carregar a evolução">{consulta.error.message}</Alert>;

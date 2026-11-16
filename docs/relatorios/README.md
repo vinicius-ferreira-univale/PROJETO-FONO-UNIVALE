@@ -45,7 +45,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-032](R-032_2026-11-16_evolucao-api.md) | 2026-11-16 | 7.3 | Evolução na API | a585af0 |
 | [R-033](R-033_2026-11-16_tela-da-evolucao.md) | 2026-11-16 | 7.4 | Tela da evolução | 5a48628 |
 | [R-034](R-034_2026-11-16_ptd-api.md) | 2026-11-16 | 7.5 | PTD na API | f74f8f1 |
-| [R-035](R-035_2026-11-16_tela-do-ptd.md) | 2026-11-16 | 7.6 | Tela do PTD | ver git log |
+| [R-035](R-035_2026-11-16_tela-do-ptd.md) | 2026-11-16 | 7.6 | Tela do PTD | 9d26315 |
+| [R-036](R-036_2026-11-16_ptg.md) | 2026-11-16 | 7.14 | PTG (API e tela) | ver git log |
 
 ## Modelo
 

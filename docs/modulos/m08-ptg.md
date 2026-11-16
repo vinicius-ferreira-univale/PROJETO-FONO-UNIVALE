@@ -31,6 +31,12 @@ O plano **geral** do paciente, elaborado a partir dos PTDs. Um por paciente, com
 ## Dados
 `PTGS` (a `data_avaliacao` aparece também no cabeçalho do PTD).
 
+## API (etapa 7.14)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/pacientes/:id/ptg` | `DOCUMENTO_LER` (escopo) | PTG do paciente (ou null); abrir grava VIEW |
+| `PUT /api/pacientes/:id/ptg` `{ data_avaliacao, hipotese_diagnostica, alteracao, objetivo_especifico, estrategia, acao }` | `DOCUMENTO_EDITAR` (aprovar: professor) | Cria/altera (campo ausente mantém); fluxo de aprovação comum |
+
 ## Critérios de aceite
 - [ ] Um segundo PTG para o mesmo paciente é recusado com mensagem clara.
 - [ ] Aprovação pelo professor, como nos demais documentos.

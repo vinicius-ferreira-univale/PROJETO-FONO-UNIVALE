@@ -80,11 +80,12 @@ function autoria(usuario, criando) {
     : { id_pessoa_ultima_alteracao: usuario.id_pessoa, data_hora_ultima_alteracao: momento };
 }
 
+// Nome e concordância para as mensagens dos avisos.
 const NOMES = {
-  EVOLUCOES: 'Evolução',
-  PTDS: 'PTD',
-  PTGS: 'PTG',
-  ANAMNESES: 'Anamnese',
+  EVOLUCOES: ['Evolução', 'aprovada'],
+  PTDS: ['PTD', 'aprovado'],
+  PTGS: ['PTG', 'aprovado'],
+  ANAMNESES: ['Anamnese', 'aprovada'],
 };
 
 /**
@@ -96,8 +97,8 @@ async function registrar({ ctx, tabela, id, antes = null, depois, evento, pacien
     acao: antes ? auditoria.ACOES.UPDATE : auditoria.ACOES.INSERT, tabela, idRegistro: id, antes, depois,
   }, conexao);
   if (!evento) return;
-  const nome = NOMES[tabela] || 'Documento';
-  const texto = evento === notificacoes.EVENTOS.DOCUMENTO_APROVADO ? 'aprovado(a)' : 'aguardando aprovação';
+  const [nome, aprovado] = NOMES[tabela] || ['Documento', 'aprovado'];
+  const texto = evento === notificacoes.EVENTOS.DOCUMENTO_APROVADO ? aprovado : 'aguardando aprovação';
   await notificacoes.notificar(ctx, { evento, mensagem: `${nome} de ${paciente}: ${texto}.`, tabela, idRegistro: id }, conexao);
 }
 

@@ -128,7 +128,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 7.11 | Esquema `ANAMNESE_VOCAL` v1.0 | Front | M09 | ⏳ | |
 | 7.12 | Esquema `ANAMNESE_LINGUAGEM_INFANTIL` v1.0 — seções 1 a 13 | Front | M09 | ⏳ | |
 | 7.13 | Esquema `ANAMNESE_LINGUAGEM_INFANTIL` v1.0 — seções 14 a 26 | Front | M09 | ⏳ | |
-| 7.14 | PTG: back + tela (um por paciente, aprovação) | Back + Front | [M08](modulos/m08-ptg.md) RF31 | ⏳ | |
+| 7.14 | PTG: back + tela (um por paciente, aprovação) | Back + Front | [M08](modulos/m08-ptg.md) RF31 | ☑️ | R-036 |
 
 ## Fase 8 — Mídias, notificações, relatórios e configurações (M10–M13)
 

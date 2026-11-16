@@ -4,6 +4,7 @@ const { protegido } = require('../../middlewares/exigirPermissao');
 const { esquemaPaginacao } = require('../../shared/paginacao');
 const { camposPessoa, esquemaPessoa } = require('../pessoas/pessoas.esquemas');
 const controller = require('./pacientes.controller');
+const ptgsRoutes = require('../ptgs/ptgs.routes');
 
 const router = Router();
 
@@ -43,5 +44,8 @@ router.put('/:id/aluno-responsavel', ...protegido('ALUNO_RESPONSAVEL_TROCAR'), v
 router.post('/:id/responsaveis', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramId, body: esquemaVinculo }), controller.vincularResponsavel);
 router.put('/:id/responsaveis/:idVinculo', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramVinculo, body: esquemaVinculo.pick({ grau_parentesco: true, observacao: true }) }), controller.atualizarVinculo);
 router.delete('/:id/responsaveis/:idVinculo', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramVinculo }), controller.desvincular);
+
+// Documentos do paciente
+router.use('/:id/ptg', ptgsRoutes);
 
 module.exports = router;

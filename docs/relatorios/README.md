@@ -53,7 +53,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-040](R-040_2026-11-16_esquema-triagem-infantil.md) | 2026-11-16 | 7.10 | Esquema Anamnese/Triagem Infantil (MO) | 5f51593 |
 | [R-041](R-041_2026-11-16_esquema-anamnese-vocal.md) | 2026-11-16 | 7.11 | Esquema Anamnese Vocal | `4282a97` |
 | [R-042](R-042_2026-11-16_esquema-anamnese-linguagem-infantil.md) | 2026-11-16 | 7.12–7.13 | Esquema Anamnese Linguagem Infantil | `3a78713` |
-| [R-043](R-043_2026-11-16_configuracoes.md) | 2026-11-16 | 8.1 | Configurações (Drive, Vivver) | ver git log |
+| [R-043](R-043_2026-11-16_configuracoes.md) | 2026-11-16 | 8.1 | Configurações (Drive, Vivver) | `29ff0f2` |
+| [R-044](R-044_2026-11-16_painel-pendencias-api.md) | 2026-11-16 | 8.8 | Painel de pendências (API) | ver git log |
 
 ## Modelo
 

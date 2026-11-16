@@ -141,7 +141,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 8.5 | Notificações: serviço `notificar`, eventos ligados nos módulos, quadro (C8), marcar como lida | Back | [M11](modulos/m11-notificacoes.md) RF41–42 | 🔒 P9 | |
 | 8.6 | Quadro de notificações + indicador de "nova" no menu | Front | M11 | ⏳ | |
 | 8.7 | Aviso manual para todos ou para um perfil (back + tela) | Back + Front | M11 RF43 | ⏳ | |
-| 8.8 | Painel de pendências (C6, C6b, C6c) | Back | [M12](modulos/m12-relatorios.md) RF44 | ⏳ | |
+| 8.8 | Painel de pendências (C6, C6b, C6c) | Back | [M12](modulos/m12-relatorios.md) RF44 | ☑️ | R-044 |
 | 8.9 | Painel inicial por perfil (professor, secretária, aluno) | Front | M12 | ⏳ | |
 | 8.10 | Relatório de faltas por paciente e período (back + tela) | Back + Front | M12 RF45 | ⏳ | |
 | 8.11 | Relatório de participação dos extensionistas + substituições (back + tela) | Back + Front | M12 RF46 | ⏳ | |

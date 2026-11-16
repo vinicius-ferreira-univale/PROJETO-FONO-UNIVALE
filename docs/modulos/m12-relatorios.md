@@ -26,7 +26,16 @@ O professor abre o sistema e vê o que está pendente; a coordenação acompanha
 | C6 / C6b / C6c | Pendências do professor / PTD pendente / atendimentos sem evolução |
 
 ## Permissões
-`RELATORIO_VER` (professor). O painel inicial de cada perfil mostra só o que ele pode abrir.
+`RELATORIO_VER` (professor) para os relatórios. O **painel de pendências** usa `DOCUMENTO_LER` com escopo: o professor vê a clínica inteira e o aluno vê só os pacientes vinculados a ele.
+
+## API (painel — etapa 8.8)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/painel/pendencias` | `DOCUMENTO_LER` (escopo) | `{ aguardando_aprovacao, rascunhos, ptd_pendente, sem_evolucao }`; cada lista é `{ total, itens }`, com no máximo 100 itens (os mais antigos primeiro) |
+
+- `aguardando_aprovacao` / `rascunhos` (C6): evolução, PTD, PTG e anamnese, com `documento`, `id`, `id_atendimento`, `id_paciente`, `paciente`, `data_referencia` e `data_hora_alteracao`.
+- `ptd_pendente` (C6b): atendimento **realizado** cujo PTD não está concluído (`situacao_ptd` nulo = nem foi criado). Só avisa, não bloqueia.
+- `sem_evolucao` (C6c): atendimento realizado, cancelado ou com falta e sem evolução. O REMARCADO fica de fora até a resposta da P6.
 
 ## Critérios de aceite
 - [ ] O painel do professor lista evoluções, PTDs, PTGs e anamneses aguardando aprovação (C6).

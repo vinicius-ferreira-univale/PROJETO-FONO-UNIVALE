@@ -8,6 +8,7 @@ const responsaveisRoutes = require('./modules/pacientes/responsaveis.routes');
 const alunosRoutes = require('./modules/pessoas/alunos.routes');
 const atendimentosRoutes = require('./modules/atendimentos/atendimentos.routes');
 const clinicasRoutes = require('./modules/sistema/clinicas.routes');
+const modelosTextoRoutes = require('./modules/sistema/modelosTexto.routes');
 
 function criarApp() {
   const app = express();
@@ -23,6 +24,7 @@ function criarApp() {
   app.use('/api/alunos', alunosRoutes);
   app.use('/api/atendimentos', atendimentosRoutes);
   app.use('/api/clinicas', clinicasRoutes);
+  app.use('/api/modelos-texto', modelosTextoRoutes);
 
   app.use('/api', naoEncontrado);
   app.use(errorHandler);

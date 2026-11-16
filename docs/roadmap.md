@@ -116,7 +116,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
 | 7.1 | Núcleo de documentos clínicos: transições comuns, aprovação, auditoria `VIEW`, notificação `DOCUMENTO_*` gravada | Back | [documentos clínicos](modulos/transversal-documentos-clinicos.md) | ☑️ | R-030 |
-| 7.2 | Modelos de texto (back + tela de cadastro) | Back + Front | M13 RF48 | ⏳ | |
+| 7.2 | Modelos de texto (back + tela de cadastro) | Back + Front | M13 RF48 | ☑️ | R-031 |
 | 7.3 | Evolução: criar/alterar com histórico na mesma transação, enviar, aprovar, autores (RF24) | Back | [M06](modulos/m06-evolucao.md) RF20, RF23–24 | 🔒 P6 | |
 | 7.4 | Tela da evolução: botões de modelo no cursor, **Copiar evolução**, aprovar, ver histórico | Front | M06 RF21–22 | ⏳ | |
 | 7.5 | PTD: duas fases (planejamento/resultado), não bloqueia atendimento | Back | [M07](modulos/m07-ptd.md) RF26–28 | 🔒 P13 | |

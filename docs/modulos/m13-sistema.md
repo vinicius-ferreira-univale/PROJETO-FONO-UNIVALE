@@ -28,6 +28,13 @@ Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão q
 ## Permissões
 `MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor). Clínicas: definir código ([B-01](../backlog.md)).
 
+## API (modelos de texto — etapa 7.2)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/modelos-texto` | `DOCUMENTO_EDITAR` ou `MODELO_TEXTO_GERENCIAR` | Botões ativos, na ordem (`?todos=1` inclui inativos para quem gerencia) |
+| `POST /api/modelos-texto` · `PUT /api/modelos-texto/:id` | `MODELO_TEXTO_GERENCIAR` | Cria/edita (nome do botão, texto, ordem; inativar pelo PUT). Sem exclusão |
+| `GET /api/clinicas/opcoes` | login | Clínicas ativas (o cadastro é a 6.1) |
+
 ## Critérios de aceite
 - [ ] Alterar a pasta raiz do Drive grava quem alterou e quando.
 - [ ] Desativar um modelo de texto tira o botão da tela da evolução.

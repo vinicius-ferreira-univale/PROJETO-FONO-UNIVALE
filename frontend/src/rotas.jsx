@@ -7,6 +7,7 @@ import PacientesPage from './features/pacientes/PacientesPage';
 import FichaPacientePage from './features/pacientes/FichaPacientePage';
 import AgendaPage from './features/agenda/AgendaPage';
 import AtendimentoPage from './features/agenda/AtendimentoPage';
+import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
@@ -32,7 +33,7 @@ export const roteador = createBrowserRouter([
       emConstrucao('cadastros/equipe', 'Equipe', '4.5'),
       emConstrucao('cadastros/academico', 'Períodos e grupos', '5.3'),
       emConstrucao('cadastros/clinicas', 'Clínicas', '6.1'),
-      emConstrucao('sistema/modelos-texto', 'Modelos de texto', '7.2'),
+      { path: 'sistema/modelos-texto', element: <ModelosTextoPage /> },
       emConstrucao('sistema/configuracoes', 'Configurações', '8.1'),
       emConstrucao('sistema/permissoes', 'Permissões', '8.12'),
       { path: '*', element: <NaoEncontradoPage /> },

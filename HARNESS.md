@@ -107,7 +107,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
   → corpo `{ data, meta?, message? }`. Services de ação devolvem `{ data, message }`.
 - Datas pelo helper único `shared/utils/datas` (`hoje()`, `agora()`, `periodo(inicio, fim)` — a data final inclui o dia inteiro). Fuso `America/Sao_Paulo`; o banco devolve datas como texto.
 - Atualizações (PUT) usam `mergeDefined(existente, body)` de `shared/utils/objetos` — envio parcial não apaga campos.
-- Validação com **Zod** via `validate({ body | params | query })` de `shared/validate` nas rotas; valores já convertidos em `req.validado` (peças prontas em `campos`).
+- Validação com **Zod** via `validate({ body | params | query })` de `shared/validate` nas rotas; valores já convertidos em `req.validado` (peças prontas em `campos`). **Atenção:** no Zod 4, `.default()` continua valendo dentro de `.partial()` — esquema de edição (PUT) não pode ter `default`, senão envio parcial sobrescreve o valor.
 - SQL sempre parametrizado (`?`), sem ORM. Depois de escrever SQL, rodar `npm run conferir -w backend` (confere tabelas/colunas/aliases contra o schema, mensagens de erro e permissões — sem acessar o banco). Fluxos multi-tabela (pessoa + subtipo, troca de responsável, histórico da evolução,
   sequência da pasta do Drive) usam `withTransaction` de `config/db.js`.
 - **Permissões:** toda rota de `/api` usa `...protegido('CODIGO')` (login + permissão; `protegido()` = só login), de `middlewares/exigirPermissao`. Os códigos ficam em `shared/permissoes.js`, espelho da

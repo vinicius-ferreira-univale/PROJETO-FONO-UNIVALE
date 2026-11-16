@@ -26,7 +26,10 @@ cliente MySQL, script de carga ou migration.
 -- =============================================================================
 ```
 
-4. Depois do cabeçalho, o SQL: comentários curtos em português explicando o "porquê"; `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+4. Siga as boas práticas de nomes do banco (seção "Banco de dados" das convenções do HARNESS.md): tabela no plural e em MAIÚSCULAS,
+   atributo no singular, PK simples `id_<tabela no singular>`, sem chave composta (associativa ganha PK própria + `UNIQUE`), FK com o nome da PK referenciada,
+   palavras separadas por `_`.
+   Depois do cabeçalho, o SQL: comentários curtos em português explicando o "porquê"; `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
    COLLATE=utf8mb4_unicode_ci` em tabela nova; chaves e índices nomeados (`idx_<tabela>_<coluna>`, `fk_<tabela>_<referência>`);
    domínio do negócio em português, espelho de sistema externo com os nomes da API dele. Dados iniciais opcionais vão num bloco separado e comentado como opcional.
 5. Acrescente a linha no índice de `database/README.md`: `| NNN | [arquivo](migrations/arquivo) | — | Título | Etapa | Proposta | Pendente | Pendente |`.

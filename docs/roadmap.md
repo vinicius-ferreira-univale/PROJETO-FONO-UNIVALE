@@ -47,8 +47,8 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 |---|---|---|---|---|---|
 | 0 | Ponto de restauração (git init, branch `desenvolvimento`, commit do estado recebido) | Docs | — | ☑️ | R-001 |
 | 1.1 | Harness, reestruturação da documentação por assunto, roadmap | Docs | — | ☑️ | R-000, R-001 |
-| 1.2 | Sincronizar documentação com o schema v9 (dicionário de dados, DER `.mmd`, nomes de tabela nos módulos) — **depois que o dono fechar a v9** | Docs | B-01 | ⏳ | |
-| 1.3 | Propostas de banco para a v9: consultas de apoio com nomes v9, seed de desenvolvimento v9, códigos de permissão que faltam, FK do histórico de situação | Banco | B-02, B-03, B-10, B-12, B-13 | ⏳ | |
+| 1.2 | Sincronizar documentação com o schema v9 (dicionário de dados, DER `.mmd`, nomes de tabela nos módulos) — **depois que o dono fechar a v9** | Docs | B-01, B-15–B-17 | ⏳ | |
+| 1.3 | Propostas de banco para a v9: consultas de apoio com nomes v9, seed de desenvolvimento v9, códigos de permissão que faltam, FK do histórico de situação | Banco | B-02, B-03, B-10, B-12, B-13, B-14 | ⏳ | |
 | 1.4 | Executar v9 + seed num MySQL 8 local vazio e informar o resultado | Dono | B-05 | ⏳ | |
 | 1.5 | Levar à clínica as perguntas P1–P4, P6, P11, P13–P15 (bloqueiam as Fases 4–7) | Dono | [pendências](pendencias.md) | ⏳ | |
 

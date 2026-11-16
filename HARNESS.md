@@ -82,6 +82,17 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - Comentários em português, curtos, só quando explicam o "porquê".
 - **Nomes de tabela no SQL exatamente como em `database/01_schema.sql`** (v9: MAIÚSCULAS, ex.: `PERIODOS_LETIVOS`). Em servidor Linux o MySQL diferencia maiúsculas.
 
+**Banco de dados (boas práticas do dono — valem para toda migração)**
+- **Tabelas no plural**, em MAIÚSCULAS: `PACIENTES`, `PERIODOS_LETIVOS`, `MODELOS_TEXTO`.
+- **Atributos no singular**, em minúsculas: `situacao`, `grau_parentesco`, `queixa_principal`.
+- **Chave primária simples**, `INT AUTO_INCREMENT`, chamada `id_` + nome da tabela no singular: `PACIENTES.id_paciente`, `PERIODOS_LETIVOS.id_periodo_letivo`.
+- **Sem chaves compostas.** Tabela associativa também tem PK própria (`RESPONSAVEIS_PACIENTES.id_responsavel_paciente`); a unicidade do par fica num `UNIQUE`.
+- **Chave estrangeira com o mesmo nome da PK referenciada** (`id_paciente`); papéis diferentes ganham sufixo (`id_pessoa_criacao`, `id_professor_aprovacao`).
+- **Palavras compostas separadas por `_`** (snake_case) em tabelas, colunas e constraints. Hífen exigiria crase em todo SQL, então não é usado.
+- FKs declaradas depois das tabelas (`ALTER TABLE … ADD CONSTRAINT`), como no `01_schema.sql`.
+- Nomes de constraint: `uk_<tabela>_<coluna>`, `chk_<tabela>_<regra>`, `fk_<tabela>_<referência>`, `idx_<tabela>_<coluna>`.
+- Exceção: colunas que espelham API externa mantêm o nome da API (`drive_folder_id`).
+
 **Backend** (ver `backend/README.md` quando existir)
 - Organização por módulo: `src/modules/<modulo>/<modulo>.routes|controller|service.js` + `<tabela>.repository.js`
   (um repository por tabela principal). Integração externa em `src/integrations/google-drive/`.

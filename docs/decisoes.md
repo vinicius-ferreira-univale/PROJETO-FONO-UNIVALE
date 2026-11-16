@@ -26,6 +26,7 @@
 | 2026-11-16 | Fonte da verdade do banco = `database/01_schema.sql` **v9** (em edição pelo dono); dicionário, DER, seed e consultas ainda em v8 até a etapa 1.2/1.3 | R-001 |
 | 2026-11-16 | Ordem ajustada: cadastro de clínicas antes da agenda e modelos de texto antes da evolução (antes ficavam no fim, em M13) | R-001 |
 | 2026-11-16 | **Proposta** (validar na 7.7): esquemas das anamneses num pacote compartilhado lido pelo front (render) e pelo back (validação) | R-001 |
+| 2026-11-16 | Modelo v9 refeito com as boas práticas de nomes do dono: tabelas no plural, atributos no singular, PK simples `id_<tabela no singular>`, sem chaves compostas, palavras separadas por `_`. Regras completas no HARNESS ("Banco de dados"). Divergências que restam: B-14 a B-17 | R-002 |
 
 ---
 

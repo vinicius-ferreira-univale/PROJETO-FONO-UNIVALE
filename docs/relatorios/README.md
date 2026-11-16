@@ -11,7 +11,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | ID | Data | Fase | Título | Commit |
 |---|---|---|---|---|
 | [R-000](R-000_2026-11-16_analise-inicial.md) | 2026-11-16 | — | Análise inicial do projeto | — |
-| [R-001](R-001_2026-11-16_harness-e-documentacao.md) | 2026-11-16 | 0 e 1 | Harness e documentação inicial | ver git log |
+| [R-001](R-001_2026-11-16_harness-e-documentacao.md) | 2026-11-16 | 0 e 1 | Harness e documentação inicial | 441ca4f |
+| [R-002](R-002_2026-11-16_convencoes-do-banco.md) | 2026-11-16 | 1.1 | Convenções de nomes do banco | ver git log |
 
 ## Modelo
 

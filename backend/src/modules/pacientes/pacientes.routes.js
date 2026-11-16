@@ -33,6 +33,12 @@ router.get('/:id', ...protegido('PACIENTE_VER'), validate({ params: paramId }), 
 router.post('/', ...protegido('PACIENTE_CADASTRAR'), validate({ body: esquemaPaciente }), controller.criar);
 router.put('/:id', ...protegido('PACIENTE_CADASTRAR'), validate({ params: paramId, body: esquemaPaciente.partial() }), controller.atualizar);
 
+// Aluno responsável (com histórico; troca exige motivo)
+router.put('/:id/aluno-responsavel', ...protegido('ALUNO_RESPONSAVEL_TROCAR'), validate({
+  params: paramId,
+  body: z.object({ id_aluno: campos.id, motivo: opcional(z.string().trim().max(500)) }),
+}), controller.trocarAlunoResponsavel);
+
 // Responsáveis do paciente
 router.post('/:id/responsaveis', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramId, body: esquemaVinculo }), controller.vincularResponsavel);
 router.put('/:id/responsaveis/:idVinculo', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramVinculo, body: esquemaVinculo.pick({ grau_parentesco: true, observacao: true }) }), controller.atualizarVinculo);

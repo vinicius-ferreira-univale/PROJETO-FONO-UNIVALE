@@ -92,10 +92,11 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
-| 5.1 | Períodos letivos e grupos (CRUD) | Back | [M03](modulos/m03-academico.md) RF10 | ⏳ | |
-| 5.2 | Matrículas e troca de grupo (transação) | Back | M03 RF11, RN13 | ⏳ | |
-| 5.3 | Telas acadêmicas (períodos, grupos, matrículas) | Front | M03 | ⏳ | |
-| 5.4 | Aluno responsável (definir/trocar em transação, histórico) e situação do paciente (histórico) + notificação `PACIENTE_ATRIBUIDO` gravada | Back | [M04](modulos/m04-pacientes.md) RF12, RF14 | ⏳ | |
+| 5.1 | Períodos letivos e grupos (CRUD) | Back | [M03](modulos/m03-academico.md) RF10 | 🔒 1.3 | |
+| 5.2 | Matrículas e troca de grupo (transação) | Back | M03 RF11, RN13 | 🔒 1.3 | |
+| 5.3 | Telas acadêmicas (períodos, grupos, matrículas) | Front | M03 | 🔒 1.3 | |
+| 5.4a | Aluno responsável: definir/trocar em transação, histórico, aviso `PACIENTE_ATRIBUIDO` + `GET /api/alunos/opcoes` | Back | [M04](modulos/m04-pacientes.md) RF12 | ☑️ | R-025 |
+| 5.4b | Situação do paciente (alta, desligamento…) com histórico e motivo | Back | M04 RF14 | 🔒 1.3 | |
 | 5.5 | Ficha do paciente em abas: dados, responsáveis, aluno responsável e histórico, situação (auditoria `VIEW`) | Front | M04 RF13 | ⏳ | |
 
 ## Fase 6 — Agenda e atendimentos (M13 clínicas, M05) · *marco: secretária usando*

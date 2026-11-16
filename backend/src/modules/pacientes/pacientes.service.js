@@ -9,6 +9,10 @@ const pessoasRepository = require('../pessoas/pessoas.repository');
 const pacientesRepository = require('./pacientes.repository');
 const responsaveisRepository = require('./responsaveis.repository');
 const responsaveisPacientesRepository = require('./responsaveisPacientes.repository');
+const pacientesAlunosRepository = require('./pacientesAlunos.repository');
+const alunosRepository = require('../pessoas/alunos.repository');
+const notificacoes = require('../notificacoes/notificacoes.service');
+const { hoje } = require('../../shared/utils/datas');
 
 const CAMPOS_EDITAVEIS = [...pessoasRepository.CAMPOS, ...pacientesRepository.CAMPOS];
 
@@ -30,8 +34,9 @@ const pacientesService = {
     await exigirAcessoPaciente(usuario, 'PACIENTE_VER', idPaciente);
     const paciente = await obterOuFalhar(idPaciente);
     const responsaveis = await responsaveisPacientesRepository.listarDoPaciente(idPaciente);
+    const alunosHistorico = await pacientesAlunosRepository.historico(idPaciente);
     await auditoria.registrarAcesso(ctx, 'PACIENTES', idPaciente);
-    return { ...paciente, responsaveis };
+    return { ...paciente, responsaveis, alunos_historico: alunosHistorico };
   },
 
   async criar(dados, ctx) {
@@ -96,6 +101,42 @@ const pacientesService = {
       await responsaveisPacientesRepository.excluir(idVinculo, cx);
       await auditoria.registrar(ctx, { acao: auditoria.ACOES.DELETE, tabela: 'RESPONSAVEIS_PACIENTES', idRegistro: idVinculo, antes }, cx);
       return responsaveisPacientesRepository.listarDoPaciente(idPaciente, cx);
+    });
+  },
+
+  /**
+   * Define ou troca o aluno responsável (RN09): encerra o vínculo atual (data de fim = hoje, com motivo)
+   * e cria o novo, na mesma transação. Gera o aviso PACIENTE_ATRIBUIDO.
+   */
+  async trocarAlunoResponsavel(idPaciente, { id_aluno, motivo }, ctx) {
+    return withTransaction(async (cx) => {
+      const paciente = await obterOuFalhar(idPaciente, cx);
+      const aluno = await alunosRepository.buscarPorId(id_aluno, cx);
+      if (!aluno) throw notFound('Aluno não encontrado.');
+      if (aluno.situacao !== 'ATIVO') throw badRequest('Este aluno não está ativo.');
+
+      const atual = await pacientesAlunosRepository.atualParaTroca(idPaciente, cx);
+      if (atual?.id_aluno === id_aluno) throw badRequest('Este aluno já é o responsável atual.');
+      if (atual && !motivo) {
+        throw badRequest('Informe o motivo da troca.', [{ campo: 'motivo', mensagem: 'Informe o motivo da troca.' }]);
+      }
+
+      const dataHoje = hoje();
+      if (atual) await pacientesAlunosRepository.encerrar(atual.id_paciente_aluno, { dataFim: dataHoje, motivo }, cx);
+      const idVinculo = await pacientesAlunosRepository.inserir(
+        { id_paciente: idPaciente, id_aluno, data_inicio: dataHoje, id_pessoa_registro: ctx.idPessoa }, cx,
+      );
+
+      await auditoria.registrar(ctx, {
+        acao: auditoria.ACOES.UPDATE, tabela: 'PACIENTES_ALUNOS', idRegistro: idVinculo,
+        antes: atual, depois: { id_aluno, data_inicio: dataHoje, motivo_troca: motivo ?? null },
+      }, cx);
+      await notificacoes.notificar(ctx, {
+        evento: notificacoes.EVENTOS.PACIENTE_ATRIBUIDO,
+        mensagem: `Paciente ${paciente.nome_completo} (pront. ${paciente.cod_prontuario}) agora com ${aluno.nome_completo}.`,
+        tabela: 'PACIENTES', idRegistro: idPaciente,
+      }, cx);
+      return pacientesAlunosRepository.historico(idPaciente, cx);
     });
   },
 

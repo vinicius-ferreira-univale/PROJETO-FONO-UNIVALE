@@ -60,6 +60,13 @@ Toda mudança grava uma linha em `PACIENTES_SITUACOES_HISTORICOS` (anterior, nov
 ## Permissões
 `PACIENTE_VER` (com escopo), `ALUNO_RESPONSAVEL_TROCAR` (professor; secretária a confirmar em [P3](../pendencias.md)). Mudança de situação: definir código ([B-01](../backlog.md)).
 
+## API (etapa 5.4a)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `PUT /api/pacientes/:id/aluno-responsavel` `{ id_aluno, motivo }` | `ALUNO_RESPONSAVEL_TROCAR` | Define (1º aluno, motivo opcional) ou troca (motivo obrigatório): encerra o atual com data de fim = hoje e cria o novo, na mesma transação; aviso `PACIENTE_ATRIBUIDO`; auditoria |
+| `GET /api/pacientes/:id` | `PACIENTE_VER` | A ficha traz `alunos_historico` (atual primeiro) |
+| `GET /api/alunos/opcoes?busca=` | `ALUNO_RESPONSAVEL_TROCAR` ou `EQUIPE_GERENCIAR` | Alunos ATIVOS para escolher (nome, RA) |
+
 ## Critérios de aceite
 - [ ] Trocar o responsável grava o motivo, encerra o vínculo anterior e mantém o histórico visível na ficha.
 - [ ] O aluno anterior continua vendo o paciente (RN07).

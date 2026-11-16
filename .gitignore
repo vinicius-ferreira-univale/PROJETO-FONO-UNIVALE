@@ -1,0 +1,26 @@
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+*.pem
+credenciais-google*.json
+service-account*.json
+
+# Guias de acesso a servidor (locais, fora do git)
+docs/infra/
+
+# Claude Code — configurações pessoais
+.claude/settings.local.json
+
+# Node / build
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

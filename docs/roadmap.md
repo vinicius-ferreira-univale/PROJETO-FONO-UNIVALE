@@ -1,0 +1,177 @@
+# Roadmap — fases e etapas
+
+> **Cada linha é um prompt.** As etapas são pequenas de propósito: geram rápido, são fáceis de revisar e, se algo sair errado,
+> o estrago é pequeno e a correção é imediata. Uma etapa por vez, com validação do dono entre elas (HARNESS.md, regra 2).
+> Ao concluir ou validar uma etapa, atualizar o status aqui. Índice geral: [SPEC.md](SPEC.md). Histórico: [relatorios/](relatorios/README.md).
+
+Legenda: ✅ Validada · ☑️ Concluída — aguardando validação · ⏳ Planejada · 🔒 Bloqueada por pendência · 💭 Futuro
+Camada: **Back** = API · **Front** = telas · **Banco** = proposta de migração/SQL (o dono executa) · **Docs** · **Dono** = ação do dono, sem prompt
+
+## Como pedir uma etapa
+O prompt pode ser curto, porque o contexto está nos documentos:
+
+```text
+Execute a etapa 4.1 do roadmap.
+```
+
+O agente lê o [HARNESS](../HARNESS.md), a linha da etapa e o documento do módulo (coluna **Ref.**), implementa só aquilo,
+verifica o mínimo, escreve o relatório, faz o commit e **para**. Se precisar de ajuste: `Corrija na etapa 4.1: <o que está errado>`
+(gera um relatório novo, sem avançar). Se uma etapa crescer demais, ela é dividida em `X.Ya` / `X.Yb`.
+
+## Visão geral
+
+```mermaid
+flowchart LR
+  F0[0-1 Organização<br/>e banco v9] --> F2[2 Fundação<br/>backend]
+  F0 --> F3[3 Fundação<br/>frontend]
+  F2 & F3 --> F4[4 Acesso e<br/>cadastros]
+  F4 --> F5[5 Acadêmico e<br/>pacientes]
+  F5 --> F6[6 Agenda e<br/>atendimentos]
+  F6 --> F7[7 Documentos<br/>clínicos]
+  F7 --> F8[8 Mídias, avisos<br/>e relatórios]
+  F8 --> F9[9 Impressões]
+  F9 --> F10[10 PWA e<br/>mobile]
+  F10 --> F11[11 Pré-deploy]
+  classDef marco fill:#e8f5e9,stroke:#2e7d32
+  class F6,F7 marco
+```
+
+**Marcos de uso pela clínica:** ao fim da **Fase 6** a secretária já agenda e registra faltas; ao fim da **Fase 7** o fluxo
+aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 podem andar em paralelo (pessoas diferentes).
+
+---
+
+## Fase 0–1 — Organização e banco
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 0 | Ponto de restauração (git init, branch `desenvolvimento`, commit do estado recebido) | Docs | — | ☑️ | R-001 |
+| 1.1 | Harness, reestruturação da documentação por assunto, roadmap | Docs | — | ☑️ | R-000, R-001 |
+| 1.2 | Sincronizar documentação com o schema v9 (dicionário de dados, DER `.mmd`, nomes de tabela nos módulos) — **depois que o dono fechar a v9** | Docs | B-01 | ⏳ | |
+| 1.3 | Propostas de banco para a v9: consultas de apoio com nomes v9, seed de desenvolvimento v9, códigos de permissão que faltam, FK do histórico de situação | Banco | B-02, B-03, B-10, B-12, B-13 | ⏳ | |
+| 1.4 | Executar v9 + seed num MySQL 8 local vazio e informar o resultado | Dono | B-05 | ⏳ | |
+| 1.5 | Levar à clínica as perguntas P1–P4, P6, P11, P13–P15 (bloqueiam as Fases 4–7) | Dono | [pendências](pendencias.md) | ⏳ | |
+
+## Fase 2 — Fundação do backend
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 2.1 | Estrutura do monorepo (npm workspaces), `backend/` com Express, `GET /api/health`, `.env.example`, scripts `dev:back` | Back | SPEC §4 | ⏳ | |
+| 2.2 | `config/db.js` (pool mysql2, `withTransaction`) e `config/env.js`; health checa o banco | Back | SPEC §4 | ⏳ | |
+| 2.3 | `shared/`: AppError + `badRequest/notFound/conflict/forbidden`, `errorHandler`, `ok/created`, `validate` (Zod), `mergeDefined`, `utils/datas` | Back | HARNESS | ⏳ | |
+| 2.4 | Catálogo de erros do banco (`shared/errosBanco.js`): constraint → mensagem em português (todas as `uk_`/`chk_`/`fk_` da v9) | Back | SPEC §4.4 | ⏳ | |
+| 2.5 | Serviço de auditoria (`auditoria.registrar`) em `LOGS_AUDITORIA` | Back | [auditoria](modulos/transversal-auditoria-lgpd.md) | ⏳ | |
+| 2.6 | Script `npm run senha:hash` + SQL proposto do primeiro usuário (coordenadora) para o dono executar | Back + Banco | M01 | ⏳ | |
+
+## Fase 3 — Fundação do frontend
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 3.1 | `frontend/` com Vite + React + Tailwind, tokens de tema claro/escuro, `cn()`, React Router, script `dev:front` | Front | HARNESS | ⏳ | |
+| 3.2 | Componentes base parte 1: Button, Card, Field/Input/Select/Textarea, Badge, `BadgeSituacao` | Front | HARNESS | ⏳ | |
+| 3.3 | Componentes base parte 2: Modal, Page/PageHeader, LoadingState/EmptyState/Alert, Toast | Front | HARNESS | ⏳ | |
+| 3.4 | Cliente HTTP (token, erro padrão), provider TanStack Query, `lib/format` (dd/mm/aaaa, idade), `lib/dominio` (ENUMs da v9) | Front | HARNESS | ⏳ | |
+| 3.5 | App shell: menu lateral no computador, barra inferior no celular, rotas, página 404 | Front | HARNESS | ⏳ | |
+| 3.6 | PWA base: manifest, ícones, service worker, instalação no PC e no celular | Front | RNF01 | ⏳ | |
+
+## Fase 4 — Acesso e cadastros (M01, M02)
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 4.1 | Login: `VW_LOGINS` + bcrypt, JWT (acesso + refresh), `GET /auth/me`, auditoria de LOGIN | Back | [M01](modulos/m01-acesso-e-permissoes.md) RF01–02 | ⏳ | |
+| 4.2 | Permissões: carregar C1 no login, middleware `autenticar` + `exigirPermissao`, `shared/permissoes.js`, helper `filtroEscopoPaciente` | Back | M01 RN05–07, RN46 | ⏳ | |
+| 4.3 | Tela de login, sessão no front, rota protegida, menu montado pelas permissões, sair | Front | M01 | ⏳ | |
+| 4.4 | Equipe: CRUD de professores, alunos e funcionários (transação PESSOAS + subtipo, e-mail único entre categorias) | Back | [M02](modulos/m02-cadastros.md) RF06, B-07, B-08 | 🔒 P11 | |
+| 4.5 | Telas da equipe (lista padrão + formulário) | Front | M02 | ⏳ | |
+| 4.6 | Pacientes e responsáveis: CRUD, vínculo responsável ↔ paciente, busca por nome/CPF/RA/prontuário | Back | M02 RF07–09 | ⏳ | |
+| 4.7 | Telas de pacientes e responsáveis (lista, busca, formulário, vínculos) | Front | M02 | ⏳ | |
+| 4.8 | Bloquear/inativar usuário, troca de senha e redefinição pelo administrador (back + telas) | Back + Front | M01 RF03, RF05 | ⏳ | |
+
+## Fase 5 — Acadêmico e pacientes (M03, M04)
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 5.1 | Períodos letivos e grupos (CRUD) | Back | [M03](modulos/m03-academico.md) RF10 | ⏳ | |
+| 5.2 | Matrículas e troca de grupo (transação) | Back | M03 RF11, RN13 | ⏳ | |
+| 5.3 | Telas acadêmicas (períodos, grupos, matrículas) | Front | M03 | ⏳ | |
+| 5.4 | Aluno responsável (definir/trocar em transação, histórico) e situação do paciente (histórico) + notificação `PACIENTE_ATRIBUIDO` gravada | Back | [M04](modulos/m04-pacientes.md) RF12, RF14 | ⏳ | |
+| 5.5 | Ficha do paciente em abas: dados, responsáveis, aluno responsável e histórico, situação (auditoria `VIEW`) | Front | M04 RF13 | ⏳ | |
+
+## Fase 6 — Agenda e atendimentos (M13 clínicas, M05) · *marco: secretária usando*
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 6.1 | Cadastro de clínicas (back + tela) | Back + Front | [M13](modulos/m13-sistema.md) RF49 | ⏳ | |
+| 6.2 | Atendimentos: agendar, remarcar (gera novo), cancelar, clínicas envolvidas, filtro de escopo | Back | [M05](modulos/m05-agenda-e-atendimentos.md) RF15 | ⏳ | |
+| 6.3 | Equipe do atendimento, registrar REALIZADO (exige SUPERVISIONOU), falta (justificada, quem/quando), contagem de faltas (C3) | Back | M05 RF16–18, RN19, RN22–24 | 🔒 P2 | |
+| 6.4 | Agenda dia/semana com filtros por clínica, professor e aluno (aluno vê só os seus) | Front | M05 RF19 | ⏳ | |
+| 6.5 | Tela do atendimento: detalhes, equipe, realizar/faltar/cancelar, alerta de faltas (destaque em 2) | Front | M05 RF16–18 | ⏳ | |
+
+## Fase 7 — Documentos clínicos (M06–M09) · *marco: fluxo aluno → professor → Vivver*
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 7.1 | Núcleo de documentos clínicos: transições comuns, aprovação, auditoria `VIEW`, notificação `DOCUMENTO_*` gravada | Back | [documentos clínicos](modulos/transversal-documentos-clinicos.md) | ⏳ | |
+| 7.2 | Modelos de texto (back + tela de cadastro) | Back + Front | M13 RF48 | ⏳ | |
+| 7.3 | Evolução: criar/alterar com histórico na mesma transação, enviar, aprovar, autores (RF24) | Back | [M06](modulos/m06-evolucao.md) RF20, RF23–24 | 🔒 P6 | |
+| 7.4 | Tela da evolução: botões de modelo no cursor, **Copiar evolução**, aprovar, ver histórico | Front | M06 RF21–22 | ⏳ | |
+| 7.5 | PTD: duas fases (planejamento/resultado), não bloqueia atendimento | Back | [M07](modulos/m07-ptd.md) RF26–28 | 🔒 P13 | |
+| 7.6 | Tela do PTD: colunas numeradas, resultado só após aprovar, levar resultado para a evolução (RF29) | Front | M07 | ⏳ | |
+| 7.7 | Anamneses: API + validação do JSON contra o esquema (pacote de esquemas compartilhado) | Back | [M09](modulos/m09-anamneses.md) RF34–35 | ⏳ | |
+| 7.8 | Motor de formulário no front: renderiza esquema, todos os tipos de campo, `origem` (pré-preenchimento), rascunho/enviar | Front | M09 RF36 | ⏳ | |
+| 7.9 | Esquema `TRIAGEM_ADULTO` v1.0 (transcrição do PDF) | Front | M09 | ⏳ | |
+| 7.10 | Esquema `TRIAGEM_INFANTIL_MO` v1.0 (inclui 29 figuras `lista_itens`) | Front | M09 | ⏳ | |
+| 7.11 | Esquema `ANAMNESE_VOCAL` v1.0 | Front | M09 | ⏳ | |
+| 7.12 | Esquema `ANAMNESE_LINGUAGEM_INFANTIL` v1.0 — seções 1 a 13 | Front | M09 | ⏳ | |
+| 7.13 | Esquema `ANAMNESE_LINGUAGEM_INFANTIL` v1.0 — seções 14 a 26 | Front | M09 | ⏳ | |
+| 7.14 | PTG: back + tela (um por paciente, aprovação) | Back + Front | [M08](modulos/m08-ptg.md) RF31 | ⏳ | |
+
+## Fase 8 — Mídias, notificações, relatórios e configurações (M10–M13)
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 8.1 | Configurações (pasta raiz do Drive, link do Vivver): back + tela, com auditoria | Back + Front | M13 RF47 | ⏳ | |
+| 8.2 | Cliente Google Drive com trava `DRIVE_ESCRITA_HABILITADA`; criar pasta com sequência por paciente (C7, transação) | Back | [M10](modulos/m10-midias-drive.md) RF39 | 🔒 P5, P8 | |
+| 8.3 | Sessão de upload resumível + confirmação de envio + auditoria `MIDIA_ENVIADA` | Back | M10 RF38 | ⏳ | |
+| 8.4 | Envio de mídia na tela do atendimento (câmera/arquivo no celular, progresso, retomar) + abrir pasta no Drive | Front | M10 RF38, RF40 | ⏳ | |
+| 8.5 | Notificações: serviço `notificar`, eventos ligados nos módulos, quadro (C8), marcar como lida | Back | [M11](modulos/m11-notificacoes.md) RF41–42 | 🔒 P9 | |
+| 8.6 | Quadro de notificações + indicador de "nova" no menu | Front | M11 | ⏳ | |
+| 8.7 | Aviso manual para todos ou para um perfil (back + tela) | Back + Front | M11 RF43 | ⏳ | |
+| 8.8 | Painel de pendências (C6, C6b, C6c) | Back | [M12](modulos/m12-relatorios.md) RF44 | ⏳ | |
+| 8.9 | Painel inicial por perfil (professor, secretária, aluno) | Front | M12 | ⏳ | |
+| 8.10 | Relatório de faltas por paciente e período (back + tela) | Back + Front | M12 RF45 | ⏳ | |
+| 8.11 | Relatório de participação dos extensionistas + substituições (back + tela) | Back + Front | M12 RF46 | ⏳ | |
+| 8.12 | Tela de permissões por perfil (coordenadora) | Back + Front | M01 RF04 | 🔒 P4 | |
+
+## Fase 9 — Impressões no layout oficial (RNF09)
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 9.1 | Base de impressão: página A4, cabeçalho da clínica, `@media print`, botão Imprimir | Front | RNF09 | ⏳ | |
+| 9.2 | Folha de evolução (C4) + página de participantes (C4b) | Back + Front | M06 RF25 | ⏳ | |
+| 9.3 | Impressão do PTD (`modelo_ptd.pdf`) | Front | M07 RF30 | ⏳ | |
+| 9.4 | Impressão do PTG (`modelo_ptg.pdf`) | Front | M08 RF33 | ⏳ | |
+| 9.5 | Impressão das anamneses a partir do esquema (as 4) | Front | M09 RF37 | ⏳ | |
+
+## Fase 10 — PWA e mobile
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 10.1 | Revisão de todas as telas em 360px (listas em cartões, toques, teclado numérico) | Front | RNF01 | ⏳ | |
+| 10.2 | PWA: aviso de nova versão, tela offline amigável, ícones finais | Front | RNF01 | ⏳ | |
+| 10.3 | Compressão de vídeo/áudio antes do envio | Front | M10 | 🔒 P10 | |
+
+## Fase 11 — Pré-deploy
+
+| # | Etapa | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 11.1 | Segurança: checklist de [seguranca.md](seguranca.md) (rate limit, headers, CORS, segredos, índices P16) | Back | seguranca.md | ⏳ | |
+| 11.2 | Revisão LGPD: `VIEW` em todas as aberturas, política de retenção | Back | [auditoria](modulos/transversal-auditoria-lgpd.md), P12 | 🔒 P12 | |
+| 11.3 | Carga inicial real: usuários, clínicas, modelos de texto (SQL proposto para o dono) | Banco | — | ⏳ | |
+| 11.4 | Deploy (servidor a definir com a UNIVALE), HTTPS, backup | Dono + Back | — | ⏳ | |
+
+## Futuro 💭
+- Subpasta do Drive por paciente (P5).
+- Permissões individuais por pessoa (exceções ao perfil).
+- Sugestão de alterações/objetivos dos PTDs no PTG (RF32, prioridade B).
+- Integração com o Vivver, se um dia houver API.

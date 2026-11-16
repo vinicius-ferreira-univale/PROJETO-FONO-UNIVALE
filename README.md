@@ -1,62 +1,69 @@
-# APP FONO — Documentação do projeto
+# APP FONO — Clínica-Escola de Fonoaudiologia UNIVALE
 
-Sistema de gestão da Clínica-Escola de Fonoaudiologia da UNIVALE: agenda, prontuário, documentos clínicos (evolução, PTD, PTG, anamneses), equipe de atendimento e mídias no Google Drive.
+Sistema web (PWA) para a clínica-escola: **agenda**, **prontuário**, **documentos clínicos com aprovação do professor**
+(evolução, PTD, PTG, anamneses) e **mídias no Google Drive**. A evolução aprovada é copiada para o Vivver (SUS).
+Projeto de extensão do curso de Sistemas de Informação.
 
-É um projeto de extensão do curso de Sistemas de Informação, desenvolvido por alunos com professor orientador, para a clínica, sua professora coordenadora e os alunos extensionistas de Fonoaudiologia.
-
-Esta pasta reúne **o que o sistema precisa fazer e por quê**. O **como** (arquitetura de código, convenções, agentes, regras do Claude Code) fica no padrão de projeto do time: os arquivos daqui servem de fonte para as specs e o contexto do harness.
+> **Situação:** documentação e banco especificados; código ainda não iniciado. Próxima etapa: ver [docs/roadmap.md](docs/roadmap.md).
 
 ## Por onde começar
 
 | Se você vai… | Leia |
 |---|---|
-| Entender o projeto em 5 minutos | [docs/00-visao-geral.md](docs/00-visao-geral.md) |
-| Criar o banco | [database/](#banco-de-dados) |
-| Escrever specs ou tarefas | [docs/11-modulos-e-backlog.md](docs/11-modulos-e-backlog.md) |
-| Implementar uma regra | [docs/03-regras-de-negocio.md](docs/03-regras-de-negocio.md) |
-| Implementar permissões | [docs/06-permissoes.md](docs/06-permissoes.md) |
-| Implementar um formulário clínico | [docs/08-formularios.md](docs/08-formularios.md) + PDFs em `referencias/formularios/` |
+| Entender o projeto em 5 minutos | [docs/SPEC.md](docs/SPEC.md) — contexto, atores, escopo, módulos, arquitetura, glossário |
+| Saber **como trabalhar** aqui (pessoas e IA) | [HARNESS.md](HARNESS.md) |
+| Ver o que vem a seguir / pedir a próxima etapa | [docs/roadmap.md](docs/roadmap.md) — uma etapa = um prompt |
+| Implementar um módulo | `docs/modulos/mNN-*.md` — requisitos, regras, fluxos, permissões e aceite |
+| Mexer no banco | [database/README.md](database/README.md) (o agente só propõe migrações) |
+| Saber o que falta a clínica responder | [docs/pendencias.md](docs/pendencias.md) |
+| Implementar um formulário clínico | [docs/modulos/m09-anamneses.md](docs/modulos/m09-anamneses.md) + PDFs em [docs/legado/formularios/](docs/legado/formularios/) |
 
-## Conteúdo
+## Mapa do repositório
 
 ```
-docs/
-  00-visao-geral.md          contexto, atores, escopo, stack
-  01-glossario.md            termos da clínica e do sistema
-  02-requisitos.md           requisitos funcionais (RF) e não funcionais (RNF)
-  03-regras-de-negocio.md    regras numeradas (RN), com onde cada uma é garantida
-  04-modelo-de-dados.md      visão do modelo + dicionário de dados completo
-  05-fluxos-e-estados.md     máquinas de estado (atendimento, documentos, vínculos)
-  06-permissoes.md           perfis, permissões configuráveis e escopo
-  07-integracoes.md          Google Drive, Vivver, notificações, auditoria
-  08-formularios.md          evolução, PTD, PTG e as 4 anamneses
-  09-decisoes.md             registro de decisões (ADR) e alternativas descartadas
-  10-pendencias.md           o que ainda depende da clínica
-  11-modulos-e-backlog.md    módulos, ordem sugerida e critérios de aceite
-database/
-  01_schema.sql              cria o banco inteiro (APAGA e recria as tabelas)
-  02_seed_dev.sql            dados FICTÍCIOS para desenvolvimento
-  03_consultas_apoio.sql     consultas de referência (relatórios, pendências, Drive)
-  der.png / der.mmd          diagrama ER (imagem e fonte Mermaid)
-referencias/
-  formularios/               PDFs oficiais da clínica (fonte dos formulários)
-  reuniao/                   notas da entrevista, respostas Q1–Q18, modelo v1
+APP FONO/
+├── README.md                 ← você está aqui
+├── HARNESS.md                ← regras, convenções e fluxo de trabalho (CLAUDE.md e AGENTS.md apontam para ele)
+├── .claude/                  ← hook (bloqueia commit sem relatório) e skills: novo-relatorio, nova-migracao
+├── database/
+│   ├── 01_schema.sql         ← fonte da verdade do banco (v9)
+│   ├── 02_seed_dev.sql       ← dados fictícios de desenvolvimento
+│   ├── 03_consultas_apoio.sql← consultas C1–C8 usadas pela API
+│   ├── dicionario-de-dados.md, der.mmd, der.png
+│   └── migrations/           ← mudanças propostas (dono executa)
+├── docs/
+│   ├── SPEC.md               ← índice + visão + arquitetura + glossário
+│   ├── roadmap.md            ← fases e etapas (prompts)
+│   ├── decisoes.md           ← decisões + ADR-01..11
+│   ├── pendencias.md         ← perguntas para a clínica (P-NN)
+│   ├── backlog.md            ← problemas conhecidos (B-NN)
+│   ├── seguranca.md          ← checklist pré-deploy + LGPD
+│   ├── modulos/              ← um arquivo por módulo (M01–M13 + 2 transversais)
+│   ├── relatorios/           ← R-NNN, um por prompt que altera o projeto
+│   └── legado/               ← fontes originais da clínica (PDFs, reunião, modelo v1) — não editar
+├── backend/                  ← (Fase 2) API Node + Express
+└── frontend/                 ← (Fase 3) React + Vite + Tailwind (PWA)
 ```
 
-## Banco de dados
+## Como os documentos se ligam
 
-Requer **MySQL 8.0.16+** (CHECK constraints ativos) ou **MariaDB 10.5+**.
-
-```bash
-mysql -u root -p < database/01_schema.sql      # ATENÇÃO: apaga e recria todas as tabelas
-mysql -u root -p < database/02_seed_dev.sql    # só em desenvolvimento
-mysql -u root -p < database/03_consultas_apoio.sql   # opcional: confere as consultas
+```mermaid
+flowchart TB
+  R[README] --> H[HARNESS<br/>como trabalhar]
+  R --> S[SPEC<br/>o quê e por quê]
+  H --> RM[roadmap<br/>etapa = prompt]
+  S --> MOD[modulos/mNN<br/>RF · RN · fluxo · aceite]
+  RM -->|coluna Ref.| MOD
+  MOD --> P[pendencias<br/>P-NN]
+  MOD --> DB[(database/<br/>01_schema.sql)]
+  MOD --> L[legado/formularios<br/>PDFs oficiais]
+  RM --> REL[relatorios/R-NNN]
+  REL --> D[decisoes]
+  REL --> B[backlog B-NN]
 ```
 
-O script foi executado e testado (schema, dados de exemplo, consultas e todas as regras de integridade) em MariaDB. No MySQL 8, rode uma vez antes de seguir: as duas engines têm diferenças pequenas em colunas geradas e CHECK.
+**Regra de ouro contra duplicação:** cada informação mora em **um** lugar. Requisitos e regras ficam no módulo; perguntas em
+`pendencias.md`; decisões em `decisoes.md`; estrutura do banco no `01_schema.sql`. Os outros documentos apenas apontam.
 
-As senhas no seed são marcadores (`TROCAR_HASH`). Gere hashes reais pela aplicação antes de testar o login.
-
-## Histórico do modelo
-
-O modelo chegou à **v8** em 12/11/2026, depois da entrevista de 28/10/2026, das respostas Q1–Q18 e dos formulários enviados pela clínica. A v1 original (DER e script) está em `referencias/reuniao/` para comparação.
+## Stack
+Node.js + Express · MySQL 8 · React + Vite + Tailwind + TanStack Query · PWA · Google Drive API. Detalhes em [SPEC §4](docs/SPEC.md#4-arquitetura).

@@ -1,0 +1,61 @@
+# M06 — Evolução
+
+> Código:
+> - backend: `backend/src/modules/evolucoes/`;
+> - frontend: `frontend/src/features/evolucoes/`.
+>
+> Etapas **7.3–7.4** e impressão **9.2** do [roadmap](../roadmap.md). Fonte: `folha_evolucao.pdf` ([legado/formularios/](../legado/formularios/)), Q10. Fluxo de aprovação: [documentos clínicos](transversal-documentos-clinicos.md). Índice geral: [../SPEC.md](../SPEC.md).
+
+## Para que serve
+O relato de cada atendimento. Depois de aprovada, a evolução é copiada (texto puro) e colada no **Vivver**. É obrigatória até para falta e cancelamento.
+
+## Como funciona
+1. Na tela do atendimento, a equipe abre a evolução. Os **botões de modelo de texto** (cadastrados em [M13](m13-sistema.md)) inserem texto na posição do cursor (ex.: "FALTOU", "CANCELADO").
+2. Aluno salva → AGUARDANDO_APROVACAO; professor aprova (fluxo comum).
+3. A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICO` (mesma transação).
+4. **Copiar evolução** copia o texto puro para colar no Vivver.
+5. O resultado do PTD do dia pode ser reaproveitado como texto (RF29, [M07](m07-ptd.md)).
+
+## Requisitos
+
+| ID | Requisito | Prior. |
+|---|---|---|
+| RF20 | Registrar a evolução de cada atendimento (obrigatória, inclusive cancelado e falta). | A |
+| RF21 | Botões de modelo de texto na tela da evolução, gerados dinamicamente a partir do cadastro de modelos. | A |
+| RF22 | Botão **Copiar evolução** (texto puro, pronto para colar no Vivver). | A |
+| RF23 | Guardar a versão anterior a cada alteração (quem, quando, texto). | A |
+| RF24 | Marcar quais participantes escreveram a evolução. | M |
+| RF25 | Imprimir a folha de evolução do paciente (texto corrido em ordem cronológica + página final com participantes, datas e horários, no formato de folha assinável). | M |
+
+## Regras de negócio
+
+| ID | Regra | Onde |
+|---|---|---|
+| RN31 | Uma evolução por atendimento. | Banco: `uk_evolucoes_atendimento` |
+| RN32 | A evolução é **obrigatória** para todo atendimento, inclusive CANCELADO e FALTOU (registra só que não houve atendimento, usando o modelo de texto). | **API** + painel de pendências (C6c) |
+| RN33 | A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICO`, com quem alterou e quando. | **API** (na mesma transação) |
+| RN34 | **Copiar evolução** copia o texto puro, sem formatação. | **Tela** |
+| RN26–RN30 | Fluxo de aprovação comum. | [documentos clínicos](transversal-documentos-clinicos.md) |
+
+## Folha de evolução (formulário oficial)
+Campos do papel: **PACIENTE**, **Nº PRONT.**, e linhas com **DATA/HORA** e **EVOLUÇÃO**.
+- Cada linha é a evolução de um atendimento: paciente e prontuário vêm do cadastro, data/hora do atendimento, texto de `EVOLUCOES.texto`.
+- Impressão: lista cronológica (consulta C4) + página final de participantes (C4b) no formato de folha assinável.
+- Não há campos além do texto.
+
+## Dados
+`EVOLUCOES`, `EVOLUCOES_HISTORICO`, `ATENDIMENTOS_PARTICIPANTES.autor_evolucao` (RF24), `MODELOS_TEXTO`.
+
+## Integração Vivver
+Sem integração técnica. Como PWA instalada, o usuário mantém o APP FONO e o Vivver lado a lado. Link opcional no menu via `CONFIGURACOES.vivver_url`.
+
+## Critérios de aceite
+- [ ] Os botões de modelo de texto aparecem na ordem cadastrada e inserem o texto na posição do cursor.
+- [ ] O aluno salva e a evolução fica AGUARDANDO_APROVACAO; o professor aprova; o aluno altera e ela volta para AGUARDANDO_APROVACAO.
+- [ ] Cada alteração gera uma linha em `EVOLUCOES_HISTORICO` com o texto anterior.
+- [ ] **Copiar evolução** copia o texto puro.
+- [ ] Atendimento FALTOU/CANCELADO sem evolução aparece no painel de pendências.
+- [ ] A folha de evolução impressa sai em ordem cronológica com a página de participantes.
+
+## Perguntas em aberto
+- [ ] [P6](../pendencias.md) — REMARCADO exige evolução?

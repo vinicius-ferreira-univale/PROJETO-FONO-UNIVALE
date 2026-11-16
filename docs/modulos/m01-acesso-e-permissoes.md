@@ -1,0 +1,114 @@
+# M01 — Acesso e permissões
+
+> Código:
+> - backend: `backend/src/modules/auth/`, `backend/src/middlewares/{autenticar,exigirPermissao}.js`, `backend/src/shared/permissoes.js`;
+> - frontend: `frontend/src/features/auth/`, `frontend/src/features/permissoes/`.
+>
+> Etapas **4.1–4.3, 4.8, 8.12** do [roadmap](../roadmap.md). Fonte: respostas Q1–Q4, carga de permissões definida com a clínica em 12/11/2026, ADR-02 e ADR-09. Índice geral: [../SPEC.md](../SPEC.md).
+
+## Para que serve
+Professores, alunos e funcionários entram com e-mail e senha; cada um só faz o que o seu perfil permite, e o aluno só vê os pacientes com quem teve contato.
+
+## Requisitos
+
+| ID | Requisito | Prior. |
+|---|---|---|
+| RF01 | Login com e-mail e senha para professores, alunos e funcionários. Pacientes e responsáveis não têm login. | A |
+| RF02 | Carregar as permissões efetivas da pessoa no login (perfil + COORDENADOR, se for o caso). | A |
+| RF03 | Bloquear e inativar usuários; usuário bloqueado perde todas as permissões. | A |
+| RF04 | Tela para a coordenadora configurar as permissões de cada perfil (incluir/retirar ação e escopo). | M |
+| RF05 | Troca de senha pelo próprio usuário e redefinição pelo administrador. | M |
+
+## Regras de negócio
+
+| ID | Regra | Onde |
+|---|---|---|
+| RN03 | Só professores, alunos e funcionários têm login. Pacientes e responsáveis não têm colunas de senha. | Banco: estrutura |
+| RN04 | O e-mail de login é único dentro de cada categoria. Entre categorias diferentes o banco não impede; a API deve recusar ao cadastrar. | Banco + **API** ([P11](../pendencias.md)) |
+| RN05 | Usuário com situação diferente de ATIVO não tem permissões. | Banco: `VW_PERMISSOES_PESSOA` |
+| RN06 | A coordenadora tem as permissões de professor mais as do perfil COORDENADOR. | Banco: `VW_PERMISSOES_PESSOA` |
+| RN07 | O aluno só vê pacientes com quem teve interação: é ou já foi responsável, ou participou (executou ou acompanhou) de algum atendimento. Com acesso, vê todo o histórico do paciente. | Banco: `VW_ACESSO_ALUNO_PACIENTE` + **API** (filtrar sempre) |
+| RN46 | Uma ação nova no sistema exige código **e** uma linha em `PERMISSOES`; sem linha em `PERFIS_PERMISSOES`, a ação é negada. | **API** |
+
+## Modelo de permissões
+
+```
+PERFIS (PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO)
+   └── PERFIS_PERMISSOES (perfil, código, escopo TODOS | VINCULADOS)
+           └── PERMISSOES (catálogo de ações com código fixo)
+```
+
+- **O perfil vem da tabela de login**: professor, aluno ou funcionário. **COORDENADOR** se soma ao perfil de professor quando `PROFESSORES.coordenador = 1`.
+- **Escopo**: `TODOS` = qualquer paciente; `VINCULADOS` = só pacientes de `VW_ACESSO_ALUNO_PACIENTE`.
+- **Sem linha = negado.** Se o mesmo código vier com os dois escopos, vale `TODOS` (consulta C1; confirmar em [P15](../pendencias.md)).
+
+## Como a API aplica
+1. **No login:** valida a senha em `VW_LOGINS`, carrega as permissões (C1) e as coloca no token, junto com `id_pessoa`, perfil e `id_aluno`/`id_professor`/`id_funcionario` (`id_categoria`). Grava `LOGIN` na auditoria.
+2. **Em cada rota:** middleware `exigirPermissao('DOCUMENTO_APROVAR')`.
+3. **Escopo VINCULADOS:** toda consulta que envolve paciente recebe o filtro `id_paciente IN (SELECT id_paciente FROM VW_ACESSO_ALUNO_PACIENTE WHERE id_aluno = ?)` — vale também para atendimentos, documentos e mídias, sempre pelo paciente (helper `filtroEscopoPaciente`).
+4. **Regras estruturais** não dependem da tabela: mesmo que alguém configure "aluno aprova documento", o banco recusa (aprovador precisa ser professor).
+5. **Alteração de permissões** exige `PERMISSAO_GERENCIAR` e grava em `LOGS_AUDITORIA`.
+6. **Cache:** ao mudar `PERFIS_PERMISSOES`, sessões abertas só veem a mudança no próximo login (ou ao renovar o token). Usuário BLOQUEADO perde o acesso no próximo pedido (checar situação ao renovar).
+
+## Catálogo de permissões
+
+| Código | Módulo | Ação | Escopo? |
+|---|---|---|---|
+| `PACIENTE_VER` | Pacientes | Ver paciente e seu histórico | sim |
+| `PACIENTE_CADASTRAR` | Pacientes | Cadastrar e editar paciente | não |
+| `RESPONSAVEL_CADASTRAR` | Pacientes | Cadastrar e editar responsável | não |
+| `ALUNO_RESPONSAVEL_TROCAR` | Pacientes | Definir ou trocar o aluno responsável | não |
+| `ATENDIMENTO_AGENDAR` | Atendimentos | Agendar, remarcar e cancelar | não |
+| `FALTA_REGISTRAR` | Atendimentos | Registrar falta | não |
+| `EQUIPE_GERENCIAR` | Atendimentos | Montar a equipe do atendimento | sim |
+| `DOCUMENTO_LER` | Documentos | Ler evolução, PTD, PTG e anamnese | sim |
+| `DOCUMENTO_EDITAR` | Documentos | Preencher e alterar documentos | sim |
+| `DOCUMENTO_APROVAR` | Documentos | Aprovar documentos | sim |
+| `MIDIA_ENVIAR` | Documentos | Enviar mídias para o Drive | sim |
+| `MODELO_TEXTO_GERENCIAR` | Sistema | Criar e editar modelos de texto | não |
+| `CONFIGURACAO_GERENCIAR` | Sistema | Alterar configurações | não |
+| `PERMISSAO_GERENCIAR` | Sistema | Alterar as permissões | não |
+| `RELATORIO_VER` | Relatórios | Ver relatórios e painel | não |
+
+## Carga inicial (definida com a clínica em 12/11/2026; está no fim de `01_schema.sql`)
+
+| Permissão | Secretária | Professor | + Coordenador | Aluno |
+|---|---|---|---|---|
+| PACIENTE_VER | TODOS | TODOS | | VINCULADOS |
+| PACIENTE_CADASTRAR | ✅ | — ¹ | | — |
+| RESPONSAVEL_CADASTRAR | ✅ | — ¹ | | — |
+| ATENDIMENTO_AGENDAR | ✅ | — ¹ | | — |
+| FALTA_REGISTRAR | ✅ | — ¹ | | — |
+| EQUIPE_GERENCIAR | — ¹ | TODOS | | — ¹ |
+| ALUNO_RESPONSAVEL_TROCAR | — ¹ | ✅ | | — |
+| DOCUMENTO_LER | TODOS | TODOS | | VINCULADOS |
+| DOCUMENTO_EDITAR | — | TODOS | | VINCULADOS |
+| DOCUMENTO_APROVAR | — | TODOS | | — |
+| MIDIA_ENVIAR | — | TODOS | | VINCULADOS |
+| MODELO_TEXTO_GERENCIAR | — | ✅ | | ✅ |
+| CONFIGURACAO_GERENCIAR | — | ✅ | | — |
+| RELATORIO_VER | — | ✅ | | — |
+| PERMISSAO_GERENCIAR | — | — | ✅ ² | — |
+
+¹ A confirmar com a clínica ([P1–P3](../pendencias.md)); não carregado (negado). Liberar = migração com `INSERT INTO PERFIS_PERMISSOES`.
+² Decisão provisória ([P4](../pendencias.md)): alguém precisa administrar as permissões.
+
+## Telas
+- Login (sem cadastro público); troca de senha; menu montado pelas permissões da sessão.
+- Gestão de usuários (bloquear/inativar/redefinir senha) — junto com os cadastros de [M02](m02-cadastros.md).
+- Permissões por perfil (RF04): grade perfil × permissão com escopo, só para `PERMISSAO_GERENCIAR`.
+
+A tela **esconde** o que o usuário não pode fazer, mas a garantia é sempre da API (RNF06). Um mesmo endpoint pode servir perfis diferentes com filtros diferentes (ex.: `GET /pacientes`: secretária e professor veem todos; aluno vê os vinculados).
+
+## Critérios de aceite
+- [ ] Professor, aluno e funcionário entram com e-mail e senha; paciente não tem tela de login.
+- [ ] Usuário BLOQUEADO não entra; se já estiver logado, perde o acesso no próximo pedido.
+- [ ] A coordenadora tem `PERMISSAO_GERENCIAR`; um professor comum não tem.
+- [ ] Um aluno vê os pacientes de quem foi responsável ou com quem participou de atendimento, e não vê os demais.
+- [ ] Incluir em `PERFIS_PERMISSOES` a linha `PROFESSOR/ATENDIMENTO_AGENDAR` libera o agendamento para professores sem mudar código.
+- [ ] Toda rota protegida checa a permissão na API (teste sem a tela).
+
+## Perguntas em aberto
+- [ ] [P1–P4](../pendencias.md) — quem agenda/cadastra, quem monta a equipe, se a secretária troca o aluno responsável, quem administra permissões.
+- [ ] [P11](../pendencias.md) — e-mail de login único entre categorias.
+- [ ] [P15](../pendencias.md) — TODOS prevalece sobre VINCULADOS.

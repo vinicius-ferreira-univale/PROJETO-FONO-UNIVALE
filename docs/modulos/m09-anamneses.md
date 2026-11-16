@@ -1,0 +1,108 @@
+# M09 — Anamneses (4 formulários fixos)
+
+> Código:
+> - backend: `backend/src/modules/anamneses/` (API + validação do JSON contra o esquema);
+> - frontend: `frontend/src/features/anamneses/` (motor de formulário) e `frontend/src/formularios/<tipo>/v1.0.js` (esquemas).
+>
+> Etapas **7.7–7.13** e impressão **9.5** do [roadmap](../roadmap.md). Fonte: PDFs `anamnese_*.pdf` ([legado/formularios/](../legado/formularios/)), ADR-04. Fluxo: [documentos clínicos](transversal-documentos-clinicos.md). Índice geral: [../SPEC.md](../SPEC.md).
+
+## Para que serve
+Registrar as 4 anamneses/triagens oficiais da clínica, com rascunho e aprovação, permitindo reavaliações.
+
+| Documento | PDF | `tipo_formulario` | Cardinalidade |
+|---|---|---|---|
+| Anamnese/Triagem Infantil (MO) | `anamnese_triagem_infantil_mo.pdf` | `TRIAGEM_INFANTIL_MO` | N por paciente |
+| Anamnese Adulto + Triagem | `anamnese_triagem_adulto.pdf` | `TRIAGEM_ADULTO` | N por paciente |
+| Anamnese Vocal (Clínica de Voz) | `anamnese_vocal.pdf` | `ANAMNESE_VOCAL` | N por paciente |
+| Anamnese Linguagem Infantil | `anamnese_linguagem_infantil.pdf` | `ANAMNESE_LINGUAGEM_INFANTIL` | N por paciente |
+
+## Requisitos
+
+| ID | Requisito | Prior. |
+|---|---|---|
+| RF34 | Preencher os 4 formulários oficiais, com rascunho e aprovação. | A |
+| RF35 | Permitir mais de uma anamnese por paciente (reavaliação), ligada opcionalmente a um atendimento. | A |
+| RF36 | Preencher automaticamente dados que já existem no cadastro (nome, nascimento, idade, responsáveis, prontuário). | M |
+| RF37 | Imprimir cada anamnese no layout do formulário oficial. | M |
+
+## Regras de negócio
+
+| ID | Regra | Onde |
+|---|---|---|
+| RN39 | Uma ou mais por paciente, de 4 tipos fixos, com respostas em JSON válido e a versão do formulário usado. | Banco: `chk_anamneses_tipo`, `chk_anamneses_json` |
+| RN40 | O informante da anamnese é só texto no formulário (não precisa estar cadastrado). | Estrutura (JSON) |
+| RN26–RN30 | Fluxo de aprovação comum. | [documentos clínicos](transversal-documentos-clinicos.md) |
+
+## Abordagem (ADR-04)
+Os formulários são **fixos** (nada de criador dinâmico), mas grandes (Linguagem Infantil: 26 seções, centenas de itens).
+A **estrutura** de cada formulário fica num arquivo de esquema versionado no código; o banco guarda as **respostas em JSON** + `versao_formulario`.
+Campos comuns e úteis em relatório têm coluna própria: `data_avaliacao`, `queixa_principal`, `encaminhado_por`.
+
+### Esquema (exemplo)
+```js
+// frontend/src/formularios/anamnese-vocal/v1.0.js
+export const anamneseVocal_v1_0 = {
+  tipo: 'ANAMNESE_VOCAL',
+  versao: '1.0',
+  secoes: [
+    {
+      id: 'identificacao', titulo: '1) Identificação',
+      campos: [
+        { id: 'nome', rotulo: 'Nome', tipo: 'texto', origem: 'pessoa.nome_completo', somenteLeitura: true },
+        { id: 'data_nascimento', rotulo: 'Data de nascimento', tipo: 'data', origem: 'pessoa.data_nascimento' },
+        { id: 'queixa_principal', rotulo: 'Queixa principal', tipo: 'texto_longo', coluna: 'queixa_principal' },
+      ],
+    },
+    {
+      id: 'habitos_vocais', titulo: '4A) Hábitos vocais',
+      campos: [
+        { id: 'habitos', rotulo: 'Hábitos', tipo: 'multipla_escolha', opcoes: ['grita', 'pigarreia', 'tosse' /* … */] },
+      ],
+    },
+  ],
+};
+```
+
+Tipos de campo que cobrem os 4 formulários: `texto`, `texto_longo`, `data`, `numero`, `sim_nao`, `escolha_unica`, `multipla_escolha` (com "outro: ___"),
+`escala`, `lista_itens` (ex.: nomeação de figuras com acerto/troca/omissão) e `assinatura`.
+- `origem`: preenche a partir do cadastro (RF36).
+- `coluna`: além do JSON, grava também na coluna própria.
+
+### Regras de versão
+1. Uma versão publicada **nunca muda**. Qualquer alteração de campo gera versão nova (`1.1`, `2.0`).
+2. Cada anamnese é exibida e impressa **com o esquema da versão em que foi preenchida**.
+3. O JSON usa os `id` dos campos como chaves; não reaproveite um `id` com outro significado.
+4. A API valida o JSON contra o esquema antes de gravar (o banco só garante que é JSON válido) — por isso os esquemas ficam num lugar lido pelo back e pelo front (ver [decisões](../decisoes.md)).
+
+## Seções de cada formulário
+
+**Triagem Infantil (MO)** — `TRIAGEM_INFANTIL_MO`
+1. Identificação · 2. História de vida (caderneta da gestante e de vacinação) · 3. Deglutição e OFAs · 4. Desenvolvimento motor e fala · 5. Triagem — Motricidade orofacial ·
+6. Triagem — Fonologia: nomeação de 29 figuras (palhaço, xícara, igreja, boneca, garrafa, martelo, lápis, vestido, óculos, faca, rato, presente, tela, zebra, blusa, carro, guarda-chuva, folha, sapato, ninho, mamadeira, cachorro, girafa, bicicleta, dinheiro, sorvete, galinha, janela, milho) → `lista_itens` ·
+7. Triagem — Linguagem · 8. Triagem de escrita e leitura (com texto padrão para leitura)
+
+**Adulto + Triagem** — `TRIAGEM_ADULTO`
+1. Identificação · 2. História de vida · 3. Deglutição e OFAs · 4. Fala e linguagem · 5. Audição · 6. Triagem — Motricidade orofacial · 7. Triagem — Fala e linguagem
+
+**Vocal (Clínica de Voz)** — `ANAMNESE_VOCAL`
+1. Identificação (+ responsável, se criança; queixa principal) · 2. Escolaridade e profissão · 3. Entrada no serviço · 4. Histórico de saúde vocal (A. hábitos vocais; B. histórico vocal) · 5. Rotina ·
+6. Saúde em geral (A. acometimentos; B. antecedentes pessoais) · 7. Tratamentos vocais pregressos · Exames complementares · Expectativa do paciente em relação ao tratamento
+
+**Fonoaudiológica Infantil (Clínica de Linguagem)** — `ANAMNESE_LINGUAGEM_INFANTIL`
+1. Identificação · 2. Motivo da consulta · 3. Gestação · 4. Parto e período neonatal (Apgar) · 5. Amamentação e alimentação · 6. Hábitos orais · 7. Sono e respiração ·
+8. Desenvolvimento psicomotor · 9. Desenvolvimento da comunicação e linguagem · 10. Compreensão da linguagem · 11. Linguagem expressiva e fala · 12. Fluência e voz · 13. Audição e visão ·
+14. Brincar, cognição e comportamento comunicativo · 15. Sociabilidade e comportamento · 16. Autonomia/AVD e controle de esfíncteres · 17. Escolaridade · 18. Contexto familiar e rotina ·
+19. Antecedentes patológicos e saúde geral · 20. Histórico familiar relevante · 21. Medicamentos, tratamentos e acompanhamentos · 22. Exames realizados · 23. Perda ou regressão de habilidades ·
+24. Observações importantes da família · 25. Síntese clínica da anamnese (preenchida pelo acadêmico) · 26. Registro do atendimento
+
+Os campos de cada seção são transcritos dos PDFs para os arquivos de esquema. **Exames externos** que o paciente traz ficam só na anamnese (sem cadastro separado de exames — ADR-05).
+
+## Dados sensíveis
+Dados de saúde e, às vezes, de terceiros (pais e família). Valem RN07, RNF02 e a [auditoria](transversal-auditoria-lgpd.md).
+
+## Critérios de aceite
+- [ ] Os 4 formulários existem como esquemas versionados (`1.0`) transcritos dos PDFs.
+- [ ] Nome, nascimento, idade, prontuário e responsáveis vêm preenchidos do cadastro.
+- [ ] Um JSON que não segue o esquema é recusado pela API.
+- [ ] Um paciente pode ter duas anamneses do mesmo tipo (reavaliação).
+- [ ] Uma anamnese antiga continua sendo exibida com o esquema da sua versão depois de publicada uma versão nova.

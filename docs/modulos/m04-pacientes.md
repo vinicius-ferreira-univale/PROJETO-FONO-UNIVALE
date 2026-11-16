@@ -1,0 +1,67 @@
+# M04 — Pacientes e aluno responsável
+
+> Código:
+> - backend: `backend/src/modules/pacientes/` (vínculo com aluno, situação, ficha);
+> - frontend: `frontend/src/features/pacientes/` (ficha do paciente).
+>
+> Etapas **5.4–5.5** do [roadmap](../roadmap.md). Fonte: respostas Q5–Q7, Q12. Índice geral: [../SPEC.md](../SPEC.md).
+
+## Para que serve
+Cada paciente tem um aluno responsável fixo (com histórico de trocas) e uma situação (ativo, alta, desligado…). A ficha do paciente reúne tudo.
+
+## Como funciona
+
+**Troca do aluno responsável** (uma transação):
+```mermaid
+sequenceDiagram
+    participant U as Professor
+    participant API
+    participant DB as Banco
+    U->>API: trocar responsável (paciente, novo aluno, motivo)
+    API->>DB: BEGIN
+    API->>DB: UPDATE PACIENTES_ALUNOS SET responsavel_atual=0, data_fim=hoje, motivo_alteracao=? WHERE id_paciente=? AND responsavel_atual=1
+    API->>DB: INSERT PACIENTES_ALUNOS (novo aluno, data_inicio=hoje, responsavel_atual=1)
+    API->>DB: INSERT NOTIFICACOES (PACIENTE_ATRIBUIDO)
+    API->>DB: COMMIT
+```
+Fora de uma transação o INSERT falha (`uk_pacientes_alunos_um_atual`).
+
+**Situação do paciente:**
+```mermaid
+stateDiagram-v2
+    [*] --> ATIVO
+    ATIVO --> INATIVO
+    INATIVO --> ATIVO
+    ATIVO --> ALTA
+    ATIVO --> DESLIGADO: decisão manual da clínica (ex.: faltas)
+    DESLIGADO --> ATIVO: readmissão
+    ALTA --> ARQUIVADO
+    DESLIGADO --> ARQUIVADO
+```
+Toda mudança grava uma linha em `PACIENTES_SITUACOES_HISTORICO` (anterior, nova, motivo, quem, quando).
+
+## Requisitos
+
+| ID | Requisito | Prior. |
+|---|---|---|
+| RF12 | Definir o aluno responsável do paciente e trocá-lo com motivo, mantendo o histórico. | A |
+| RF13 | Ficha do paciente com dados, responsáveis, aluno responsável atual e histórico, atendimentos, documentos e faltas. | A |
+| RF14 | Registrar mudança de situação do paciente (ex.: desligamento, alta) com motivo e responsável. | M |
+
+## Regras de negócio
+
+| ID | Regra | Onde |
+|---|---|---|
+| RN09 | Cada paciente tem **no máximo um aluno responsável atual**. Troca na mesma transação. | Banco: `uk_pacientes_alunos_um_atual` + **API** (transação) |
+| RN10 | Vínculo atual não tem data de fim; data de fim não pode ser anterior ao início. | Banco: `chk_pac_alu_*` |
+| RN11 | Mudanças de situação (alta, desligamento, arquivamento) são registradas no histórico com motivo e quem fez. | **API** grava em `PACIENTES_SITUACOES_HISTORICO` |
+| RN12 | O desligamento por faltas é **sempre manual**. O sistema só mostra a contagem. | **API** (não automatizar) |
+
+## Permissões
+`PACIENTE_VER` (com escopo), `ALUNO_RESPONSAVEL_TROCAR` (professor; secretária a confirmar em [P3](../pendencias.md)). Mudança de situação: definir código ([B-12](../backlog.md)).
+
+## Critérios de aceite
+- [ ] Trocar o responsável grava o motivo, encerra o vínculo anterior e mantém o histórico visível na ficha.
+- [ ] O aluno anterior continua vendo o paciente (RN07).
+- [ ] Desligar um paciente exige motivo e registra quem fez.
+- [ ] Abrir a ficha grava `VIEW` na auditoria.

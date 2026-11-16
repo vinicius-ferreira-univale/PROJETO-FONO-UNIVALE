@@ -92,9 +92,9 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
-| 5.1 | Períodos letivos e grupos (CRUD) | Back | [M03](modulos/m03-academico.md) RF10 | 🔒 1.3 | |
-| 5.2 | Matrículas e troca de grupo (transação) | Back | M03 RF11, RN13 | 🔒 1.3 | |
-| 5.3 | Telas acadêmicas (períodos, grupos, matrículas) | Front | M03 | 🔒 1.3 | |
+| 5.1 | Períodos letivos e grupos (CRUD) | Back | [M03](modulos/m03-academico.md) RF10 | ☑️ (vale após a migração 001) | R-064 |
+| 5.2 | Matrículas e troca de grupo (transação) | Back | M03 RF11, RN13 | ☑️ (vale após a migração 001) | R-064 |
+| 5.3 | Telas acadêmicas (períodos, grupos, matrículas) | Front | M03 | ⏳ (API pronta) | |
 | 5.4a | Aluno responsável: definir/trocar em transação, histórico, aviso `PACIENTE_ATRIBUIDO` + `GET /api/alunos/opcoes` | Back | [M04](modulos/m04-pacientes.md) RF12 | ☑️ | R-025 |
 | 5.4b | Situação do paciente (alta, desligamento…) com histórico e motivo | Back | M04 RF14 | ☑️ (vale após a migração 001) | R-063 |
 | 5.5a | Ficha do paciente: dados, responsáveis, aluno responsável (troca + histórico) | Front | M04 RF13 | ☑️ | R-023, R-026 |

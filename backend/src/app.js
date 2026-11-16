@@ -15,6 +15,7 @@ const anamnesesRoutes = require('./modules/anamneses/anamneses.routes');
 const painelRoutes = require('./modules/relatorios/painel.routes');
 const relatoriosRoutes = require('./modules/relatorios/relatorios.routes');
 const notificacoesRoutes = require('./modules/notificacoes/notificacoes.routes');
+const academicoRoutes = require('./modules/academico/academico.routes');
 
 function criarApp() {
   const app = express();
@@ -37,6 +38,9 @@ function criarApp() {
   app.use('/api/painel', painelRoutes);
   app.use('/api/relatorios', relatoriosRoutes);
   app.use('/api/notificacoes', notificacoesRoutes);
+  app.use('/api/periodos-letivos', academicoRoutes.periodos);
+  app.use('/api/grupos', academicoRoutes.grupos);
+  app.use('/api/matriculas', academicoRoutes.matriculas);
 
   app.use('/api', naoEncontrado);
   app.use(errorHandler);

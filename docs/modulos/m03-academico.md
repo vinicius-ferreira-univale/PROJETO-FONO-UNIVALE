@@ -39,8 +39,20 @@ Troca de grupo = encerrar a ATIVA e criar outra ATIVA, **na mesma transação**.
 `PERIODOS_LETIVOS`, `GRUPOS`, `MATRICULAS` (coluna gerada `aluno_ativo`).
 
 ## Permissões
-Não há código no catálogo para gerenciar períodos/grupos/matrículas — ver [B-01](../backlog.md).
+`ACADEMICO_GERENCIAR` (coordenação — migração 001, [P19](../pendencias.md)). Ler as listas de períodos e grupos basta estar logado.
+
+## API (etapas 5.1–5.2)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/periodos-letivos` | login | Períodos (mais recentes primeiro) com quantos alunos têm matrícula ativa |
+| `POST /api/periodos-letivos` `{ periodo, data_inicio, data_fim }` · `PUT /:id` (+ `situacao` ATIVO/ENCERRADO/CANCELADO) | `ACADEMICO_GERENCIAR` | Cria/edita; data final antes da inicial → 400; nome repetido → mensagem da `uk_periodos_letivos_periodo` |
+| `GET /api/grupos` · `POST` `{ grupo }` · `PUT /:id` (+ `situacao`) | login / `ACADEMICO_GERENCIAR` | Lista e cadastro de grupos (inativar em vez de apagar) |
+| `GET /api/periodos-letivos/:id/matriculas` | `ACADEMICO_GERENCIAR` | Matrículas do período (ativas primeiro, por grupo) |
+| `POST /api/periodos-letivos/:id/matriculas` `{ id_aluno, id_grupo }` | `ACADEMICO_GERENCIAR` | Matricula; se o aluno já tem grupo ativo no período, **troca**: encerra a atual hoje e cria a nova na mesma transação (RN13). Período e grupo precisam estar ativos |
+| `PUT /api/matriculas/:id/situacao` `{ situacao }` | `ACADEMICO_GERENCIAR` | Encerra, tranca ou cancela a matrícula ativa (data final = hoje) |
+
+Tudo com auditoria. Sem exclusão.
 
 ## Critérios de aceite
 - [ ] Matricular um aluno em um segundo grupo ATIVO no mesmo período é recusado com mensagem clara.
-- [ ] Trocar de grupo encerra a matrícula anterior com data final e cria a nova, na mesma operação.
+- [x] Trocar de grupo encerra a matrícula anterior com data final e cria a nova, na mesma operação.

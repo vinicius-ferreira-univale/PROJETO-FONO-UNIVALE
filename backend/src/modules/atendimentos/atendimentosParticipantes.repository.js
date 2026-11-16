@@ -17,6 +17,18 @@ const atendimentosParticipantesRepository = {
       conexao,
     );
   },
+
+  /** Marca quem escreveu a evolução (RF24): os informados ficam 1; os demais do atendimento, 0. */
+  async marcarAutores(idAtendimento, idsParticipantes, conexao) {
+    await db.query('UPDATE ATENDIMENTOS_PARTICIPANTES SET autor_evolucao = 0 WHERE id_atendimento = ?', [idAtendimento], conexao);
+    if (!idsParticipantes.length) return;
+    await db.query(
+      `UPDATE ATENDIMENTOS_PARTICIPANTES SET autor_evolucao = 1
+        WHERE id_atendimento = ? AND id_atendimento_participante IN (${idsParticipantes.map(() => '?').join(', ')})`,
+      [idAtendimento, ...idsParticipantes],
+      conexao,
+    );
+  },
 };
 
 module.exports = atendimentosParticipantesRepository;

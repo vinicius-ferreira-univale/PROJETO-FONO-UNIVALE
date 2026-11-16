@@ -41,7 +41,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-028](R-028_2026-11-16_tela-da-agenda.md) | 2026-11-16 | 6.4 | Tela da agenda | e03afa5 |
 | [R-029](R-029_2026-11-16_tela-do-atendimento.md) | 2026-11-16 | 6.5a | Tela do atendimento | e03afa5 |
 | [R-030](R-030_2026-11-16_nucleo-documentos-clinicos.md) | 2026-11-16 | 7.1 | Núcleo dos documentos clínicos | 12fce2c |
-| [R-031](R-031_2026-11-16_modelos-de-texto.md) | 2026-11-16 | 7.2 | Modelos de texto | ver git log |
+| [R-031](R-031_2026-11-16_modelos-de-texto.md) | 2026-11-16 | 7.2 | Modelos de texto | f52592b |
+| [R-032](R-032_2026-11-16_evolucao-api.md) | 2026-11-16 | 7.3 | Evolução na API | ver git log |
 
 ## Modelo
 

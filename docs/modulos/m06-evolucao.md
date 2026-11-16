@@ -49,6 +49,14 @@ Campos do papel: **PACIENTE**, **Nº PRONT.**, e linhas com **DATA/HORA** e **EV
 ## Integração Vivver
 Sem integração técnica. Como PWA instalada, o usuário mantém o APP FONO e o Vivver lado a lado. Link opcional no menu pela chave `vivver_url` em `CONFIGURACOES`.
 
+## API (etapa 7.3)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/atendimentos/:id/evolucao` | `DOCUMENTO_LER` (escopo) | `{ evolucao \| null, versoes, equipe }`; abrir grava VIEW |
+| `PUT /api/atendimentos/:id/evolucao` `{ texto, acao, autores? }` | `DOCUMENTO_EDITAR` (aprovar: `DOCUMENTO_APROVAR` + professor) | Cria/altera; `acao` = `SALVAR_RASCUNHO` \| `ENVIAR` \| `APROVAR`; texto alterado → versão anterior no histórico (mesma transação); `autores` = participantes que escreveram (RF24) |
+
+A evolução pode ser escrita em qualquer situação do atendimento (inclusive antes de marcar como realizado).
+
 ## Critérios de aceite
 - [ ] Os botões de modelo de texto aparecem na ordem cadastrada e inserem o texto na posição do cursor.
 - [ ] O aluno salva e a evolução fica AGUARDANDO_APROVACAO; o professor aprova; o aluno altera e ela volta para AGUARDANDO_APROVACAO.

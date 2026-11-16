@@ -2,6 +2,7 @@ const { Router } = require('express');
 const { validate, campos, z } = require('../../shared/validate');
 const { protegido } = require('../../middlewares/exigirPermissao');
 const controller = require('./atendimentos.controller');
+const evolucoesRoutes = require('../evolucoes/evolucoes.routes');
 
 const router = Router();
 
@@ -39,5 +40,8 @@ router.put('/:id/cancelar', ...protegido('ATENDIMENTO_AGENDAR'), validate({
 router.put('/:id/clinicas', ...protegido('ATENDIMENTO_AGENDAR'), validate({
   params: paramId, body: z.object({ clinicas: listaClinicas }),
 }), controller.trocarClinicas);
+
+// Documentos do atendimento
+router.use('/:id/evolucao', evolucoesRoutes);
 
 module.exports = router;

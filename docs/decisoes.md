@@ -31,6 +31,7 @@
 | 2026-11-16 | Express 5: erros de `async` vão direto ao `errorHandler` (sem `wrapAll`); valores validados em `req.validado` | R-009 |
 | 2026-11-16 | Sessão: token de acesso só em memória + token de renovação em cookie httpOnly (nada de token no localStorage) | R-016 |
 | 2026-11-16 | Tailwind 3.4 (config em `tailwind.config.js`, como no HARNESS) e React Router 7 (o 8 exige Node ≥ 22.22) | R-013 |
+| 2026-11-16 | Evolução pode ser escrita em qualquer situação do atendimento; a P6 (REMARCADO exige evolução?) só afeta o painel de pendências (C6c) | R-032 |
 
 ---
 

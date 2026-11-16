@@ -61,7 +61,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 2.3 | `shared/`: AppError + `badRequest/notFound/conflict/forbidden`, `errorHandler`, `ok/created`, `validate` (Zod), `mergeDefined`, `utils/datas` | Back | HARNESS | ☑️ | R-009 |
 | 2.4 | Catálogo de erros do banco (`shared/errosBanco.js`): constraint → mensagem em português (todas as `uk_`/`chk_`/`fk_` do schema) | Back | SPEC §4.4 | ☑️ | R-010 |
 | 2.5 | Serviço de auditoria (`auditoria.registrar`) em `LOGS_AUDITORIA` | Back | [auditoria](modulos/transversal-auditoria-lgpd.md) | ☑️ | R-011 |
-| 2.6 | Script `npm run senha:hash` + SQL proposto do primeiro usuário (coordenadora) para o dono executar | Back + Banco | M01 | ⏳ | |
+| 2.6 | Script `npm run senha:hash` + SQL proposto do primeiro usuário (coordenadora) para o dono executar | Back + Banco | M01 | ☑️ | R-012 |
 
 ## Fase 3 — Fundação do frontend
 

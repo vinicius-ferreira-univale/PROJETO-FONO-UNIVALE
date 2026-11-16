@@ -10,6 +10,7 @@
 |---|---|
 | [01_schema.sql](01_schema.sql) | Cria o banco inteiro + catálogo de perfis e permissões. **Fonte da verdade.** Só em banco novo/vazio. |
 | [02_seed_dev.sql](02_seed_dev.sql) | Dados **fictícios** para desenvolvimento (senhas `TROCAR_HASH`). |
+| [04_senhas_dev.sql](04_senhas_dev.sql) | Senha de desenvolvimento **`Fono@2026`** para os 6 usuários do seed. Gerado por `npm run senha -w backend -- seed "<senha>"`. Só desenvolvimento. |
 | [03_consultas_apoio.sql](03_consultas_apoio.sql) | Consultas de referência C1–C8 (permissões, faltas, folha de evolução, extensionistas, pendências, Drive, notificações) usadas pela API. |
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas, chaves, regras e índices. **Gerado** a partir do schema. |
 | [der.mmd](der.mmd) | Diagrama entidade-relacionamento (Mermaid). **Gerado** a partir do schema. |
@@ -26,6 +27,7 @@ o banco e a conexão precisam usar a mesma, senão comparações com variáveis 
 ```bash
 mysql -u root -p < database/01_schema.sql        # banco vazio
 mysql -u root -p < database/02_seed_dev.sql      # só em desenvolvimento
+mysql -u root -p < database/04_senhas_dev.sql    # só em desenvolvimento: senha Fono@2026 para todos
 mysql -u root -p < database/03_consultas_apoio.sql   # opcional: confere as consultas
 ```
 
@@ -47,7 +49,9 @@ SELECT table_type, COUNT(*) FROM information_schema.tables
 No MySQL Workbench, se um script parar no meio, o **primeiro** erro do *Action Output* é a causa; os seguintes costumam ser consequência dele.
 
 Em servidor Linux, o MySQL diferencia maiúsculas nos nomes de tabela: use os nomes exatamente como no `01_schema.sql`.
-Senhas do seed são marcadores; gere hashes reais com o script da etapa 2.6 antes de testar o login.
+Usuários do seed (todos com a senha `Fono@2026` depois do `04_senhas_dev.sql`): `aline@exemplo.edu` (professora coordenadora), `marcos@exemplo.edu` (professor), `patrick@aluno.exemplo.edu`, `vinicius@aluno.exemplo.edu`, `miguel@aluno.exemplo.edu` (alunos), `joana@exemplo.edu` (secretária).
+
+Primeiro usuário de um banco novo (sem seed): `npm run senha -w backend -- primeiro-usuario "Nome" email "senha"` imprime o SQL para o dono executar.
 
 ## Padrão de nomes
 Tabelas no plural em MAIÚSCULAS, atributos no singular, PK simples `id_<tabela no singular>`, sem chaves compostas,

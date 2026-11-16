@@ -21,7 +21,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-008](R-008_2026-11-16_conexao-com-o-banco.md) | 2026-11-16 | 2.2 | Conexão com o banco | 540f625 |
 | [R-009](R-009_2026-11-16_erros-respostas-e-validacao.md) | 2026-11-16 | 2.3 | Erros, respostas e validação | 44f0ed2 |
 | [R-010](R-010_2026-11-16_catalogo-de-erros-do-banco.md) | 2026-11-16 | 2.4 | Catálogo de erros do banco | 943ed34 |
-| [R-011](R-011_2026-11-16_servico-de-auditoria.md) | 2026-11-16 | 2.5 | Serviço de auditoria | ver git log |
+| [R-011](R-011_2026-11-16_servico-de-auditoria.md) | 2026-11-16 | 2.5 | Serviço de auditoria | 8cc48ac |
+| [R-012](R-012_2026-11-16_senhas-e-acessos-de-desenvolvimento.md) | 2026-11-16 | 2.6 | Senhas e acessos de desenvolvimento | ver git log |
 
 ## Modelo
 

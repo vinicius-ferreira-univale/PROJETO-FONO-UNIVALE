@@ -25,5 +25,5 @@
 - [ ] Uploads: validar tipo/tamanho antes de abrir a sessão de upload; URL da sessão só para quem tem `MIDIA_ENVIAR` naquele paciente.
 
 ## Encontrados neste projeto
-- `database/02_seed_dev.sql` — senhas marcadores (`TROCAR_HASH`) — gerar hashes reais só em desenvolvimento (etapa 2.6).
+- `database/04_senhas_dev.sql` — senha conhecida (`Fono@2026`) para os usuários fictícios: **nunca** executar fora do ambiente de desenvolvimento.
 - `docs/legado/reuniao/notas_reuniao_28-10-2026.docx` — conferir se contém dados pessoais antes de tornar o repositório público.

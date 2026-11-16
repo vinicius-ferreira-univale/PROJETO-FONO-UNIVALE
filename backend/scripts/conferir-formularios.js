@@ -42,6 +42,9 @@ if (fs.existsSync(pastaEsquemas)) {
           if (!TIPOS_CAMPO.includes(campo.tipo)) problemas.push(`${onde}: tipo desconhecido "${campo.tipo}".`);
           if (['escolha_unica', 'multipla_escolha', 'lista_itens'].includes(campo.tipo) && !(campo.opcoes || []).length) problemas.push(`${onde}: faltam opções.`);
           if (campo.tipo === 'lista_itens' && !(campo.itens || []).length) problemas.push(`${onde}: faltam itens.`);
+          for (const chave of Object.keys((campo.opcoes && campo.rotulos) || {})) {
+            if (!(campo.opcoes || []).includes(chave)) problemas.push(`${onde}: rótulo para opção inexistente "${chave}".`);
+          }
           if (campo.coluna && !COLUNAS.includes(campo.coluna)) problemas.push(`${onde}: coluna "${campo.coluna}" não existe.`);
           if (campo.origem && !ORIGENS.includes(campo.origem)) problemas.push(`${onde}: origem "${campo.origem}" desconhecida.`);
         }

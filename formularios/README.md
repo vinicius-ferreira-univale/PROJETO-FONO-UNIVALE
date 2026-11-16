@@ -44,6 +44,8 @@ formularios/
 | `escala` | número entre `min` e `max` | `min`, `max`, `rotulos` |
 | `lista_itens` | `{ "<item>": "<valor de opcoes>" }` | `itens` (ex.: 29 figuras), `opcoes` (ex.: acerto/troca/omissão) |
 
+Opções podem ter rótulo próprio: `"opcoes": ["succao_digital"], "rotulos": { "succao_digital": "sucção digital" }` (o valor guardado é a chave; o rótulo é só da tela/impressão).
+
 Propriedades comuns: `obrigatorio` (cobrado ao **enviar/aprovar**, não no rascunho), `ajuda`, `origem` (preenche do cadastro: `paciente.nome_completo`,
 `paciente.data_nascimento`, `paciente.idade`, `paciente.cod_prontuario`, `paciente.responsaveis`), `coluna` (grava também na coluna própria:
 `queixa_principal`, `encaminhado_por`).

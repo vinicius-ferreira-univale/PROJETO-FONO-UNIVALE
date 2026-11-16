@@ -22,7 +22,7 @@ function Opcao({ marcado, onClick, children, tipo = 'checkbox', desabilitado }) 
   );
 }
 
-const rotuloOpcao = (o) => String(o).replace(/_/g, ' ');
+const rotuloOpcao = (o, campo) => campo?.rotulos?.[o] ?? String(o).replace(/_/g, ' ');
 
 export function CampoFormulario({ campo, valor, onMudar, erro, somenteLeitura }) {
   const ro = somenteLeitura || campo.somenteLeitura;
@@ -76,7 +76,7 @@ export function CampoFormulario({ campo, valor, onMudar, erro, somenteLeitura })
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap gap-1.5" role="radiogroup">
               {campo.opcoes.map((o) => (
-                <Opcao key={o} tipo="radio" marcado={valor === o} desabilitado={ro} onClick={() => onMudar(valor === o ? null : o)}>{rotuloOpcao(o)}</Opcao>
+                <Opcao key={o} tipo="radio" marcado={valor === o} desabilitado={ro} onClick={() => onMudar(valor === o ? null : o)}>{rotuloOpcao(o, campo)}</Opcao>
               ))}
               {campo.outro && (
                 <Opcao tipo="radio" marcado={ehOutro} desabilitado={ro} onClick={() => onMudar(ehOutro ? null : { valor: 'outro', texto: '' })}>Outro</Opcao>
@@ -97,7 +97,7 @@ export function CampoFormulario({ campo, valor, onMudar, erro, somenteLeitura })
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap gap-1.5">
               {campo.opcoes.map((o) => (
-                <Opcao key={o} marcado={lista.includes(o)} desabilitado={ro} onClick={() => alternar(o)}>{rotuloOpcao(o)}</Opcao>
+                <Opcao key={o} marcado={lista.includes(o)} desabilitado={ro} onClick={() => alternar(o)}>{rotuloOpcao(o, campo)}</Opcao>
               ))}
               {campo.outro && <Opcao marcado={Boolean(outro)} desabilitado={ro} onClick={() => mudarOutro(outro ? null : '')}>Outro</Opcao>}
             </div>
@@ -130,7 +130,7 @@ export function CampoFormulario({ campo, valor, onMudar, erro, somenteLeitura })
                               onMudar(novo);
                             }}
                           >
-                            {rotuloOpcao(o)}
+                            {rotuloOpcao(o, campo)}
                           </Opcao>
                         ))}
                       </div>

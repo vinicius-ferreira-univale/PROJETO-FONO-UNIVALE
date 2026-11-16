@@ -82,7 +82,7 @@ Tipos de campo que cobrem os 4 formulários: `texto`, `texto_longo`, `data`, `nu
 7. Triagem — Linguagem · 8. Triagem de escrita e leitura (com texto padrão para leitura)
 
 **Adulto + Triagem** — `TRIAGEM_ADULTO`
-1. Identificação · 2. História de vida · 3. Deglutição e OFAs · 4. Fala e linguagem · 5. Audição · 6. Triagem — Motricidade orofacial · 7. Triagem — Fala e linguagem
+1. Identificação · 2. História de vida · 3. Deglutição e OFAs · 4. Fala e linguagem · 5. Voz · 6. Audição · 7. Outras informações (relato e observações) · 8. Triagem — Motricidade orofacial · 9. Triagem — Fala e linguagem — **transcrito: `formularios/esquemas/TRIAGEM_ADULTO/1.0.json` (etapa 7.9)**
 
 **Vocal (Clínica de Voz)** — `ANAMNESE_VOCAL`
 1. Identificação (+ responsável, se criança; queixa principal) · 2. Escolaridade e profissão · 3. Entrada no serviço · 4. Histórico de saúde vocal (A. hábitos vocais; B. histórico vocal) · 5. Rotina ·

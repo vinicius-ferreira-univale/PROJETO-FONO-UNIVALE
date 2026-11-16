@@ -1,0 +1,137 @@
+{
+  "tipo": "TRIAGEM_ADULTO",
+  "versao": "1.0",
+  "titulo": "Anamnese Adulto + Triagem",
+  "fonte": "docs/legado/formularios/anamnese_triagem_adulto.pdf",
+  "secoes": [
+    {
+      "id": "identificacao",
+      "titulo": "1. Identificação",
+      "campos": [
+        { "id": "nome", "rotulo": "Nome", "tipo": "texto", "origem": "paciente.nome_completo", "somenteLeitura": true },
+        { "id": "data_nascimento", "rotulo": "Data de nascimento", "tipo": "data", "origem": "paciente.data_nascimento", "somenteLeitura": true },
+        { "id": "idade", "rotulo": "Idade", "tipo": "texto", "max": 30, "origem": "paciente.idade", "somenteLeitura": true },
+        { "id": "contato", "rotulo": "Contato", "tipo": "texto", "max": 100 },
+        { "id": "escolaridade", "rotulo": "Escolaridade", "tipo": "texto", "max": 100 },
+        { "id": "profissao", "rotulo": "Profissão", "tipo": "texto", "max": 100 },
+        { "id": "local_trabalho", "rotulo": "Local de trabalho", "tipo": "texto", "max": 150 },
+        { "id": "encaminhado_por", "rotulo": "Encaminhado por", "tipo": "texto", "max": 255, "coluna": "encaminhado_por" },
+        { "id": "queixa", "rotulo": "Queixa", "tipo": "texto_longo", "coluna": "queixa_principal", "obrigatorio": true }
+      ]
+    },
+    {
+      "id": "historia_vida",
+      "titulo": "2. História de vida",
+      "campos": [
+        { "id": "doencas", "rotulo": "Doenças", "tipo": "texto_longo" },
+        { "id": "cirurgias", "rotulo": "Cirurgias", "tipo": "texto_longo" },
+        { "id": "fato_relevante_infancia", "rotulo": "Algum fato relevante de saúde na infância", "tipo": "texto_longo" },
+        { "id": "tratamentos", "rotulo": "Fez/faz algum tratamento?", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "degluticao_ofas",
+      "titulo": "3. Deglutição e OFAs",
+      "campos": [
+        { "id": "alimentacao", "rotulo": "Como é a alimentação?", "tipo": "texto_longo" },
+        { "id": "dificuldade_mastigar_engolir", "rotulo": "Dificuldades para mastigar e engolir?", "tipo": "texto_longo" },
+        { "id": "boca_aberta", "rotulo": "Fica muito de boca aberta?", "tipo": "texto" },
+        { "id": "dorme_bem", "rotulo": "Dorme bem? (Se não, por quê?)", "tipo": "texto_longo" },
+        {
+          "id": "habitos_orais",
+          "rotulo": "Possui esses hábitos?",
+          "tipo": "multipla_escolha",
+          "opcoes": ["succao_digital", "sugar_lingua", "morder_objetos", "roer_unhas"],
+          "rotulos": { "succao_digital": "sucção digital", "sugar_lingua": "sugar a língua", "morder_objetos": "morder objetos", "roer_unhas": "roer unhas" }
+        }
+      ]
+    },
+    {
+      "id": "fala_linguagem",
+      "titulo": "4. Fala e linguagem",
+      "campos": [
+        { "id": "dificuldade_falar", "rotulo": "Tem alguma dificuldade para falar?", "tipo": "texto_longo" },
+        { "id": "pessoas_entendem", "rotulo": "As pessoas entendem bem o que você fala?", "tipo": "texto_longo" },
+        { "id": "organizar_pensamentos", "rotulo": "Tem dificuldade de organizar os pensamentos ou contar fatos?", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "voz",
+      "titulo": "5. Voz",
+      "campos": [
+        { "id": "rouquidao", "rotulo": "Já ficou rouco ou perdeu a voz? (quando / intervalo)", "tipo": "texto_longo" },
+        { "id": "fala_alto_grita", "rotulo": "Costuma falar alto ou gritar?", "tipo": "texto_longo" },
+        { "id": "voz_trabalho", "rotulo": "Usa a voz na rotina de trabalho?", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "audicao",
+      "titulo": "6. Audição",
+      "campos": [
+        { "id": "audiometria", "rotulo": "Já fez audiometria ou outro teste de audição? (resultado)", "tipo": "texto_longo" },
+        { "id": "dificuldade_auditiva", "rotulo": "Percebe alguma dificuldade auditiva?", "tipo": "texto_longo" },
+        { "id": "volume_alto", "rotulo": "O volume da TV, computador, celular é muito alto?", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "complementos",
+      "titulo": "7. Outras informações",
+      "campos": [
+        { "id": "relato_adicional", "rotulo": "Tem alguma coisa que não perguntei e que acha importante relatar?", "tipo": "texto_longo" },
+        { "id": "observacoes", "rotulo": "Observações", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "triagem_mo",
+      "titulo": "8. Triagem — Motricidade orofacial",
+      "campos": [
+        { "id": "tonus_labios", "rotulo": "Tônus — lábios", "tipo": "texto", "max": 100 },
+        { "id": "tonus_lingua", "rotulo": "Tônus — língua", "tipo": "texto", "max": 100 },
+        { "id": "tonus_bochechas", "rotulo": "Tônus — bochechas", "tipo": "texto", "max": 100 },
+        { "id": "tonus_palato_mole", "rotulo": "Tônus — palato mole", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_labios", "rotulo": "Mobilidade — lábios", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_lingua", "rotulo": "Mobilidade — língua", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_bochechas", "rotulo": "Mobilidade — bochechas", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_palato_mole", "rotulo": "Mobilidade — palato mole", "tipo": "texto", "max": 100 },
+        { "id": "estruturas", "rotulo": "Estruturas — maxila / mandíbula / dentes", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "triagem_fala_linguagem",
+      "titulo": "9. Triagem — Fala e linguagem",
+      "campos": [
+        {
+          "id": "fala_espontanea_taxa",
+          "rotulo": "Fala espontânea — taxa de elocução",
+          "tipo": "texto",
+          "max": 200,
+          "ajuda": "Oriente o paciente a contar um fato, falar de algum hobby, sobre o trabalho, sobre os estudos ou se apresentar. Explique que precisa de 60 segundos de fala."
+        },
+        { "id": "fala_espontanea_obs", "rotulo": "Fala espontânea — conteúdo do discurso e demais observações", "tipo": "texto_longo" },
+        {
+          "id": "leitura_taxa",
+          "rotulo": "Fala dirigida (leitura) — taxa de elocução",
+          "tipo": "texto",
+          "max": 200,
+          "ajuda": "Entregue a folha com o texto; o paciente a posiciona na altura do queixo ou mais baixo, sem cobrir a boca. Pergunte se entendeu e peça que comece a ler imediatamente."
+        },
+        { "id": "leitura_obs", "rotulo": "Fala dirigida (leitura) — forma de leitura e demais observações", "tipo": "texto_longo" },
+        {
+          "id": "articulacao",
+          "rotulo": "Articulação",
+          "tipo": "escolha_unica",
+          "opcoes": ["adequada", "travada", "sobrearticulada"],
+          "rotulos": { "sobrearticulada": "sobre-articulada" }
+        },
+        {
+          "id": "ritmo",
+          "rotulo": "Ritmo",
+          "tipo": "escolha_unica",
+          "opcoes": ["adequado", "monotono", "acelerado"],
+          "rotulos": { "monotono": "monótono" }
+        },
+        { "id": "fluencia", "rotulo": "Fluência", "tipo": "escolha_unica", "opcoes": ["adequada", "inadequada"] }
+      ]
+    }
+  ]
+}

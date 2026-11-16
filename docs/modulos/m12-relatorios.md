@@ -48,8 +48,11 @@ Período por datas (`inicio`, `fim`, até 400 dias). A tela começa no **semestr
 |---|---|---|
 | `GET /api/relatorios/faltas?inicio&fim` | `RELATORIO_VER` (escopo) | `{ limite_faltas: 3, pacientes }`: para cada paciente com falta no período, `atendimentos` (agendado/realizado/faltou), `faltas_justificadas` e `faltas_nao_justificadas`. Os que têm mais faltas não justificadas vêm primeiro |
 | `GET /api/relatorios/faltas/:idPaciente?inicio&fim` | `RELATORIO_VER` (escopo) | As faltas do paciente no período: data, justificada ou não, justificativa, quem registrou |
+| `GET /api/relatorios/extensionistas?inicio&fim` | `RELATORIO_VER` (escopo) | `{ alunos, substituicoes }`: por aluno, `executou`, `acompanhou`, `total_atendimentos` e `pacientes`, só de atendimentos **realizados** (C5); substituições deduzidas, com o responsável na data e quem executou (C5b, RN20) |
 
 Tela `Relatórios → Faltas` (`/relatorios?relatorio=faltas&inicio=…&fim=…`): busca por nome ou prontuário, tabela no computador e cartões no celular. O selo das não justificadas fica **amarelo com 2** e **vermelho com 3 ou mais** (RN24). Tocar no paciente abre as datas das faltas.
+
+Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tabela de participações e, abaixo, a lista de substituições, cada uma abrindo o atendimento.
 
 ## Critérios de aceite
 - [x] O painel do professor lista evoluções, PTDs, PTGs e anamneses aguardando aprovação (C6).

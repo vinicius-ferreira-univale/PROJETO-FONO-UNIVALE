@@ -9,6 +9,10 @@ const relatoriosController = {
   async faltasDoPaciente(req, res) {
     return ok(res, await relatoriosService.faltasDoPaciente(req.usuario, req.validado.params.idPaciente, req.validado.query));
   },
+
+  async extensionistas(req, res) {
+    return ok(res, await relatoriosService.extensionistas(req.usuario, req.validado.query));
+  },
 };
 
 module.exports = relatoriosController;

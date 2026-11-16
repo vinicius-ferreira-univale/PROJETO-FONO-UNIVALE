@@ -36,6 +36,61 @@ const relatoriosRepository = {
       [idPaciente, inicio, fim, ...escopo.params],
     );
   },
+
+  /** C5: participações de cada aluno em atendimentos REALIZADOS no período. */
+  async participacaoAlunos({ inicio, fim, escopo }) {
+    return db.query(
+      `SELECT al.id_aluno, pe.nome_completo AS aluno, al.ra,
+              SUM(ap.tipo_participacao = 'EXECUTOU')   AS executou,
+              SUM(ap.tipo_participacao = 'ACOMPANHOU') AS acompanhou,
+              COUNT(*)                                 AS total_atendimentos,
+              COUNT(DISTINCT a.id_paciente)            AS pacientes
+         FROM ATENDIMENTOS_PARTICIPANTES ap
+         JOIN ALUNOS  al ON al.id_aluno  = ap.id_aluno
+         JOIN PESSOAS pe ON pe.id_pessoa = al.id_pessoa
+         JOIN ATENDIMENTOS a ON a.id_atendimento = ap.id_atendimento
+         JOIN PACIENTES pc   ON pc.id_paciente   = a.id_paciente
+        WHERE a.situacao = 'REALIZADO'
+          AND a.data_hora_agendada BETWEEN ? AND ?
+          AND ${escopo.sql}
+        GROUP BY al.id_aluno, pe.nome_completo, al.ra
+        ORDER BY pe.nome_completo`,
+      [inicio, fim, ...escopo.params],
+    );
+  },
+
+  /**
+   * C5b: substituições deduzidas (RN20) — o aluno responsável pelo paciente na data não aparece como EXECUTOU.
+   * `executaram` lista quem executou no lugar (vazio = ninguém registrado como executor).
+   */
+  async substituicoes({ inicio, fim, escopo }) {
+    return db.query(
+      `SELECT a.id_atendimento, a.data_hora_agendada, pe.nome_completo AS paciente,
+              pr.nome_completo AS aluno_responsavel_na_data,
+              (SELECT GROUP_CONCAT(px.nome_completo ORDER BY px.nome_completo SEPARATOR ', ')
+                 FROM ATENDIMENTOS_PARTICIPANTES ax
+                 JOIN ALUNOS  alx ON alx.id_aluno  = ax.id_aluno
+                 JOIN PESSOAS px  ON px.id_pessoa  = alx.id_pessoa
+                WHERE ax.id_atendimento = a.id_atendimento AND ax.tipo_participacao = 'EXECUTOU') AS executaram
+         FROM ATENDIMENTOS a
+         JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente
+         JOIN PESSOAS   pe ON pe.id_pessoa   = pc.id_pessoa
+         JOIN PACIENTES_ALUNOS pa ON pa.id_paciente = a.id_paciente
+                                 AND DATE(a.data_hora_agendada) >= pa.data_inicio
+                                 AND (pa.data_fim IS NULL OR DATE(a.data_hora_agendada) <= pa.data_fim)
+         JOIN ALUNOS  ar ON ar.id_aluno  = pa.id_aluno
+         JOIN PESSOAS pr ON pr.id_pessoa = ar.id_pessoa
+        WHERE a.situacao = 'REALIZADO'
+          AND a.data_hora_agendada BETWEEN ? AND ?
+          AND ${escopo.sql}
+          AND NOT EXISTS (SELECT 1 FROM ATENDIMENTOS_PARTICIPANTES ap
+                           WHERE ap.id_atendimento = a.id_atendimento
+                             AND ap.id_aluno = pa.id_aluno
+                             AND ap.tipo_participacao = 'EXECUTOU')
+        ORDER BY a.data_hora_agendada`,
+      [inicio, fim, ...escopo.params],
+    );
+  },
 };
 
 module.exports = relatoriosRepository;

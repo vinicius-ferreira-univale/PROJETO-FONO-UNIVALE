@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router';
 import { Card, EmptyState, Field, Input, Page, PageHeader } from '../../components/ui';
 import { cn } from '../../lib/cn';
+import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
 import { semestreAtual } from './periodo';
 
@@ -49,9 +50,7 @@ export default function RelatoriosPage() {
       </div>
       {!periodoValido && <Card><EmptyState titulo="Período inválido" descricao="A data final precisa ser igual ou depois da inicial." /></Card>}
       {periodoValido && relatorio === 'faltas' && <FaltasRelatorio periodo={periodo} />}
-      {periodoValido && relatorio === 'extensionistas' && (
-        <Card><EmptyState titulo="Em construção" descricao="O relatório de extensionistas entra na etapa 8.11." /></Card>
-      )}
+      {periodoValido && relatorio === 'extensionistas' && <ExtensionistasRelatorio periodo={periodo} />}
     </Page>
   );
 }

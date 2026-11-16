@@ -18,3 +18,12 @@ export function useFaltasDoPaciente(idPaciente, periodo) {
     enabled: Boolean(idPaciente),
   });
 }
+
+/** Extensionistas no período: { alunos: [...], substituicoes: [...] }. */
+export function useRelatorioExtensionistas(periodo) {
+  return useQuery({
+    queryKey: ['relatorios', 'extensionistas', periodo],
+    queryFn: async () => (await api.get('/relatorios/extensionistas', periodo)).data,
+    placeholderData: keepPreviousData,
+  });
+}

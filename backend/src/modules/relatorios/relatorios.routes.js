@@ -11,5 +11,6 @@ router.get('/faltas/:idPaciente', ...protegido('RELATORIO_VER'), validate({
   params: z.object({ idPaciente: campos.id }),
   query: periodo,
 }), controller.faltasDoPaciente);
+router.get('/extensionistas', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.extensionistas);
 
 module.exports = router;

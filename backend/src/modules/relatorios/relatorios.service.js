@@ -32,6 +32,16 @@ const relatoriosService = {
       escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente'),
     });
   },
+
+  /** RF46: participação dos extensionistas (C5) e substituições deduzidas (C5b) no período. */
+  async extensionistas(usuario, filtros) {
+    const consulta = { ...intervalo(filtros), escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente') };
+    const [alunos, substituicoes] = await Promise.all([
+      relatoriosRepository.participacaoAlunos(consulta),
+      relatoriosRepository.substituicoes(consulta),
+    ]);
+    return { alunos, substituicoes };
+  },
 };
 
 module.exports = relatoriosService;

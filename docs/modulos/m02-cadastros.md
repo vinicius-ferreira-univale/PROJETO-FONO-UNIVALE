@@ -11,7 +11,7 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 
 ## Como funciona
 1. Toda pessoa tem uma linha em `PESSOAS` (dados comuns + `tipo_pessoa`) e **uma** linha no subtipo (`PROFESSORES`, `ALUNOS`, `FUNCIONARIOS`, `PACIENTES` ou `RESPONSAVEIS`).
-2. A API grava as duas linhas **na mesma transação** (o banco não garante que toda pessoa tenha subtipo — [P14](../pendencias.md)).
+2. A API grava as duas linhas **na mesma transação** e confere que o subtipo bate com `tipo_pessoa` (o banco não garante — [B-02](../backlog.md), [P14](../pendencias.md)).
 3. Responsáveis se ligam a um ou mais pacientes com grau de parentesco (`RESPONSAVEIS_PACIENTES`).
 
 ## Requisitos
@@ -27,8 +27,8 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 
 | ID | Regra | Onde |
 |---|---|---|
-| RN01 | Cada pessoa pertence a **uma única** categoria (especialização disjunta). Uma aluna que também é paciente tem **dois cadastros**. | Banco: FK composta `(id_pessoa, tipo_pessoa)` + `chk_*_tipo` |
-| RN02 | O CPF é único **por categoria**, não no sistema todo (consequência da RN01). | Banco: `uk_pessoas_cpf_tipo` |
+| RN01 | Cada pessoa pertence a **uma única** categoria (especialização disjunta). Uma aluna que também é paciente tem **dois cadastros**. | Banco: `chk_pessoas_tipo_pessoa` + **API** (subtipo bate com `tipo_pessoa`, na mesma transação) |
+| RN02 | O CPF é único **por categoria**, não no sistema todo (consequência da RN01). | Banco: `uk_pessoas_cpf_tipo_pessoa` |
 | RN04 | E-mail de login não pode repetir entre categorias (o banco só garante dentro de cada uma). | **API** ([P11](../pendencias.md)) |
 | RN08 | Um paciente pode ter de 0 a N responsáveis; não existe responsável "principal". | Banco |
 
@@ -45,7 +45,7 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 | Vínculo responsável | `RESPONSAVEIS_PACIENTES.grau_parentesco` | |
 
 ## Permissões
-`PACIENTE_CADASTRAR`, `RESPONSAVEL_CADASTRAR` (secretária). Cadastro de professores/alunos/funcionários: definir permissão (hoje não há código no catálogo — ver [B-12](../backlog.md)).
+`PACIENTE_CADASTRAR`, `RESPONSAVEL_CADASTRAR` (secretária). Cadastro de professores/alunos/funcionários: definir permissão (hoje não há código no catálogo — ver [B-01](../backlog.md)).
 
 ## Critérios de aceite
 - [ ] Cadastrar uma paciente com o mesmo CPF de uma aluna funciona (são duas pessoas).

@@ -29,13 +29,13 @@ Registrar as 4 anamneses/triagens oficiais da clínica, com rascunho e aprovaç�
 
 | ID | Regra | Onde |
 |---|---|---|
-| RN39 | Uma ou mais por paciente, de 4 tipos fixos, com respostas em JSON válido e a versão do formulário usado. | Banco: `chk_anamneses_tipo`, `chk_anamneses_json` |
+| RN39 | Uma ou mais por paciente, de 4 tipos fixos, com resposta em JSON válido e a versão do formulário usado. | Banco: `chk_anamneses_tipo_formulario`, `chk_anamneses_resposta` |
 | RN40 | O informante da anamnese é só texto no formulário (não precisa estar cadastrado). | Estrutura (JSON) |
 | RN26–RN30 | Fluxo de aprovação comum. | [documentos clínicos](transversal-documentos-clinicos.md) |
 
 ## Abordagem (ADR-04)
 Os formulários são **fixos** (nada de criador dinâmico), mas grandes (Linguagem Infantil: 26 seções, centenas de itens).
-A **estrutura** de cada formulário fica num arquivo de esquema versionado no código; o banco guarda as **respostas em JSON** + `versao_formulario`.
+A **estrutura** de cada formulário fica num arquivo de esquema versionado no código; o banco guarda as **resposta em JSON** + `versao_formulario`.
 Campos comuns e úteis em relatório têm coluna própria: `data_avaliacao`, `queixa_principal`, `encaminhado_por`.
 
 ### Esquema (exemplo)

@@ -12,7 +12,7 @@ O relato de cada atendimento. Depois de aprovada, a evolução é copiada (texto
 ## Como funciona
 1. Na tela do atendimento, a equipe abre a evolução. Os **botões de modelo de texto** (cadastrados em [M13](m13-sistema.md)) inserem texto na posição do cursor (ex.: "FALTOU", "CANCELADO").
 2. Aluno salva → AGUARDANDO_APROVACAO; professor aprova (fluxo comum).
-3. A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICO` (mesma transação).
+3. A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICOS` (mesma transação).
 4. **Copiar evolução** copia o texto puro para colar no Vivver.
 5. O resultado do PTD do dia pode ser reaproveitado como texto (RF29, [M07](m07-ptd.md)).
 
@@ -33,7 +33,7 @@ O relato de cada atendimento. Depois de aprovada, a evolução é copiada (texto
 |---|---|---|
 | RN31 | Uma evolução por atendimento. | Banco: `uk_evolucoes_atendimento` |
 | RN32 | A evolução é **obrigatória** para todo atendimento, inclusive CANCELADO e FALTOU (registra só que não houve atendimento, usando o modelo de texto). | **API** + painel de pendências (C6c) |
-| RN33 | A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICO`, com quem alterou e quando. | **API** (na mesma transação) |
+| RN33 | A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICOS`, com quem alterou e quando. | **API** (na mesma transação) |
 | RN34 | **Copiar evolução** copia o texto puro, sem formatação. | **Tela** |
 | RN26–RN30 | Fluxo de aprovação comum. | [documentos clínicos](transversal-documentos-clinicos.md) |
 
@@ -44,15 +44,15 @@ Campos do papel: **PACIENTE**, **Nº PRONT.**, e linhas com **DATA/HORA** e **EV
 - Não há campos além do texto.
 
 ## Dados
-`EVOLUCOES`, `EVOLUCOES_HISTORICO`, `ATENDIMENTOS_PARTICIPANTES.autor_evolucao` (RF24), `MODELOS_TEXTO`.
+`EVOLUCOES`, `EVOLUCOES_HISTORICOS`, `ATENDIMENTOS_PARTICIPANTES.autor_evolucao` (RF24), `MODELOS_TEXTO`.
 
 ## Integração Vivver
-Sem integração técnica. Como PWA instalada, o usuário mantém o APP FONO e o Vivver lado a lado. Link opcional no menu via `CONFIGURACOES.vivver_url`.
+Sem integração técnica. Como PWA instalada, o usuário mantém o APP FONO e o Vivver lado a lado. Link opcional no menu pela chave `vivver_url` em `CONFIGURACOES`.
 
 ## Critérios de aceite
 - [ ] Os botões de modelo de texto aparecem na ordem cadastrada e inserem o texto na posição do cursor.
 - [ ] O aluno salva e a evolução fica AGUARDANDO_APROVACAO; o professor aprova; o aluno altera e ela volta para AGUARDANDO_APROVACAO.
-- [ ] Cada alteração gera uma linha em `EVOLUCOES_HISTORICO` com o texto anterior.
+- [ ] Cada alteração gera uma linha em `EVOLUCOES_HISTORICOS` com o texto anterior.
 - [ ] **Copiar evolução** copia o texto puro.
 - [ ] Atendimento FALTOU/CANCELADO sem evolução aparece no painel de pendências.
 - [ ] A folha de evolução impressa sai em ordem cronológica com a página de participantes.

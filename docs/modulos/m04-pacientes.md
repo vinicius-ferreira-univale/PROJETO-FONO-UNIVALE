@@ -38,7 +38,7 @@ stateDiagram-v2
     ALTA --> ARQUIVADO
     DESLIGADO --> ARQUIVADO
 ```
-Toda mudança grava uma linha em `PACIENTES_SITUACOES_HISTORICO` (anterior, nova, motivo, quem, quando).
+Toda mudança grava uma linha em `PACIENTES_SITUACOES_HISTORICOS` (anterior, nova, motivo, quem, quando).
 
 ## Requisitos
 
@@ -53,12 +53,12 @@ Toda mudança grava uma linha em `PACIENTES_SITUACOES_HISTORICO` (anterior, nova
 | ID | Regra | Onde |
 |---|---|---|
 | RN09 | Cada paciente tem **no máximo um aluno responsável atual**. Troca na mesma transação. | Banco: `uk_pacientes_alunos_um_atual` + **API** (transação) |
-| RN10 | Vínculo atual não tem data de fim; data de fim não pode ser anterior ao início. | Banco: `chk_pac_alu_*` |
-| RN11 | Mudanças de situação (alta, desligamento, arquivamento) são registradas no histórico com motivo e quem fez. | **API** grava em `PACIENTES_SITUACOES_HISTORICO` |
+| RN10 | Vínculo atual não tem data de fim; data de fim não pode ser anterior ao início. | Banco: `chk_pacientes_alunos_*` |
+| RN11 | Mudanças de situação (alta, desligamento, arquivamento) são registradas no histórico com motivo e quem fez. | **API** grava em `PACIENTES_SITUACOES_HISTORICOS` |
 | RN12 | O desligamento por faltas é **sempre manual**. O sistema só mostra a contagem. | **API** (não automatizar) |
 
 ## Permissões
-`PACIENTE_VER` (com escopo), `ALUNO_RESPONSAVEL_TROCAR` (professor; secretária a confirmar em [P3](../pendencias.md)). Mudança de situação: definir código ([B-12](../backlog.md)).
+`PACIENTE_VER` (com escopo), `ALUNO_RESPONSAVEL_TROCAR` (professor; secretária a confirmar em [P3](../pendencias.md)). Mudança de situação: definir código ([B-01](../backlog.md)).
 
 ## Critérios de aceite
 - [ ] Trocar o responsável grava o motivo, encerra o vínculo anterior e mantém o histórico visível na ficha.

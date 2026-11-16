@@ -80,7 +80,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - Idioma: domínio do negócio em **português** (como no banco: `atendimentos`, `evolucoes`, `id_professor_aprovacao`);
   espelho de API externa (Google Drive) com os **mesmos nomes da API** dela.
 - Comentários em português, curtos, só quando explicam o "porquê".
-- **Nomes de tabela no SQL exatamente como em `database/01_schema.sql`** (v9: MAIÚSCULAS, ex.: `PERIODOS_LETIVOS`). Em servidor Linux o MySQL diferencia maiúsculas.
+- **Nomes de tabela no SQL exatamente como em `database/01_schema.sql`** (MAIÚSCULAS, ex.: `PERIODOS_LETIVOS`). Em servidor Linux o MySQL diferencia maiúsculas.
 
 **Banco de dados (boas práticas do dono — valem para toda migração)**
 - **Tabelas no plural**, em MAIÚSCULAS: `PACIENTES`, `PERIODOS_LETIVOS`, `MODELOS_TEXTO`.

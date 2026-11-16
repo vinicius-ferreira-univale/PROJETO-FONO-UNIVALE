@@ -1,33 +1,39 @@
 # Banco de dados
 
-> O agente de IA **não executa nada no banco** (HARNESS.md, regra 1). Toda mudança de schema ou de dados é proposta como
-> **um arquivo de migração** em `migrations/`, revisada e executada **pelo dono**, que registra a execução no cabeçalho do arquivo
-> e na tabela abaixo.
+> O agente de IA **não executa nada no banco** (HARNESS.md, regra 1). Toda mudança de schema ou de dados depois da criação
+> é proposta como **um arquivo de migração** em `migrations/`, revisada e executada **pelo dono**, que registra a execução
+> no cabeçalho do arquivo e na tabela abaixo.
 
 ## Arquivos
 
-| Arquivo | O que é | Situação |
-|---|---|---|
-| [01_schema.sql](01_schema.sql) | Cria o banco inteiro (**v9**) + carga de perfis e permissões. **Só em banco novo/vazio** — não tem DROP e não migra dados. Fonte da verdade. | Em edição pelo dono |
-| [02_seed_dev.sql](02_seed_dev.sql) | Dados **fictícios** para desenvolvimento (senhas `TROCAR_HASH`) | ⚠️ escrito para a v8 — refazer na etapa 1.3 ([B-03](../docs/backlog.md)) |
-| [03_consultas_apoio.sql](03_consultas_apoio.sql) | Consultas de referência C1–C8 (permissões, faltas, folha de evolução, pendências, Drive, notificações) usadas pela API | ⚠️ nomes v8 — ajustar na etapa 1.3 ([B-02](../docs/backlog.md)) |
-| [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas e constraints, explicadas | ⚠️ descreve a v8 — etapa 1.2 ([B-01](../docs/backlog.md)) |
-| [der.mmd](der.mmd) / [der.png](der.png) | Diagrama entidade-relacionamento (fonte Mermaid e imagem) | ⚠️ v8 — etapa 1.2 |
-| `migrations/NNN_descricao.sql` | Uma mudança por arquivo, em ordem, depois da criação inicial. Números nunca reutilizados. | — |
+| Arquivo | O que é |
+|---|---|
+| [01_schema.sql](01_schema.sql) | Cria o banco inteiro + catálogo de perfis e permissões. **Fonte da verdade.** Só em banco novo/vazio. |
+| [02_seed_dev.sql](02_seed_dev.sql) | Dados **fictícios** para desenvolvimento (senhas `TROCAR_HASH`). |
+| [03_consultas_apoio.sql](03_consultas_apoio.sql) | Consultas de referência C1–C8 (permissões, faltas, folha de evolução, extensionistas, pendências, Drive, notificações) usadas pela API. |
+| [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas, chaves, regras e índices. **Gerado** a partir do schema. |
+| [der.mmd](der.mmd) | Diagrama entidade-relacionamento (Mermaid). **Gerado** a partir do schema. |
+| [gerar_documentacao.py](gerar_documentacao.py) | Gera o dicionário e o DER: `python database/gerar_documentacao.py` (só lê o schema). |
+| `migrations/NNN_descricao.sql` | Uma mudança por arquivo, em ordem. Números nunca reutilizados. |
 
-O modelo v1 original (antes da entrevista de 28/10/2026) está em [docs/legado/reuniao/](../docs/legado/reuniao/) para comparação.
+Para ver o DER como imagem: abrir o `der.mmd` em [mermaid.live](https://mermaid.live) (exporta PNG/SVG) ou no VS Code com uma extensão de Mermaid.
 
 ## Criar o banco (desenvolvimento)
 
-Requer **MySQL 8.0.16+** (CHECK constraints ativos). Configurar utf8mb4, InnoDB e timezone no servidor.
+Requer **MySQL 8.0.16+** (CHECK constraints ativos), InnoDB e utf8mb4.
 
 ```bash
 mysql -u root -p < database/01_schema.sql        # banco vazio
-mysql -u root -p < database/02_seed_dev.sql      # só em desenvolvimento (após a etapa 1.3)
+mysql -u root -p < database/02_seed_dev.sql      # só em desenvolvimento
+mysql -u root -p < database/03_consultas_apoio.sql   # opcional: confere as consultas
 ```
 
 Em servidor Linux, o MySQL diferencia maiúsculas nos nomes de tabela: use os nomes exatamente como no `01_schema.sql`.
 Senhas do seed são marcadores; gere hashes reais com o script da etapa 2.6 antes de testar o login.
+
+## Padrão de nomes
+Tabelas no plural em MAIÚSCULAS, atributos no singular, PK simples `id_<tabela no singular>`, sem chaves compostas,
+FK com o nome da PK referenciada, palavras separadas por `_`. Regras completas: [HARNESS.md](../HARNESS.md) → "Banco de dados".
 
 ## Índice de migrações
 

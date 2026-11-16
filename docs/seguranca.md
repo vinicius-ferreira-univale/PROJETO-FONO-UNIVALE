@@ -19,8 +19,8 @@
 - [ ] **Credenciais do Google** (conta de serviço ou refresh token OAuth) só em variável de ambiente/cofre (RNF04); escopo mínimo (só Drive, só a pasta raiz se possível).
 - [ ] Trava `DRIVE_ESCRITA_HABILITADA` desligada em desenvolvimento; ligada em produção só pelo dono.
 - [ ] **Nenhum dado real de paciente** em ambiente de desenvolvimento, seed, prints ou conversas com IA.
-- [ ] Senhas `TROCAR_HASH` do seed v8 nunca vão para produção; usuários reais criados pela aplicação (11.3).
-- [ ] `01_schema.sql` v9 roda **só em banco vazio** — nunca sobre produção.
+- [ ] Senhas `TROCAR_HASH` do seed nunca vão para produção; usuários reais criados pela aplicação (11.3).
+- [ ] `01_schema.sql` roda **só em banco vazio** — nunca sobre produção.
 - [ ] Backup diário do banco de produção, com teste de restauração.
 - [ ] Uploads: validar tipo/tamanho antes de abrir a sessão de upload; URL da sessão só para quem tem `MIDIA_ENVIAR` naquele paciente.
 

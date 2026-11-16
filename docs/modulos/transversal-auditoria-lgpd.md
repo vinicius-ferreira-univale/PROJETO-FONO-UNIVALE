@@ -13,7 +13,7 @@ o registro de `VIEW` é a prova de acesso.
 ## O que gravar em `LOGS_AUDITORIA`
 - `LOGIN` (sucesso e falha);
 - `VIEW` ao **abrir** qualquer documento clínico ou a ficha do paciente;
-- `INSERT`/`UPDATE` em documentos clínicos, atendimentos, vínculos, permissões e configurações, com `dados_antes` e `dados_depois` em JSON;
+- `INSERT`/`UPDATE` em documentos clínicos, atendimentos, vínculos, permissões e configurações, com `dado_anterior` e `dado_posterior` em JSON;
 - envio de mídia (`MIDIA_ENVIADA`).
 
 ## Regras

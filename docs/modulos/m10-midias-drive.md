@@ -11,7 +11,7 @@ O aluno fotografa, grava áudio ou vídeo na sessão (pelo celular) e o arquivo 
 
 ## O que foi combinado com a clínica
 - Arquivos (foto, áudio, vídeo) vão para o Drive institucional da clínica.
-- Pasta raiz configurável (`CONFIGURACOES.drive_pasta_raiz_id`, tela em [M13](m13-sistema.md)).
+- Pasta raiz configurável (chave `drive_pasta_raiz_id` em `CONFIGURACOES`, tela em [M13](m13-sistema.md)).
 - **Uma pasta por atendimento**, criada no primeiro envio e reaproveitada nos seguintes.
 - Nome da pasta: `<sequência>_<data>_<nomepaciente>`, sequência incremental **por paciente** (linha do tempo). Exemplo da clínica: `01_11112026_nomedopaciente`.
 - O banco guarda só a pasta (`drive_folder_id`, `drive_folder_url`, `nome_pasta`), não os arquivos.
@@ -69,9 +69,9 @@ sequenceDiagram
 
 | ID | Regra | Onde |
 |---|---|---|
-| RN41 | Uma pasta do Drive por atendimento, criada no primeiro envio e reaproveitada nos seguintes. | Banco: `uk_pastas_drive_atendimento` |
-| RN42 | A sequência da pasta é incremental **por paciente** e não se repete. | Banco: `uk_pastas_drive_sequencia` + **API** (MAX+1 em transação, C7) |
-| RN43 | A pasta pertence ao mesmo paciente do atendimento. | Banco: FK composta `(id_atendimento, id_paciente)` |
+| RN41 | Uma pasta do Drive por atendimento, criada no primeiro envio e reaproveitada nos seguintes. | Banco: `uk_atendimentos_pastas_drive_atendimento` |
+| RN42 | A sequência da pasta é incremental **por paciente** e não se repete. | Banco: `uk_atendimentos_pastas_drive_sequencia` + **API** (MAX+1 em transação, C7) |
+| RN43 | A pasta pertence ao mesmo paciente do atendimento. | **API** confere ao gravar a pasta |
 | RN44 | Pastas renomeadas ou apagadas manualmente no Drive não são responsabilidade do sistema. | Acordo com a clínica |
 
 ## Atestado de falta ([P7](../pendencias.md))

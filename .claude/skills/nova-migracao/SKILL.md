@@ -10,7 +10,7 @@ cliente MySQL, script de carga ou migration.
 
 ## Passos
 1. Descubra o próximo número: maior `NNN` em `database/migrations/` + 1 (três dígitos; nunca reutilize número).
-2. Confira o schema atual em `database/01_schema.sql` (v9, nomes de tabela em MAIÚSCULAS) (só leitura) para nomes exatos de tabelas/colunas, tipos e posição (`AFTER`).
+2. Confira o schema atual em `database/01_schema.sql` (só leitura) e o `database/dicionario-de-dados.md` para nomes exatos de tabelas/colunas, tipos e posição (`AFTER`).
 3. Crie `database/migrations/NNN_descricao_curta.sql` (snake_case, em português) começando **exatamente** com:
 
 ```sql
@@ -37,4 +37,5 @@ cliente MySQL, script de carga ou migration.
 
 ## Quando o dono informar que executou
 Atualize no arquivo `Status: Executada` e `Execução: local AAAA-MM-DD HH:MM (quem) | produção: PENDENTE`, e a linha do índice.
+Com o `01_schema.sql` atualizado pelo dono, gere de novo o dicionário e o DER: `python database/gerar_documentacao.py`.
 Não altere o SQL de uma migração já executada — correção vira nova migração.

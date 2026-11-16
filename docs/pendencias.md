@@ -22,11 +22,11 @@
 | P11 | E-mail de login deve ser único **entre** categorias (professor e aluno com o mesmo e-mail)? Hoje o banco só garante dentro de cada categoria. | API recusa (RN04) ou migração com tabela/índice único | 4.4 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P12 | Exclusão física de registros clínicos e política de retenção LGPD (por quanto tempo guardar, quem pode pedir exclusão). | Regra + possivelmente migração | 11.2 | [Auditoria](modulos/transversal-auditoria-lgpd.md) |
 | P13 | PTD depois de CONCLUIDO: o professor pode alterar? A alteração do aluno volta para AGUARDANDO_APROVACAO de qual fase? | Regra da API | 7.5 | [M07](modulos/m07-ptd.md) |
-| P14 | Exigir que toda linha de `PESSOAS` tenha subtipo (a FK não garante). Aceitamos garantir só pela API (transação)? | API (proposta) ou trigger | 4.4 | [M02](modulos/m02-cadastros.md) |
+| P14 | Toda linha de `PESSOAS` deve ter o subtipo do seu `tipo_pessoa`. Aceitamos garantir só pela API (transação), sem trigger? | API (proposta) ou trigger | 4.4 | [M02](modulos/m02-cadastros.md) |
 | P15 | Permissão com os dois escopos para o mesmo perfil: confirmar que **TODOS prevalece** sobre VINCULADOS (já é o que a C1 faz). | Só confirmação | 4.2 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P16 | Índices e desempenho: revisar após consultas reais e volume representativo. | Migração de índices | 11.1 | — |
 
-P11–P16 vieram dos "pontos a confirmar" do fim de `database/01_schema.sql` (v9). P16 é técnica (dono), não da clínica.
+P16 é técnica (dono), não da clínica.
 
 ## Já resolvidas (histórico)
 Q1–Q18, regras de aprovação e de acesso dos alunos, formulários oficiais (PTD, PTG, evolução e 4 anamneses) e carga de permissões de 12/11/2026:

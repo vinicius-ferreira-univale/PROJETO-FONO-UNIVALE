@@ -26,10 +26,10 @@ APP FONO/
 ├── HARNESS.md                ← regras, convenções e fluxo de trabalho (CLAUDE.md e AGENTS.md apontam para ele)
 ├── .claude/                  ← hook (bloqueia commit sem relatório) e skills: novo-relatorio, nova-migracao
 ├── database/
-│   ├── 01_schema.sql         ← fonte da verdade do banco (v9)
+│   ├── 01_schema.sql         ← fonte da verdade do banco
 │   ├── 02_seed_dev.sql       ← dados fictícios de desenvolvimento
 │   ├── 03_consultas_apoio.sql← consultas C1–C8 usadas pela API
-│   ├── dicionario-de-dados.md, der.mmd, der.png
+│   ├── dicionario-de-dados.md, der.mmd  ← gerados a partir do schema
 │   └── migrations/           ← mudanças propostas (dono executa)
 ├── docs/
 │   ├── SPEC.md               ← índice + visão + arquitetura + glossário
@@ -40,7 +40,7 @@ APP FONO/
 │   ├── seguranca.md          ← checklist pré-deploy + LGPD
 │   ├── modulos/              ← um arquivo por módulo (M01–M13 + 2 transversais)
 │   ├── relatorios/           ← R-NNN, um por prompt que altera o projeto
-│   └── legado/               ← fontes originais da clínica (PDFs, reunião, modelo v1) — não editar
+│   └── legado/               ← fontes originais da clínica (PDFs e reunião) — não editar
 ├── backend/                  ← (Fase 2) API Node + Express
 └── frontend/                 ← (Fase 3) React + Vite + Tailwind (PWA)
 ```

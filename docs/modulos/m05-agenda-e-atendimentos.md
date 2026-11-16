@@ -46,12 +46,12 @@ stateDiagram-v2
 | ID | Regra | Onde |
 |---|---|---|
 | RN15 | Um atendimento pode envolver várias clínicas. | Banco: `ATENDIMENTOS_CLINICAS` |
-| RN16 | A equipe é livre: N alunos e N professores. Cada participante é **um** aluno **ou** um professor. | Banco: `chk_atend_part_xor` |
-| RN17 | Tipos: EXECUTOU, ACOMPANHOU, SUPERVISIONOU. SUPERVISIONOU é só para professor. | Banco: `chk_atend_part_tipo`, `chk_atend_part_supervisao` |
-| RN18 | Cada atendimento tem **no máximo um** professor responsável (SUPERVISIONOU). | Banco: `uk_atend_part_um_responsavel` |
+| RN16 | A equipe é livre: N alunos e N professores. Cada participante é **um** aluno **ou** um professor. | Banco: `chk_atendimentos_participantes_aluno_ou_professor` |
+| RN17 | Tipos: EXECUTOU, ACOMPANHOU, SUPERVISIONOU. SUPERVISIONOU é só para professor. | Banco: `chk_atendimentos_participantes_tipo`, `chk_atendimentos_participantes_supervisao` |
+| RN18 | Cada atendimento tem **no máximo um** professor responsável (SUPERVISIONOU). | Banco: `uk_atendimentos_participantes_um_responsavel` |
 | RN19 | Para finalizar o atendimento (REALIZADO), deve haver **pelo menos um** professor responsável. | **API** |
 | RN20 | A substituição do aluno responsável não é marcada: é deduzida quando o responsável na data não aparece como EXECUTOU (consulta C5b). | Consulta |
-| RN21 | Um participante aparece uma vez por atendimento. | Banco: `uk_atend_part_aluno`, `uk_atend_part_professor` |
+| RN21 | Um participante aparece uma vez por atendimento. | Banco: `uk_atendimentos_participantes_aluno`, `uk_atendimentos_participantes_professor` |
 | RN22 | `falta_justificada` só existe quando a situação é FALTOU, e é obrigatório nesse caso. | Banco: `chk_atendimentos_falta` |
 | RN23 | Toda falta é registrada por um usuário (quem e quando ficam no atendimento). | **API** preenche `id_pessoa_situacao` e `data_hora_situacao` |
 | RN24 | Limite interno de **3 faltas não justificadas por semestre**, com exceções decididas pela clínica. Ao agendar, mostrar a contagem do período com destaque quando chegar a 2. | **Tela** + consulta C3 |

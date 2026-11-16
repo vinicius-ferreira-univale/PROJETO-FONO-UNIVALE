@@ -22,7 +22,7 @@ verifica o mínimo, escreve o relatório, faz o commit e **para**. Se precisar d
 
 ```mermaid
 flowchart LR
-  F0[0-1 Organização<br/>e banco v9] --> F2[2 Fundação<br/>backend]
+  F0[0-1 Organização<br/>e banco] --> F2[2 Fundação<br/>backend]
   F0 --> F3[3 Fundação<br/>frontend]
   F2 & F3 --> F4[4 Acesso e<br/>cadastros]
   F4 --> F5[5 Acadêmico e<br/>pacientes]
@@ -47,9 +47,9 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 |---|---|---|---|---|---|
 | 0 | Ponto de restauração (git init, branch `desenvolvimento`, commit do estado recebido) | Docs | — | ☑️ | R-001 |
 | 1.1 | Harness, reestruturação da documentação por assunto, roadmap | Docs | — | ☑️ | R-000, R-001 |
-| 1.2 | Sincronizar documentação com o schema v9 (dicionário de dados, DER `.mmd`, nomes de tabela nos módulos) — **depois que o dono fechar a v9** | Docs | B-01, B-15–B-17 | ⏳ | |
-| 1.3 | Propostas de banco para a v9: consultas de apoio com nomes v9, seed de desenvolvimento v9, códigos de permissão que faltam, FK do histórico de situação | Banco | B-02, B-03, B-10, B-12, B-13, B-14 | ⏳ | |
-| 1.4 | Executar v9 + seed num MySQL 8 local vazio e informar o resultado | Dono | B-05 | ⏳ | |
+| 1.2 | Banco no padrão de nomes do dono: schema, consultas, seed, dicionário e DER gerados, módulos atualizados | Banco + Docs | HARNESS | ☑️ | R-003 |
+| 1.3 | Catálogo de permissões: códigos que faltam (equipe, acadêmico, situação do paciente, clínicas, aviso manual) e quem recebe | Banco | B-01 | ⏳ | |
+| 1.4 | Executar schema + seed + consultas num MySQL 8 local vazio e informar o resultado | Dono | B-06 | ⏳ | |
 | 1.5 | Levar à clínica as perguntas P1–P4, P6, P11, P13–P15 (bloqueiam as Fases 4–7) | Dono | [pendências](pendencias.md) | ⏳ | |
 
 ## Fase 2 — Fundação do backend
@@ -59,7 +59,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 2.1 | Estrutura do monorepo (npm workspaces), `backend/` com Express, `GET /api/health`, `.env.example`, scripts `dev:back` | Back | SPEC §4 | ⏳ | |
 | 2.2 | `config/db.js` (pool mysql2, `withTransaction`) e `config/env.js`; health checa o banco | Back | SPEC §4 | ⏳ | |
 | 2.3 | `shared/`: AppError + `badRequest/notFound/conflict/forbidden`, `errorHandler`, `ok/created`, `validate` (Zod), `mergeDefined`, `utils/datas` | Back | HARNESS | ⏳ | |
-| 2.4 | Catálogo de erros do banco (`shared/errosBanco.js`): constraint → mensagem em português (todas as `uk_`/`chk_`/`fk_` da v9) | Back | SPEC §4.4 | ⏳ | |
+| 2.4 | Catálogo de erros do banco (`shared/errosBanco.js`): constraint → mensagem em português (todas as `uk_`/`chk_`/`fk_` do schema) | Back | SPEC §4.4 | ⏳ | |
 | 2.5 | Serviço de auditoria (`auditoria.registrar`) em `LOGS_AUDITORIA` | Back | [auditoria](modulos/transversal-auditoria-lgpd.md) | ⏳ | |
 | 2.6 | Script `npm run senha:hash` + SQL proposto do primeiro usuário (coordenadora) para o dono executar | Back + Banco | M01 | ⏳ | |
 
@@ -70,7 +70,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 3.1 | `frontend/` com Vite + React + Tailwind, tokens de tema claro/escuro, `cn()`, React Router, script `dev:front` | Front | HARNESS | ⏳ | |
 | 3.2 | Componentes base parte 1: Button, Card, Field/Input/Select/Textarea, Badge, `BadgeSituacao` | Front | HARNESS | ⏳ | |
 | 3.3 | Componentes base parte 2: Modal, Page/PageHeader, LoadingState/EmptyState/Alert, Toast | Front | HARNESS | ⏳ | |
-| 3.4 | Cliente HTTP (token, erro padrão), provider TanStack Query, `lib/format` (dd/mm/aaaa, idade), `lib/dominio` (ENUMs da v9) | Front | HARNESS | ⏳ | |
+| 3.4 | Cliente HTTP (token, erro padrão), provider TanStack Query, `lib/format` (dd/mm/aaaa, idade), `lib/dominio` (valores dos CHECK do schema) | Front | HARNESS | ⏳ | |
 | 3.5 | App shell: menu lateral no computador, barra inferior no celular, rotas, página 404 | Front | HARNESS | ⏳ | |
 | 3.6 | PWA base: manifest, ícones, service worker, instalação no PC e no celular | Front | RNF01 | ⏳ | |
 
@@ -81,7 +81,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 4.1 | Login: `VW_LOGINS` + bcrypt, JWT (acesso + refresh), `GET /auth/me`, auditoria de LOGIN | Back | [M01](modulos/m01-acesso-e-permissoes.md) RF01–02 | ⏳ | |
 | 4.2 | Permissões: carregar C1 no login, middleware `autenticar` + `exigirPermissao`, `shared/permissoes.js`, helper `filtroEscopoPaciente` | Back | M01 RN05–07, RN46 | ⏳ | |
 | 4.3 | Tela de login, sessão no front, rota protegida, menu montado pelas permissões, sair | Front | M01 | ⏳ | |
-| 4.4 | Equipe: CRUD de professores, alunos e funcionários (transação PESSOAS + subtipo, e-mail único entre categorias) | Back | [M02](modulos/m02-cadastros.md) RF06, B-07, B-08 | 🔒 P11 | |
+| 4.4 | Equipe: CRUD de professores, alunos e funcionários (transação PESSOAS + subtipo, e-mail único entre categorias) | Back | [M02](modulos/m02-cadastros.md) RF06, B-02, B-03 | 🔒 P11 | |
 | 4.5 | Telas da equipe (lista padrão + formulário) | Front | M02 | ⏳ | |
 | 4.6 | Pacientes e responsáveis: CRUD, vínculo responsável ↔ paciente, busca por nome/CPF/RA/prontuário | Back | M02 RF07–09 | ⏳ | |
 | 4.7 | Telas de pacientes e responsáveis (lista, busca, formulário, vínculos) | Front | M02 | ⏳ | |

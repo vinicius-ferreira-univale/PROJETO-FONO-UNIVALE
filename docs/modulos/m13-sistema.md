@@ -26,7 +26,7 @@ Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão q
 `CLINICAS`, `MODELOS_TEXTO`, `CONFIGURACOES` (chaves conhecidas: `drive_pasta_raiz_id`, `vivver_url`).
 
 ## Permissões
-`MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor). Clínicas: definir código ([B-12](../backlog.md)).
+`MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor). Clínicas: definir código ([B-01](../backlog.md)).
 
 ## Critérios de aceite
 - [ ] Alterar a pasta raiz do Drive grava quem alterou e quando.

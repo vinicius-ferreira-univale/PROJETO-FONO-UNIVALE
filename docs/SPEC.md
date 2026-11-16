@@ -17,7 +17,7 @@
 | [modulos/](modulos/) | Um documento por módulo: requisitos (RF), regras (RN), fluxos, dados, permissões e critérios de aceite — ver §3 |
 | [../database/README.md](../database/README.md) | Como criar o banco, migrações e status por ambiente |
 | [../database/dicionario-de-dados.md](../database/dicionario-de-dados.md) | Dicionário de dados completo (todas as tabelas e colunas) |
-| [legado/](legado/) | Fontes originais da clínica: formulários oficiais (PDF), notas da reunião, respostas Q1–Q18, modelo v1. Não editar. |
+| [legado/](legado/) | Fontes originais da clínica: formulários oficiais (PDF), notas da reunião e respostas Q1–Q18. Não editar. |
 
 ## 1. Contexto
 
@@ -159,7 +159,7 @@ Prioridade dos requisitos: **A** = necessário para a clínica começar a usar �
 ```mermaid
 flowchart LR
   U[Secretária · Professor · Aluno<br/>PWA no PC/celular] -->|HTTPS + JWT| API[API Express<br/>permissão + escopo + auditoria]
-  API -->|SQL parametrizado| DB[(MySQL 8<br/>01_schema.sql v9)]
+  API -->|SQL parametrizado| DB[(MySQL 8<br/>01_schema.sql)]
   API -->|cria pasta + sessão de upload<br/>trava DRIVE_ESCRITA_HABILITADA| G[(Google Drive)]
   U -->|envia o arquivo direto, resumível| G
   U -. Copiar evolução .-> V[(Vivver)]
@@ -207,7 +207,7 @@ Convenções detalhadas em [HARNESS.md](../HARNESS.md#convenções-de-código).
 | **Grupo** (GP) | Organização dos alunos feita pela professora. Não dá permissão nem se liga ao atendimento. | `GRUPOS` |
 | **Período letivo** | Semestre acadêmico (ex.: 2026/2). Usado para matrículas e filtros de relatório. | `PERIODOS_LETIVOS` |
 | **Falta justificada** | Falta com justificativa (ex.: atestado). Não conta no limite interno de 3 faltas por semestre. | `falta_justificada` |
-| **Desligamento** | Perda do tratamento pelo paciente. Sempre manual, com motivo e responsável. | `PACIENTES_SITUACOES_HISTORICO` |
+| **Desligamento** | Perda do tratamento pelo paciente. Sempre manual, com motivo e responsável. | `PACIENTES_SITUACOES_HISTORICOS` |
 | **Aguardando aprovação** | Status de um documento clínico depois que um aluno o salva ou altera. Só o professor aprova. | `AGUARDANDO_APROVACAO` |
 | **Modelo de texto** | Texto-padrão cadastrado que vira um botão na tela da evolução (ex.: "CANCELADO", "FALTOU"). | `MODELOS_TEXTO` |
 | **Vivver** | Sistema do SUS usado pela clínica. Recebe a evolução por copiar e colar. | — |

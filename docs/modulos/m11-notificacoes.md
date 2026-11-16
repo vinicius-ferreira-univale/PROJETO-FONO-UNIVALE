@@ -35,7 +35,7 @@ A lista final é definida na implementação ([P9](../pendencias.md)); nenhum ev
 
 | ID | Regra | Onde |
 |---|---|---|
-| RN45 | `perfil_destino` vazio vai para todos; preenchido, só para aquele perfil. "Nova" = sem registro de leitura daquela pessoa. | Banco + consulta C8 |
+| RN45 | `id_perfil_destino` vazio vai para todos; preenchido, só para aquele perfil. "Nova" = sem registro de leitura daquela pessoa. | Banco + consulta C8 |
 
 ## Dados
 `NOTIFICACOES`, `NOTIFICACOES_LEITURAS`.
@@ -46,4 +46,4 @@ A lista final é definida na implementação ([P9](../pendencias.md)); nenhum ev
 - [ ] Quem não tem permissão vê o aviso, mas não abre o registro.
 
 ## Perguntas em aberto
-- [ ] [P9](../pendencias.md) — lista final de eventos. Aviso manual: definir permissão ([B-12](../backlog.md)).
+- [ ] [P9](../pendencias.md) — lista final de eventos. Aviso manual: definir permissão ([B-01](../backlog.md)).

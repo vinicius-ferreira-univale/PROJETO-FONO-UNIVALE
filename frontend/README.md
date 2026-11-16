@@ -46,4 +46,6 @@ Os valores ficam em `src/index.css` (`:root` claro e `.dark` escuro). Para ajust
 - Configuração em `vite.config.js` (`VitePWA`): nome, cores e ícones do manifest.
 - O service worker guarda só a "casca" do app (HTML/JS/CSS/ícones). **Respostas da API nunca ficam em cache** (dados de saúde, LGPD).
 - A instalação só aparece no build de produção servido por HTTPS ou `localhost`: `npm run build:front` e `npx vite preview` (dentro de `frontend/`).
+- **Versão nova:** `registerType: 'prompt'`. Aparece a faixa "Há uma nova versão… [Depois] [Atualizar]" (`components/layout/AvisosApp.jsx`), e a página só recarrega quando a pessoa toca em Atualizar, para não perder um texto sendo digitado. O app confere se há versão nova a cada hora.
+- **Sem internet:** faixa amarela "Sem internet…". A casca do app abre offline, mas nenhum dado da API fica guardado no aparelho (LGPD).
 - Ícones em `public/` gerados por `python frontend/scripts/gerar_icones.py` (troque a cor `FUNDO` no script para refazer).

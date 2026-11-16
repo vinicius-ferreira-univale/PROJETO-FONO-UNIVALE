@@ -162,7 +162,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
 | 10.1 | Revisão de todas as telas em 360px (listas em cartões, toques, teclado numérico) | Front | RNF01 | ⏳ | |
-| 10.2 | PWA: aviso de nova versão, tela offline amigável, ícones finais | Front | RNF01 | ⏳ | |
+| 10.2 | PWA: aviso de nova versão, tela offline amigável, ícones finais | Front | RNF01 | ☑️ (ícones finais: aguardam o logo da clínica) | R-055 |
 | 10.3 | Compressão de vídeo/áudio antes do envio | Front | M10 | 🔒 P10 | |
 
 ## Fase 11 — Pré-deploy

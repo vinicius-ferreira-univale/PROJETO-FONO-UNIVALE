@@ -7,7 +7,8 @@ export default defineConfig({
     react(),
     // PWA: instalável no computador e no celular (RNF01).
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt': a versão nova espera a pessoa tocar em "Atualizar" (components/layout/AvisosApp.jsx).
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'APP FONO — Clínica-Escola de Fonoaudiologia UNIVALE',

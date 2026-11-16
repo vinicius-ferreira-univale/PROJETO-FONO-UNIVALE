@@ -83,13 +83,13 @@ Alunos extensionistas (login).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_aluno` **PK** | INT | não | auto_increment |  |
-| `id_pessoa` **FK** | INT | não |  |  |
-| `ra` | VARCHAR(30) | não |  |  |
-| `email_login` | VARCHAR(100) | não |  |  |
-| `senha_hash` | VARCHAR(255) | não |  |  |
-| `ultimo_acesso` | DATETIME | sim |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_aluno` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `ra` | VARCHAR(30) | não |  | Registro acadêmico do aluno. |
+| `email_login` | VARCHAR(100) | não |  | E-mail usado para entrar no sistema. |
+| `senha_hash` | VARCHAR(255) | não |  | Hash da senha (bcrypt); nunca a senha. |
+| `ultimo_acesso` | DATETIME | sim |  | Data e hora do último login. |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO, BLOQUEADO. |
 
 **Chaves estrangeiras**
 
@@ -111,22 +111,22 @@ As 4 anamneses/triagens; resposta em JSON + versão do formulário.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_anamnese` **PK** | INT | não | auto_increment |  |
-| `id_paciente` **FK** | INT | não |  |  |
+| `id_anamnese` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
 | `id_atendimento` **FK** | INT | sim |  | opcional; a API confere que é do mesmo paciente |
-| `tipo_formulario` | VARCHAR(40) | não |  |  |
-| `versao_formulario` | VARCHAR(10) | não |  | versão do esquema do formulário |
-| `data_avaliacao` | DATE | não |  |  |
-| `queixa_principal` | TEXT | sim |  |  |
-| `encaminhado_por` | VARCHAR(255) | sim |  |  |
-| `resposta` | JSON | não |  |  |
-| `situacao` | VARCHAR(25) | não | 'RASCUNHO' |  |
-| `id_pessoa_criacao` **FK** | INT | não |  |  |
-| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP |  |
-| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  |  |
-| `data_hora_ultima_alteracao` | DATETIME | sim |  |  |
-| `id_professor_aprovacao` **FK** | INT | sim |  |  |
-| `data_hora_aprovacao` | DATETIME | sim |  |  |
+| `tipo_formulario` | VARCHAR(40) | não |  | Valores: TRIAGEM_INFANTIL_MO, TRIAGEM_ADULTO, ANAMNESE_VOCAL, ANAMNESE_LINGUAGEM_INFANTIL. |
+| `versao_formulario` | VARCHAR(10) | não |  | Versão do esquema do formulário usada no preenchimento. |
+| `data_avaliacao` | DATE | não |  | Data da avaliação. |
+| `queixa_principal` | TEXT | sim |  | Queixa principal (comum aos 4 formulários). |
+| `encaminhado_por` | VARCHAR(255) | sim |  | Quem encaminhou o paciente. |
+| `resposta` | JSON | não |  | Respostas do formulário em JSON, com as chaves do esquema da versão usada. |
+| `situacao` | VARCHAR(25) | não | 'RASCUNHO' | Valores: RASCUNHO, AGUARDANDO_APROVACAO, APROVADO. |
+| `id_pessoa_criacao` **FK** | INT | não |  | `PESSOAS` — quem criou. |
+| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
+| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem fez a última alteração. |
+| `data_hora_ultima_alteracao` | DATETIME | sim |  | Quando foi a última alteração. |
+| `id_professor_aprovacao` **FK** | INT | sim |  | `PROFESSORES` — professor que aprovou. |
+| `data_hora_aprovacao` | DATETIME | sim |  | Quando foi aprovado. |
 
 **Chaves estrangeiras**
 
@@ -156,15 +156,15 @@ A consulta: paciente, data/hora agendada e real, situação, falta.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_atendimento` **PK** | INT | não | auto_increment |  |
-| `id_paciente` **FK** | INT | não |  |  |
-| `data_hora_agendada` | DATETIME | não |  |  |
-| `data_hora_atendimento` | DATETIME | sim |  |  |
-| `situacao` | VARCHAR(20) | não | 'AGENDADO' |  |
-| `falta_justificada` | TINYINT(1) | sim |  | só quando situacao = FALTOU |
-| `justificativa_situacao` | VARCHAR(500) | sim |  | motivo da falta/cancelamento |
+| `id_atendimento` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
+| `data_hora_agendada` | DATETIME | não |  | Data e hora marcadas para o atendimento. |
+| `data_hora_atendimento` | DATETIME | sim |  | Data e hora em que o atendimento de fato ocorreu. |
+| `situacao` | VARCHAR(20) | não | 'AGENDADO' | Valores: AGENDADO, REALIZADO, CANCELADO, FALTOU, REMARCADO. |
+| `falta_justificada` | TINYINT(1) | sim |  | Só quando FALTOU: 1 = justificada, 0 = não justificada. |
+| `justificativa_situacao` | VARCHAR(500) | sim |  | Motivo da falta ou do cancelamento. |
 | `id_pessoa_situacao` **FK** | INT | sim |  | quem registrou falta/cancelamento |
-| `data_hora_situacao` | DATETIME | sim |  |  |
+| `data_hora_situacao` | DATETIME | sim |  | Quando a falta ou o cancelamento foi registrado. |
 
 **Chaves estrangeiras**
 
@@ -187,10 +187,10 @@ Clínicas envolvidas no atendimento (N:N).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_atendimento_clinica` **PK** | INT | não | auto_increment |  |
-| `id_atendimento` **FK** | INT | não |  |  |
-| `id_clinica` **FK** | INT | não |  |  |
-| `observacao` | VARCHAR(500) | sim |  |  |
+| `id_atendimento_clinica` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_atendimento` **FK** | INT | não |  | `ATENDIMENTOS`. |
+| `id_clinica` **FK** | INT | não |  | `CLINICAS`. |
+| `observacao` | VARCHAR(500) | sim |  | Observação livre. |
 
 **Chaves estrangeiras**
 
@@ -211,14 +211,14 @@ Equipe do atendimento (aluno ou professor); um SUPERVISIONOU por atendimento.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_atendimento_participante` **PK** | INT | não | auto_increment |  |
-| `id_atendimento` **FK** | INT | não |  |  |
-| `id_aluno` **FK** | INT | sim |  |  |
-| `id_professor` **FK** | INT | sim |  |  |
-| `tipo_participacao` | VARCHAR(20) | não |  |  |
-| `autor_evolucao` | TINYINT(1) | não | 0 |  |
-| `observacao` | VARCHAR(500) | sim |  |  |
-| `responsavel_unico` | INT | sim | gerada: `CASE WHEN tipo_participacao = 'SUPERVISIONOU' THEN id_atendimento END` |  |
+| `id_atendimento_participante` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_atendimento` **FK** | INT | não |  | `ATENDIMENTOS`. |
+| `id_aluno` **FK** | INT | sim |  | `ALUNOS`. |
+| `id_professor` **FK** | INT | sim |  | `PROFESSORES`. |
+| `tipo_participacao` | VARCHAR(20) | não |  | Valores: EXECUTOU, ACOMPANHOU, SUPERVISIONOU. |
+| `autor_evolucao` | TINYINT(1) | não | 0 | 1 = este participante escreveu a evolução. |
+| `observacao` | VARCHAR(500) | sim |  | Observação livre. |
+| `responsavel_unico` | INT | sim | gerada: `CASE WHEN tipo_participacao = 'SUPERVISIONOU' THEN id_atendimento END` | Igual a `id_atendimento` quando é SUPERVISIONOU; NULL nos demais (garante um supervisor por atendimento). |
 
 **Chaves estrangeiras**
 
@@ -249,15 +249,15 @@ Pasta do Drive de cada atendimento, com sequência por paciente.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_atendimento_pasta_drive` **PK** | INT | não | auto_increment |  |
-| `id_atendimento` **FK** | INT | não |  |  |
-| `id_paciente` **FK** | INT | não |  |  |
-| `sequencia` | INT | não |  |  |
-| `drive_folder_id` | VARCHAR(100) | não |  | nomes da API do Google |
-| `drive_folder_url` | VARCHAR(500) | não |  |  |
-| `nome_pasta` | VARCHAR(255) | não |  |  |
+| `id_atendimento_pasta_drive` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_atendimento` **FK** | INT | não |  | `ATENDIMENTOS`. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
+| `sequencia` | INT | não |  | Número da pasta na linha do tempo do paciente (1, 2, 3…). |
+| `drive_folder_id` | VARCHAR(100) | não |  | ID da pasta no Google Drive. |
+| `drive_folder_url` | VARCHAR(500) | não |  | Link da pasta no Google Drive. |
+| `nome_pasta` | VARCHAR(255) | não |  | Nome da pasta: `<sequência>_<data>_<paciente>`. |
 | `id_pessoa_criacao` **FK** | INT | não |  | quem fez o 1º envio |
-| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
 
 **Chaves estrangeiras**
 
@@ -277,9 +277,9 @@ Pasta do Drive de cada atendimento, com sequência por paciente.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_clinica` **PK** | INT | não | auto_increment |  |
-| `clinica` | VARCHAR(50) | não |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_clinica` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `clinica` | VARCHAR(50) | não |  | Nome da clínica (ex.: Voz, Linguagem Infantil). |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO. |
 
 **Unicidade**
 
@@ -295,12 +295,12 @@ Chave/valor (ex.: `drive_pasta_raiz_id`, `vivver_url`).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_configuracao` **PK** | INT | não | auto_increment |  |
-| `chave` | VARCHAR(100) | não |  | ex.: drive_pasta_raiz_id, vivver_url |
-| `valor` | VARCHAR(1000) | não |  |  |
-| `descricao` | VARCHAR(255) | sim |  |  |
-| `id_pessoa_alteracao` **FK** | INT | sim |  |  |
-| `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP |  |
+| `id_configuracao` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `chave` | VARCHAR(100) | não |  | Nome da configuração. |
+| `valor` | VARCHAR(1000) | não |  | Valor da configuração. |
+| `descricao` | VARCHAR(255) | sim |  | Descrição para as telas. |
+| `id_pessoa_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem alterou. |
+| `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | Quando foi alterado. |
 
 **Chaves estrangeiras**
 
@@ -316,16 +316,16 @@ Evolução do atendimento (1:1), com aprovação.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_evolucao` **PK** | INT | não | auto_increment |  |
-| `id_atendimento` **FK** | INT | não |  |  |
-| `texto` | TEXT | não |  |  |
-| `situacao` | VARCHAR(25) | não | 'RASCUNHO' |  |
+| `id_evolucao` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_atendimento` **FK** | INT | não |  | `ATENDIMENTOS`. |
+| `texto` | TEXT | não |  | Texto. |
+| `situacao` | VARCHAR(25) | não | 'RASCUNHO' | Valores: RASCUNHO, AGUARDANDO_APROVACAO, APROVADO. |
 | `id_pessoa_criacao` **FK** | INT | não |  | aluno ou professor |
-| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP |  |
-| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  |  |
-| `data_hora_ultima_alteracao` | DATETIME | sim |  |  |
-| `id_professor_aprovacao` **FK** | INT | sim |  |  |
-| `data_hora_aprovacao` | DATETIME | sim |  |  |
+| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
+| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem fez a última alteração. |
+| `data_hora_ultima_alteracao` | DATETIME | sim |  | Quando foi a última alteração. |
+| `id_professor_aprovacao` **FK** | INT | sim |  | `PROFESSORES` — professor que aprovou. |
+| `data_hora_aprovacao` | DATETIME | sim |  | Quando foi aprovado. |
 
 **Chaves estrangeiras**
 
@@ -353,11 +353,11 @@ Textos anteriores da evolução.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_evolucao_historico` **PK** | INT | não | auto_increment |  |
-| `id_evolucao` **FK** | INT | não |  |  |
-| `texto_anterior` | TEXT | não |  |  |
-| `id_pessoa_alteracao` **FK** | INT | não |  |  |
-| `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_evolucao_historico` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_evolucao` **FK** | INT | não |  | `EVOLUCOES`. |
+| `texto_anterior` | TEXT | não |  | Texto da evolução antes da alteração. |
+| `id_pessoa_alteracao` **FK** | INT | não |  | `PESSOAS` — quem alterou. |
+| `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi alterado. |
 
 **Chaves estrangeiras**
 
@@ -374,13 +374,13 @@ Secretária e demais colaboradores (login).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_funcionario` **PK** | INT | não | auto_increment |  |
-| `id_pessoa` **FK** | INT | não |  |  |
-| `cargo` | VARCHAR(50) | não |  | ex.: SECRETÁRIA |
-| `email_login` | VARCHAR(100) | não |  |  |
-| `senha_hash` | VARCHAR(255) | não |  |  |
-| `ultimo_acesso` | DATETIME | sim |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_funcionario` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `cargo` | VARCHAR(50) | não |  | Cargo (ex.: SECRETÁRIA). |
+| `email_login` | VARCHAR(100) | não |  | E-mail usado para entrar no sistema. |
+| `senha_hash` | VARCHAR(255) | não |  | Hash da senha (bcrypt); nunca a senha. |
+| `ultimo_acesso` | DATETIME | sim |  | Data e hora do último login. |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO, BLOQUEADO. |
 
 **Chaves estrangeiras**
 
@@ -401,9 +401,9 @@ Grupos de alunos (só organização).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_grupo` **PK** | INT | não | auto_increment |  |
-| `grupo` | VARCHAR(50) | não |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_grupo` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `grupo` | VARCHAR(50) | não |  | Nome do grupo (ex.: GP 1). |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO. |
 
 **Unicidade**
 
@@ -419,15 +419,15 @@ Trilha de auditoria (LGPD), com o antes e o depois em JSON.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_log_auditoria` **PK** | INT | não | auto_increment |  |
-| `id_pessoa` **FK** | INT | sim |  |  |
-| `acao` | VARCHAR(20) | não |  |  |
-| `tabela` | VARCHAR(50) | não |  |  |
-| `id_registro` | INT | sim |  |  |
-| `dado_anterior` | JSON | sim |  |  |
-| `dado_posterior` | JSON | sim |  |  |
-| `ip` | VARCHAR(45) | sim |  |  |
-| `data_hora` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_log_auditoria` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | sim |  | `PESSOAS`. |
+| `acao` | VARCHAR(20) | não |  | Ação auditada: INSERT, UPDATE, DELETE, LOGIN, VIEW, MIDIA_ENVIADA. |
+| `tabela` | VARCHAR(50) | não |  | Tabela auditada. |
+| `id_registro` | INT | sim |  | ID do registro auditado (junto com `tabela`). |
+| `dado_anterior` | JSON | sim |  | Registro antes da alteração (JSON). |
+| `dado_posterior` | JSON | sim |  | Registro depois da alteração (JSON). |
+| `ip` | VARCHAR(45) | sim |  | Endereço IP de quem fez a ação. |
+| `data_hora` | DATETIME | não | CURRENT_TIMESTAMP | Data e hora do registro. |
 
 **Chaves estrangeiras**
 
@@ -444,14 +444,14 @@ Aluno em um grupo num período; um grupo ATIVO por aluno por período.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_matricula` **PK** | INT | não | auto_increment |  |
-| `id_grupo` **FK** | INT | não |  |  |
-| `id_aluno` **FK** | INT | não |  |  |
-| `id_periodo_letivo` **FK** | INT | não |  |  |
-| `data_inicio` | DATE | não |  |  |
-| `data_fim` | DATE | sim |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVA' |  |
-| `aluno_ativo` | INT | sim | gerada: `CASE WHEN situacao = 'ATIVA' THEN id_aluno END` |  |
+| `id_matricula` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_grupo` **FK** | INT | não |  | `GRUPOS`. |
+| `id_aluno` **FK** | INT | não |  | `ALUNOS`. |
+| `id_periodo_letivo` **FK** | INT | não |  | `PERIODOS_LETIVOS`. |
+| `data_inicio` | DATE | não |  | Início da vigência. |
+| `data_fim` | DATE | sim |  | Fim da vigência; NULL enquanto vigente. |
+| `situacao` | VARCHAR(20) | não | 'ATIVA' | Valores: ATIVA, ENCERRADA, CANCELADA, TRANCADA. |
+| `aluno_ativo` | INT | sim | gerada: `CASE WHEN situacao = 'ATIVA' THEN id_aluno END` | Igual a `id_aluno` quando a matrícula está ATIVA; NULL nos demais casos (garante um grupo ativo por período). |
 
 **Chaves estrangeiras**
 
@@ -480,13 +480,13 @@ Textos-padrão que viram botões na tela da evolução.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_modelo_texto` **PK** | INT | não | auto_increment |  |
-| `nome_botao` | VARCHAR(50) | não |  |  |
-| `texto` | TEXT | não |  |  |
-| `ordem` | INT | não | 0 |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
-| `id_pessoa_criacao` **FK** | INT | não |  |  |
-| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_modelo_texto` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `nome_botao` | VARCHAR(50) | não |  | Texto do botão na tela da evolução. |
+| `texto` | TEXT | não |  | Texto. |
+| `ordem` | INT | não | 0 | Posição do botão na tela (crescente). |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO. |
+| `id_pessoa_criacao` **FK** | INT | não |  | `PESSOAS` — quem criou. |
+| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
 
 **Chaves estrangeiras**
 
@@ -506,14 +506,14 @@ Quadro de avisos (geral ou para um perfil).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_notificacao` **PK** | INT | não | auto_increment |  |
-| `tipo_evento` | VARCHAR(50) | não |  | ex.: PTD_CRIADO |
-| `mensagem` | VARCHAR(255) | não |  |  |
-| `tabela_ref` | VARCHAR(50) | sim |  | registro de origem (tabela + id) |
-| `id_ref` | INT | sim |  |  |
-| `id_perfil_destino` **FK** | INT | sim |  |  |
-| `id_pessoa_autor` **FK** | INT | não |  |  |
-| `data_hora` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_notificacao` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `tipo_evento` | VARCHAR(50) | não |  | Tipo do evento (ex.: PTD_CRIADO, AVISO_MANUAL). |
+| `mensagem` | VARCHAR(255) | não |  | Texto do aviso. |
+| `tabela_ref` | VARCHAR(50) | sim |  | Tabela do registro de origem. |
+| `id_ref` | INT | sim |  | ID do registro de origem (junto com `tabela_ref`). |
+| `id_perfil_destino` **FK** | INT | sim |  | `PERFIS` — perfil que recebe o aviso; NULL = todos. |
+| `id_pessoa_autor` **FK** | INT | não |  | `PESSOAS` — autor do aviso. |
+| `data_hora` | DATETIME | não | CURRENT_TIMESTAMP | Data e hora do registro. |
 
 **Chaves estrangeiras**
 
@@ -530,10 +530,10 @@ Quem já leu cada aviso.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_notificacao_leitura` **PK** | INT | não | auto_increment |  |
-| `id_notificacao` **FK** | INT | não |  |  |
-| `id_pessoa` **FK** | INT | não |  |  |
-| `data_hora_leitura` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_notificacao_leitura` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_notificacao` **FK** | INT | não |  | `NOTIFICACOES`. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `data_hora_leitura` | DATETIME | não | CURRENT_TIMESTAMP | Quando a pessoa leu o aviso. |
 
 **Chaves estrangeiras**
 
@@ -554,12 +554,12 @@ Prontuário, local físico, CNS e situação clínica.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_paciente` **PK** | INT | não | auto_increment |  |
-| `id_pessoa` **FK** | INT | não |  |  |
-| `cod_prontuario` | VARCHAR(20) | não |  |  |
-| `local_fisico_prontuario` | VARCHAR(200) | sim |  |  |
-| `cns` | CHAR(15) | sim |  | Cartão Nacional de Saúde (opcional) |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_paciente` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `cod_prontuario` | VARCHAR(20) | não |  | Código do prontuário do paciente. |
+| `local_fisico_prontuario` | VARCHAR(200) | sim |  | Onde fica o prontuário em papel. |
+| `cns` | CHAR(15) | sim |  | Cartão Nacional de Saúde (opcional). |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO, ALTA, DESLIGADO, ARQUIVADO. |
 
 **Chaves estrangeiras**
 
@@ -581,16 +581,16 @@ Aluno responsável pelo paciente, com histórico; um atual por paciente.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_paciente_aluno` **PK** | INT | não | auto_increment |  |
-| `id_paciente` **FK** | INT | não |  |  |
-| `id_aluno` **FK** | INT | não |  |  |
-| `data_inicio` | DATE | não |  |  |
-| `data_fim` | DATE | sim |  |  |
-| `responsavel_atual` | TINYINT(1) | não | 1 |  |
-| `motivo_alteracao` | VARCHAR(500) | sim |  | ex.: aluno formou |
+| `id_paciente_aluno` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
+| `id_aluno` **FK** | INT | não |  | `ALUNOS`. |
+| `data_inicio` | DATE | não |  | Início da vigência. |
+| `data_fim` | DATE | sim |  | Fim da vigência; NULL enquanto vigente. |
+| `responsavel_atual` | TINYINT(1) | não | 1 | 1 = vínculo atual; 0 = encerrado. |
+| `motivo_alteracao` | VARCHAR(500) | sim |  | Motivo da troca de aluno responsável. |
 | `id_pessoa_registro` **FK** | INT | não |  | usuário que registrou |
-| `data_hora_registro` | DATETIME | não | CURRENT_TIMESTAMP |  |
-| `paciente_atual` | INT | sim | gerada: `CASE WHEN responsavel_atual = 1 THEN id_paciente END` |  |
+| `data_hora_registro` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi registrado. |
+| `paciente_atual` | INT | sim | gerada: `CASE WHEN responsavel_atual = 1 THEN id_paciente END` | Igual a `id_paciente` quando o vínculo é o atual; NULL nos demais (garante um responsável atual). |
 
 **Chaves estrangeiras**
 
@@ -619,13 +619,13 @@ Mudanças de situação do paciente, com motivo e quem fez.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_paciente_situacao_historico` **PK** | INT | não | auto_increment |  |
-| `id_paciente` **FK** | INT | não |  |  |
-| `situacao_anterior` | VARCHAR(20) | não |  |  |
-| `situacao_nova` | VARCHAR(20) | não |  |  |
-| `motivo` | VARCHAR(500) | não |  |  |
-| `id_pessoa_registro` **FK** | INT | não |  |  |
-| `data_hora` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_paciente_situacao_historico` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
+| `situacao_anterior` | VARCHAR(20) | não |  | Situação antes da mudança. |
+| `situacao_nova` | VARCHAR(20) | não |  | Situação depois da mudança. |
+| `motivo` | VARCHAR(500) | não |  | Motivo da mudança. |
+| `id_pessoa_registro` **FK** | INT | não |  | `PESSOAS` — usuário que registrou. |
+| `data_hora` | DATETIME | não | CURRENT_TIMESTAMP | Data e hora do registro. |
 
 **Chaves estrangeiras**
 
@@ -642,9 +642,9 @@ Perfis de acesso: PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_perfil` **PK** | INT | não | auto_increment |  |
-| `codigo` | VARCHAR(20) | não |  |  |
-| `descricao` | VARCHAR(100) | não |  |  |
+| `id_perfil` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `codigo` | VARCHAR(20) | não |  | Código fixo usado pelo sistema. |
+| `descricao` | VARCHAR(100) | não |  | Descrição para as telas. |
 
 **Unicidade**
 
@@ -656,12 +656,12 @@ Permissões de cada perfil, com escopo TODOS/VINCULADOS. Sem linha = negado.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_perfil_permissao` **PK** | INT | não | auto_increment |  |
-| `id_perfil` **FK** | INT | não |  |  |
-| `id_permissao` **FK** | INT | não |  |  |
-| `escopo` | VARCHAR(20) | não | 'TODOS' |  |
-| `id_pessoa_alteracao` **FK** | INT | sim |  |  |
-| `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP |  |
+| `id_perfil_permissao` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_perfil` **FK** | INT | não |  | `PERFIS`. |
+| `id_permissao` **FK** | INT | não |  | `PERMISSOES`. |
+| `escopo` | VARCHAR(20) | não | 'TODOS' | Valores: TODOS, VINCULADOS. |
+| `id_pessoa_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem alterou. |
+| `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | Quando foi alterado. |
 
 **Chaves estrangeiras**
 
@@ -687,11 +687,11 @@ Semestres (ex.: 2026/2).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_periodo_letivo` **PK** | INT | não | auto_increment |  |
-| `periodo` | VARCHAR(20) | não |  | ex.: 2026/2 |
-| `data_inicio` | DATE | não |  |  |
-| `data_fim` | DATE | não |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_periodo_letivo` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `periodo` | VARCHAR(20) | não |  | Identificação do semestre (ex.: 2026/2). |
+| `data_inicio` | DATE | não |  | Início da vigência. |
+| `data_fim` | DATE | não |  | Fim da vigência; NULL enquanto vigente. |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, ENCERRADO, CANCELADO. |
 
 **Unicidade**
 
@@ -708,11 +708,11 @@ Catálogo de ações com código fixo.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_permissao` **PK** | INT | não | auto_increment |  |
-| `codigo` | VARCHAR(50) | não |  |  |
-| `modulo` | VARCHAR(30) | não |  |  |
-| `descricao` | VARCHAR(255) | não |  |  |
-| `usa_escopo` | TINYINT(1) | não | 0 | 1 = ação sobre paciente (TODOS/VINCULADOS) |
+| `id_permissao` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `codigo` | VARCHAR(50) | não |  | Código fixo usado pelo sistema. |
+| `modulo` | VARCHAR(30) | não |  | Módulo do sistema ao qual a permissão pertence. |
+| `descricao` | VARCHAR(255) | não |  | Descrição para as telas. |
+| `usa_escopo` | TINYINT(1) | não | 0 | 1 = ação sobre paciente, aceita escopo TODOS/VINCULADOS. |
 
 **Unicidade**
 
@@ -724,15 +724,15 @@ Dados comuns de todas as pessoas; `tipo_pessoa` define a única categoria.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_pessoa` **PK** | INT | não | auto_increment |  |
-| `tipo_pessoa` | VARCHAR(20) | não |  |  |
-| `nome_completo` | VARCHAR(100) | não |  |  |
-| `cpf` | CHAR(11) | sim |  |  |
-| `data_nascimento` | DATE | sim |  |  |
-| `email` | VARCHAR(100) | sim |  | contato pessoal (não é login) |
-| `telefone` | VARCHAR(20) | sim |  |  |
-| `whatsapp` | VARCHAR(20) | sim |  |  |
-| `data_hora_cadastro` | DATETIME | não | CURRENT_TIMESTAMP |  |
+| `id_pessoa` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `tipo_pessoa` | VARCHAR(20) | não |  | Valores: PROFESSOR, ALUNO, FUNCIONARIO, PACIENTE, RESPONSAVEL. |
+| `nome_completo` | VARCHAR(100) | não |  | Nome completo. |
+| `cpf` | CHAR(11) | sim |  | CPF só com números (11 dígitos); único por categoria de pessoa. |
+| `data_nascimento` | DATE | sim |  | Data de nascimento (idade é calculada). |
+| `email` | VARCHAR(100) | sim |  | E-mail de contato (não é o login). |
+| `telefone` | VARCHAR(20) | sim |  | Telefone de contato. |
+| `whatsapp` | VARCHAR(20) | sim |  | WhatsApp de contato. |
+| `data_hora_cadastro` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi cadastrado. |
 
 **Unicidade**
 
@@ -749,14 +749,14 @@ Professores (login). `coordenador = 1` soma o perfil COORDENADOR.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_professor` **PK** | INT | não | auto_increment |  |
-| `id_pessoa` **FK** | INT | não |  |  |
-| `registro_crfa` | VARCHAR(20) | sim |  |  |
-| `coordenador` | TINYINT(1) | não | 0 |  |
-| `email_login` | VARCHAR(100) | não |  |  |
-| `senha_hash` | VARCHAR(255) | não |  |  |
-| `ultimo_acesso` | DATETIME | sim |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_professor` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `registro_crfa` | VARCHAR(20) | sim |  | Registro no Conselho Regional de Fonoaudiologia. |
+| `coordenador` | TINYINT(1) | não | 0 | 1 = professor coordenador (soma o perfil COORDENADOR). |
+| `email_login` | VARCHAR(100) | não |  | E-mail usado para entrar no sistema. |
+| `senha_hash` | VARCHAR(255) | não |  | Hash da senha (bcrypt); nunca a senha. |
+| `ultimo_acesso` | DATETIME | sim |  | Data e hora do último login. |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO, BLOQUEADO. |
 
 **Chaves estrangeiras**
 
@@ -777,21 +777,21 @@ Planejamento Terapêutico Diário (1 por atendimento), duas aprovações.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_ptd` **PK** | INT | não | auto_increment |  |
-| `id_atendimento` **FK** | INT | não |  |  |
-| `diagnostico_fonoaudiologico` | VARCHAR(500) | sim |  |  |
-| `alteracao` | TEXT | sim |  |  |
-| `objetivo_especifico` | TEXT | sim |  |  |
-| `estrategia` | TEXT | sim |  |  |
-| `resultado` | TEXT | sim |  | preenchido após o atendimento |
-| `referencia` | TEXT | sim |  |  |
-| `situacao` | VARCHAR(25) | não | 'RASCUNHO' |  |
-| `id_pessoa_criacao` **FK** | INT | não |  |  |
-| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP |  |
-| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  |  |
-| `data_hora_ultima_alteracao` | DATETIME | sim |  |  |
-| `id_professor_aprovacao` **FK** | INT | sim |  |  |
-| `data_hora_aprovacao` | DATETIME | sim |  |  |
+| `id_ptd` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_atendimento` **FK** | INT | não |  | `ATENDIMENTOS`. |
+| `diagnostico_fonoaudiologico` | VARCHAR(500) | sim |  | Diagnóstico fonoaudiológico (cabeçalho do PTD). |
+| `alteracao` | TEXT | sim |  | Alterações encontradas, em lista numerada (coluna "Alteração" do formulário). |
+| `objetivo_especifico` | TEXT | sim |  | Objetivos específicos, em lista numerada (coluna do formulário). |
+| `estrategia` | TEXT | sim |  | Estratégias, em lista numerada; cada item indica a(s) alteração(ões) que atende. |
+| `resultado` | TEXT | sim |  | Resultado da sessão, preenchido após o atendimento; define a fase do PTD. |
+| `referencia` | TEXT | sim |  | Referências bibliográficas do planejamento. |
+| `situacao` | VARCHAR(25) | não | 'RASCUNHO' | Valores: RASCUNHO, AGUARDANDO_APROVACAO, APROVADO, CONCLUIDO. |
+| `id_pessoa_criacao` **FK** | INT | não |  | `PESSOAS` — quem criou. |
+| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
+| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem fez a última alteração. |
+| `data_hora_ultima_alteracao` | DATETIME | sim |  | Quando foi a última alteração. |
+| `id_professor_aprovacao` **FK** | INT | sim |  | `PROFESSORES` — professor que aprovou. |
+| `data_hora_aprovacao` | DATETIME | sim |  | Quando foi aprovado. |
 
 **Chaves estrangeiras**
 
@@ -820,20 +820,20 @@ Planejamento Terapêutico Geral (1 por paciente).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_ptg` **PK** | INT | não | auto_increment |  |
-| `id_paciente` **FK** | INT | não |  |  |
-| `data_avaliacao` | DATE | sim |  |  |
-| `hipotese_diagnostica` | VARCHAR(500) | sim |  |  |
-| `alteracao` | TEXT | sim |  |  |
-| `objetivo_especifico` | TEXT | sim |  |  |
-| `estrategia` | TEXT | sim |  |  |
-| `situacao` | VARCHAR(25) | não | 'RASCUNHO' |  |
-| `id_pessoa_criacao` **FK** | INT | não |  |  |
-| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP |  |
-| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  |  |
-| `data_hora_ultima_alteracao` | DATETIME | sim |  |  |
-| `id_professor_aprovacao` **FK** | INT | sim |  |  |
-| `data_hora_aprovacao` | DATETIME | sim |  |  |
+| `id_ptg` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
+| `data_avaliacao` | DATE | sim |  | Data da avaliação. |
+| `hipotese_diagnostica` | VARCHAR(500) | sim |  | Hipótese diagnóstica (cabeçalho do PTG). |
+| `alteracao` | TEXT | sim |  | Alterações encontradas, em lista numerada (coluna "Alteração" do formulário). |
+| `objetivo_especifico` | TEXT | sim |  | Objetivos específicos, em lista numerada (coluna do formulário). |
+| `estrategia` | TEXT | sim |  | Estratégias, em lista numerada; cada item indica a(s) alteração(ões) que atende. |
+| `situacao` | VARCHAR(25) | não | 'RASCUNHO' | Valores: RASCUNHO, AGUARDANDO_APROVACAO, APROVADO. |
+| `id_pessoa_criacao` **FK** | INT | não |  | `PESSOAS` — quem criou. |
+| `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
+| `id_pessoa_ultima_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem fez a última alteração. |
+| `data_hora_ultima_alteracao` | DATETIME | sim |  | Quando foi a última alteração. |
+| `id_professor_aprovacao` **FK** | INT | sim |  | `PROFESSORES` — professor que aprovou. |
+| `data_hora_aprovacao` | DATETIME | sim |  | Quando foi aprovado. |
 
 **Chaves estrangeiras**
 
@@ -861,9 +861,9 @@ Responsáveis por pacientes (nome, CPF e WhatsApp vêm de `PESSOAS`).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_responsavel` **PK** | INT | não | auto_increment |  |
-| `id_pessoa` **FK** | INT | não |  |  |
-| `situacao` | VARCHAR(20) | não | 'ATIVO' |  |
+| `id_responsavel` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO. |
 
 **Chaves estrangeiras**
 
@@ -883,11 +883,11 @@ Responsável ↔ paciente (N:N), com grau de parentesco.
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
-| `id_responsavel_paciente` **PK** | INT | não | auto_increment |  |
-| `id_responsavel` **FK** | INT | não |  |  |
-| `id_paciente` **FK** | INT | não |  |  |
-| `grau_parentesco` | VARCHAR(50) | sim |  |  |
-| `observacao` | VARCHAR(500) | sim |  |  |
+| `id_responsavel_paciente` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_responsavel` **FK** | INT | não |  | `RESPONSAVEIS`. |
+| `id_paciente` **FK** | INT | não |  | `PACIENTES`. |
+| `grau_parentesco` | VARCHAR(50) | sim |  | Ex.: Mãe, Pai, Avó. |
+| `observacao` | VARCHAR(500) | sim |  | Observação livre. |
 
 **Chaves estrangeiras**
 

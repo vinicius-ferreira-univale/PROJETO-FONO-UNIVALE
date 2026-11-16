@@ -13,7 +13,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-000](R-000_2026-11-16_analise-inicial.md) | 2026-11-16 | — | Análise inicial do projeto | — |
 | [R-001](R-001_2026-11-16_harness-e-documentacao.md) | 2026-11-16 | 0 e 1 | Harness e documentação inicial | 441ca4f |
 | [R-002](R-002_2026-11-16_convencoes-do-banco.md) | 2026-11-16 | 1.1 | Convenções de nomes do banco | 5156970 |
-| [R-003](R-003_2026-11-16_banco-no-padrao-de-nomes.md) | 2026-11-16 | 1.2 | Banco no padrão de nomes | ver git log |
+| [R-003](R-003_2026-11-16_banco-no-padrao-de-nomes.md) | 2026-11-16 | 1.2 | Banco no padrão de nomes | 5c70360 |
+| [R-004](R-004_2026-11-16_alinhamento-banco-e-dicionario.md) | 2026-11-16 | 1.2 | Alinhamento do seed, consultas e dicionário | ver git log |
 
 ## Modelo
 

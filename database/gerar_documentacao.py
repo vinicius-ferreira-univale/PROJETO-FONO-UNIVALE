@@ -157,6 +157,119 @@ w('- Exclusão de dados clínicos bloqueada com `ON DELETE RESTRICT`. Colunas us
 w('- "No máximo um X por Y" usa **coluna gerada + UNIQUE**: vale NULL quando a regra não se aplica, e o UNIQUE aceita vários NULL.')
 w('- Garantias que ficam na API (o banco não cobre): o subtipo bate com `PESSOAS.tipo_pessoa` (RN01); pasta do Drive e anamnese são do mesmo paciente do atendimento (RN43); e-mail de login único entre categorias (RN04).')
 w()
+# ---------------------------------------------------------------- descrição de cada coluna
+# Ordem: comentário no SQL > PK > FK (com papel) > valores do CHECK > glossário abaixo.
+papel = {
+    'criacao': 'quem criou', 'ultima_alteracao': 'quem fez a última alteração', 'alteracao': 'quem alterou',
+    'aprovacao': 'professor que aprovou', 'registro': 'usuário que registrou', 'situacao': 'quem registrou a falta ou o cancelamento',
+    'autor': 'autor do aviso', 'destino': 'perfil que recebe o aviso; NULL = todos',
+}
+glossario = {
+    'acao': 'Ação auditada: INSERT, UPDATE, DELETE, LOGIN, VIEW, MIDIA_ENVIADA.',
+    'alteracao': 'Alterações encontradas, em lista numerada (coluna "Alteração" do formulário).',
+    'objetivo_especifico': 'Objetivos específicos, em lista numerada (coluna do formulário).',
+    'estrategia': 'Estratégias, em lista numerada; cada item indica a(s) alteração(ões) que atende.',
+    'referencia': 'Referências bibliográficas do planejamento.',
+    'resultado': 'Resultado da sessão, preenchido após o atendimento; define a fase do PTD.',
+    'aluno_ativo': 'Igual a `id_aluno` quando a matrícula está ATIVA; NULL nos demais casos (garante um grupo ativo por período).',
+    'paciente_atual': 'Igual a `id_paciente` quando o vínculo é o atual; NULL nos demais (garante um responsável atual).',
+    'responsavel_unico': 'Igual a `id_atendimento` quando é SUPERVISIONOU; NULL nos demais (garante um supervisor por atendimento).',
+    'autor_evolucao': '1 = este participante escreveu a evolução.',
+    'clinica': 'Nome da clínica (ex.: Voz, Linguagem Infantil).',
+    'cod_prontuario': 'Código do prontuário do paciente.',
+    'local_fisico_prontuario': 'Onde fica o prontuário em papel.',
+    'codigo': 'Código fixo usado pelo sistema.',
+    'coordenador': '1 = professor coordenador (soma o perfil COORDENADOR).',
+    'cpf': 'CPF só com números (11 dígitos); único por categoria de pessoa.',
+    'dado_anterior': 'Registro antes da alteração (JSON).',
+    'dado_posterior': 'Registro depois da alteração (JSON).',
+    'data_avaliacao': 'Data da avaliação.',
+    'data_inicio': 'Início da vigência.',
+    'data_fim': 'Fim da vigência; NULL enquanto vigente.',
+    'data_nascimento': 'Data de nascimento (idade é calculada).',
+    'data_hora': 'Data e hora do registro.',
+    'data_hora_agendada': 'Data e hora marcadas para o atendimento.',
+    'data_hora_atendimento': 'Data e hora em que o atendimento de fato ocorreu.',
+    'data_hora_alteracao': 'Quando foi alterado.',
+    'data_hora_aprovacao': 'Quando foi aprovado.',
+    'data_hora_cadastro': 'Quando foi cadastrado.',
+    'data_hora_criacao': 'Quando foi criado.',
+    'data_hora_leitura': 'Quando a pessoa leu o aviso.',
+    'data_hora_registro': 'Quando foi registrado.',
+    'data_hora_situacao': 'Quando a falta ou o cancelamento foi registrado.',
+    'data_hora_ultima_alteracao': 'Quando foi a última alteração.',
+    'descricao': 'Descrição para as telas.',
+    'diagnostico_fonoaudiologico': 'Diagnóstico fonoaudiológico (cabeçalho do PTD).',
+    'drive_folder_id': 'ID da pasta no Google Drive.',
+    'drive_folder_url': 'Link da pasta no Google Drive.',
+    'email': 'E-mail de contato (não é o login).',
+    'email_login': 'E-mail usado para entrar no sistema.',
+    'encaminhado_por': 'Quem encaminhou o paciente.',
+    'grau_parentesco': 'Ex.: Mãe, Pai, Avó.',
+    'grupo': 'Nome do grupo (ex.: GP 1).',
+    'hipotese_diagnostica': 'Hipótese diagnóstica (cabeçalho do PTG).',
+    'id_ref': 'ID do registro de origem (junto com `tabela_ref`).',
+    'id_registro': 'ID do registro auditado (junto com `tabela`).',
+    'ip': 'Endereço IP de quem fez a ação.',
+    'mensagem': 'Texto do aviso.',
+    'modulo': 'Módulo do sistema ao qual a permissão pertence.',
+    'motivo': 'Motivo da mudança.',
+    'motivo_alteracao': 'Motivo da troca de aluno responsável.',
+    'nome_botao': 'Texto do botão na tela da evolução.',
+    'nome_completo': 'Nome completo.',
+    'nome_pasta': 'Nome da pasta: `<sequência>_<data>_<paciente>`.',
+    'observacao': 'Observação livre.',
+    'ordem': 'Posição do botão na tela (crescente).',
+    'periodo': 'Identificação do semestre (ex.: 2026/2).',
+    'queixa_principal': 'Queixa principal (comum aos 4 formulários).',
+    'ra': 'Registro acadêmico do aluno.',
+    'registro_crfa': 'Registro no Conselho Regional de Fonoaudiologia.',
+    'responsavel_atual': '1 = vínculo atual; 0 = encerrado.',
+    'resposta': 'Respostas do formulário em JSON, com as chaves do esquema da versão usada.',
+    'senha_hash': 'Hash da senha (bcrypt); nunca a senha.',
+    'sequencia': 'Número da pasta na linha do tempo do paciente (1, 2, 3…).',
+    'situacao_anterior': 'Situação antes da mudança.',
+    'situacao_nova': 'Situação depois da mudança.',
+    'tabela': 'Tabela auditada.',
+    'tabela_ref': 'Tabela do registro de origem.',
+    'telefone': 'Telefone de contato.',
+    'texto': 'Texto.',
+    'texto_anterior': 'Texto da evolução antes da alteração.',
+    'tipo_evento': 'Tipo do evento (ex.: PTD_CRIADO, AVISO_MANUAL).',
+    'ultimo_acesso': 'Data e hora do último login.',
+    'usa_escopo': '1 = ação sobre paciente, aceita escopo TODOS/VINCULADOS.',
+    'valor': 'Valor da configuração.',
+    'chave': 'Nome da configuração.',
+    'versao_formulario': 'Versão do esquema do formulário usada no preenchimento.',
+    'whatsapp': 'WhatsApp de contato.',
+    'cargo': 'Cargo (ex.: SECRETÁRIA).',
+    'cns': 'Cartão Nacional de Saúde (opcional).',
+    'falta_justificada': 'Só quando FALTOU: 1 = justificada, 0 = não justificada.',
+    'justificativa_situacao': 'Motivo da falta ou do cancelamento.',
+}
+
+def descrever(t, c, d):
+    nome = c['nome']
+    if c['coment'] and nome not in glossario:
+        return c['coment']
+    if c['pk']:
+        return 'Identificador do registro.'
+    fk = next((f for f in d['fk'] if f['col'] == nome), None)
+    if fk:
+        sufixo = nome[len(fk['rc']) + 1:] if nome.startswith(fk['rc'] + '_') else ''
+        texto = f"`{fk['rt']}`" + (f" — {papel.get(sufixo, sufixo.replace('_', ' '))}" if sufixo else '')
+        return texto + '.'
+    for _, regra in d['chk']:
+        mm = re.match(rf"{nome} IN \((.*)\)$", regra.strip())
+        if mm:
+            valores = ', '.join(v.strip(" '") for v in mm.group(1).split(','))
+            return f'Valores: {valores}.'
+    return glossario.get(nome, c['coment'])
+
+sem_descricao = sorted({(t, c['nome']) for t in ordem for c in tabelas[t]['cols'] if not descrever(t, c, tabelas[t])})
+if sem_descricao:
+    raise SystemExit('Colunas sem descrição (completar o glossário): ' + ', '.join(f'{t}.{c}' for t, c in sem_descricao))
+
 w('## Tabelas')
 for t in sorted(ordem):
     d = tabelas[t]
@@ -166,7 +279,7 @@ for t in sorted(ordem):
     for c in d['cols']:
         chave = 'PK' if c['pk'] else ('FK' if c['nome'] in fkcols else '')
         nome = f"`{c['nome']}`" + (f' **{chave}**' if chave else '')
-        w(f"| {nome} | {c['tipo']} | {c['nulo']} | {c['padrao']} | {c['coment']} |")
+        w(f"| {nome} | {c['tipo']} | {c['nulo']} | {c['padrao']} | {descrever(t, c, d)} |")
     if d['fk']:
         w(); w('**Chaves estrangeiras**'); w()
         for f in d['fk']:

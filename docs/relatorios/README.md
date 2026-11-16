@@ -49,7 +49,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-036](R-036_2026-11-16_ptg.md) | 2026-11-16 | 7.14 | PTG (API e tela) | aca119d |
 | [R-037](R-037_2026-11-16_anamneses-api.md) | 2026-11-16 | 7.7 | Anamneses na API e esquemas compartilhados | 6c17b45 |
 | [R-038](R-038_2026-11-16_motor-de-formulario.md) | 2026-11-16 | 7.8 | Motor de formulário e telas de anamnese | eda3fa6 |
-| [R-039](R-039_2026-11-16_esquema-triagem-adulto.md) | 2026-11-16 | 7.9 | Esquema Anamnese Adulto + Triagem | ver git log |
+| [R-039](R-039_2026-11-16_esquema-triagem-adulto.md) | 2026-11-16 | 7.9 | Esquema Anamnese Adulto + Triagem | 531c820 |
+| [R-040](R-040_2026-11-16_esquema-triagem-infantil.md) | 2026-11-16 | 7.10 | Esquema Anamnese/Triagem Infantil (MO) | ver git log |
 
 ## Modelo
 

@@ -1,0 +1,136 @@
+{
+  "tipo": "TRIAGEM_INFANTIL_MO",
+  "versao": "1.0",
+  "titulo": "Anamnese/Triagem Infantil (MO)",
+  "fonte": "docs/legado/formularios/anamnese_triagem_infantil_mo.pdf",
+  "secoes": [
+    {
+      "id": "identificacao",
+      "titulo": "1. Identificação",
+      "campos": [
+        { "id": "nome", "rotulo": "Nome", "tipo": "texto", "origem": "paciente.nome_completo", "somenteLeitura": true },
+        { "id": "data_nascimento", "rotulo": "Data de nascimento", "tipo": "data", "origem": "paciente.data_nascimento", "somenteLeitura": true },
+        { "id": "idade", "rotulo": "Idade", "tipo": "texto", "max": 30, "origem": "paciente.idade", "somenteLeitura": true },
+        { "id": "responsavel", "rotulo": "Responsável", "tipo": "texto", "max": 255, "origem": "paciente.responsaveis" },
+        { "id": "contato", "rotulo": "Contato", "tipo": "texto", "max": 100 },
+        { "id": "escolaridade", "rotulo": "Escolaridade", "tipo": "texto", "max": 100 },
+        { "id": "escola", "rotulo": "Escola", "tipo": "texto", "max": 150 },
+        { "id": "professora", "rotulo": "Professora", "tipo": "texto", "max": 100 },
+        { "id": "encaminhado_por", "rotulo": "Encaminhado por", "tipo": "texto", "max": 255, "coluna": "encaminhado_por" },
+        { "id": "queixa", "rotulo": "Queixa", "tipo": "texto_longo", "coluna": "queixa_principal", "obrigatorio": true }
+      ]
+    },
+    {
+      "id": "historia_vida",
+      "titulo": "2. História de vida",
+      "campos": [
+        { "id": "gestacao", "rotulo": "Gestação", "tipo": "texto_longo", "ajuda": "Consulte a caderneta da gestante e a caderneta de vacina da criança." },
+        { "id": "parto", "rotulo": "Parto", "tipo": "texto_longo" },
+        { "id": "amamentacao", "rotulo": "Amamentação", "tipo": "texto_longo" },
+        {
+          "id": "habitos_deleterios",
+          "rotulo": "Hábitos deletérios",
+          "tipo": "multipla_escolha",
+          "opcoes": ["succao_digital", "chupeta", "sugar_lingua", "morder_objetos", "roer_unhas"],
+          "rotulos": { "succao_digital": "sucção digital", "sugar_lingua": "sugar a língua", "morder_objetos": "morder objetos", "roer_unhas": "roer unhas" }
+        },
+        { "id": "habitos_deleterios_obs", "rotulo": "Hábitos deletérios — observações", "tipo": "texto_longo" },
+        { "id": "doencas_cirurgias", "rotulo": "Doenças / cirurgias", "tipo": "texto_longo" },
+        { "id": "tratamentos", "rotulo": "Fez/faz algum tratamento?", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "degluticao_ofas",
+      "titulo": "3. Deglutição e OFAs",
+      "campos": [
+        { "id": "alimentacao", "rotulo": "Como é a alimentação?", "tipo": "texto_longo" },
+        { "id": "dificuldade_mastigar_engolir", "rotulo": "Dificuldades para mastigar e engolir?", "tipo": "texto_longo" },
+        { "id": "boca_aberta", "rotulo": "Fica muito de boca aberta?", "tipo": "texto" },
+        { "id": "dorme_bem", "rotulo": "Dorme bem? (Se não, por quê?)", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "desenvolvimento",
+      "titulo": "4. Desenvolvimento motor e fala",
+      "campos": [
+        { "id": "engatinhou_andou", "rotulo": "Engatinhou, andou. Com que idade?", "tipo": "texto" },
+        { "id": "caia_muito", "rotulo": "Caía muito?", "tipo": "sim_nao" },
+        { "id": "desastrado", "rotulo": "É desastrado?", "tipo": "sim_nao" },
+        { "id": "comecou_falar", "rotulo": "Com que idade começou a falar? Teve dificuldades?", "tipo": "texto_longo" },
+        { "id": "troca_letras", "rotulo": "Troca letras? Quais?", "tipo": "texto_longo" },
+        { "id": "dificuldade_contar_fatos", "rotulo": "Tem dificuldades de contar fatos e histórias?", "tipo": "texto_longo" },
+        { "id": "teste_orelhinha", "rotulo": "Fez teste da orelhinha? (resultado)", "tipo": "texto_longo" },
+        { "id": "dificuldade_auditiva", "rotulo": "Percebe alguma dificuldade auditiva? (fala muito \"Hã?\", \"O quê?\", \"Não entendi\")", "tipo": "texto_longo" },
+        { "id": "volume_alto", "rotulo": "O volume da TV, computador, celular é muito alto?", "tipo": "texto" },
+        { "id": "rotina", "rotulo": "Como é a rotina da criança?", "tipo": "texto_longo" },
+        { "id": "historia_escolar", "rotulo": "História escolar", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "complementos",
+      "titulo": "5. Outras informações",
+      "campos": [
+        { "id": "relato_adicional", "rotulo": "Tem alguma coisa que não perguntei e que acha importante relatar?", "tipo": "texto_longo" },
+        { "id": "observacoes", "rotulo": "Observações", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "triagem_mo",
+      "titulo": "6. Triagem — Motricidade orofacial",
+      "campos": [
+        { "id": "tonus_labios", "rotulo": "Tônus — lábios", "tipo": "texto", "max": 100 },
+        { "id": "tonus_lingua", "rotulo": "Tônus — língua", "tipo": "texto", "max": 100 },
+        { "id": "tonus_bochechas", "rotulo": "Tônus — bochechas", "tipo": "texto", "max": 100 },
+        { "id": "tonus_palato_mole", "rotulo": "Tônus — palato mole", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_labios", "rotulo": "Mobilidade — lábios", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_lingua", "rotulo": "Mobilidade — língua", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_bochechas", "rotulo": "Mobilidade — bochechas", "tipo": "texto", "max": 100 },
+        { "id": "mobilidade_palato_mole", "rotulo": "Mobilidade — palato mole", "tipo": "texto", "max": 100 },
+        { "id": "estruturas", "rotulo": "Maxila / mandíbula / dentes", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "triagem_fala",
+      "titulo": "7. Triagem — Fala (nomeação/imitação)",
+      "campos": [
+        {
+          "id": "nomeacao_figuras",
+          "rotulo": "Nomeação/imitação das figuras",
+          "tipo": "lista_itens",
+          "itens": [
+            "palhaço", "boneca", "lápis", "faca", "tela", "carro", "sapato", "cachorro", "dinheiro", "janela",
+            "xícara", "garrafa", "vestido", "rato", "zebra", "guarda-chuva", "ninho", "girafa", "sorvete", "milho",
+            "igreja", "martelo", "óculos", "presente", "blusa", "folha", "mamadeira", "bicicleta", "galinha"
+          ],
+          "opcoes": ["acerto", "troca", "omissao"],
+          "rotulos": { "omissao": "omissão" }
+        },
+        { "id": "nomeacao_obs", "rotulo": "Produções da criança e observações (trocas, imitação)", "tipo": "texto_longo", "ajuda": "Ex.: \"tela → tera\"; indique quando a palavra foi imitada em vez de nomeada." }
+      ]
+    },
+    {
+      "id": "triagem_linguagem",
+      "titulo": "8. Triagem — Linguagem",
+      "campos": [
+        { "id": "contexto_funcional", "rotulo": "Imagem de contexto funcional (álbum de figuras)", "tipo": "texto_longo", "ajuda": "Mostre a imagem de contexto funcional do álbum de figuras e registre o que a criança relata." },
+        { "id": "conto_espontaneo", "rotulo": "Conto espontâneo (escola / algo que gosta / desenho)", "tipo": "texto_longo" }
+      ]
+    },
+    {
+      "id": "triagem_escrita_leitura",
+      "titulo": "9. Triagem de escrita e leitura",
+      "campos": [
+        { "id": "escrita_nome", "rotulo": "Escrita do nome", "tipo": "texto_longo", "ajuda": "Registre como a criança escreveu." },
+        { "id": "escrita_numeros", "rotulo": "Números", "tipo": "texto_longo" },
+        { "id": "escrita_letras", "rotulo": "Letras (alfabeto)", "tipo": "texto_longo" },
+        { "id": "ditado", "rotulo": "Ditado (palavras)", "tipo": "texto_longo" },
+        {
+          "id": "leitura",
+          "rotulo": "Leitura do texto padrão — observações",
+          "tipo": "texto_longo",
+          "ajuda": "Texto: \"O DIA ESTAVA FRIO E O SOL BRILHAVA FRACO. ERA UM BELO DIA PARA FAZER UMA CAMINHADA NA FLORESTA.\""
+        }
+      ]
+    }
+  ]
+}

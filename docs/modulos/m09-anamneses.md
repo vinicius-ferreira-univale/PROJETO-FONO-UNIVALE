@@ -79,7 +79,7 @@ Tipos de campo que cobrem os 4 formulários: `texto`, `texto_longo`, `data`, `nu
 **Triagem Infantil (MO)** — `TRIAGEM_INFANTIL_MO`
 1. Identificação · 2. História de vida (caderneta da gestante e de vacinação) · 3. Deglutição e OFAs · 4. Desenvolvimento motor e fala · 5. Triagem — Motricidade orofacial ·
 6. Triagem — Fonologia: nomeação de 29 figuras (palhaço, xícara, igreja, boneca, garrafa, martelo, lápis, vestido, óculos, faca, rato, presente, tela, zebra, blusa, carro, guarda-chuva, folha, sapato, ninho, mamadeira, cachorro, girafa, bicicleta, dinheiro, sorvete, galinha, janela, milho) → `lista_itens` ·
-7. Triagem — Linguagem · 8. Triagem de escrita e leitura (com texto padrão para leitura)
+7. Triagem — Linguagem · 8. Triagem de escrita e leitura (com texto padrão para leitura) — **transcrito: `formularios/esquemas/TRIAGEM_INFANTIL_MO/1.0.json` (etapa 7.10; seções 1–5 da anamnese + 6–9 da triagem; ver P17)**
 
 **Adulto + Triagem** — `TRIAGEM_ADULTO`
 1. Identificação · 2. História de vida · 3. Deglutição e OFAs · 4. Fala e linguagem · 5. Voz · 6. Audição · 7. Outras informações (relato e observações) · 8. Triagem — Motricidade orofacial · 9. Triagem — Fala e linguagem — **transcrito: `formularios/esquemas/TRIAGEM_ADULTO/1.0.json` (etapa 7.9)**

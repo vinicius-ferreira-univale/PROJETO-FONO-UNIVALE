@@ -24,6 +24,7 @@
 | P13 | PTD depois de CONCLUIDO: o professor pode alterar? A alteração do aluno volta para AGUARDANDO_APROVACAO de qual fase? | Regra da API | 7.5 | [M07](modulos/m07-ptd.md) |
 | P14 | Toda linha de `PESSOAS` deve ter o subtipo do seu `tipo_pessoa`. Aceitamos garantir só pela API (transação), sem trigger? | API (proposta) ou trigger | 4.4 | [M02](modulos/m02-cadastros.md) |
 | P15 | Permissão com os dois escopos para o mesmo perfil: confirmar que **TODOS prevalece** sobre VINCULADOS (já é o que a C1 faz). | Só confirmação | 4.2 | [M01](modulos/m01-acesso-e-permissoes.md) |
+| P17 | Triagem Infantil — nomeação das 29 figuras: o papel só lista as palavras. O sistema marca **acerto / troca / omissão** por figura (como a documentação previa) + campo para anotar a produção da criança. Está bom? Precisa de "distorção" ou de marcar nomeação × imitação por figura? | Nova versão do esquema (1.1) | — | [M09](modulos/m09-anamneses.md) |
 | P16 | Índices e desempenho: revisar após consultas reais e volume representativo. | Migração de índices | 11.1 | — |
 
 P16 é técnica (dono), não da clínica.

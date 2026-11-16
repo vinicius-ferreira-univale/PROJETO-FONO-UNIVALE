@@ -124,7 +124,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 7.7 | Anamneses: API + validação do JSON contra o esquema (pacote de esquemas compartilhado) | Back | [M09](modulos/m09-anamneses.md) RF34–35 | ☑️ | R-037 |
 | 7.8 | Motor de formulário no front: renderiza esquema, todos os tipos de campo, `origem` (pré-preenchimento), rascunho/enviar | Front | M09 RF36 | ☑️ | R-038 |
 | 7.9 | Esquema `TRIAGEM_ADULTO` v1.0 (transcrição do PDF) | Front | M09 | ☑️ | R-039 |
-| 7.10 | Esquema `TRIAGEM_INFANTIL_MO` v1.0 (inclui 29 figuras `lista_itens`) | Front | M09 | ⏳ | |
+| 7.10 | Esquema `TRIAGEM_INFANTIL_MO` v1.0 (inclui 29 figuras `lista_itens`) | Front | M09 | ☑️ | R-040 |
 | 7.11 | Esquema `ANAMNESE_VOCAL` v1.0 | Front | M09 | ⏳ | |
 | 7.12 | Esquema `ANAMNESE_LINGUAGEM_INFANTIL` v1.0 — seções 1 a 13 | Front | M09 | ⏳ | |
 | 7.13 | Esquema `ANAMNESE_LINGUAGEM_INFANTIL` v1.0 — seções 14 a 26 | Front | M09 | ⏳ | |

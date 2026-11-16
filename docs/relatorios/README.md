@@ -51,7 +51,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-038](R-038_2026-11-16_motor-de-formulario.md) | 2026-11-16 | 7.8 | Motor de formulário e telas de anamnese | eda3fa6 |
 | [R-039](R-039_2026-11-16_esquema-triagem-adulto.md) | 2026-11-16 | 7.9 | Esquema Anamnese Adulto + Triagem | 531c820 |
 | [R-040](R-040_2026-11-16_esquema-triagem-infantil.md) | 2026-11-16 | 7.10 | Esquema Anamnese/Triagem Infantil (MO) | 5f51593 |
-| [R-041](R-041_2026-11-16_esquema-anamnese-vocal.md) | 2026-11-16 | 7.11 | Esquema Anamnese Vocal | ver git log |
+| [R-041](R-041_2026-11-16_esquema-anamnese-vocal.md) | 2026-11-16 | 7.11 | Esquema Anamnese Vocal | `4282a97` |
+| [R-042](R-042_2026-11-16_esquema-anamnese-linguagem-infantil.md) | 2026-11-16 | 7.12–7.13 | Esquema Anamnese Linguagem Infantil | ver git log |
 
 ## Modelo
 

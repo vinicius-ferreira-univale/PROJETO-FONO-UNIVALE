@@ -93,7 +93,7 @@ Tipos de campo que cobrem os 4 formulários: `texto`, `texto_longo`, `data`, `nu
 8. Desenvolvimento psicomotor · 9. Desenvolvimento da comunicação e linguagem · 10. Compreensão da linguagem · 11. Linguagem expressiva e fala · 12. Fluência e voz · 13. Audição e visão ·
 14. Brincar, cognição e comportamento comunicativo · 15. Sociabilidade e comportamento · 16. Autonomia/AVD e controle de esfíncteres · 17. Escolaridade · 18. Contexto familiar e rotina ·
 19. Antecedentes patológicos e saúde geral · 20. Histórico familiar relevante · 21. Medicamentos, tratamentos e acompanhamentos · 22. Exames realizados · 23. Perda ou regressão de habilidades ·
-24. Observações importantes da família · 25. Síntese clínica da anamnese (preenchida pelo acadêmico) · 26. Registro do atendimento
+24. Observações importantes da família · 25. Síntese clínica da anamnese (preenchida pelo acadêmico) · 26. Registro do atendimento — **transcrito: `formularios/esquemas/ANAMNESE_LINGUAGEM_INFANTIL/1.0.json` (etapas 7.12–7.13; a seção 26 vem do sistema: data da avaliação, quem criou e quem aprovou)**
 
 Os campos de cada seção são transcritos dos PDFs para os arquivos de esquema. **Exames externos** que o paciente traz ficam só na anamnese (sem cadastro separado de exames — ADR-05).
 
@@ -114,7 +114,7 @@ Dados de saúde e, às vezes, de terceiros (pais e família). Valem RN07, RNF02 
 Campos `obrigatorio` só são cobrados ao enviar/aprovar (rascunho pode ficar incompleto). Campo inexistente na versão → recusado.
 
 ## Critérios de aceite
-- [ ] Os 4 formulários existem como esquemas versionados (`1.0`) transcritos dos PDFs.
+- [x] Os 4 formulários existem como esquemas versionados (`1.0`) transcritos dos PDFs.
 - [ ] Nome, nascimento, idade, prontuário e responsáveis vêm preenchidos do cadastro.
 - [ ] Um JSON que não segue o esquema é recusado pela API.
 - [ ] Um paciente pode ter duas anamneses do mesmo tipo (reavaliação).

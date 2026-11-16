@@ -1,0 +1,1733 @@
+{
+  "tipo": "ANAMNESE_LINGUAGEM_INFANTIL",
+  "versao": "1.0",
+  "titulo": "Anamnese Fonoaudiológica Infantil (Clínica de Linguagem)",
+  "fonte": "docs/legado/formularios/anamnese_linguagem_infantil.pdf",
+  "observacao": "A seção 26 do papel (registro do atendimento: data, acadêmico, supervisor/CRFa) vem do sistema: data da avaliação, quem criou e quem aprovou.",
+  "secoes": [
+    {
+      "id": "identificacao",
+      "titulo": "1. Identificação",
+      "campos": [
+        {
+          "id": "nome",
+          "rotulo": "Nome da criança",
+          "tipo": "texto",
+          "origem": "paciente.nome_completo",
+          "somenteLeitura": true,
+          "ajuda": "Orientação ao acadêmico: assinale rapidamente os itens compatíveis com o relato. Descreva apenas alterações, dúvidas ou informações clinicamente relevantes. Aprofunde conforme a queixa, a idade e os dados obtidos durante a entrevista."
+        },
+        {
+          "id": "data_nascimento",
+          "rotulo": "Data de nascimento",
+          "tipo": "data",
+          "origem": "paciente.data_nascimento",
+          "somenteLeitura": true
+        },
+        {
+          "id": "idade",
+          "rotulo": "Idade",
+          "tipo": "texto",
+          "max": 30,
+          "origem": "paciente.idade",
+          "somenteLeitura": true
+        },
+        {
+          "id": "mae_nome",
+          "rotulo": "Nome da mãe",
+          "tipo": "texto",
+          "max": 150
+        },
+        {
+          "id": "mae_idade",
+          "rotulo": "Idade da mãe",
+          "tipo": "texto",
+          "max": 20
+        },
+        {
+          "id": "pai_nome",
+          "rotulo": "Nome do pai",
+          "tipo": "texto",
+          "max": 150
+        },
+        {
+          "id": "pai_idade",
+          "rotulo": "Idade do pai",
+          "tipo": "texto",
+          "max": 20
+        },
+        {
+          "id": "mae_profissao",
+          "rotulo": "Profissão da mãe",
+          "tipo": "texto",
+          "max": 100
+        },
+        {
+          "id": "pai_profissao",
+          "rotulo": "Profissão do pai",
+          "tipo": "texto",
+          "max": 100
+        },
+        {
+          "id": "mae_escolaridade",
+          "rotulo": "Escolaridade da mãe",
+          "tipo": "texto",
+          "max": 100
+        },
+        {
+          "id": "pai_escolaridade",
+          "rotulo": "Escolaridade do pai",
+          "tipo": "texto",
+          "max": 100
+        },
+        {
+          "id": "informante",
+          "rotulo": "Responsável/informante",
+          "tipo": "texto",
+          "max": 150,
+          "origem": "paciente.responsaveis"
+        },
+        {
+          "id": "informante_parentesco",
+          "rotulo": "Parentesco do informante",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "telefone",
+          "rotulo": "Telefone",
+          "tipo": "texto",
+          "max": 30
+        },
+        {
+          "id": "caso_numero",
+          "rotulo": "Caso nº",
+          "tipo": "texto",
+          "max": 30
+        },
+        {
+          "id": "irmaos",
+          "rotulo": "Irmãos?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "irmaos_detalhe",
+          "rotulo": "Se sim, nomes/idades",
+          "tipo": "texto",
+          "max": 500
+        },
+        {
+          "id": "reside_com",
+          "rotulo": "A criança reside com",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "pai_e_mae",
+            "mae",
+            "pai",
+            "guarda_compartilhada",
+            "avos"
+          ],
+          "rotulos": {
+            "pai_e_mae": "Pai e mãe",
+            "mae": "Mãe",
+            "pai": "Pai",
+            "guarda_compartilhada": "Guarda compartilhada",
+            "avos": "Avós"
+          },
+          "outro": true
+        },
+        {
+          "id": "reside_com_obs",
+          "rotulo": "Residência — observações",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "encaminhado_por",
+          "rotulo": "Encaminhado por",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "familia",
+            "escola",
+            "pediatra",
+            "neuropediatra",
+            "otorrinolaringologista",
+            "psicologo",
+            "terapeuta_ocupacional",
+            "dentista_ortodontista"
+          ],
+          "rotulos": {
+            "familia": "Família",
+            "escola": "Escola",
+            "pediatra": "Pediatra",
+            "neuropediatra": "Neuropediatra",
+            "otorrinolaringologista": "Otorrinolaringologista",
+            "psicologo": "Psicólogo",
+            "terapeuta_ocupacional": "Terapeuta Ocupacional",
+            "dentista_ortodontista": "Dentista/Ortodontista"
+          },
+          "outro": true,
+          "coluna": "encaminhado_por"
+        },
+        {
+          "id": "encaminhado_nome",
+          "rotulo": "Nome do profissional ou serviço que encaminhou",
+          "tipo": "texto",
+          "max": 255
+        }
+      ]
+    },
+    {
+      "id": "motivo_consulta",
+      "titulo": "2. Motivo da consulta",
+      "campos": [
+        {
+          "id": "motivo",
+          "rotulo": "Motivo da consulta",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "atraso_para_falar",
+            "fala_pouco",
+            "fala_dificil_de_compreender",
+            "trocas_omissoes_de_sons",
+            "dificuldade_para_compreender",
+            "dificuldade_para_formular_frases",
+            "gagueira_disfluencia",
+            "alteracao_de_voz",
+            "dificuldade_de_interacao_comunicacao",
+            "dificuldade_escolar_leitura_escrita",
+            "alimentacao_mastigacao_degluticao"
+          ],
+          "rotulos": {
+            "atraso_para_falar": "Atraso para falar",
+            "fala_pouco": "Fala pouco",
+            "fala_dificil_de_compreender": "Fala difícil de compreender",
+            "trocas_omissoes_de_sons": "Trocas/omissões de sons",
+            "dificuldade_para_compreender": "Dificuldade para compreender",
+            "dificuldade_para_formular_frases": "Dificuldade para formular frases",
+            "gagueira_disfluencia": "Gagueira/disfluência",
+            "alteracao_de_voz": "Alteração de voz",
+            "dificuldade_de_interacao_comunicacao": "Dificuldade de interação/comunicação",
+            "dificuldade_escolar_leitura_escrita": "Dificuldade escolar/leitura/escrita",
+            "alimentacao_mastigacao_degluticao": "Alimentação/mastigação/deglutição"
+          },
+          "outro": true
+        },
+        {
+          "id": "queixa",
+          "rotulo": "Queixa principal nas palavras da família",
+          "tipo": "texto_longo",
+          "coluna": "queixa_principal",
+          "obrigatorio": true
+        },
+        {
+          "id": "inicio",
+          "rotulo": "Quando começou / quem percebeu primeiro / situação associada",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "evolucao",
+          "rotulo": "Evolução",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "permanece_igual",
+            "melhorou",
+            "piorou",
+            "oscila"
+          ],
+          "rotulos": {
+            "permanece_igual": "Permanece igual",
+            "melhorou": "Melhorou",
+            "piorou": "Piorou",
+            "oscila": "Oscila"
+          }
+        },
+        {
+          "id": "inicio_idade",
+          "rotulo": "Início percebido",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "desde_bebe",
+            "antes_de_1_ano",
+            "entre_1_e_2_anos",
+            "entre_2_e_3_anos",
+            "entre_3_e_4_anos",
+            "apos_4_anos",
+            "nao_sabe_precisar"
+          ],
+          "rotulos": {
+            "desde_bebe": "Desde bebê",
+            "antes_de_1_ano": "Antes de 1 ano",
+            "entre_1_e_2_anos": "Entre 1 e 2 anos",
+            "entre_2_e_3_anos": "Entre 2 e 3 anos",
+            "entre_3_e_4_anos": "Entre 3 e 4 anos",
+            "apos_4_anos": "Após 4 anos",
+            "nao_sabe_precisar": "Não sabe precisar"
+          }
+        },
+        {
+          "id": "preocupacao_expectativa",
+          "rotulo": "Principal preocupação e expectativa da família",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "gestacao",
+      "titulo": "3. Gestação",
+      "campos": [
+        {
+          "id": "gestacao",
+          "rotulo": "Gestação",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "planejada",
+            "nao_planejada",
+            "desejada",
+            "nao_desejada",
+            "pre_natal_realizado",
+            "pre_natal_nao_realizado",
+            "sem_intercorrencias_relevantes",
+            "hipertensao",
+            "diabetes_gestacional",
+            "infeccao",
+            "sangramento",
+            "ameaca_de_aborto",
+            "quedas_acidentes",
+            "internacao",
+            "cirurgia",
+            "uso_continuo_de_medicamentos",
+            "uso_de_alcool",
+            "tabagismo",
+            "uso_de_outras_substancias",
+            "alteracoes_emocionais_importantes",
+            "outra_intercorrencia"
+          ],
+          "rotulos": {
+            "planejada": "Planejada",
+            "nao_planejada": "Não planejada",
+            "desejada": "Desejada",
+            "nao_desejada": "Não desejada",
+            "pre_natal_realizado": "Pré-natal realizado",
+            "pre_natal_nao_realizado": "Pré-natal não realizado",
+            "sem_intercorrencias_relevantes": "Sem intercorrências relevantes",
+            "hipertensao": "Hipertensão",
+            "diabetes_gestacional": "Diabetes gestacional",
+            "infeccao": "Infecção",
+            "sangramento": "Sangramento",
+            "ameaca_de_aborto": "Ameaça de aborto",
+            "quedas_acidentes": "Quedas/acidentes",
+            "internacao": "Internação",
+            "cirurgia": "Cirurgia",
+            "uso_continuo_de_medicamentos": "Uso contínuo de medicamentos",
+            "uso_de_alcool": "Uso de álcool",
+            "tabagismo": "Tabagismo",
+            "uso_de_outras_substancias": "Uso de outras substâncias",
+            "alteracoes_emocionais_importantes": "Alterações emocionais importantes",
+            "outra_intercorrencia": "Outra intercorrência"
+          }
+        },
+        {
+          "id": "gestacao_obs",
+          "rotulo": "Período / intercorrências / medicamentos / observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "parto_neonatal",
+      "titulo": "4. Parto e período neonatal",
+      "campos": [
+        {
+          "id": "idade_gestacional_tipo",
+          "rotulo": "Nascimento",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "a_termo",
+            "prematuro",
+            "pos_termo",
+            "nao_sabe_informar"
+          ],
+          "rotulos": {
+            "a_termo": "A termo",
+            "prematuro": "Prematuro",
+            "pos_termo": "Pós-termo",
+            "nao_sabe_informar": "Não sabe informar"
+          }
+        },
+        {
+          "id": "tipo_parto",
+          "rotulo": "Tipo de parto",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "parto_normal",
+            "cesarea",
+            "forceps"
+          ],
+          "rotulos": {
+            "parto_normal": "Parto normal",
+            "cesarea": "Cesárea",
+            "forceps": "Fórceps"
+          },
+          "outro": true
+        },
+        {
+          "id": "idade_gestacional",
+          "rotulo": "Idade gestacional (se souber)",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "neonatal",
+          "rotulo": "Período neonatal",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "chorou_imediatamente",
+            "demorou_a_chorar",
+            "precisou_de_oxigenio",
+            "precisou_de_reanimacao",
+            "incubadora",
+            "uti_neonatal",
+            "fototerapia",
+            "sonda_para_alimentacao",
+            "sem_intercorrencias_relevantes"
+          ],
+          "rotulos": {
+            "chorou_imediatamente": "Chorou imediatamente",
+            "demorou_a_chorar": "Demorou a chorar",
+            "precisou_de_oxigenio": "Precisou de oxigênio",
+            "precisou_de_reanimacao": "Precisou de reanimação",
+            "incubadora": "Incubadora",
+            "uti_neonatal": "UTI neonatal",
+            "fototerapia": "Fototerapia",
+            "sonda_para_alimentacao": "Sonda para alimentação",
+            "sem_intercorrencias_relevantes": "Sem intercorrências relevantes"
+          }
+        },
+        {
+          "id": "peso_nascer",
+          "rotulo": "Peso ao nascer",
+          "tipo": "texto",
+          "max": 30
+        },
+        {
+          "id": "apgar_1min",
+          "rotulo": "APGAR 1º minuto (se souber)",
+          "tipo": "texto",
+          "max": 10
+        },
+        {
+          "id": "apgar_5min",
+          "rotulo": "APGAR 5º minuto (se souber)",
+          "tipo": "texto",
+          "max": 10
+        },
+        {
+          "id": "neonatal_obs",
+          "rotulo": "Intercorrências no parto/período neonatal e tempo de internação",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "amamentacao_alimentacao",
+      "titulo": "5. Amamentação e alimentação",
+      "campos": [
+        {
+          "id": "aleitamento_materno",
+          "rotulo": "Aleitamento materno?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "aleitamento_exclusivo",
+          "rotulo": "Aleitamento materno exclusivo — até qual idade?",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "dificuldades_amamentacao",
+          "rotulo": "Dificuldades na amamentação",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "alimentacao_obs",
+          "rotulo": "Preferências, recusas ou outras observações",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "alimentacao",
+          "rotulo": "Alimentação",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "mamadeira_nunca_usou",
+            "mamadeira_usa_atualmente",
+            "mamadeira_usou_anteriormente",
+            "introducao_alimentar_sem_dificuldade",
+            "introducao_alimentar_com_dificuldade",
+            "alimentacao_variada",
+            "seletividade_alimentar",
+            "recusa_de_consistencias",
+            "recusa_de_solidos",
+            "dificuldade_para_mastigar",
+            "mastigacao_unilateral",
+            "mastigacao_de_boca_aberta",
+            "engasgos",
+            "tosse_durante_alimentacao",
+            "demora_excessiva_para_comer",
+            "enche_guarda_alimento_na_boca",
+            "dificuldade_com_copo_talheres",
+            "sem_dificuldade_atual"
+          ],
+          "rotulos": {
+            "mamadeira_nunca_usou": "Mamadeira - nunca usou",
+            "mamadeira_usa_atualmente": "Mamadeira - usa atualmente",
+            "mamadeira_usou_anteriormente": "Mamadeira - usou anteriormente",
+            "introducao_alimentar_sem_dificuldade": "Introdução alimentar sem dificuldade",
+            "introducao_alimentar_com_dificuldade": "Introdução alimentar com dificuldade",
+            "alimentacao_variada": "Alimentação variada",
+            "seletividade_alimentar": "Seletividade alimentar",
+            "recusa_de_consistencias": "Recusa de consistências",
+            "recusa_de_solidos": "Recusa de sólidos",
+            "dificuldade_para_mastigar": "Dificuldade para mastigar",
+            "mastigacao_unilateral": "Mastigação unilateral",
+            "mastigacao_de_boca_aberta": "Mastigação de boca aberta",
+            "engasgos": "Engasgos",
+            "tosse_durante_alimentacao": "Tosse durante alimentação",
+            "demora_excessiva_para_comer": "Demora excessiva para comer",
+            "enche_guarda_alimento_na_boca": "Enche/guarda alimento na boca",
+            "dificuldade_com_copo_talheres": "Dificuldade com copo/talheres",
+            "sem_dificuldade_atual": "Sem dificuldade atual"
+          }
+        }
+      ]
+    },
+    {
+      "id": "habitos_orais",
+      "titulo": "6. Hábitos orais",
+      "campos": [
+        {
+          "id": "habitos_orais",
+          "rotulo": "Hábitos orais",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "chupeta_nunca_usou",
+            "chupeta_usa_atualmente",
+            "chupeta_usou_anteriormente",
+            "succao_de_dedo_atual",
+            "succao_de_dedo_anterior",
+            "roer_unhas",
+            "morder_objetos",
+            "morder_labios_bochechas",
+            "bruxismo",
+            "sialorreia_baba_excessiva",
+            "outro_habito",
+            "sem_habitos_atuais"
+          ],
+          "rotulos": {
+            "chupeta_nunca_usou": "Chupeta - nunca usou",
+            "chupeta_usa_atualmente": "Chupeta - usa atualmente",
+            "chupeta_usou_anteriormente": "Chupeta - usou anteriormente",
+            "succao_de_dedo_atual": "Sucção de dedo - atual",
+            "succao_de_dedo_anterior": "Sucção de dedo - anterior",
+            "roer_unhas": "Roer unhas",
+            "morder_objetos": "Morder objetos",
+            "morder_labios_bochechas": "Morder lábios/bochechas",
+            "bruxismo": "Bruxismo",
+            "sialorreia_baba_excessiva": "Sialorreia/baba excessiva",
+            "outro_habito": "Outro hábito",
+            "sem_habitos_atuais": "Sem hábitos atuais"
+          }
+        },
+        {
+          "id": "habitos_orais_obs",
+          "rotulo": "Idade de retirada / frequência / observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "sono_respiracao",
+      "titulo": "7. Sono e respiração",
+      "campos": [
+        {
+          "id": "sono",
+          "rotulo": "Sono e respiração",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "sono_tranquilo",
+            "sono_agitado",
+            "desperta_varias_vezes",
+            "dificuldade_para_iniciar_o_sono",
+            "pesadelos_frequentes",
+            "terror_noturno",
+            "fala_dormindo",
+            "bruxismo",
+            "respira_pelo_nariz",
+            "dorme_de_boca_aberta",
+            "ronca",
+            "baba_no_travesseiro",
+            "pausas_respiratorias",
+            "acorda_descansado",
+            "acorda_cansado_sonolento",
+            "sem_queixas"
+          ],
+          "rotulos": {
+            "sono_tranquilo": "Sono tranquilo",
+            "sono_agitado": "Sono agitado",
+            "desperta_varias_vezes": "Desperta várias vezes",
+            "dificuldade_para_iniciar_o_sono": "Dificuldade para iniciar o sono",
+            "pesadelos_frequentes": "Pesadelos frequentes",
+            "terror_noturno": "Terror noturno",
+            "fala_dormindo": "Fala dormindo",
+            "bruxismo": "Bruxismo",
+            "respira_pelo_nariz": "Respira pelo nariz",
+            "dorme_de_boca_aberta": "Dorme de boca aberta",
+            "ronca": "Ronca",
+            "baba_no_travesseiro": "Baba no travesseiro",
+            "pausas_respiratorias": "Pausas respiratórias",
+            "acorda_descansado": "Acorda descansado",
+            "acorda_cansado_sonolento": "Acorda cansado/sonolento",
+            "sem_queixas": "Sem queixas"
+          }
+        },
+        {
+          "id": "sono_obs",
+          "rotulo": "Observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "psicomotor",
+      "titulo": "8. Desenvolvimento psicomotor",
+      "campos": [
+        {
+          "id": "sustentou_cabeca",
+          "rotulo": "Sustentou a cabeça",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "dentro_do_esperado",
+            "tardio",
+            "nao_lembra"
+          ],
+          "rotulos": {
+            "dentro_do_esperado": "Dentro do esperado",
+            "tardio": "Tardio",
+            "nao_lembra": "Não lembra"
+          }
+        },
+        {
+          "id": "sustentou_cabeca_idade",
+          "rotulo": "Sustentou a cabeça — idade",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "sentou_sem_apoio",
+          "rotulo": "Sentou sem apoio",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "dentro_do_esperado",
+            "tardio",
+            "nao_lembra"
+          ],
+          "rotulos": {
+            "dentro_do_esperado": "Dentro do esperado",
+            "tardio": "Tardio",
+            "nao_lembra": "Não lembra"
+          }
+        },
+        {
+          "id": "sentou_sem_apoio_idade",
+          "rotulo": "Sentou sem apoio — idade",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "engatinhou",
+          "rotulo": "Engatinhou",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "dentro_do_esperado",
+            "tardio",
+            "nao_lembra"
+          ],
+          "rotulos": {
+            "dentro_do_esperado": "Dentro do esperado",
+            "tardio": "Tardio",
+            "nao_lembra": "Não lembra"
+          }
+        },
+        {
+          "id": "engatinhou_idade",
+          "rotulo": "Engatinhou — idade",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "andou_sem_apoio",
+          "rotulo": "Andou sem apoio",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "dentro_do_esperado",
+            "tardio",
+            "nao_lembra"
+          ],
+          "rotulos": {
+            "dentro_do_esperado": "Dentro do esperado",
+            "tardio": "Tardio",
+            "nao_lembra": "Não lembra"
+          }
+        },
+        {
+          "id": "andou_sem_apoio_idade",
+          "rotulo": "Andou sem apoio — idade",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "motor",
+          "rotulo": "Motricidade",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "corre_adequadamente",
+            "pula",
+            "sobe_desce_escadas",
+            "anda_de_bicicleta_triciclo",
+            "quedas_frequentes",
+            "tropeca_muito",
+            "dificuldade_de_equilibrio",
+            "dificuldade_motora_fina",
+            "dificuldade_para_recortar_desenhar",
+            "dificuldade_para_segurar_lapis",
+            "sem_dificuldade_observada"
+          ],
+          "rotulos": {
+            "corre_adequadamente": "Corre adequadamente",
+            "pula": "Pula",
+            "sobe_desce_escadas": "Sobe/desce escadas",
+            "anda_de_bicicleta_triciclo": "Anda de bicicleta/triciclo",
+            "quedas_frequentes": "Quedas frequentes",
+            "tropeca_muito": "Tropeça muito",
+            "dificuldade_de_equilibrio": "Dificuldade de equilíbrio",
+            "dificuldade_motora_fina": "Dificuldade motora fina",
+            "dificuldade_para_recortar_desenhar": "Dificuldade para recortar/desenhar",
+            "dificuldade_para_segurar_lapis": "Dificuldade para segurar lápis",
+            "sem_dificuldade_observada": "Sem dificuldade observada"
+          }
+        },
+        {
+          "id": "dominancia_manual",
+          "rotulo": "Dominância manual",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "direita",
+            "esquerda",
+            "indefinida",
+            "nao_sabe"
+          ],
+          "rotulos": {
+            "direita": "Direita",
+            "esquerda": "Esquerda",
+            "indefinida": "Indefinida",
+            "nao_sabe": "Não sabe"
+          }
+        },
+        {
+          "id": "psicomotor_obs",
+          "rotulo": "Observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "comunicacao_linguagem",
+      "titulo": "9. Desenvolvimento da comunicação e linguagem",
+      "campos": [
+        {
+          "id": "comunicacao_inicial",
+          "rotulo": "Comunicação inicial",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "fazia_contato_visual",
+            "sorria_em_resposta_ao_adulto",
+            "reagia_a_voz",
+            "procurava_sons",
+            "imitava_expressoes_acoes",
+            "apontava",
+            "dava_tchau_mandava_beijo",
+            "mostrava_objetos",
+            "levava_o_adulto_ate_o_que_desejava",
+            "balbuciou",
+            "balbucio_frequente",
+            "familia_nao_lembra_do_balbucio"
+          ],
+          "rotulos": {
+            "fazia_contato_visual": "Fazia contato visual",
+            "sorria_em_resposta_ao_adulto": "Sorria em resposta ao adulto",
+            "reagia_a_voz": "Reagia à voz",
+            "procurava_sons": "Procurava sons",
+            "imitava_expressoes_acoes": "Imitava expressões/ações",
+            "apontava": "Apontava",
+            "dava_tchau_mandava_beijo": "Dava tchau/mandava beijo",
+            "mostrava_objetos": "Mostrava objetos",
+            "levava_o_adulto_ate_o_que_desejava": "Levava o adulto até o que desejava",
+            "balbuciou": "Balbuciou",
+            "balbucio_frequente": "Balbucio frequente",
+            "familia_nao_lembra_do_balbucio": "Família não lembra do balbucio"
+          },
+          "ajuda": "Investigar a sequência: comunicação inicial → balbucio → primeiras palavras → combinação de palavras → comunicação atual."
+        },
+        {
+          "id": "primeiras_palavras",
+          "rotulo": "Primeiras palavras",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "antes_de_1_ano",
+            "1_a_1a6m",
+            "1a6m_a_2_anos",
+            "apos_2_anos",
+            "nao_lembra"
+          ],
+          "rotulos": {
+            "antes_de_1_ano": "Antes de 1 ano",
+            "1_a_1a6m": "1 a 1a6m",
+            "1a6m_a_2_anos": "1a6m a 2 anos",
+            "apos_2_anos": "Após 2 anos",
+            "nao_lembra": "Não lembra"
+          }
+        },
+        {
+          "id": "primeiras_palavras_obs",
+          "rotulo": "Quais foram / observações",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "juntar_palavras",
+          "rotulo": "Começou a juntar palavras",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "antes_de_2_anos",
+            "2_a_3_anos",
+            "apos_3_anos",
+            "ainda_nao_combina",
+            "nao_lembra"
+          ],
+          "rotulos": {
+            "antes_de_2_anos": "Antes de 2 anos",
+            "2_a_3_anos": "2 a 3 anos",
+            "apos_3_anos": "Após 3 anos",
+            "ainda_nao_combina": "Ainda não combina",
+            "nao_lembra": "Não lembra"
+          }
+        },
+        {
+          "id": "comunicacao_atual",
+          "rotulo": "Descrição da comunicação atual",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "comunica_se_por_gestos",
+            "aponta",
+            "usa_sons_vocalizacoes",
+            "usa_palavras_isoladas",
+            "usa_frases_curtas",
+            "usa_frases_completas",
+            "mantem_conversacao",
+            "puxa_o_adulto_para_pedir",
+            "chora_grita_para_pedir",
+            "tenta_novamente_quando_nao_e_compreendida",
+            "usa_gestos_quando_nao_e_compreendida",
+            "fica_irritada_desiste_quando_nao_e_compreendida"
+          ],
+          "rotulos": {
+            "comunica_se_por_gestos": "Comunica-se por gestos",
+            "aponta": "Aponta",
+            "usa_sons_vocalizacoes": "Usa sons/vocalizações",
+            "usa_palavras_isoladas": "Usa palavras isoladas",
+            "usa_frases_curtas": "Usa frases curtas",
+            "usa_frases_completas": "Usa frases completas",
+            "mantem_conversacao": "Mantém conversação",
+            "puxa_o_adulto_para_pedir": "Puxa o adulto para pedir",
+            "chora_grita_para_pedir": "Chora/grita para pedir",
+            "tenta_novamente_quando_nao_e_compreendida": "Tenta novamente quando não é compreendida",
+            "usa_gestos_quando_nao_e_compreendida": "Usa gestos quando não é compreendida",
+            "fica_irritada_desiste_quando_nao_e_compreendida": "Fica irritada/desiste quando não é compreendida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compreensao",
+      "titulo": "10. Compreensão da linguagem",
+      "campos": [
+        {
+          "id": "compreensao",
+          "rotulo": "Compreensão",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "atende_quando_chamada_pelo_nome",
+            "compreende_nao",
+            "compreende_ordens_simples",
+            "compreende_ordens_com_duas_acoes",
+            "compreende_perguntas",
+            "identifica_pessoas_familiares",
+            "identifica_partes_do_corpo",
+            "identifica_objetos",
+            "compreende_conceitos_simples",
+            "compreende_historias",
+            "compreende_explicacoes_compativeis_com_a_idade",
+            "parece_nao_compreender_com_frequencia",
+            "precisa_de_repeticao",
+            "precisa_de_apoio_gestual"
+          ],
+          "rotulos": {
+            "atende_quando_chamada_pelo_nome": "Atende quando chamada pelo nome",
+            "compreende_nao": "Compreende “não”",
+            "compreende_ordens_simples": "Compreende ordens simples",
+            "compreende_ordens_com_duas_acoes": "Compreende ordens com duas ações",
+            "compreende_perguntas": "Compreende perguntas",
+            "identifica_pessoas_familiares": "Identifica pessoas familiares",
+            "identifica_partes_do_corpo": "Identifica partes do corpo",
+            "identifica_objetos": "Identifica objetos",
+            "compreende_conceitos_simples": "Compreende conceitos simples",
+            "compreende_historias": "Compreende histórias",
+            "compreende_explicacoes_compativeis_com_a_idade": "Compreende explicações compatíveis com a idade",
+            "parece_nao_compreender_com_frequencia": "Parece não compreender com frequência",
+            "precisa_de_repeticao": "Precisa de repetição",
+            "precisa_de_apoio_gestual": "Precisa de apoio gestual"
+          }
+        },
+        {
+          "id": "compreensao_obs",
+          "rotulo": "Observações / exemplos",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "expressiva_fala",
+      "titulo": "11. Linguagem expressiva e fala",
+      "campos": [
+        {
+          "id": "expressiva",
+          "rotulo": "Linguagem expressiva e fala",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "vocabulario_adequado_a_idade",
+            "vocabulario_restrito",
+            "forma_frases",
+            "frases_muito_curtas",
+            "responde_perguntas",
+            "faz_perguntas",
+            "conta_acontecimentos",
+            "narra_historias",
+            "mantem_conversa",
+            "inicia_conversa_espontaneamente",
+            "trocas_de_sons",
+            "omissoes_de_sons",
+            "distorcoes",
+            "fala_muito_rapida",
+            "fala_muito_baixa",
+            "fala_pouco_inteligivel",
+            "sem_alteracao_percebida"
+          ],
+          "rotulos": {
+            "vocabulario_adequado_a_idade": "Vocabulário adequado à idade",
+            "vocabulario_restrito": "Vocabulário restrito",
+            "forma_frases": "Forma frases",
+            "frases_muito_curtas": "Frases muito curtas",
+            "responde_perguntas": "Responde perguntas",
+            "faz_perguntas": "Faz perguntas",
+            "conta_acontecimentos": "Conta acontecimentos",
+            "narra_historias": "Narra histórias",
+            "mantem_conversa": "Mantém conversa",
+            "inicia_conversa_espontaneamente": "Inicia conversa espontaneamente",
+            "trocas_de_sons": "Trocas de sons",
+            "omissoes_de_sons": "Omissões de sons",
+            "distorcoes": "Distorções",
+            "fala_muito_rapida": "Fala muito rápida",
+            "fala_muito_baixa": "Fala muito baixa",
+            "fala_pouco_inteligivel": "Fala pouco inteligível",
+            "sem_alteracao_percebida": "Sem alteração percebida"
+          }
+        },
+        {
+          "id": "familia_compreende",
+          "rotulo": "Família compreende",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "sempre",
+            "as_vezes",
+            "dificilmente"
+          ],
+          "rotulos": {
+            "sempre": "Sempre",
+            "as_vezes": "Às vezes",
+            "dificilmente": "Dificilmente"
+          }
+        },
+        {
+          "id": "outros_compreendem",
+          "rotulo": "Pessoas de fora compreendem",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "sempre",
+            "as_vezes",
+            "dificilmente"
+          ],
+          "rotulos": {
+            "sempre": "Sempre",
+            "as_vezes": "Às vezes",
+            "dificilmente": "Dificilmente"
+          }
+        },
+        {
+          "id": "fala_obs",
+          "rotulo": "Exemplos de palavras/trocas ou observações sobre a fala",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "fluencia_voz",
+      "titulo": "12. Fluência e voz",
+      "campos": [
+        {
+          "id": "fluencia_voz",
+          "rotulo": "Fluência e voz",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "sem_disfluencia_percebida",
+            "repeticao_de_palavras",
+            "repeticao_de_silabas",
+            "repeticao_de_sons",
+            "prolongamentos",
+            "bloqueios",
+            "esforco_para_falar",
+            "movimentos_associados",
+            "evita_palavras_situacoes",
+            "rouquidao",
+            "voz_muito_forte",
+            "voz_muito_fraca",
+            "fala_gritando",
+            "cansaco_vocal",
+            "perda_de_voz",
+            "sem_queixa_vocal"
+          ],
+          "rotulos": {
+            "sem_disfluencia_percebida": "Sem disfluência percebida",
+            "repeticao_de_palavras": "Repetição de palavras",
+            "repeticao_de_silabas": "Repetição de sílabas",
+            "repeticao_de_sons": "Repetição de sons",
+            "prolongamentos": "Prolongamentos",
+            "bloqueios": "Bloqueios",
+            "esforco_para_falar": "Esforço para falar",
+            "movimentos_associados": "Movimentos associados",
+            "evita_palavras_situacoes": "Evita palavras/situações",
+            "rouquidao": "Rouquidão",
+            "voz_muito_forte": "Voz muito forte",
+            "voz_muito_fraca": "Voz muito fraca",
+            "fala_gritando": "Fala gritando",
+            "cansaco_vocal": "Cansaço vocal",
+            "perda_de_voz": "Perda de voz",
+            "sem_queixa_vocal": "Sem queixa vocal"
+          }
+        },
+        {
+          "id": "fluencia_voz_obs",
+          "rotulo": "Quando começou / frequência / situações / casos na família",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "audicao_visao",
+      "titulo": "13. Audição e visão",
+      "campos": [
+        {
+          "id": "audicao_visao",
+          "rotulo": "Audição e visão",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "teste_da_orelhinha_passou",
+            "teste_da_orelhinha_falhou",
+            "teste_da_orelhinha_nao_sabe",
+            "otites_recorrentes",
+            "responde_quando_chamada",
+            "parece_nao_ouvir_as_vezes",
+            "pede_repeticao",
+            "aumenta_volume_da_tv_tela",
+            "nao_localiza_bem_sons",
+            "sem_queixa_auditiva",
+            "sem_queixa_visual",
+            "usa_oculos",
+            "dificuldade_visual_conhecida",
+            "aproxima_objetos_telas_do_rosto",
+            "acompanhamento_oftalmologico"
+          ],
+          "rotulos": {
+            "teste_da_orelhinha_passou": "Teste da orelhinha - passou",
+            "teste_da_orelhinha_falhou": "Teste da orelhinha - falhou",
+            "teste_da_orelhinha_nao_sabe": "Teste da orelhinha - não sabe",
+            "otites_recorrentes": "Otites recorrentes",
+            "responde_quando_chamada": "Responde quando chamada",
+            "parece_nao_ouvir_as_vezes": "Parece não ouvir às vezes",
+            "pede_repeticao": "Pede repetição",
+            "aumenta_volume_da_tv_tela": "Aumenta volume da TV/tela",
+            "nao_localiza_bem_sons": "Não localiza bem sons",
+            "sem_queixa_auditiva": "Sem queixa auditiva",
+            "sem_queixa_visual": "Sem queixa visual",
+            "usa_oculos": "Usa óculos",
+            "dificuldade_visual_conhecida": "Dificuldade visual conhecida",
+            "aproxima_objetos_telas_do_rosto": "Aproxima objetos/telas do rosto",
+            "acompanhamento_oftalmologico": "Acompanhamento oftalmológico"
+          }
+        },
+        {
+          "id": "audiometria",
+          "rotulo": "Já realizou audiometria?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "audicao_visao_exames",
+          "rotulo": "Exames auditivos/visuais já realizados e resultados",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "brincar",
+      "titulo": "14. Brincar, cognição e comportamento comunicativo",
+      "campos": [
+        {
+          "id": "brincar",
+          "rotulo": "Brincar e cognição",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "explora_brinquedos_adequadamente",
+            "brinca_de_forma_funcional",
+            "faz_de_conta",
+            "imita_acoes",
+            "cria_historias_nas_brincadeiras",
+            "brinca_de_forma_repetitiva",
+            "alinha_organiza_objetos_repetidamente",
+            "interesse_por_partes_dos_objetos",
+            "interesses_muito_especificos",
+            "aceita_diferentes_brincadeiras",
+            "atencao_adequada_a_idade",
+            "atencao_muito_curta_variavel"
+          ],
+          "rotulos": {
+            "explora_brinquedos_adequadamente": "Explora brinquedos adequadamente",
+            "brinca_de_forma_funcional": "Brinca de forma funcional",
+            "faz_de_conta": "Faz de conta",
+            "imita_acoes": "Imita ações",
+            "cria_historias_nas_brincadeiras": "Cria histórias nas brincadeiras",
+            "brinca_de_forma_repetitiva": "Brinca de forma repetitiva",
+            "alinha_organiza_objetos_repetidamente": "Alinha/organiza objetos repetidamente",
+            "interesse_por_partes_dos_objetos": "Interesse por partes dos objetos",
+            "interesses_muito_especificos": "Interesses muito específicos",
+            "aceita_diferentes_brincadeiras": "Aceita diferentes brincadeiras",
+            "atencao_adequada_a_idade": "Atenção adequada à idade",
+            "atencao_muito_curta_variavel": "Atenção muito curta/variável"
+          }
+        },
+        {
+          "id": "brincar_obs",
+          "rotulo": "Brinquedos/interesses preferidos e observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "sociabilidade",
+      "titulo": "15. Sociabilidade e comportamento",
+      "campos": [
+        {
+          "id": "sociabilidade",
+          "rotulo": "Sociabilidade e comportamento",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "procura_outras_criancas",
+            "aceita_convite_para_brincar",
+            "prefere_brincar_sozinho",
+            "brinca_em_grupo",
+            "interage_facilmente_com_adultos",
+            "e_timido_inicialmente",
+            "evita_contato_interacao",
+            "compartilha_interesses",
+            "mostra_coisas_ao_outro",
+            "contato_visual_frequente",
+            "contato_visual_variavel",
+            "contato_visual_pouco_frequente",
+            "aceita_mudancas_de_rotina",
+            "estranha_mudancas_inicialmente",
+            "irrita_se_com_mudancas",
+            "grande_dificuldade_com_transicoes",
+            "aceita_limites",
+            "chora_grita_quando_contrariado",
+            "joga_objetos_agride",
+            "isola_se",
+            "comportamentos_repetitivos"
+          ],
+          "rotulos": {
+            "procura_outras_criancas": "Procura outras crianças",
+            "aceita_convite_para_brincar": "Aceita convite para brincar",
+            "prefere_brincar_sozinho": "Prefere brincar sozinho",
+            "brinca_em_grupo": "Brinca em grupo",
+            "interage_facilmente_com_adultos": "Interage facilmente com adultos",
+            "e_timido_inicialmente": "É tímido inicialmente",
+            "evita_contato_interacao": "Evita contato/interação",
+            "compartilha_interesses": "Compartilha interesses",
+            "mostra_coisas_ao_outro": "Mostra coisas ao outro",
+            "contato_visual_frequente": "Contato visual frequente",
+            "contato_visual_variavel": "Contato visual variável",
+            "contato_visual_pouco_frequente": "Contato visual pouco frequente",
+            "aceita_mudancas_de_rotina": "Aceita mudanças de rotina",
+            "estranha_mudancas_inicialmente": "Estranha mudanças inicialmente",
+            "irrita_se_com_mudancas": "Irrita-se com mudanças",
+            "grande_dificuldade_com_transicoes": "Grande dificuldade com transições",
+            "aceita_limites": "Aceita limites",
+            "chora_grita_quando_contrariado": "Chora/grita quando contrariado",
+            "joga_objetos_agride": "Joga objetos/agride",
+            "isola_se": "Isola-se",
+            "comportamentos_repetitivos": "Comportamentos repetitivos"
+          }
+        },
+        {
+          "id": "sociabilidade_obs",
+          "rotulo": "Observações / exemplos",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "autonomia",
+      "titulo": "16. Autonomia/AVD e controle de esfíncteres",
+      "campos": [
+        {
+          "id": "autonomia",
+          "rotulo": "Autonomia e controle de esfíncteres",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "alimenta_se_sozinho",
+            "usa_talheres",
+            "bebe_no_copo",
+            "veste_se",
+            "tira_a_propria_roupa",
+            "calca_sapatos",
+            "realiza_higiene_das_maos",
+            "escova_os_dentes_com_ajuda",
+            "escova_os_dentes_sozinho",
+            "usa_banheiro",
+            "necessita_ajuda_alem_do_esperado_para_a_idade",
+            "controle_diurno_adquirido",
+            "controle_noturno_adquirido",
+            "controle_em_aquisicao",
+            "nao_se_aplica_pela_idade"
+          ],
+          "rotulos": {
+            "alimenta_se_sozinho": "Alimenta-se sozinho",
+            "usa_talheres": "Usa talheres",
+            "bebe_no_copo": "Bebe no copo",
+            "veste_se": "Veste-se",
+            "tira_a_propria_roupa": "Tira a própria roupa",
+            "calca_sapatos": "Calça sapatos",
+            "realiza_higiene_das_maos": "Realiza higiene das mãos",
+            "escova_os_dentes_com_ajuda": "Escova os dentes com ajuda",
+            "escova_os_dentes_sozinho": "Escova os dentes sozinho",
+            "usa_banheiro": "Usa banheiro",
+            "necessita_ajuda_alem_do_esperado_para_a_idade": "Necessita ajuda além do esperado para a idade",
+            "controle_diurno_adquirido": "Controle diurno adquirido",
+            "controle_noturno_adquirido": "Controle noturno adquirido",
+            "controle_em_aquisicao": "Controle em aquisição",
+            "nao_se_aplica_pela_idade": "Não se aplica pela idade"
+          }
+        },
+        {
+          "id": "autonomia_perda",
+          "rotulo": "Houve perda de habilidade já adquirida?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "autonomia_obs",
+          "rotulo": "Observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "escolaridade",
+      "titulo": "17. Escolaridade",
+      "campos": [
+        {
+          "id": "escola_atual",
+          "rotulo": "Escola atual / início da escolarização / ano ou série",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "adaptacao_escolar",
+          "rotulo": "Adaptação escolar",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "facil",
+            "inicialmente_dificil",
+            "permanece_dificil"
+          ],
+          "rotulos": {
+            "facil": "Fácil",
+            "inicialmente_dificil": "Inicialmente difícil",
+            "permanece_dificil": "Permanece difícil"
+          }
+        },
+        {
+          "id": "queixas_escolares",
+          "rotulo": "Queixas escolares",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "sem_queixa_escolar",
+            "dificuldade_de_fala",
+            "dificuldade_de_linguagem",
+            "dificuldade_de_compreensao",
+            "dificuldade_de_atencao",
+            "dificuldade_de_aprendizagem",
+            "dificuldade_de_leitura",
+            "dificuldade_de_escrita",
+            "dificuldade_em_matematica",
+            "dificuldade_de_comportamento",
+            "dificuldade_de_interacao_social",
+            "dificuldade_para_seguir_instrucoes",
+            "dificuldade_para_permanecer_em_atividade",
+            "aee_apoio_escolar"
+          ],
+          "rotulos": {
+            "sem_queixa_escolar": "Sem queixa escolar",
+            "dificuldade_de_fala": "Dificuldade de fala",
+            "dificuldade_de_linguagem": "Dificuldade de linguagem",
+            "dificuldade_de_compreensao": "Dificuldade de compreensão",
+            "dificuldade_de_atencao": "Dificuldade de atenção",
+            "dificuldade_de_aprendizagem": "Dificuldade de aprendizagem",
+            "dificuldade_de_leitura": "Dificuldade de leitura",
+            "dificuldade_de_escrita": "Dificuldade de escrita",
+            "dificuldade_em_matematica": "Dificuldade em matemática",
+            "dificuldade_de_comportamento": "Dificuldade de comportamento",
+            "dificuldade_de_interacao_social": "Dificuldade de interação social",
+            "dificuldade_para_seguir_instrucoes": "Dificuldade para seguir instruções",
+            "dificuldade_para_permanecer_em_atividade": "Dificuldade para permanecer em atividade",
+            "aee_apoio_escolar": "AEE/apoio escolar"
+          }
+        },
+        {
+          "id": "alfabetizacao",
+          "rotulo": "Alfabetização",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "nao_se_aplica",
+            "nao_iniciada",
+            "em_processo",
+            "alfabetizada",
+            "com_dificuldades"
+          ],
+          "rotulos": {
+            "nao_se_aplica": "Não se aplica",
+            "nao_iniciada": "Não iniciada",
+            "em_processo": "Em processo",
+            "alfabetizada": "Alfabetizada",
+            "com_dificuldades": "Com dificuldades"
+          }
+        },
+        {
+          "id": "escola_obs",
+          "rotulo": "Observações/queixas da escola",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "contexto_familiar",
+      "titulo": "18. Contexto familiar e rotina",
+      "campos": [
+        {
+          "id": "contexto_familiar",
+          "rotulo": "Cuidadores e convivência",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "mae_como_cuidadora_principal",
+            "pai_como_cuidador_principal",
+            "avos",
+            "baba",
+            "escola_em_periodo_integral",
+            "outros_cuidadores",
+            "conversa_frequente_com_a_crianca",
+            "leitura_de_historias",
+            "brincadeiras_compartilhadas",
+            "jogos",
+            "passeios",
+            "refeicoes_em_familia",
+            "poucos_momentos_compartilhados",
+            "uso_de_tela_nas_refeicoes"
+          ],
+          "rotulos": {
+            "mae_como_cuidadora_principal": "Mãe como cuidadora principal",
+            "pai_como_cuidador_principal": "Pai como cuidador principal",
+            "avos": "Avós",
+            "baba": "Babá",
+            "escola_em_periodo_integral": "Escola em período integral",
+            "outros_cuidadores": "Outros cuidadores",
+            "conversa_frequente_com_a_crianca": "Conversa frequente com a criança",
+            "leitura_de_historias": "Leitura de histórias",
+            "brincadeiras_compartilhadas": "Brincadeiras compartilhadas",
+            "jogos": "Jogos",
+            "passeios": "Passeios",
+            "refeicoes_em_familia": "Refeições em família",
+            "poucos_momentos_compartilhados": "Poucos momentos compartilhados",
+            "uso_de_tela_nas_refeicoes": "Uso de tela nas refeições"
+          }
+        },
+        {
+          "id": "tempo_tela",
+          "rotulo": "Tempo de tela por dia",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "menos_1_hora",
+            "1_2_horas",
+            "2_4_horas",
+            "mais_4_horas",
+            "nao_sabe"
+          ],
+          "rotulos": {
+            "menos_1_hora": "< 1 hora",
+            "1_2_horas": "1-2 horas",
+            "2_4_horas": "2-4 horas",
+            "mais_4_horas": "> 4 horas",
+            "nao_sabe": "Não sabe"
+          }
+        },
+        {
+          "id": "telas",
+          "rotulo": "Telas usadas",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "tv",
+            "celular",
+            "tablet",
+            "videogame",
+            "computador"
+          ],
+          "rotulos": {
+            "tv": "TV",
+            "celular": "Celular",
+            "tablet": "Tablet",
+            "videogame": "Videogame",
+            "computador": "Computador"
+          }
+        },
+        {
+          "id": "rotina_obs",
+          "rotulo": "Rotina familiar / estímulos comunicativos / observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "antecedentes",
+      "titulo": "19. Antecedentes patológicos e saúde geral",
+      "campos": [
+        {
+          "id": "antecedentes",
+          "rotulo": "Antecedentes patológicos",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "sem_condicoes_clinicas_relevantes",
+            "alergias",
+            "asma_bronquite",
+            "otites_recorrentes",
+            "adenoide_amigdalas_aumentadas",
+            "internacoes",
+            "cirurgias",
+            "convulsoes",
+            "traumatismo_craniano_importante",
+            "infeccoes_graves",
+            "condicao_neurologica",
+            "sindrome_genetica",
+            "alteracao_cardiaca",
+            "alteracao_respiratoria",
+            "outra_condicao"
+          ],
+          "rotulos": {
+            "sem_condicoes_clinicas_relevantes": "Sem condições clínicas relevantes",
+            "alergias": "Alergias",
+            "asma_bronquite": "Asma/bronquite",
+            "otites_recorrentes": "Otites recorrentes",
+            "adenoide_amigdalas_aumentadas": "Adenoide/amígdalas aumentadas",
+            "internacoes": "Internações",
+            "cirurgias": "Cirurgias",
+            "convulsoes": "Convulsões",
+            "traumatismo_craniano_importante": "Traumatismo craniano importante",
+            "infeccoes_graves": "Infecções graves",
+            "condicao_neurologica": "Condição neurológica",
+            "sindrome_genetica": "Síndrome genética",
+            "alteracao_cardiaca": "Alteração cardíaca",
+            "alteracao_respiratoria": "Alteração respiratória",
+            "outra_condicao": "Outra condição"
+          }
+        },
+        {
+          "id": "antecedentes_obs",
+          "rotulo": "Idade, frequência, tratamento e repercussões",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "historico_familiar",
+      "titulo": "20. Histórico familiar relevante",
+      "campos": [
+        {
+          "id": "historico_familiar",
+          "rotulo": "Histórico familiar",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "atraso_de_fala_linguagem",
+            "trocas_persistentes_de_fala",
+            "gagueira",
+            "dificuldade_de_leitura_escrita",
+            "transtorno_de_aprendizagem",
+            "deficiencia_auditiva",
+            "deficiencia_intelectual",
+            "tea",
+            "tdah",
+            "sindrome_condicao_genetica",
+            "epilepsia",
+            "condicao_neurologica",
+            "nenhum_conhecido"
+          ],
+          "rotulos": {
+            "atraso_de_fala_linguagem": "Atraso de fala/linguagem",
+            "trocas_persistentes_de_fala": "Trocas persistentes de fala",
+            "gagueira": "Gagueira",
+            "dificuldade_de_leitura_escrita": "Dificuldade de leitura/escrita",
+            "transtorno_de_aprendizagem": "Transtorno de aprendizagem",
+            "deficiencia_auditiva": "Deficiência auditiva",
+            "deficiencia_intelectual": "Deficiência intelectual",
+            "tea": "TEA",
+            "tdah": "TDAH",
+            "sindrome_condicao_genetica": "Síndrome/condição genética",
+            "epilepsia": "Epilepsia",
+            "condicao_neurologica": "Condição neurológica",
+            "nenhum_conhecido": "Nenhum conhecido"
+          }
+        },
+        {
+          "id": "historico_familiar_obs",
+          "rotulo": "Quem / parentesco / condição",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "medicamentos_tratamentos",
+      "titulo": "21. Medicamentos, tratamentos e acompanhamentos",
+      "campos": [
+        {
+          "id": "medicamento_atual",
+          "rotulo": "Usa medicamento atualmente?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "medicamento_detalhe",
+          "rotulo": "Nome / dose / indicação / tempo de uso",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "acompanhamentos",
+          "rotulo": "Acompanhamentos",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "fonoaudiologia",
+            "psicologia",
+            "terapia_ocupacional",
+            "fisioterapia",
+            "psicopedagogia",
+            "neuropediatria",
+            "psiquiatria_infantil",
+            "otorrinolaringologia",
+            "odontologia_ortodontia"
+          ],
+          "rotulos": {
+            "fonoaudiologia": "Fonoaudiologia",
+            "psicologia": "Psicologia",
+            "terapia_ocupacional": "Terapia Ocupacional",
+            "fisioterapia": "Fisioterapia",
+            "psicopedagogia": "Psicopedagogia",
+            "neuropediatria": "Neuropediatria",
+            "psiquiatria_infantil": "Psiquiatria Infantil",
+            "otorrinolaringologia": "Otorrinolaringologia",
+            "odontologia_ortodontia": "Odontologia/Ortodontia"
+          },
+          "outro": true
+        },
+        {
+          "id": "acompanhamentos_obs",
+          "rotulo": "Profissional / período / frequência / resultados",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "exames",
+      "titulo": "22. Exames realizados",
+      "campos": [
+        {
+          "id": "exames",
+          "rotulo": "Exames realizados",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "audiometria",
+            "imitanciometria",
+            "peate_bera",
+            "teste_da_orelhinha",
+            "nasofibrolaringoscopia",
+            "eeg",
+            "ressonancia_magnetica",
+            "avaliacao_neuropsicologica",
+            "avaliacao_oftalmologica",
+            "outro_exame",
+            "nenhum_relevante"
+          ],
+          "rotulos": {
+            "audiometria": "Audiometria",
+            "imitanciometria": "Imitanciometria",
+            "peate_bera": "PEATE/BERA",
+            "teste_da_orelhinha": "Teste da orelhinha",
+            "nasofibrolaringoscopia": "Nasofibrolaringoscopia",
+            "eeg": "EEG",
+            "ressonancia_magnetica": "Ressonância magnética",
+            "avaliacao_neuropsicologica": "Avaliação neuropsicológica",
+            "avaliacao_oftalmologica": "Avaliação oftalmológica",
+            "outro_exame": "Outro exame",
+            "nenhum_relevante": "Nenhum relevante"
+          }
+        },
+        {
+          "id": "exames_resultados",
+          "rotulo": "Resultados relevantes / data",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "regressao",
+      "titulo": "23. Perda ou regressão de habilidades",
+      "campos": [
+        {
+          "id": "regressao",
+          "rotulo": "A criança deixou de fazer algo que anteriormente fazia?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "regressao_itens",
+          "rotulo": "Habilidades perdidas",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "perdeu_reduziu_palavras",
+            "perdeu_reduziu_frases",
+            "reduziu_contato_interacao",
+            "reduziu_brincadeiras",
+            "perdeu_habilidade_motora",
+            "perdeu_autonomia",
+            "perdeu_controle_esfincteriano",
+            "outra_habilidade"
+          ],
+          "rotulos": {
+            "perdeu_reduziu_palavras": "Perdeu/reduziu palavras",
+            "perdeu_reduziu_frases": "Perdeu/reduziu frases",
+            "reduziu_contato_interacao": "Reduziu contato/interação",
+            "reduziu_brincadeiras": "Reduziu brincadeiras",
+            "perdeu_habilidade_motora": "Perdeu habilidade motora",
+            "perdeu_autonomia": "Perdeu autonomia",
+            "perdeu_controle_esfincteriano": "Perdeu controle esfincteriano",
+            "outra_habilidade": "Outra habilidade"
+          }
+        },
+        {
+          "id": "regressao_obs",
+          "rotulo": "Idade em que ocorreu / como ocorreu / observações",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "observacoes_familia",
+      "titulo": "24. Observações importantes da família",
+      "campos": [
+        {
+          "id": "informacao_adicional",
+          "rotulo": "Há alguma informação que não foi perguntada e que a família considera importante?",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "justificativa_solicitacoes",
+          "rotulo": "Justificativa / documentos ou exames a solicitar",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "encaminhamentos",
+          "rotulo": "Encaminhamentos",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "sem_encaminhamento_inicial",
+            "audiologia",
+            "otorrinolaringologia",
+            "neuropediatria",
+            "psicologia",
+            "terapia_ocupacional",
+            "odontologia_ortodontia",
+            "escola"
+          ],
+          "rotulos": {
+            "sem_encaminhamento_inicial": "Sem encaminhamento inicial",
+            "audiologia": "Audiologia",
+            "otorrinolaringologia": "Otorrinolaringologia",
+            "neuropediatria": "Neuropediatria",
+            "psicologia": "Psicologia",
+            "terapia_ocupacional": "Terapia Ocupacional",
+            "odontologia_ortodontia": "Odontologia/Ortodontia",
+            "escola": "Escola"
+          },
+          "outro": true
+        }
+      ]
+    },
+    {
+      "id": "sintese",
+      "titulo": "25. Síntese clínica da anamnese (preenchimento pelo acadêmico)",
+      "campos": [
+        {
+          "id": "sintese_queixa",
+          "rotulo": "Queixa principal",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "sintese_achados",
+          "rotulo": "Principais achados da história e do desenvolvimento",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "sintese_preservados",
+          "rotulo": "Aspectos preservados",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "sintese_alertas",
+          "rotulo": "Sinais de alerta / fatores de risco",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "sintese_investigar",
+          "rotulo": "Aspectos a investigar na avaliação fonoaudiológica",
+          "tipo": "texto_longo"
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 1.2 — banco no padrão de nomes |
 | Branch / commit | desenvolvimento / commit `feat(etapa-1.2)` (ver git log) |
-| Status | Concluído — aguardando validação |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 Separador é `_`. Aplicar agora as regras de nomes no banco (tabelas no plural, atributos no singular, PK simples `id_<tabela>`,
@@ -36,8 +36,8 @@ O dono autorizou nesta conversa a edição direta do `01_schema.sql` (banco aind
 - Dicionário e DER passam a ser gerados por script, sem edição manual.
 
 ## Ação necessária do dono
-- [ ] Executar em um MySQL 8 **vazio**: `01_schema.sql`, `02_seed_dev.sql`, `03_consultas_apoio.sql` (etapa 1.4) e informar o resultado.
-- [ ] Gerar o PNG do DER se precisar (mermaid.live ou extensão do VS Code): a geração automática pelo `npx` foi bloqueada pelas permissões desta sessão.
+- [x] Executar em um MySQL 8 **vazio**: `01_schema.sql`, `02_seed_dev.sql`, `03_consultas_apoio.sql` (etapa 1.4) e informar o resultado.
+- [x] Gerar o PNG do DER se precisar (mermaid.live ou extensão do VS Code): a geração automática pelo `npx` foi bloqueada pelas permissões desta sessão.
 
 ## Verificação realizada
 - Script que confere cada tabela e coluna usada no seed, nas consultas e nos documentos contra o schema: nenhuma divergência.

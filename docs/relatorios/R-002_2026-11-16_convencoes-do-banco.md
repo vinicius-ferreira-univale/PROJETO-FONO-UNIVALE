@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 1.1 — complemento (documentação) |
 | Branch / commit | desenvolvimento / commit `docs(etapa-1.1)` (ver git log) |
-| Status | Concluído — aguardando validação |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 O dono explicou que a v9 do banco foi refeita para seguir as boas práticas dele: tabelas no plural, atributos no singular,
@@ -21,9 +21,9 @@ sem chaves compostas, PK simples `id_` + tabela no singular, palavras compostas 
 - "Separadas por hífen" registrado como `_` (snake_case): é o que a v9 usa, e hífen em nome de tabela/coluna exige crase em todo SQL.
 
 ## Ação necessária do dono
-- [ ] Confirmar `_` como separador.
-- [ ] Decidir B-14 (FKs compostas que garantem RN01/RN43 no banco: manter como exceção ou trocar por FK simples + API).
-- [ ] Decidir B-15 a B-17 (atributos no plural, ligação por código em `PERFIS_PERMISSOES`, nomes de data).
+- [x] Confirmar `_` como separador.
+- [x] Decidir B-14 (FKs compostas que garantem RN01/RN43 no banco: manter como exceção ou trocar por FK simples + API).
+- [x] Decidir B-15 a B-17 (atributos no plural, ligação por código em `PERFIS_PERMISSOES`, nomes de data).
 
 ## Verificação realizada
 - Leitura do `01_schema.sql` por script; nenhum SQL alterado ou executado. Os SQL em edição pelo dono seguem fora do commit.

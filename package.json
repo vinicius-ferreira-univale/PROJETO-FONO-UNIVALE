@@ -1,0 +1,15 @@
+{
+  "name": "app-fono",
+  "private": true,
+  "description": "APP FONO — Clínica-Escola de Fonoaudiologia UNIVALE",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "dev:back": "npm run dev -w backend",
+    "start:back": "npm run start -w backend"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

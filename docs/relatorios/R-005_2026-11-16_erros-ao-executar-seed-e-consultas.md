@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 1.4 — execução no MySQL local (dono) |
 | Branch / commit | desenvolvimento / commit `docs(etapa-1.4)` (ver git log) |
-| Status | Concluído — aguardando o dono reexecutar |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 O dono executou `02_seed_dev.sql` e `03_consultas_apoio.sql` no MySQL Workbench e recebeu:
@@ -24,10 +24,10 @@ O `01_schema.sql` atual tem `data_inicio`/`data_fim`, cria as 3 views e não tem
 - `database/README.md`: seção "Recriar o banco de desenvolvimento" (DROP só em dev, consulta para conferir 30 tabelas + 3 views, dica do Workbench).
 
 ## Ação necessária do dono
-- [ ] No MySQL **local**: `DROP DATABASE IF EXISTS clinica_fonoaudiologia;`
-- [ ] Abrir o `database/01_schema.sql` **do projeto** (não uma aba antiga do editor) e executar.
-- [ ] Conferir: 30 tabelas (BASE TABLE) e 3 views.
-- [ ] Executar `02_seed_dev.sql` e depois `03_consultas_apoio.sql`; informar o resultado ou o primeiro erro.
+- [x] No MySQL **local**: `DROP DATABASE IF EXISTS clinica_fonoaudiologia;`
+- [x] Abrir o `database/01_schema.sql` **do projeto** (não uma aba antiga do editor) e executar.
+- [x] Conferir: 30 tabelas (BASE TABLE) e 3 views.
+- [x] Executar `02_seed_dev.sql` e depois `03_consultas_apoio.sql`; informar o resultado ou o primeiro erro.
 
 ## Verificação realizada
 - Conferido no arquivo atual: colunas de `PERIODOS_LETIVOS`, as 3 `CREATE VIEW` e a definição de `PERMISSOES`. O SQL não foi executado pelo agente (regra 1).

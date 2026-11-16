@@ -1,0 +1,17 @@
+{
+  "name": "app-fono-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API do APP FONO (Node.js + Express)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

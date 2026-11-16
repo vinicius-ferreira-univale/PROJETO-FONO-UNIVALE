@@ -16,7 +16,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-003](R-003_2026-11-16_banco-no-padrao-de-nomes.md) | 2026-11-16 | 1.2 | Banco no padrão de nomes | 5c70360 |
 | [R-004](R-004_2026-11-16_alinhamento-banco-e-dicionario.md) | 2026-11-16 | 1.2 | Alinhamento do seed, consultas e dicionário | 0e16d22 |
 | [R-005](R-005_2026-11-16_erros-ao-executar-seed-e-consultas.md) | 2026-11-16 | 1.4 | Erros ao executar seed e consultas | c18cd9c |
-| [R-006](R-006_2026-11-16_collation-do-banco.md) | 2026-11-16 | 1.4 | Collation do banco | ver git log |
+| [R-006](R-006_2026-11-16_collation-do-banco.md) | 2026-11-16 | 1.4 | Collation do banco | 1885821 |
+| [R-007](R-007_2026-11-16_estrutura-backend.md) | 2026-11-16 | 2.1 | Estrutura do monorepo e backend Express | ver git log |
 
 ## Modelo
 

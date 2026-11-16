@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 1.4 — execução no MySQL local (dono) |
 | Branch / commit | desenvolvimento / commit `fix(etapa-1.4)` (ver git log) |
-| Status | Concluído — aguardando o dono reexecutar |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 Depois de recriar o banco, só a C8 de `03_consultas_apoio.sql` falhou:
@@ -22,8 +22,8 @@ Na C8, `pf.codigo = @perfil` compara uma coluna com uma variável de sessão; as
 - `docs/roadmap.md` (etapa 2.2): a conexão da API usa a mesma collation.
 
 ## Ação necessária do dono
-- [ ] Recriar o banco local: `DROP DATABASE IF EXISTS clinica_fonoaudiologia;`, depois `01`, `02`, `03`. `ALTER DATABASE` não basta, porque as colunas já criadas mantêm a collation antiga.
-- [ ] Informar se as consultas rodaram sem erro.
+- [x] Recriar o banco local: `DROP DATABASE IF EXISTS clinica_fonoaudiologia;`, depois `01`, `02`, `03`. `ALTER DATABASE` não basta, porque as colunas já criadas mantêm a collation antiga.
+- [x] Informar se as consultas rodaram sem erro.
 
 ## Verificação realizada
 - Nenhuma outra comparação de texto com variável de sessão em `03_consultas_apoio.sql` (as demais usam ids numéricos). SQL não executado pelo agente.

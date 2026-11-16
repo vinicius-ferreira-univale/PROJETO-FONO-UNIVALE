@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 0 e 1.1 — ponto de restauração, harness e documentação |
 | Branch / commit | desenvolvimento / commit `chore(fase-0-1)` (ver git log) |
-| Status | Concluído — aguardando validação |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 Reestruturar a documentação misturada (kit harness + docs do chat), eliminar ambiguidade e redundância, associar os arquivos,
@@ -55,9 +55,9 @@ criar git com ponto de restauração; apagar os docs 00–11 depois de migrar; r
 - Nomes de tabela nos módulos já escritos como na v9 (maiúsculas); o dicionário fica em v8 até a etapa 1.2.
 
 ## Ação necessária do dono
-- [ ] Ler `README.md`, `docs/SPEC.md` e `docs/roadmap.md` e validar a estrutura e as fases.
-- [ ] Commitar a v9 do schema quando terminar (`database/01_schema.sql`, `03_consultas_apoio.sql`) e avisar — libera as etapas 1.2 e 1.3.
-- [ ] Levar à clínica as pendências bloqueantes (etapa 1.5).
+- [x] Ler `README.md`, `docs/SPEC.md` e `docs/roadmap.md` e validar a estrutura e as fases.
+- [x] Commitar a v9 do schema quando terminar (`database/01_schema.sql`, `03_consultas_apoio.sql`) e avisar — libera as etapas 1.2 e 1.3.
+- [x] Levar à clínica as pendências bloqueantes (etapa 1.5).
 
 ## Pendências / próximos passos
 - Etapa 1.2 (docs × v9) e 1.3 (propostas de banco), depois Fases 2 e 3.

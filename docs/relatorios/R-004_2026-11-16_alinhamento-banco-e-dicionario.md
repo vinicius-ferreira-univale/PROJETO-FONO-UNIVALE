@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 1.2 — complemento |
 | Branch / commit | desenvolvimento / commit `docs(etapa-1.2)` (ver git log) |
-| Status | Concluído — aguardando validação |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 Conferir se `02_seed_dev.sql` e `03_consultas_apoio.sql` têm erros depois da mudança do schema, alinhar os documentos e refazer
@@ -28,8 +28,8 @@ o dicionário conforme o `01_schema.sql`. O dono confirmou que vale o schema do 
 - `database/gerar_documentacao.py`: passa a falhar se alguma coluna nova ficar sem descrição.
 
 ## Ação necessária do dono
-- [ ] Validar o dicionário.
-- [ ] Executar os três SQL num MySQL 8 vazio (etapa 1.4).
+- [x] Validar o dicionário.
+- [x] Executar os três SQL num MySQL 8 vazio (etapa 1.4).
 
 ## Verificação realizada
 - Somente conferência estática por script. **O SQL não foi executado** (regra 1).

@@ -59,7 +59,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-046](R-046_2026-11-16_relatorio-faltas.md) | 2026-11-16 | 8.10 | Relatório de faltas | `55f0bbf` |
 | [R-047](R-047_2026-11-16_relatorio-extensionistas.md) | 2026-11-16 | 8.11 | Relatório de extensionistas | `a4f4de3` |
 | [R-048](R-048_2026-11-16_notificacoes-quadro-api.md) | 2026-11-16 | 8.5 | Quadro de notificações (API) | `7a9b3e0` |
-| [R-049](R-049_2026-11-16_notificacoes-tela.md) | 2026-11-16 | 8.6 | Tela de avisos + indicador no menu | ver git log |
+| [R-049](R-049_2026-11-16_notificacoes-tela.md) | 2026-11-16 | 8.6 | Tela de avisos + indicador no menu | `7bd5bf5` |
+| [R-050](R-050_2026-11-16_base-impressao.md) | 2026-11-16 | 9.1 | Base de impressão | ver git log |
 
 ## Modelo
 

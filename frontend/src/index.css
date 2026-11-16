@@ -56,3 +56,13 @@
     @apply bg-fundo text-texto antialiased text-[15px];
   }
 }
+
+/* Impressão das folhas oficiais (RNF09) — única folha de estilo fora do Tailwind, permitida pelo HARNESS.
+   Folha retrato é o padrão; PTD e PTG usam a página nomeada "paisagem" ([page:paisagem] no JSX). */
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  @page paisagem { size: A4 landscape; margin: 10mm; }
+
+  html, body { background: #fff !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

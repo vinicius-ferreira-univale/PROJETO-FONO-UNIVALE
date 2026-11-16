@@ -27,11 +27,17 @@ export default {
         'perigo-suave': cor('perigo-suave'),
         info: cor('info'),
         'info-suave': cor('info-suave'),
+        // Impressão (RNF09): o papel é sempre branco, também no tema escuro. Cores da marca dos modelos oficiais.
+        papel: '#ffffff',
+        tinta: '#111111',
+        'tinta-suave': '#555555',
+        marca: { escuro: '#3f6b2b', azul: '#2f4f9a', claro: '#6aab3c' },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
-      minHeight: { tela: '100dvh' },
+      minHeight: { tela: '100dvh', a4: '297mm', 'a4-paisagem': '210mm' },
+      width: { a4: '210mm', 'a4-paisagem': '297mm' },
       height: { tela: '100dvh' },
       padding: {
         'seguro-baixo': 'env(safe-area-inset-bottom)',

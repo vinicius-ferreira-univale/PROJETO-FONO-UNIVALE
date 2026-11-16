@@ -83,3 +83,7 @@
 ## ADR-11 — Mídias no Drive, upload direto e resumível
 - **Decisão:** a API cria a pasta e abre a sessão de upload; o PWA envia o arquivo direto ao Drive.
 - **Por quê:** os arquivos não passam pelo servidor do portal (pedido da reunião) e o envio pelo celular pode ser retomado.
+
+## ADR-12 — Impressões pelo navegador
+- **Decisão:** as folhas oficiais (evolução, PTD, PTG, anamneses) são páginas do próprio PWA em `/imprimir/*`, no layout dos modelos, e saem por "Imprimir" do navegador (ou "Salvar como PDF"). Não há geração de PDF no servidor.
+- **Por quê:** nenhum dado clínico sai do sistema para um serviço de PDF, funciona no celular e no computador e não pede biblioteca nova. Os logos são arquivos que o dono coloca em `frontend/public/impressao/`.

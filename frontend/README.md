@@ -35,6 +35,13 @@ Só os nomes do tema, nunca cores fixas nem `dark:` nas telas:
 
 Os valores ficam em `src/index.css` (`:root` claro e `.dark` escuro). Para ajustar a paleta, edite só ali.
 
+## Impressões oficiais (RNF09)
+- Componentes em `src/components/impressao/Impressao.jsx`: `LayoutImpressao` (rotas `/imprimir/*`, com login e sem menu), `Folha` (A4 retrato ou `orientacao="paisagem"`), `CabecalhoClinica`, `CampoLinha`, `Assinaturas`, `BotaoImprimir`.
+- O papel é sempre branco: as cores `papel`, `tinta`, `tinta-suave` e `marca-*` são fixas no `tailwind.config.js`, sem tema.
+- A única folha de estilo fora do Tailwind é o bloco `@media print` do `index.css` (tamanho A4 e página "paisagem").
+- **Logos:** coloque `logo-fono.png` e `logo-univale.png` em `public/impressao/`. Sem os arquivos, o cabeçalho sai só com o nome da clínica.
+- Para conferir: `/vitrine/impressao` (só em desenvolvimento).
+
 ## PWA (instalar como aplicativo)
 - Configuração em `vite.config.js` (`VitePWA`): nome, cores e ícones do manifest.
 - O service worker guarda só a "casca" do app (HTML/JS/CSS/ícones). **Respostas da API nunca ficam em cache** (dados de saúde, LGPD).

@@ -19,10 +19,8 @@
 | P8 | Autenticação no Google: a UNIVALE permite Drive compartilhado com conta de serviço, ou será OAuth com uma conta da clínica? | Só configuração | 8.2 | [M10](modulos/m10-midias-drive.md) |
 | P9 | Lista final de eventos que geram notificação automática. | Só código | 8.5 | [M11](modulos/m11-notificacoes.md) |
 | P10 | Fazer compressão de vídeo e áudio antes do envio (citado na reunião)? | Só código (cliente) | 10.3 | [M10](modulos/m10-midias-drive.md) |
-| P11 | E-mail de login deve ser único **entre** categorias (professor e aluno com o mesmo e-mail)? Hoje o banco só garante dentro de cada categoria. | API recusa (RN04) ou migração com tabela/índice único | 4.4 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P12 | Exclusão física de registros clínicos e política de retenção LGPD (por quanto tempo guardar, quem pode pedir exclusão). | Regra + possivelmente migração | 11.2 | [Auditoria](modulos/transversal-auditoria-lgpd.md) |
 | P13 | PTD depois de CONCLUIDO: o professor pode alterar? A alteração do aluno volta para AGUARDANDO_APROVACAO de qual fase? | Regra da API | 7.5 | [M07](modulos/m07-ptd.md) |
-| P14 | Toda linha de `PESSOAS` deve ter o subtipo do seu `tipo_pessoa`. Aceitamos garantir só pela API (transação), sem trigger? | API (proposta) ou trigger | 4.4 | [M02](modulos/m02-cadastros.md) |
 | P15 | Permissão com os dois escopos para o mesmo perfil: confirmar que **TODOS prevalece** sobre VINCULADOS (já é o que a C1 faz). | Só confirmação | 4.2 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P17 | Triagem Infantil — nomeação das 29 figuras: o papel só lista as palavras. O sistema marca **acerto / troca / omissão** por figura (como a documentação previa) + campo para anotar a produção da criança. Está bom? Precisa de "distorção" ou de marcar nomeação × imitação por figura? | Nova versão do esquema (1.1) | — | [M09](modulos/m09-anamneses.md) |
 | P18 | Folha de evolução impressa: o sistema imprime **só as evoluções aprovadas** (rascunho e "aguardando" ficam fora, com aviso na tela). Está certo, ou a folha deve sair com tudo, marcando o que não foi aprovado? | Só código | 9.2 | [M06](modulos/m06-evolucao.md) |

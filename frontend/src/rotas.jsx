@@ -11,6 +11,7 @@ import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
 import ClinicasPage from './features/sistema/ClinicasPage';
 import AcademicoPage from './features/academico/AcademicoPage';
+import EquipePage from './features/equipe/EquipePage';
 import AnamnesePage from './features/anamneses/AnamnesePage';
 import PendenciasPage from './features/painel/PendenciasPage';
 import RelatoriosPage from './features/relatorios/RelatoriosPage';
@@ -57,7 +58,7 @@ export const roteador = createBrowserRouter([
       { path: 'documentos', element: <PendenciasPage /> },
       { path: 'notificacoes', element: <NotificacoesPage /> },
       { path: 'relatorios', element: <RelatoriosPage /> },
-      emConstrucao('cadastros/equipe', 'Equipe', '4.5'),
+      { path: 'cadastros/equipe', element: <EquipePage /> },
       { path: 'cadastros/academico', element: <AcademicoPage /> },
       { path: 'cadastros/clinicas', element: <ClinicasPage /> },
       { path: 'sistema/modelos-texto', element: <ModelosTextoPage /> },

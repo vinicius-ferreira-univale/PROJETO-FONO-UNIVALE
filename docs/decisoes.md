@@ -92,3 +92,9 @@
 - **Decisão:** coordenação: equipe, acadêmico e clínicas (migração 001); professores: situação do paciente e aviso manual (001).
   Resposta do dono à P19: a **secretária** também cadastra a equipe e as clínicas, e os **alunos** também publicam aviso (migração 002).
 - **Por quê:** a secretaria faz o cadastro no dia a dia; aviso de aluno serve para recados da turma. Acadêmico e situação do paciente seguem só com coordenação/professores.
+
+## ADR-14 — Regras da equipe garantidas pela API (P11, P14)
+- **Decisão:** o e-mail de login é único **entre** professores, alunos e funcionários (RN04): a API confere em `VW_LOGINS` e recusa com 409.
+  Pessoa e subtipo (`PESSOAS` + `PROFESSORES`/`ALUNOS`/`FUNCIONARIOS`) são gravados na mesma transação, com o `tipo_pessoa` do subtipo (RN01). Sem trigger.
+- **Por quê:** o login procura o e-mail nas três categorias; e-mail repetido deixaria o login ambíguo. A transação já garante a consistência sem lógica escondida no banco.
+  Se a clínica preferir garantia no banco, vira migração (tabela de logins única) sem mudar a tela.

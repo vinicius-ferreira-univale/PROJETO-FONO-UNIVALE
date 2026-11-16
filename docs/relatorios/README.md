@@ -76,7 +76,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-063](R-063_2026-11-16_situacao-paciente.md) | 2026-11-16 | 5.4b–5.5b | Situação do paciente com histórico | `e77af9d` |
 | [R-064](R-064_2026-11-16_academico-api.md) | 2026-11-16 | 5.1–5.2 | Períodos, grupos e matrículas (API) | `e5ab794` |
 | [R-065](R-065_2026-11-16_migracao-001-executada-002.md) | 2026-11-16 | 1.3 | 001 executada; 002 (P19) proposta | `cafb96c` |
-| [R-066](R-066_2026-11-16_telas-academico.md) | 2026-11-16 | 5.3 | Telas de períodos, grupos e matrículas | ver git log |
+| [R-066](R-066_2026-11-16_telas-academico.md) | 2026-11-16 | 5.3 | Telas de períodos, grupos e matrículas | `3f2f6e0` |
+| [R-067](R-067_2026-11-16_equipe.md) | 2026-11-16 | 4.4, 4.5, 4.8b | Cadastro da equipe, bloqueio e senha | ver git log |
 
 ## Modelo
 

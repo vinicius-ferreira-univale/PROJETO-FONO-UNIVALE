@@ -11,7 +11,7 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 
 ## Como funciona
 1. Toda pessoa tem uma linha em `PESSOAS` (dados comuns + `tipo_pessoa`) e **uma** linha no subtipo (`PROFESSORES`, `ALUNOS`, `FUNCIONARIOS`, `PACIENTES` ou `RESPONSAVEIS`).
-2. A API grava as duas linhas **na mesma transação** e confere que o subtipo bate com `tipo_pessoa` (o banco não garante — [B-02](../backlog.md), [P14](../pendencias.md)).
+2. A API grava as duas linhas **na mesma transação** e confere que o subtipo bate com `tipo_pessoa` (o banco não garante — ADR-14).
 3. Responsáveis se ligam a um ou mais pacientes com grau de parentesco (`RESPONSAVEIS_PACIENTES`).
 
 ## Requisitos
@@ -29,7 +29,7 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 |---|---|---|
 | RN01 | Cada pessoa pertence a **uma única** categoria (especialização disjunta). Uma aluna que também é paciente tem **dois cadastros**. | Banco: `chk_pessoas_tipo_pessoa` + **API** (subtipo bate com `tipo_pessoa`, na mesma transação) |
 | RN02 | O CPF é único **por categoria**, não no sistema todo (consequência da RN01). | Banco: `uk_pessoas_cpf_tipo_pessoa` |
-| RN04 | E-mail de login não pode repetir entre categorias (o banco só garante dentro de cada uma). | **API** ([P11](../pendencias.md)) |
+| RN04 | E-mail de login não pode repetir entre categorias (o banco só garante dentro de cada uma). | **API** (ADR-14) |
 | RN08 | Um paciente pode ter de 0 a N responsáveis; não existe responsável "principal". | Banco |
 
 ## Exemplos da clínica
@@ -45,7 +45,20 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 | Vínculo responsável | `RESPONSAVEIS_PACIENTES.grau_parentesco` | |
 
 ## Permissões
-`PACIENTE_CADASTRAR`, `RESPONSAVEL_CADASTRAR` (secretária). Cadastro de professores/alunos/funcionários: definir permissão (hoje não há código no catálogo — ver [B-01](../backlog.md)).
+`PACIENTE_CADASTRAR`, `RESPONSAVEL_CADASTRAR` (secretária). Equipe (professores, alunos, funcionários): `USUARIO_GERENCIAR` (coordenação e secretaria — ADR-13). Marcar alguém como coordenador exige `PERMISSAO_GERENCIAR`.
+
+## API (equipe — etapas 4.4/4.8b)
+Tipo na URL no plural: `/api/equipe/professores/:id`, `/alunos/:id`, `/funcionarios/:id`.
+
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/equipe?tipo=&situacao=&busca=&pagina=` | `USUARIO_GERENCIAR` | Lista única das três categorias, com RA/CRFa/cargo para diferenciar homônimos; busca por nome, e-mail, RA/CRFa/cargo ou CPF |
+| `POST /api/equipe` `{ tipo, …pessoa, email_login, senha, ra / registro_crfa, coordenador? / cargo }` | `USUARIO_GERENCIAR` | PESSOAS + subtipo na mesma transação (RN01); e-mail de login repetido em qualquer categoria → 409 (RN04) |
+| `GET` · `PUT /api/equipe/:tipo/:id` | `USUARIO_GERENCIAR` | Ficha (sem hash) · edição parcial |
+| `PUT /api/equipe/:tipo/:id/situacao` `{ ATIVO / INATIVO / BLOQUEADO }` | `USUARIO_GERENCIAR` | RF03: bloqueado perde o acesso no pedido seguinte; ninguém bloqueia o próprio acesso |
+| `PUT /api/equipe/:tipo/:id/senha` `{ senha }` | `USUARIO_GERENCIAR` | RF05: redefinir senha (8+ caracteres); auditoria sem a senha |
+
+Tela `Cadastros → Equipe` (4.5): filtros (tipo, acesso, busca), tabela/cartões, ficha com Editar, Redefinir senha, Inativar/Bloquear/Reativar.
 
 ## API (pacientes e responsáveis — etapa 4.6)
 
@@ -67,4 +80,4 @@ Campos vazios (`""`) apagam o valor; campo ausente no PUT mantém o atual. CPF, 
 - [ ] Na busca, homônimos aparecem com RA ou prontuário.
 
 ## Perguntas em aberto
-- [ ] [P11](../pendencias.md), [P14](../pendencias.md).
+- [x] P11 e P14 adotadas como ADR-14 (garantia pela API).

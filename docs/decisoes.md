@@ -27,6 +27,8 @@
 | 2026-11-16 | **Proposta** (validar na 7.7): esquemas das anamneses num pacote compartilhado lido pelo front (render) e pelo back (validação) | R-001 |
 | 2026-11-16 | Padrão de nomes do banco: tabelas no plural, atributos no singular, PK simples `id_<tabela no singular>`, **sem chaves compostas**, FK com o nome da PK, palavras separadas por `_` (HARNESS, "Banco de dados") | R-002, R-003 |
 | 2026-11-16 | Sem chaves compostas ⇒ RN01 (subtipo bate com `tipo_pessoa`) e RN43 (pasta/anamnese do mesmo paciente do atendimento) passam a ser garantidas pela API | R-003 |
+| 2026-11-16 | Execução contínua autorizada pelo dono (noite de 16/11): etapas seguidas sem validação entre elas, cada uma com relatório e commit; puladas as que dependem de decisão; sem SQL e sem push | R-009 |
+| 2026-11-16 | Express 5: erros de `async` vão direto ao `errorHandler` (sem `wrapAll`); valores validados em `req.validado` | R-009 |
 
 ---
 

@@ -97,7 +97,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - Organização por módulo: `src/modules/<modulo>/<modulo>.routes|controller|service.js` + `<tabela>.repository.js`
   (um repository por tabela principal). Integração externa em `src/integrations/google-drive/`.
 - Estilo único: objeto literal exportado (`module.exports = { ... }`), sem `class` (exceção: `AppError`).
-- Camadas: routes (URL + validação + permissão) → controller (HTTP, `wrapAll`) → service (regra) → repository (SQL).
+- Camadas: routes (URL + validação + permissão) → controller (HTTP; funções `async` — o Express 5 já envia o erro ao `errorHandler`, sem `wrapAll`) → service (regra) → repository (SQL).
   Repository não tem try/catch; não acessa outro módulo. Services podem usar repositories/services de outros módulos.
 - Erros: services lançam `badRequest/notFound/conflict/forbidden` de `shared/errors`; nunca retornam `{ erro: ... }`
   nem fazem `res.status(500)`. O `errorHandler` global responde `{ error: { message, code?, details? } }`.
@@ -105,9 +105,9 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
   para mensagem em português — ex.: `uk_pacientes_alunos_um_atual` → "Este paciente já tem um aluno responsável atual". Nunca vira 500.
 - Sucesso: controllers respondem com `ok(res, data, { meta?, message? })` / `created(...)` de `shared/http`
   → corpo `{ data, meta?, message? }`. Services de ação devolvem `{ data, message }`.
-- Filtros de período usam um helper único (`shared/utils/datas`); a data final inclui o dia inteiro. Fuso `America/Sao_Paulo`.
-- Atualizações (PUT) usam `mergeDefined(existente, body)` — envio parcial não apaga campos.
-- Validação com **Zod** via `validate({ body | params | query })` nas rotas.
+- Datas pelo helper único `shared/utils/datas` (`hoje()`, `agora()`, `periodo(inicio, fim)` — a data final inclui o dia inteiro). Fuso `America/Sao_Paulo`; o banco devolve datas como texto.
+- Atualizações (PUT) usam `mergeDefined(existente, body)` de `shared/utils/objetos` — envio parcial não apaga campos.
+- Validação com **Zod** via `validate({ body | params | query })` de `shared/validate` nas rotas; valores já convertidos em `req.validado` (peças prontas em `campos`).
 - SQL sempre parametrizado (`?`), sem ORM. Fluxos multi-tabela (pessoa + subtipo, troca de responsável, histórico da evolução,
   sequência da pasta do Drive) usam `withTransaction` de `config/db.js`.
 - **Permissões:** toda rota de `/api` passa por `exigirPermissao('CODIGO')`. Os códigos ficam em `shared/permissoes.js`, espelho da

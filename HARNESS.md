@@ -17,9 +17,10 @@ com aprovação do professor (evolução, PTD, PTG, anamneses) e mídias no Goog
 
 ## Regras inegociáveis
 1. **Banco de dados é do dono.** O agente NÃO executa SQL, migrations, scripts de carga nem altera schema/dados.
-   Quando o código exigir mudança no banco, criar **um arquivo de migração** `database/migrations/NNN_descricao.sql`
+   Quando o código exigir mudança no banco, criar **um arquivo de migração** `database/migrations/PENDING/NNN_descricao.sql`
    com o cabeçalho padrão (`Status: Proposta`), adicionar a linha no índice de [database/README.md](database/README.md)
-   e avisar o dono. Ler `database/01_schema.sql` é permitido; editar seu conteúdo, não. Atualizar o status/execução de uma
+   e avisar o dono. **`PENDING/` = falta rodar; `APPROVED/` = já executada.** Quando o dono informar que executou, mover o arquivo
+   para `APPROVED/` (`git mv`) e atualizar cabeçalho e índice. Ler `database/01_schema.sql` é permitido; editar seu conteúdo, não. Atualizar o status/execução de uma
    migração só quando o dono informar que executou.
 2. **Uma fase/etapa por vez.** Cada etapa de [docs/roadmap.md](docs/roadmap.md) é um prompt. Ao concluir, parar e aguardar validação explícita do dono antes de seguir.
 3. **Relatório a cada prompt.** Todo prompt que alterar o projeto gera um relatório em `docs/relatorios/`
@@ -57,7 +58,7 @@ Etapa que ficou grande demais no meio do caminho: entregar o que está pronto e 
 |---|---|
 | [.claude/settings.json](.claude/settings.json) | Configuração do projeto para o Claude Code (hooks). Versionado: vale para todo o time. |
 | [.claude/hooks/exigir-relatorio.js](.claude/hooks/exigir-relatorio.js) | Antes de qualquer `git commit` do agente, exige um relatório `docs/relatorios/R-*.md` novo ou alterado; sem ele, o commit é bloqueado (regra 3). |
-| [.claude/skills/nova-migracao/](.claude/skills/nova-migracao/SKILL.md) | Roteiro para propor mudança de banco: arquivo `database/migrations/NNN_*.sql` com cabeçalho padrão + índice (regra 1). |
+| [.claude/skills/nova-migracao/](.claude/skills/nova-migracao/SKILL.md) | Roteiro para propor mudança de banco: arquivo `database/migrations/PENDING/NNN_*.sql` com cabeçalho padrão + índice (regra 1). |
 | [.claude/skills/novo-relatorio/](.claude/skills/novo-relatorio/SKILL.md) | Roteiro do relatório de cada prompt e da atualização dos documentos do assunto (regra 3). |
 
 As skills também servem de checklist para pessoas: o passo a passo está escrito em português em cada `SKILL.md`.
@@ -67,7 +68,7 @@ Configurações pessoais (não versionadas) vão em `.claude/settings.local.json
 ```
 backend/    API Node.js (Express, mysql2, Zod)           → npm run dev:back     (criado na Fase 2)
 frontend/   React + Vite + Tailwind (PWA)                 → npm run dev:front    (criado na Fase 3)
-database/   01_schema.sql (do dono) + seed/consultas de dev + migrations/ + dicionário + DER
+database/   01_schema.sql (do dono) + seed/consultas de dev + migrations/{PENDING,APPROVED}/ + dicionário + DER
             → o agente só propõe; quem executa é o dono
 docs/       SPEC.md (índice), roadmap, decisoes, backlog, pendencias, seguranca, modulos/, relatorios/, legado/
             (+ infra/ local, fora do git)

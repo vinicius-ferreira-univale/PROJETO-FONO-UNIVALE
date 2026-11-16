@@ -1,8 +1,8 @@
 # Banco de dados
 
 > O agente de IA **não executa nada no banco** (HARNESS.md, regra 1). Toda mudança de schema ou de dados depois da criação
-> é proposta como **um arquivo de migração** em `migrations/`, revisada e executada **pelo dono**, que registra a execução
-> no cabeçalho do arquivo e na tabela abaixo.
+> é proposta como **um arquivo de migração** em `migrations/PENDING/`, revisada e executada **pelo dono**. Depois de executada,
+> o arquivo vai para `migrations/APPROVED/` e a execução fica registrada no cabeçalho e na tabela abaixo.
 
 ## Arquivos
 
@@ -15,7 +15,8 @@
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas, chaves, regras e índices. **Gerado** a partir do schema. |
 | [der.mmd](der.mmd) | Diagrama entidade-relacionamento (Mermaid). **Gerado** a partir do schema. |
 | [gerar_documentacao.py](gerar_documentacao.py) | Gera o dicionário e o DER: `python database/gerar_documentacao.py` (só lê o schema). |
-| `migrations/NNN_descricao.sql` | Uma mudança por arquivo, em ordem. Números nunca reutilizados. |
+| `migrations/PENDING/` | **O que falta rodar.** Execute os arquivos em ordem de número e avise para mover. |
+| `migrations/APPROVED/` | Migrações já executadas no banco de desenvolvimento (a coluna Produção do índice diz se já foram para produção). |
 
 Para ver o DER como imagem: abrir o `der.mmd` em [mermaid.live](https://mermaid.live) (exporta PNG/SVG) ou no VS Code com uma extensão de Mermaid.
 
@@ -56,6 +57,17 @@ Primeiro usuário de um banco novo (sem seed): `npm run senha -w backend -- prim
 ## Padrão de nomes
 Tabelas no plural em MAIÚSCULAS, atributos no singular, PK simples `id_<tabela no singular>`, sem chaves compostas,
 FK com o nome da PK referenciada, palavras separadas por `_`. Regras completas: [HARNESS.md](../HARNESS.md) → "Banco de dados".
+
+## Migrações
+
+Uma mudança por arquivo, `NNN_descricao.sql`, com número sequencial **único entre as duas pastas** (nunca reutilizado).
+
+1. O agente cria a proposta em `migrations/PENDING/` e avisa.
+2. O dono revisa e executa no banco local, **em ordem de número**.
+3. O dono avisa "executei a NNN"; o arquivo é movido para `migrations/APPROVED/` (`git mv`), com cabeçalho e índice atualizados.
+4. No deploy, rodar em produção as que estão com Produção = Pendente, em ordem.
+
+Para saber o que falta rodar: **abrir `migrations/PENDING/`**. Pasta vazia = banco local em dia.
 
 ## Índice de migrações
 

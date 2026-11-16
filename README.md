@@ -30,7 +30,7 @@ APP FONO/
 │   ├── 02_seed_dev.sql       ← dados fictícios de desenvolvimento
 │   ├── 03_consultas_apoio.sql← consultas C1–C8 usadas pela API
 │   ├── dicionario-de-dados.md, der.mmd  ← gerados a partir do schema
-│   └── migrations/           ← mudanças propostas (dono executa)
+│   └── migrations/           ← PENDING/ (falta rodar) · APPROVED/ (já executadas)
 ├── docs/
 │   ├── SPEC.md               ← índice + visão + arquitetura + glossário
 │   ├── roadmap.md            ← fases e etapas (prompts)

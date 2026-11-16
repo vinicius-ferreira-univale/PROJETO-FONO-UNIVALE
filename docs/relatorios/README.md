@@ -68,7 +68,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-055](R-055_2026-11-16_pwa-versao-offline.md) | 2026-11-16 | 10.2 | PWA: nova versão e sem internet | `7dc23d4` |
 | [R-056](R-056_2026-11-16_seguranca-api.md) | 2026-11-16 | 11.1 | Segurança da API | `4608f3f` |
 | [R-057](R-057_2026-11-16_revisao-mobile.md) | 2026-11-16 | 10.1 | Revisão mobile (360 px) | `ea6c2e3` |
-| [R-058](R-058_2026-11-16_senha-dev-simples.md) | 2026-11-16 | — | Senha de desenvolvimento simples | ver git log |
+| [R-058](R-058_2026-11-16_senha-dev-simples.md) | 2026-11-16 | — | Senha de desenvolvimento simples | `7644617` |
+| [R-059](R-059_2026-11-16_pastas-migracoes.md) | 2026-11-16 | — | Migrações em PENDING e APPROVED | ver git log |
 
 ## Modelo
 

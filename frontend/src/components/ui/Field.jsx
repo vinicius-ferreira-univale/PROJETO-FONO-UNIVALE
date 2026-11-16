@@ -1,8 +1,9 @@
 import { Children, cloneElement, isValidElement, useId } from 'react';
 import { cn } from '../../lib/cn';
 
+// Celular: 16 px nos campos (com menos, o iPhone dá zoom ao tocar no campo); a partir de sm, 15 px como o resto.
 const BASE_CAMPO = cn(
-  'w-full rounded-lg border bg-superficie px-3 text-[15px] text-texto placeholder:text-texto-suave/70',
+  'w-full rounded-lg border bg-superficie px-3 text-base sm:text-[15px] text-texto placeholder:text-texto-suave/70',
   'focus:outline-none focus:ring-2 focus:ring-primaria/40 focus:border-primaria',
   'disabled:cursor-not-allowed disabled:bg-superficie-2 disabled:opacity-70',
 );

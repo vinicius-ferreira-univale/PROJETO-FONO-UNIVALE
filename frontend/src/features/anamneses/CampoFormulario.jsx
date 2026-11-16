@@ -12,7 +12,7 @@ function Opcao({ marcado, onClick, children, tipo = 'checkbox', desabilitado }) 
       disabled={desabilitado}
       onClick={onClick}
       className={cn(
-        'min-h-10 rounded-full border px-3 text-sm',
+        'min-h-11 rounded-full border px-3 text-sm',
         marcado ? 'border-primaria bg-primaria-suave font-medium text-primaria' : 'border-borda hover:bg-superficie-2',
         desabilitado && 'cursor-default opacity-80 hover:bg-transparent',
       )}

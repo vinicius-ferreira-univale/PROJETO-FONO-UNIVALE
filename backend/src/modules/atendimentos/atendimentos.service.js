@@ -120,8 +120,6 @@ const atendimentosService = {
       return atendimentosClinicasRepository.listar(idAtendimento, cx);
     });
   },
-
-  clinicasOpcoes: () => clinicasRepository.opcoes(),
 };
 
 module.exports = atendimentosService;

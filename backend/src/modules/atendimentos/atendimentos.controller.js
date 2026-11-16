@@ -27,10 +27,6 @@ const atendimentosController = {
   async trocarClinicas(req, res) {
     return ok(res, await atendimentosService.trocarClinicas(req.validado.params.id, req.body, auditoria.contexto(req)), { message: 'Clínicas atualizadas.' });
   },
-
-  async clinicasOpcoes(req, res) {
-    return ok(res, await atendimentosService.clinicasOpcoes());
-  },
 };
 
 module.exports = atendimentosController;

@@ -70,7 +70,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-057](R-057_2026-11-16_revisao-mobile.md) | 2026-11-16 | 10.1 | Revisão mobile (360 px) | `ea6c2e3` |
 | [R-058](R-058_2026-11-16_senha-dev-simples.md) | 2026-11-16 | — | Senha de desenvolvimento simples | `7644617` |
 | [R-059](R-059_2026-11-16_pastas-migracoes.md) | 2026-11-16 | — | Migrações em PENDING e APPROVED | `bfcfa05` |
-| [R-060](R-060_2026-11-16_permissoes-migracao-001.md) | 2026-11-16 | 1.3 | Permissões que faltavam (migração 001) | ver git log |
+| [R-060](R-060_2026-11-16_permissoes-migracao-001.md) | 2026-11-16 | 1.3 | Permissões que faltavam (migração 001) | `4756c17` |
+| [R-061](R-061_2026-11-16_cadastro-clinicas.md) | 2026-11-16 | 6.1 | Cadastro de clínicas | ver git log |
 
 ## Modelo
 

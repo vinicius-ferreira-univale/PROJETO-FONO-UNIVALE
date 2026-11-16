@@ -9,6 +9,7 @@ import AgendaPage from './features/agenda/AgendaPage';
 import AtendimentoPage from './features/agenda/AtendimentoPage';
 import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
+import ClinicasPage from './features/sistema/ClinicasPage';
 import AnamnesePage from './features/anamneses/AnamnesePage';
 import PendenciasPage from './features/painel/PendenciasPage';
 import RelatoriosPage from './features/relatorios/RelatoriosPage';
@@ -57,7 +58,7 @@ export const roteador = createBrowserRouter([
       { path: 'relatorios', element: <RelatoriosPage /> },
       emConstrucao('cadastros/equipe', 'Equipe', '4.5'),
       emConstrucao('cadastros/academico', 'Períodos e grupos', '5.3'),
-      emConstrucao('cadastros/clinicas', 'Clínicas', '6.1'),
+      { path: 'cadastros/clinicas', element: <ClinicasPage /> },
       { path: 'sistema/modelos-texto', element: <ModelosTextoPage /> },
       { path: 'sistema/configuracoes', element: <ConfiguracoesPage /> },
       emConstrucao('sistema/permissoes', 'Permissões', '8.12'),

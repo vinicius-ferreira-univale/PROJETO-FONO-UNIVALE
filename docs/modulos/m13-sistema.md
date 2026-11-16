@@ -26,14 +26,16 @@ Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão q
 `CLINICAS`, `MODELOS_TEXTO`, `CONFIGURACOES` (chaves conhecidas: `drive_pasta_raiz_id`, `vivver_url`).
 
 ## Permissões
-`MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor). Clínicas: definir código ([B-01](../backlog.md)).
+`MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor), `CLINICA_GERENCIAR` (coordenação — migração 001, [P19](../pendencias.md)).
 
 ## API (modelos de texto — etapa 7.2)
 | Rota | Permissão | Faz |
 |---|---|---|
 | `GET /api/modelos-texto` | `DOCUMENTO_EDITAR` ou `MODELO_TEXTO_GERENCIAR` | Botões ativos, na ordem (`?todos=1` inclui inativos para quem gerencia) |
 | `POST /api/modelos-texto` · `PUT /api/modelos-texto/:id` | `MODELO_TEXTO_GERENCIAR` | Cria/edita (nome do botão, texto, ordem; inativar pelo PUT). Sem exclusão |
-| `GET /api/clinicas/opcoes` | login | Clínicas ativas (o cadastro é a 6.1) |
+| `GET /api/clinicas/opcoes` | login | Clínicas ativas (seleção na agenda) |
+| `GET /api/clinicas` | `CLINICA_GERENCIAR` | Todas, com quantos atendimentos usam cada uma (etapa 6.1) |
+| `POST /api/clinicas` `{ clinica }` · `PUT /api/clinicas/:id` `{ clinica?, situacao? }` | `CLINICA_GERENCIAR` | Cria/edita/inativa, com auditoria. Nome repetido → "Já existe uma clínica com este nome." Sem exclusão |
 
 ## API (configurações — etapa 8.1)
 As chaves conhecidas ficam num catálogo no código (`configuracoes.catalogo.js`): rótulo, descrição, regra do valor e se qualquer usuário logado pode ler. Uma chave fora do catálogo é recusada.

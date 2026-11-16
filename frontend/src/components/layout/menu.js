@@ -10,9 +10,9 @@ export const MENU = [
   {
     grupo: 'Cadastros',
     itens: [
-      { rota: '/cadastros/equipe', rotulo: 'Equipe', icone: 'cadastros', permissao: null },
-      { rota: '/cadastros/academico', rotulo: 'Períodos e grupos', icone: 'cadastros', permissao: null },
-      { rota: '/cadastros/clinicas', rotulo: 'Clínicas', icone: 'cadastros', permissao: null },
+      { rota: '/cadastros/equipe', rotulo: 'Equipe', icone: 'cadastros', permissao: 'USUARIO_GERENCIAR' },
+      { rota: '/cadastros/academico', rotulo: 'Períodos e grupos', icone: 'cadastros', permissao: 'ACADEMICO_GERENCIAR' },
+      { rota: '/cadastros/clinicas', rotulo: 'Clínicas', icone: 'cadastros', permissao: 'CLINICA_GERENCIAR' },
     ],
   },
   {

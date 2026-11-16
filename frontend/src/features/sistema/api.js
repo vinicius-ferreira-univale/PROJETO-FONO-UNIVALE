@@ -44,3 +44,20 @@ export function useSalvarConfiguracao() {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['configuracoes'] }),
   });
 }
+
+/** Cadastro de clínicas (todas, com quantos atendimentos usam cada uma). */
+export function useClinicas() {
+  return useQuery({
+    queryKey: ['clinicas', 'cadastro'],
+    queryFn: async () => (await api.get('/clinicas')).data,
+  });
+}
+
+export function useSalvarClinica() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, dados }) => (id ? api.put(`/clinicas/${id}`, dados) : api.post('/clinicas', dados)),
+    // A lista da agenda ('clinicas','opcoes') também muda.
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['clinicas'] }),
+  });
+}

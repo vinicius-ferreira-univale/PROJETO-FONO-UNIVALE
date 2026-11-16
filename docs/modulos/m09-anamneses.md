@@ -86,7 +86,7 @@ Tipos de campo que cobrem os 4 formulários: `texto`, `texto_longo`, `data`, `nu
 
 **Vocal (Clínica de Voz)** — `ANAMNESE_VOCAL`
 1. Identificação (+ responsável, se criança; queixa principal) · 2. Escolaridade e profissão · 3. Entrada no serviço · 4. Histórico de saúde vocal (A. hábitos vocais; B. histórico vocal) · 5. Rotina ·
-6. Saúde em geral (A. acometimentos; B. antecedentes pessoais) · 7. Tratamentos vocais pregressos · Exames complementares · Expectativa do paciente em relação ao tratamento
+6. Saúde em geral (A. acometimentos; B. antecedentes pessoais) · 7. Tratamentos vocais pregressos · 8. Exames complementares · 9. Expectativa do paciente em relação ao tratamento — **transcrito: `formularios/esquemas/ANAMNESE_VOCAL/1.0.json` (etapa 7.11)**
 
 **Fonoaudiológica Infantil (Clínica de Linguagem)** — `ANAMNESE_LINGUAGEM_INFANTIL`
 1. Identificação · 2. Motivo da consulta · 3. Gestação · 4. Parto e período neonatal (Apgar) · 5. Amamentação e alimentação · 6. Hábitos orais · 7. Sono e respiração ·

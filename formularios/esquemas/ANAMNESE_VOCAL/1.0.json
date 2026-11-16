@@ -1,0 +1,762 @@
+{
+  "tipo": "ANAMNESE_VOCAL",
+  "versao": "1.0",
+  "titulo": "Anamnese Vocal (Clínica de Voz)",
+  "fonte": "docs/legado/formularios/anamnese_vocal.pdf",
+  "secoes": [
+    {
+      "id": "identificacao",
+      "titulo": "1. Identificação",
+      "campos": [
+        {
+          "id": "nome",
+          "rotulo": "Nome",
+          "tipo": "texto",
+          "origem": "paciente.nome_completo",
+          "somenteLeitura": true
+        },
+        {
+          "id": "prontuario",
+          "rotulo": "Prontuário",
+          "tipo": "texto",
+          "max": 20,
+          "origem": "paciente.cod_prontuario",
+          "somenteLeitura": true
+        },
+        {
+          "id": "data_nascimento",
+          "rotulo": "Data de nascimento",
+          "tipo": "data",
+          "origem": "paciente.data_nascimento",
+          "somenteLeitura": true
+        },
+        {
+          "id": "idade",
+          "rotulo": "Idade atual",
+          "tipo": "texto",
+          "max": 30,
+          "origem": "paciente.idade",
+          "somenteLeitura": true
+        },
+        {
+          "id": "genero",
+          "rotulo": "Gênero",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "feminino",
+            "masculino",
+            "trans",
+            "travesti"
+          ],
+          "outro": true
+        },
+        {
+          "id": "estado_civil",
+          "rotulo": "Estado civil",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "solteiro",
+            "casado",
+            "viuvo"
+          ],
+          "rotulos": {
+            "solteiro": "solteiro(a)",
+            "casado": "casado(a)",
+            "viuvo": "viúvo(a)"
+          },
+          "outro": true
+        },
+        {
+          "id": "possui_filhos",
+          "rotulo": "Possui filhos?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "filhos_detalhe",
+          "rotulo": "Se sim, quantos e idade?",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "responsavel_nome",
+          "rotulo": "Responsável (em casos de pacientes crianças) — nome",
+          "tipo": "texto",
+          "max": 255,
+          "origem": "paciente.responsaveis"
+        },
+        {
+          "id": "responsavel_parentesco",
+          "rotulo": "Grau de parentesco do responsável",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "pai_mae",
+            "madrasta_padrasto",
+            "irmao_irma",
+            "avo"
+          ],
+          "rotulos": {
+            "pai_mae": "pai/mãe",
+            "madrasta_padrasto": "madrasta/padrasto",
+            "irmao_irma": "irmão/irmã",
+            "avo": "avô/avó"
+          },
+          "outro": true
+        },
+        {
+          "id": "responsavel_contato",
+          "rotulo": "Contato do responsável",
+          "tipo": "texto",
+          "max": 100
+        },
+        {
+          "id": "queixa",
+          "rotulo": "Queixa principal",
+          "tipo": "texto_longo",
+          "coluna": "queixa_principal",
+          "obrigatorio": true
+        },
+        {
+          "id": "inicio",
+          "rotulo": "Início",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "subito",
+            "gradativo"
+          ],
+          "rotulos": {
+            "subito": "súbito"
+          }
+        },
+        {
+          "id": "inicio_data",
+          "rotulo": "Início — data",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "ligacao_fato",
+          "rotulo": "Ligação com algum fato/medicação/doença?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "ligacao_fato_qual",
+          "rotulo": "Qual? Quando?",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "influencia_emocional",
+          "rotulo": "Acredita que sua saúde/estado mental/emocional possa ter influência na sua voz?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "influencia_emocional_como",
+          "rotulo": "Como? Por quê?",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "escolaridade_profissao",
+      "titulo": "2. Escolaridade e profissão",
+      "campos": [
+        {
+          "id": "escolaridade",
+          "rotulo": "Escolaridade",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "analfabeto",
+            "ed_infantil",
+            "anos_iniciais",
+            "ensino_fundamental",
+            "ensino_medio",
+            "supletivo",
+            "graduacao",
+            "pos_graduacao",
+            "mestrado",
+            "doutorado",
+            "pos_doutorado"
+          ],
+          "rotulos": {
+            "ed_infantil": "educação infantil",
+            "anos_iniciais": "anos iniciais",
+            "ensino_fundamental": "ensino fundamental",
+            "ensino_medio": "ensino médio",
+            "graduacao": "graduação",
+            "pos_graduacao": "pós-graduação",
+            "pos_doutorado": "pós-doutorado"
+          }
+        },
+        {
+          "id": "graduacao_curso",
+          "rotulo": "Graduação — curso",
+          "tipo": "texto",
+          "max": 150
+        },
+        {
+          "id": "local_trabalho",
+          "rotulo": "Local de trabalho",
+          "tipo": "texto",
+          "max": 150
+        },
+        {
+          "id": "carga_horaria_trabalho",
+          "rotulo": "Carga horária no trabalho",
+          "tipo": "texto",
+          "max": 100
+        },
+        {
+          "id": "ambiente_trabalho",
+          "rotulo": "Ambiente de trabalho",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "zona_urbana",
+            "zona_rural",
+            "cheio",
+            "numero_razoavel_pessoas",
+            "ruidoso",
+            "silencioso",
+            "sujo",
+            "limpo",
+            "fechado",
+            "aberto_arejado",
+            "ventilador",
+            "ar_condicionado",
+            "mofo",
+            "poeira",
+            "produtos_quimicos",
+            "muito_frio",
+            "muito_quente",
+            "temperatura_agradavel"
+          ],
+          "rotulos": {
+            "numero_razoavel_pessoas": "número razoável de pessoas",
+            "aberto_arejado": "aberto, arejado",
+            "produtos_quimicos": "produtos químicos expostos",
+            "temperatura_agradavel": "temperatura agradável"
+          }
+        },
+        {
+          "id": "outras_ocupacoes",
+          "rotulo": "Tem outras ocupações?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "outras_ocupacoes_quais",
+          "rotulo": "Outras ocupações — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "outras_ocupacoes_carga",
+          "rotulo": "Outras ocupações — carga horária (dias e tempo em horas)",
+          "tipo": "texto",
+          "max": 255
+        }
+      ]
+    },
+    {
+      "id": "entrada_servico",
+      "titulo": "3. Entrada no serviço",
+      "campos": [
+        {
+          "id": "encaminhado_por",
+          "rotulo": "Encaminhado por",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "fonoaudiologo",
+            "medico",
+            "cirurgiao_dentista",
+            "psicologo",
+            "pedagogo",
+            "professor_escola",
+            "familiar_amigo",
+            "conta_propria"
+          ],
+          "rotulos": {
+            "fonoaudiologo": "fonoaudiólogo",
+            "medico": "médico",
+            "cirurgiao_dentista": "cirurgião-dentista",
+            "psicologo": "psicólogo",
+            "professor_escola": "professor/escola",
+            "familiar_amigo": "familiar/amigo",
+            "conta_propria": "conta própria"
+          },
+          "outro": true,
+          "coluna": "encaminhado_por"
+        },
+        {
+          "id": "como_soube",
+          "rotulo": "Como soube da Clínica Especializada de Fonoaudiologia da Univale?",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "site_univale",
+            "instagram",
+            "facebook",
+            "tv",
+            "radio",
+            "amigos_parentes",
+            "indicacao_profissional"
+          ],
+          "rotulos": {
+            "site_univale": "site da Univale",
+            "tv": "TV",
+            "radio": "rádio",
+            "amigos_parentes": "amigos/parentes",
+            "indicacao_profissional": "indicação de profissional da saúde"
+          },
+          "outro": true
+        },
+        {
+          "id": "indicacao_profissional_qual",
+          "rotulo": "Indicação de profissional da saúde — qual",
+          "tipo": "texto",
+          "max": 255
+        }
+      ]
+    },
+    {
+      "id": "saude_vocal",
+      "titulo": "4. Histórico de saúde vocal",
+      "campos": [
+        {
+          "id": "habitos_vocais",
+          "rotulo": "A) Hábitos vocais",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "grita",
+            "pigarreia",
+            "tosse",
+            "coca_garganta",
+            "fala_forte",
+            "fala_fraco",
+            "fuma",
+            "consome_alcool",
+            "drogas_recreativas",
+            "pastilhas_sprays_chas_gargarejos",
+            "microfone",
+            "protetores_auriculares"
+          ],
+          "rotulos": {
+            "coca_garganta": "coça a garganta",
+            "fala_forte": "fala forte",
+            "fala_fraco": "fala fraco",
+            "consome_alcool": "consome álcool",
+            "drogas_recreativas": "uso de drogas recreativas",
+            "pastilhas_sprays_chas_gargarejos": "uso de pastilhas/sprays/chás/gargarejos",
+            "microfone": "uso de microfone",
+            "protetores_auriculares": "uso de protetores auriculares"
+          }
+        },
+        {
+          "id": "tosse_tipo",
+          "rotulo": "Tosse — tipo",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "seca",
+            "molhada",
+            "produtiva",
+            "eficaz",
+            "nao_eficaz"
+          ],
+          "rotulos": {
+            "nao_eficaz": "não eficaz"
+          }
+        },
+        {
+          "id": "cigarros_dia",
+          "rotulo": "Cigarros por dia",
+          "tipo": "numero",
+          "min": 0,
+          "max": 200
+        },
+        {
+          "id": "alcool_vezes_semana",
+          "rotulo": "Álcool — vezes por semana",
+          "tipo": "numero",
+          "min": 0,
+          "max": 21
+        },
+        {
+          "id": "drogas_quais",
+          "rotulo": "Drogas recreativas — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "doencas_vocais_pregressas",
+          "rotulo": "B) Histórico vocal — doenças vocais pregressas",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "cirurgias_vocais",
+          "rotulo": "Cirurgias vocais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "cirurgia_data",
+          "rotulo": "Cirurgia vocal — data",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "cirurgiao",
+          "rotulo": "Cirurgia vocal — médico cirurgião",
+          "tipo": "texto",
+          "max": 150
+        },
+        {
+          "id": "uso_profissional_voz",
+          "rotulo": "Uso profissional da voz",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "uso_profissional_tempo",
+          "rotulo": "Uso profissional da voz — há quanto tempo (meses/anos)",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "medicamentos_historico",
+          "rotulo": "Uso de medicamentos — quais? Quem prescreveu? Quando?",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "rotina",
+      "titulo": "5. Rotina",
+      "campos": [
+        {
+          "id": "sono",
+          "rotulo": "Sono",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "dorme_bem",
+            "dorme_pouco_cansado",
+            "dorme_pouco_bem",
+            "insonia",
+            "ronca",
+            "dorme_boca_aberta"
+          ],
+          "rotulos": {
+            "dorme_bem": "dorme bem, a noite toda",
+            "dorme_pouco_cansado": "dorme pouco e acorda cansado",
+            "dorme_pouco_bem": "dorme pouco, mas acorda bem",
+            "insonia": "insônia",
+            "dorme_boca_aberta": "dorme de boca aberta"
+          }
+        },
+        {
+          "id": "insonia_frequencia",
+          "rotulo": "Insônia — frequência",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "frequente",
+            "regular",
+            "esporadica"
+          ],
+          "rotulos": {
+            "esporadica": "esporádica"
+          }
+        },
+        {
+          "id": "refeicoes",
+          "rotulo": "Refeições",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "cafe_manha",
+            "lanche_manha",
+            "almoco",
+            "lanche_tarde",
+            "jantar",
+            "ceia"
+          ],
+          "rotulos": {
+            "cafe_manha": "café da manhã",
+            "lanche_manha": "lanche da manhã",
+            "almoco": "almoço",
+            "lanche_tarde": "lanche da tarde"
+          }
+        },
+        {
+          "id": "pula_refeicoes",
+          "rotulo": "Costuma pular as refeições?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "pula_refeicoes_quais",
+          "rotulo": "Quais refeições pula?",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "alimentacao_balanceada",
+          "rotulo": "Considera sua alimentação balanceada?",
+          "tipo": "escolha_unica",
+          "opcoes": [
+            "sim",
+            "nao",
+            "parcialmente"
+          ],
+          "rotulos": {
+            "nao": "não"
+          }
+        },
+        {
+          "id": "atividade_fisica",
+          "rotulo": "Pratica atividade física?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "atividade_fisica_quais",
+          "rotulo": "Atividade física — quais / frequência",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "lazer",
+          "rotulo": "Lazer",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "hidratacao_quantidade",
+          "rotulo": "Hidratação — copos/litros de água por dia",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "hidratacao_temperatura",
+          "rotulo": "Hidratação — temperatura da água",
+          "tipo": "multipla_escolha",
+          "opcoes": [
+            "gelada",
+            "temperatura_ambiente",
+            "fria"
+          ],
+          "rotulos": {
+            "temperatura_ambiente": "temperatura ambiente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saude_geral",
+      "titulo": "6. Saúde em geral",
+      "campos": [
+        {
+          "id": "disturbios_nasais",
+          "rotulo": "A) Distúrbios nasais",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_nasais_quais",
+          "rotulo": "Distúrbios nasais — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_faringeos",
+          "rotulo": "A) Distúrbios faríngeos",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_faringeos_quais",
+          "rotulo": "Distúrbios faríngeos — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_orais",
+          "rotulo": "A) Distúrbios orais",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_orais_quais",
+          "rotulo": "Distúrbios orais — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_auditivos",
+          "rotulo": "A) Distúrbios auditivos",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_auditivos_quais",
+          "rotulo": "Distúrbios auditivos — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_pulmonares",
+          "rotulo": "A) Distúrbios pulmonares",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_pulmonares_quais",
+          "rotulo": "Distúrbios pulmonares — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_posturais",
+          "rotulo": "A) Distúrbios posturais",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_posturais_quais",
+          "rotulo": "Distúrbios posturais — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_digestivos",
+          "rotulo": "A) Distúrbios digestivos",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_digestivos_quais",
+          "rotulo": "Distúrbios digestivos — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_hormonais",
+          "rotulo": "A) Distúrbios hormonais",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_hormonais_quais",
+          "rotulo": "Distúrbios hormonais — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_neurovegetativos",
+          "rotulo": "A) Distúrbios neurovegetativos",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_neurovegetativos_quais",
+          "rotulo": "Distúrbios neurovegetativos — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "disturbios_cardiologicos",
+          "rotulo": "A) Distúrbios cardiológicos",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "disturbios_cardiologicos_quais",
+          "rotulo": "Distúrbios cardiológicos — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "medicamentos_atuais",
+          "rotulo": "Uso de medicamentos atualmente?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "medicamentos_atuais_quais",
+          "rotulo": "Medicamentos atuais — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "cirurgias_internacoes",
+          "rotulo": "B) Antecedentes pessoais — cirurgias/internações",
+          "tipo": "texto_longo"
+        },
+        {
+          "id": "doencas_hereditarias",
+          "rotulo": "Antecedentes familiares — doenças hereditárias",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "doencas_vocais_familia",
+          "rotulo": "Antecedentes familiares — doenças vocais na família",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "ccp_familia",
+          "rotulo": "CCP na família — quem? onde? houve cura?",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "tratamentos_pregressos",
+      "titulo": "7. Tratamentos vocais pregressos",
+      "campos": [
+        {
+          "id": "terapia_vocal",
+          "rotulo": "Terapia vocal?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "terapia_frequencia",
+          "rotulo": "Terapia vocal — frequência (vezes na semana)",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "terapia_quando",
+          "rotulo": "Terapia vocal — quando (há quantos meses/anos)",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "terapia_duracao",
+          "rotulo": "Terapia vocal — por quanto tempo (meses/anos)",
+          "tipo": "texto",
+          "max": 50
+        },
+        {
+          "id": "outros_tratamentos",
+          "rotulo": "Outros tratamentos?",
+          "tipo": "sim_nao"
+        },
+        {
+          "id": "outros_tratamentos_quais",
+          "rotulo": "Outros tratamentos — quais",
+          "tipo": "texto",
+          "max": 255
+        },
+        {
+          "id": "outros_tratamentos_detalhe",
+          "rotulo": "Outros tratamentos — frequência / quando / por quanto tempo",
+          "tipo": "texto_longo"
+        }
+      ]
+    },
+    {
+      "id": "exames",
+      "titulo": "8. Exames complementares",
+      "campos": [
+        {
+          "id": "exames_complementares",
+          "rotulo": "Exames complementares",
+          "tipo": "texto_longo",
+          "ajuda": "Exames que o paciente trouxe (laringoscopia, audiometria…): registre aqui; não há cadastro separado de exames."
+        }
+      ]
+    },
+    {
+      "id": "expectativa",
+      "titulo": "9. Expectativa do paciente em relação ao tratamento",
+      "campos": [
+        {
+          "id": "expectativa",
+          "rotulo": "Expectativa do paciente em relação ao tratamento",
+          "tipo": "texto_longo"
+        }
+      ]
+    }
+  ]
+}

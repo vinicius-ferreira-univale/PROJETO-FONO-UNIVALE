@@ -90,11 +90,20 @@ function validarResposta(esquema, resposta, { exigirObrigatorios }) {
   return erros;
 }
 
+/** Texto legível de uma resposta (para as colunas próprias): rótulo da opção, texto do "outro", listas separadas por vírgula. */
+function textoLegivel(campo, valor) {
+  const rotulo = (v) => campo.rotulos?.[v] ?? String(v).replace(/_/g, ' ');
+  if (Array.isArray(valor)) return valor.map((v) => (v && typeof v === 'object' ? v.outro : rotulo(v))).join(', ');
+  if (valor && typeof valor === 'object') return valor.texto ?? '';
+  if (campo.opcoes) return rotulo(valor);
+  return String(valor);
+}
+
 /** Valores que também vão para as colunas próprias (campo com "coluna"). */
 function colunasDaResposta(esquema, resposta) {
   const colunas = {};
   for (const campo of esquema.secoes.flatMap((s) => s.campos)) {
-    if (campo.coluna && !vazio(resposta[campo.id])) colunas[campo.coluna] = String(resposta[campo.id]);
+    if (campo.coluna && !vazio(resposta[campo.id])) colunas[campo.coluna] = textoLegivel(campo, resposta[campo.id]);
   }
   return colunas;
 }

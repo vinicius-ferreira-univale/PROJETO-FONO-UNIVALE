@@ -1,0 +1,56 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api } from '../../lib/api';
+
+// Dados de pacientes e responsáveis (TanStack Query). Telas usam só estes hooks.
+
+export function usePacientes(filtros) {
+  return useQuery({
+    queryKey: ['pacientes', 'lista', filtros],
+    queryFn: () => api.get('/pacientes', filtros), // { data, meta }
+    placeholderData: keepPreviousData, // mantém a lista anterior enquanto busca a nova
+  });
+}
+
+export function usePaciente(id) {
+  return useQuery({
+    queryKey: ['pacientes', 'ficha', Number(id)],
+    queryFn: async () => (await api.get(`/pacientes/${id}`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+function useAtualizarCache() {
+  const cliente = useQueryClient();
+  return () => cliente.invalidateQueries({ queryKey: ['pacientes'] });
+}
+
+export function useSalvarPaciente() {
+  const atualizar = useAtualizarCache();
+  return useMutation({
+    mutationFn: ({ id, dados }) => (id ? api.put(`/pacientes/${id}`, dados) : api.post('/pacientes', dados)),
+    onSuccess: atualizar,
+  });
+}
+
+export function useResponsaveis(busca) {
+  return useQuery({
+    queryKey: ['responsaveis', 'lista', busca],
+    queryFn: () => api.get('/responsaveis', { busca, porPagina: 10 }),
+    enabled: Boolean(busca && busca.length >= 2),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Liga responsável (existente ou novo), edita ou desfaz vínculo; a ficha recarrega. */
+export function useVinculosResponsavel(idPaciente) {
+  const cliente = useQueryClient();
+  const aoTerminar = () => {
+    cliente.invalidateQueries({ queryKey: ['pacientes', 'ficha', Number(idPaciente)] });
+    cliente.invalidateQueries({ queryKey: ['responsaveis'] });
+  };
+  return {
+    vincular: useMutation({ mutationFn: (dados) => api.post(`/pacientes/${idPaciente}/responsaveis`, dados), onSuccess: aoTerminar }),
+    editar: useMutation({ mutationFn: ({ idVinculo, dados }) => api.put(`/pacientes/${idPaciente}/responsaveis/${idVinculo}`, dados), onSuccess: aoTerminar }),
+    desfazer: useMutation({ mutationFn: (idVinculo) => api.delete(`/pacientes/${idPaciente}/responsaveis/${idVinculo}`), onSuccess: aoTerminar }),
+  };
+}

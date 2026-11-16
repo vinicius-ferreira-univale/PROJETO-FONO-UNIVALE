@@ -8,3 +8,4 @@ export { Page, PageHeader } from './Page';
 export { LoadingState, EmptyState, Alert } from './Estados';
 export { ToastProvider, useToast } from './Toast';
 export { Icone } from './Icone';
+export { BarraFiltros, ResumoLista, useVisaoLista, AlternarVisao, Tabela, Cartoes, Paginacao } from './Lista';

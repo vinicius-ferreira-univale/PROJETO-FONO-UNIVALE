@@ -84,7 +84,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 4.4 | Equipe: CRUD de professores, alunos e funcionários (transação PESSOAS + subtipo, e-mail único entre categorias) | Back | [M02](modulos/m02-cadastros.md) RF06, B-02, B-03 | 🔒 P11 | |
 | 4.5 | Telas da equipe (lista padrão + formulário) | Front | M02 | ⏳ | |
 | 4.6 | Pacientes e responsáveis: CRUD, vínculo responsável ↔ paciente, busca por nome/CPF/RA/prontuário | Back | M02 RF07–09 | ☑️ | R-022 |
-| 4.7 | Telas de pacientes e responsáveis (lista, busca, formulário, vínculos) | Front | M02 | ⏳ | |
+| 4.7 | Telas de pacientes e responsáveis (lista, busca, formulário, vínculos) | Front | M02 | ☑️ | R-023 |
 | 4.8 | Bloquear/inativar usuário, troca de senha e redefinição pelo administrador (back + telas) | Back + Front | M01 RF03, RF05 | ⏳ | |
 
 ## Fase 5 — Acadêmico e pacientes (M03, M04)

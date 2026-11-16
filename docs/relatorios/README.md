@@ -19,7 +19,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-006](R-006_2026-11-16_collation-do-banco.md) | 2026-11-16 | 1.4 | Collation do banco | 1885821 |
 | [R-007](R-007_2026-11-16_estrutura-backend.md) | 2026-11-16 | 2.1 | Estrutura do monorepo e backend Express | f3ea968 |
 | [R-008](R-008_2026-11-16_conexao-com-o-banco.md) | 2026-11-16 | 2.2 | Conexão com o banco | 540f625 |
-| [R-009](R-009_2026-11-16_erros-respostas-e-validacao.md) | 2026-11-16 | 2.3 | Erros, respostas e validação | ver git log |
+| [R-009](R-009_2026-11-16_erros-respostas-e-validacao.md) | 2026-11-16 | 2.3 | Erros, respostas e validação | 44f0ed2 |
+| [R-010](R-010_2026-11-16_catalogo-de-erros-do-banco.md) | 2026-11-16 | 2.4 | Catálogo de erros do banco | ver git log |
 
 ## Modelo
 

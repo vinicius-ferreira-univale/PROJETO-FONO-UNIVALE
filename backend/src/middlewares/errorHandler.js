@@ -1,6 +1,7 @@
 // Tratamento único de erros: toda falha vira { error: { message, code?, details? } }.
 const env = require('../config/env');
 const { AppError } = require('../shared/errors');
+const { traduzirErroBanco } = require('../shared/errosBanco');
 
 function responder(res, status, message, code, details) {
   const error = { message };
@@ -21,6 +22,13 @@ function errorHandler(err, req, res, next) {
   }
   if (err.type === 'entity.too.large') {
     return responder(res, 413, 'Os dados enviados são grandes demais.', 'MUITO_GRANDE');
+  }
+
+  // Erros do MySQL (UNIQUE, CHECK, FK…) viram mensagem em português.
+  const doBanco = traduzirErroBanco(err);
+  if (doBanco) {
+    if (doBanco.status >= 500) console.error('[banco]', err.code, err.message);
+    return responder(res, doBanco.status, doBanco.message, doBanco.code, doBanco.details);
   }
 
   console.error('[erro não tratado]', req.method, req.originalUrl, err);

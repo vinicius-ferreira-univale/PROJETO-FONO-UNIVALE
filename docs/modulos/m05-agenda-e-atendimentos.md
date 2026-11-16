@@ -71,13 +71,26 @@ stateDiagram-v2
 | `PUT /api/atendimentos/:id/clinicas` `{ clinicas }` | `ATENDIMENTO_AGENDAR` | Troca as clínicas |
 | `GET /api/clinicas/opcoes` | login | Clínicas ativas para escolher |
 
-Só atendimento AGENDADO pode ser remarcado, cancelado ou ter clínicas trocadas (outro estado → 409). Equipe, realização e falta: etapa 6.3.
+Só atendimento AGENDADO pode ser remarcado, cancelado ou ter clínicas trocadas (outro estado → 409).
+
+## API (equipe, realização e falta — etapa 6.3)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `POST /api/atendimentos/:id/equipe` `{ id_aluno` **ou** `id_professor, tipo_participacao, observacao? }` | `EQUIPE_GERENCIAR` (escopo) | Inclui na equipe (AGENDADO ou REALIZADO). Aluno não supervisiona; 2º responsável e pessoa repetida → mensagem da constraint |
+| `PUT /api/atendimentos/:id/equipe/:idParticipante` `{ tipo_participacao?, observacao? }` | `EQUIPE_GERENCIAR` | Muda a participação |
+| `DELETE /api/atendimentos/:id/equipe/:idParticipante` | `EQUIPE_GERENCIAR` | Tira da equipe (não é documento clínico). Não tira o responsável de um REALIZADO nem quem é autor da evolução |
+| `PUT /api/atendimentos/:id/realizar` `{ data_hora_atendimento? }` | `EQUIPE_GERENCIAR` | AGENDADO → REALIZADO; **exige professor responsável** (RN19); sem data, usa agora |
+| `PUT /api/atendimentos/:id/falta` `{ justificada, justificativa? }` | `FALTA_REGISTRAR` | AGENDADO → FALTOU com quem/quando (RN22, RN23). Nada é desligado automaticamente (RN12) |
+| `GET /api/atendimentos/faltas?id_paciente=&data=` | `PACIENTE_VER` (escopo) | `{ nao_justificadas, limite: 3 }` no semestre da data (RN24) |
+| `GET /api/alunos/professores-opcoes?busca=` | `EQUIPE_GERENCIAR` | Professores ativos para escolher o responsável |
+
+Quem monta a equipe (P2): hoje `EQUIPE_GERENCIAR` é dos professores; ampliar é uma linha em `PERFIS_PERMISSOES`.
 
 ## Critérios de aceite
 - [ ] A secretária agenda um atendimento com duas clínicas.
-- [ ] Adicionar um segundo professor como SUPERVISIONOU é recusado; um aluno como SUPERVISIONOU também.
-- [ ] Marcar REALIZADO sem professor responsável é recusado pela API (RN19).
-- [ ] Registrar FALTOU exige informar se é justificada; quem registrou e quando ficam gravados.
+- [x] Adicionar um segundo professor como SUPERVISIONOU é recusado; um aluno como SUPERVISIONOU também.
+- [x] Marcar REALIZADO sem professor responsável é recusado pela API (RN19).
+- [x] Registrar FALTOU exige informar se é justificada; quem registrou e quando ficam gravados.
 - [ ] Ao agendar para um paciente com 1 falta não justificada no período, a tela mostra a contagem; com 2, mostra destaque.
 - [ ] O aluno só vê na agenda os atendimentos dos pacientes vinculados a ele.
 

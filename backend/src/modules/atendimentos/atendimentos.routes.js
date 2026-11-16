@@ -27,6 +27,10 @@ router.get('/', ...protegido('PACIENTE_VER'), validate({
     situacao: z.enum(SITUACOES).optional(),
   }),
 }), controller.agenda);
+// RN24: faltas não justificadas do paciente no semestre (mostradas ao agendar). Antes de '/:id'.
+router.get('/faltas', ...protegido('PACIENTE_VER'), validate({
+  query: z.object({ id_paciente: campos.id, data: campos.data.optional() }),
+}), controller.faltasDoPaciente);
 router.get('/:id', ...protegido('PACIENTE_VER'), validate({ params: paramId }), controller.obter);
 
 router.post('/', ...protegido('ATENDIMENTO_AGENDAR'), validate({
@@ -41,6 +45,32 @@ router.put('/:id/cancelar', ...protegido('ATENDIMENTO_AGENDAR'), validate({
 router.put('/:id/clinicas', ...protegido('ATENDIMENTO_AGENDAR'), validate({
   params: paramId, body: z.object({ clinicas: listaClinicas }),
 }), controller.trocarClinicas);
+
+// Equipe, realização e falta (etapa 6.3). EQUIPE_GERENCIAR usa escopo (aluno só nos seus pacientes, se receber a permissão — P2).
+const paramParticipante = z.object({ id: campos.id, idParticipante: campos.id });
+const TIPOS_PARTICIPACAO = ['EXECUTOU', 'ACOMPANHOU', 'SUPERVISIONOU'];
+const observacao = z.string().trim().max(500).nullish().transform((v) => (v === '' ? null : v));
+router.post('/:id/equipe', ...protegido('EQUIPE_GERENCIAR'), validate({
+  params: paramId,
+  body: z.object({
+    id_aluno: campos.id.optional(),
+    id_professor: campos.id.optional(),
+    tipo_participacao: z.enum(TIPOS_PARTICIPACAO, { error: 'Escolha a participação.' }),
+    observacao,
+  }).refine((d) => Boolean(d.id_aluno) !== Boolean(d.id_professor), { message: 'Escolha um aluno ou um professor.', path: ['id_aluno'] }),
+}), controller.incluirParticipante);
+router.put('/:id/equipe/:idParticipante', ...protegido('EQUIPE_GERENCIAR'), validate({
+  params: paramParticipante,
+  body: z.object({ tipo_participacao: z.enum(TIPOS_PARTICIPACAO).optional(), observacao: observacao.optional() }),
+}), controller.alterarParticipante);
+router.delete('/:id/equipe/:idParticipante', ...protegido('EQUIPE_GERENCIAR'), validate({ params: paramParticipante }), controller.removerParticipante);
+router.put('/:id/realizar', ...protegido('EQUIPE_GERENCIAR'), validate({
+  params: paramId, body: z.object({ data_hora_atendimento: dataHora.optional() }),
+}), controller.realizar);
+router.put('/:id/falta', ...protegido('FALTA_REGISTRAR'), validate({
+  params: paramId,
+  body: z.object({ justificada: z.boolean({ error: 'Informe se a falta é justificada.' }), justificativa: justificativa(false) }),
+}), controller.registrarFalta);
 
 // Documentos do atendimento
 router.use('/:id/evolucao', evolucoesRoutes.porAtendimento);

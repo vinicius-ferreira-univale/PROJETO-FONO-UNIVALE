@@ -1,5 +1,5 @@
 // Agenda e atendimentos (docs/modulos/m05-agenda-e-atendimentos.md).
-// Etapa 6.2: agendar, remarcar, cancelar, clínicas. Equipe, realização e falta: etapa 6.3.
+// Etapa 6.2: agendar, remarcar, cancelar, clínicas. Etapa 6.3: equipe, realização e falta.
 const { withTransaction } = require('../../config/db');
 const { badRequest, conflict, notFound } = require('../../shared/errors');
 const { filtroEscopoPaciente, exigirAcessoPaciente } = require('../../shared/escopo');
@@ -12,6 +12,27 @@ const atendimentosClinicasRepository = require('./atendimentosClinicas.repositor
 const atendimentosParticipantesRepository = require('./atendimentosParticipantes.repository');
 
 const MAX_DIAS_AGENDA = 62;
+const LIMITE_FALTAS = 3; // RN24: limite interno de faltas não justificadas por semestre
+
+/** Semestre (jan–jun / jul–dez) de uma data 'AAAA-MM-DD…', para a contagem de faltas até existir período letivo oficial. */
+function semestreDe(dataIso) {
+  const ano = dataIso.slice(0, 4);
+  return Number(dataIso.slice(5, 7)) <= 6 ? periodo(`${ano}-01-01`, `${ano}-06-30`) : periodo(`${ano}-07-01`, `${ano}-12-31`);
+}
+
+/** Atendimento travado + escopo do paciente para a permissão usada (fora do escopo → 404). */
+async function atendimentoParaEquipe(usuario, codigo, idAtendimento, situacoesPermitidas, cx) {
+  const atendimento = await atendimentosRepository.situacaoParaAlterar(idAtendimento, cx);
+  if (!atendimento) throw notFound('Atendimento não encontrado.');
+  await exigirAcessoPaciente(usuario, codigo, atendimento.id_paciente, cx).catch((erro) => {
+    if (erro.status === 404 || erro.status === 403) throw notFound('Atendimento não encontrado.');
+    throw erro;
+  });
+  if (!situacoesPermitidas.includes(atendimento.situacao)) {
+    throw conflict(`Este atendimento está como ${atendimento.situacao.toLowerCase()}: não dá para fazer isso agora.`);
+  }
+  return atendimento;
+}
 
 async function conferirClinicas(ids, conexao) {
   const unicos = [...new Set(ids)];
@@ -106,6 +127,84 @@ const atendimentosService = {
       }, cx);
       return atendimentosRepository.buscarPorId(idAtendimento, cx);
     });
+  },
+
+  /** RF16: incluir participante (aluno EXECUTOU/ACOMPANHOU, professor SUPERVISIONOU/ACOMPANHOU). */
+  async incluirParticipante(usuario, idAtendimento, dados, ctx) {
+    return withTransaction(async (cx) => {
+      await atendimentoParaEquipe(usuario, 'EQUIPE_GERENCIAR', idAtendimento, ['AGENDADO', 'REALIZADO'], cx);
+      if (dados.id_aluno && dados.tipo_participacao === 'SUPERVISIONOU') {
+        throw badRequest('Só professor pode ser o responsável (supervisionou).', [{ campo: 'tipo_participacao', mensagem: 'Aluno não supervisiona.' }]);
+      }
+      const id = await atendimentosParticipantesRepository.inserir({ ...dados, id_atendimento: idAtendimento }, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.INSERT, tabela: 'ATENDIMENTOS_PARTICIPANTES', idRegistro: id, depois: dados }, cx);
+      return atendimentosParticipantesRepository.listar(idAtendimento, cx);
+    });
+  },
+
+  async alterarParticipante(usuario, idAtendimento, idParticipante, dados, ctx) {
+    return withTransaction(async (cx) => {
+      await atendimentoParaEquipe(usuario, 'EQUIPE_GERENCIAR', idAtendimento, ['AGENDADO', 'REALIZADO'], cx);
+      const antes = await atendimentosParticipantesRepository.buscar(idAtendimento, idParticipante, cx);
+      if (!antes) throw notFound('Participante não encontrado.');
+      if (antes.id_aluno && dados.tipo_participacao === 'SUPERVISIONOU') throw badRequest('Só professor pode ser o responsável (supervisionou).');
+      const novo = { tipo_participacao: dados.tipo_participacao ?? antes.tipo_participacao, observacao: dados.observacao !== undefined ? dados.observacao : antes.observacao };
+      await atendimentosParticipantesRepository.atualizar(idParticipante, novo, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.UPDATE, tabela: 'ATENDIMENTOS_PARTICIPANTES', idRegistro: idParticipante, antes, depois: novo }, cx);
+      return atendimentosParticipantesRepository.listar(idAtendimento, cx);
+    });
+  },
+
+  /** Tirar da equipe (ex.: aluno adicionado por engano). O responsável de um REALIZADO não sai (RN19). */
+  async removerParticipante(usuario, idAtendimento, idParticipante, ctx) {
+    return withTransaction(async (cx) => {
+      const atendimento = await atendimentoParaEquipe(usuario, 'EQUIPE_GERENCIAR', idAtendimento, ['AGENDADO', 'REALIZADO'], cx);
+      const antes = await atendimentosParticipantesRepository.buscar(idAtendimento, idParticipante, cx);
+      if (!antes) throw notFound('Participante não encontrado.');
+      if (atendimento.situacao === 'REALIZADO' && antes.tipo_participacao === 'SUPERVISIONOU') {
+        throw conflict('Atendimento realizado precisa do professor responsável: troque-o em vez de remover.');
+      }
+      if (antes.autor_evolucao) throw conflict('Esta pessoa está como autora da evolução: desmarque na evolução antes de remover.');
+      await atendimentosParticipantesRepository.remover(idParticipante, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.DELETE, tabela: 'ATENDIMENTOS_PARTICIPANTES', idRegistro: idParticipante, antes }, cx);
+      return atendimentosParticipantesRepository.listar(idAtendimento, cx);
+    });
+  },
+
+  /** RF17/RN19: registrar a sessão como realizada; exige professor responsável na equipe. */
+  async realizar(usuario, idAtendimento, { data_hora_atendimento: dataHoraAtendimento }, ctx) {
+    return withTransaction(async (cx) => {
+      const atual = await atendimentoParaEquipe(usuario, 'EQUIPE_GERENCIAR', idAtendimento, ['AGENDADO'], cx);
+      if (!(await atendimentosParticipantesRepository.temSupervisor(idAtendimento, cx))) {
+        throw badRequest('Inclua o professor responsável (supervisionou) na equipe antes de marcar como realizado.');
+      }
+      const quando = dataHoraAtendimento || agora();
+      await atendimentosRepository.realizar(idAtendimento, { dataHoraAtendimento: quando, idPessoa: ctx.idPessoa, dataHora: agora() }, cx);
+      await auditoria.registrar(ctx, {
+        acao: auditoria.ACOES.UPDATE, tabela: 'ATENDIMENTOS', idRegistro: idAtendimento, antes: atual, depois: { situacao: 'REALIZADO', data_hora_atendimento: quando },
+      }, cx);
+      return atendimentosRepository.buscarPorId(idAtendimento, cx);
+    });
+  },
+
+  /** RF17/RN22/RN23: falta justificada ou não, com quem e quando. Desligar por faltas continua manual (RN12). */
+  async registrarFalta(usuario, idAtendimento, { justificada, justificativa }, ctx) {
+    return withTransaction(async (cx) => {
+      const atual = await atendimentoParaEquipe(usuario, 'FALTA_REGISTRAR', idAtendimento, ['AGENDADO'], cx);
+      await atendimentosRepository.registrarFalta(idAtendimento, { justificada, justificativa, idPessoa: ctx.idPessoa, dataHora: agora() }, cx);
+      await auditoria.registrar(ctx, {
+        acao: auditoria.ACOES.UPDATE, tabela: 'ATENDIMENTOS', idRegistro: idAtendimento, antes: atual,
+        depois: { situacao: 'FALTOU', falta_justificada: justificada, justificativa },
+      }, cx);
+      return atendimentosRepository.buscarPorId(idAtendimento, cx);
+    });
+  },
+
+  /** RN24: faltas não justificadas do paciente no semestre da data informada (ou de hoje). */
+  async faltasDoPaciente(usuario, idPaciente, dataReferencia) {
+    await exigirAcessoPaciente(usuario, 'PACIENTE_VER', idPaciente);
+    const semestre = semestreDe(dataReferencia || agora());
+    return { nao_justificadas: await atendimentosRepository.contarFaltasNaoJustificadas(idPaciente, semestre), limite: LIMITE_FALTAS };
   },
 
   async trocarClinicas(idAtendimento, { clinicas }, ctx) {

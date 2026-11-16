@@ -66,6 +66,37 @@ const atendimentosRepository = {
     return resultado.insertId;
   },
 
+  /** REALIZADO: data/hora real da sessão + quem registrou. */
+  async realizar(idAtendimento, { dataHoraAtendimento, idPessoa, dataHora }, conexao) {
+    await db.query(
+      `UPDATE ATENDIMENTOS SET situacao = 'REALIZADO', data_hora_atendimento = ?, id_pessoa_situacao = ?, data_hora_situacao = ?
+        WHERE id_atendimento = ?`,
+      [dataHoraAtendimento, idPessoa, dataHora, idAtendimento],
+      conexao,
+    );
+  },
+
+  /** FALTOU: justificada ou não (RN22) + quem e quando (RN23). */
+  async registrarFalta(idAtendimento, { justificada, justificativa, idPessoa, dataHora }, conexao) {
+    await db.query(
+      `UPDATE ATENDIMENTOS SET situacao = 'FALTOU', falta_justificada = ?, justificativa_situacao = ?, id_pessoa_situacao = ?, data_hora_situacao = ?
+        WHERE id_atendimento = ?`,
+      [justificada ? 1 : 0, justificativa ?? null, idPessoa, dataHora, idAtendimento],
+      conexao,
+    );
+  },
+
+  /** C3: faltas não justificadas do paciente num período (contagem mostrada ao agendar, RN24). */
+  async contarFaltasNaoJustificadas(idPaciente, { inicio, fim }) {
+    const [{ total }] = await db.query(
+      `SELECT COUNT(*) AS total FROM ATENDIMENTOS a
+        WHERE a.id_paciente = ? AND a.situacao = 'FALTOU' AND a.falta_justificada = 0
+          AND a.data_hora_agendada BETWEEN ? AND ?`,
+      [idPaciente, inicio, fim],
+    );
+    return total;
+  },
+
   /** Cancelado/remarcado: registra quem, quando e o motivo (RN23). */
   async encerrarSemAtendimento(idAtendimento, { situacao, justificativa, idPessoa, dataHora }, conexao) {
     await db.query(

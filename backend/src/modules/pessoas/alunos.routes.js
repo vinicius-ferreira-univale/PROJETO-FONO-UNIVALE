@@ -11,4 +11,9 @@ router.get('/opcoes', ...protegido(['ALUNO_RESPONSAVEL_TROCAR', 'EQUIPE_GERENCIA
   query: z.object({ busca: z.string().trim().max(100).optional() }),
 }), controller.opcoes);
 
+// Professores para escolher (supervisor): GET /api/alunos/professores-opcoes.
+router.get('/professores-opcoes', ...protegido('EQUIPE_GERENCIAR'), validate({
+  query: z.object({ busca: z.string().trim().max(100).optional() }),
+}), controller.opcoesProfessores);
+
 module.exports = router;

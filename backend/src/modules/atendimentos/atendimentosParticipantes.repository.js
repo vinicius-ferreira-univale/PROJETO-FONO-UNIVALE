@@ -1,4 +1,4 @@
-// Equipe do atendimento (leitura). Montar a equipe entra na etapa 6.3.
+// Equipe do atendimento (RF16). Regras de tipo/unicidade garantidas pelo banco (RN16–RN18, RN21).
 const db = require('../../config/db');
 
 const atendimentosParticipantesRepository = {
@@ -16,6 +16,47 @@ const atendimentosParticipantesRepository = {
       [idAtendimento],
       conexao,
     );
+  },
+
+  async buscar(idAtendimento, idParticipante, conexao) {
+    const [linha] = await db.query(
+      `SELECT ap.id_atendimento_participante, ap.id_aluno, ap.id_professor, ap.tipo_participacao, ap.autor_evolucao, ap.observacao
+         FROM ATENDIMENTOS_PARTICIPANTES ap WHERE ap.id_atendimento = ? AND ap.id_atendimento_participante = ?`,
+      [idAtendimento, idParticipante],
+      conexao,
+    );
+    return linha || null;
+  },
+
+  async inserir({ id_atendimento, id_aluno, id_professor, tipo_participacao, observacao }, conexao) {
+    const resultado = await db.query(
+      `INSERT INTO ATENDIMENTOS_PARTICIPANTES (id_atendimento, id_aluno, id_professor, tipo_participacao, observacao)
+       VALUES (?, ?, ?, ?, ?)`,
+      [id_atendimento, id_aluno ?? null, id_professor ?? null, tipo_participacao, observacao ?? null],
+      conexao,
+    );
+    return resultado.insertId;
+  },
+
+  async atualizar(idParticipante, { tipo_participacao, observacao }, conexao) {
+    await db.query(
+      'UPDATE ATENDIMENTOS_PARTICIPANTES SET tipo_participacao = ?, observacao = ? WHERE id_atendimento_participante = ?',
+      [tipo_participacao, observacao ?? null, idParticipante],
+      conexao,
+    );
+  },
+
+  async remover(idParticipante, conexao) {
+    await db.query('DELETE FROM ATENDIMENTOS_PARTICIPANTES WHERE id_atendimento_participante = ?', [idParticipante], conexao);
+  },
+
+  async temSupervisor(idAtendimento, conexao) {
+    const [linha] = await db.query(
+      "SELECT 1 AS ok FROM ATENDIMENTOS_PARTICIPANTES ap WHERE ap.id_atendimento = ? AND ap.tipo_participacao = 'SUPERVISIONOU'",
+      [idAtendimento],
+      conexao,
+    );
+    return Boolean(linha);
   },
 
   /** Marca quem escreveu a evolução (RF24): os informados ficam 1; os demais do atendimento, 0. */

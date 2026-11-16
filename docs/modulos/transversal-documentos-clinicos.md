@@ -49,9 +49,19 @@ Detalhe em [dicionário de dados](../../database/dicionario-de-dados.md).
 ## Permissões
 `DOCUMENTO_LER`, `DOCUMENTO_EDITAR`, `DOCUMENTO_APROVAR` (todas com escopo) — ver [m01](m01-acesso-e-permissoes.md#catálogo-de-permissões).
 
-## Proposta de implementação (núcleo comum)
-Um serviço `documentos.service` com as transições (`salvarRascunho`, `enviar`, `aprovar`, `alterar`) recebendo o tipo do documento;
-cada módulo só fornece a tabela e os campos. Assim a regra RN26–RN30 existe em um lugar só.
+## Implementação (etapa 7.1)
+`backend/src/modules/documentos/documentos.service.js` — usado por evolução, PTD, PTG e anamnese:
+- `transicao({ usuario, atual, acao, fases? })` → `{ situacao, id_professor_aprovacao, data_hora_aprovacao, evento }`. Ações pedidas pela tela:
+  `SALVAR_RASCUNHO` (ainda não está pronto), `ENVIAR` (aluno manda para aprovação; professor grava sem aprovar), `APROVAR` (só professor).
+- `autoria(usuario, criando)`, `registrar(...)` (auditoria + aviso `DOCUMENTO_AGUARDANDO_APROVACAO`/`DOCUMENTO_APROVADO`) e `registrarLeitura` (VIEW).
+
+| Quem | Situação antes | Ação | Fica |
+|---|---|---|---|
+| Aluno | novo / RASCUNHO | SALVAR_RASCUNHO | RASCUNHO |
+| Aluno | qualquer | ENVIAR (ou alterar) | AGUARDANDO_APROVACAO |
+| Professor | qualquer | APROVAR | APROVADO (PTD com resultado: CONCLUIDO) |
+| Professor | APROVADO/CONCLUIDO | ENVIAR (alterar) | continua aprovado (reaprovado por ele) |
+| Professor | RASCUNHO/AGUARDANDO | ENVIAR | AGUARDANDO_APROVACAO |
 
 ## Perguntas em aberto
 - [ ] [P13](../pendencias.md) — transições do PTD depois de CONCLUIDO (professor altera? volta para qual estado?).

@@ -43,7 +43,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-030](R-030_2026-11-16_nucleo-documentos-clinicos.md) | 2026-11-16 | 7.1 | Núcleo dos documentos clínicos | 12fce2c |
 | [R-031](R-031_2026-11-16_modelos-de-texto.md) | 2026-11-16 | 7.2 | Modelos de texto | f52592b |
 | [R-032](R-032_2026-11-16_evolucao-api.md) | 2026-11-16 | 7.3 | Evolução na API | a585af0 |
-| [R-033](R-033_2026-11-16_tela-da-evolucao.md) | 2026-11-16 | 7.4 | Tela da evolução | ver git log |
+| [R-033](R-033_2026-11-16_tela-da-evolucao.md) | 2026-11-16 | 7.4 | Tela da evolução | 5a48628 |
+| [R-034](R-034_2026-11-16_ptd-api.md) | 2026-11-16 | 7.5 | PTD na API | ver git log |
 
 ## Modelo
 

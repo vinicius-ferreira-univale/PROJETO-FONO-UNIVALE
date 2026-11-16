@@ -66,6 +66,12 @@ stateDiagram-v2
 ## Notificação
 Criar um PTD gera `PTD_CRIADO` ([M11](m11-notificacoes.md)).
 
+## API (etapa 7.5)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/atendimentos/:id/ptd` | `DOCUMENTO_LER` (escopo) | `{ ptd \| null, equipe, data_avaliacao_ptg, resultado_liberado }`; abrir grava VIEW |
+| `PUT /api/atendimentos/:id/ptd` `{ diagnostico_fonoaudiologico, alteracao, objetivo_especifico, estrategia, resultado, referencia, acao }` | `DOCUMENTO_EDITAR` (aprovar: professor) | Campo ausente mantém o valor; resultado só depois do planejamento aprovado; resultado vazio → APROVADO, preenchido → CONCLUIDO; criar gera `PTD_CRIADO` |
+
 ## Critérios de aceite
 - [ ] Rascunho → enviar → professor aprova (APROVADO, sem resultado).
 - [ ] O campo RESULTADO só fica editável depois do planejamento aprovado.

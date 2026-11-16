@@ -3,6 +3,7 @@ const { validate, campos, z } = require('../../shared/validate');
 const { protegido } = require('../../middlewares/exigirPermissao');
 const controller = require('./atendimentos.controller');
 const evolucoesRoutes = require('../evolucoes/evolucoes.routes');
+const ptdsRoutes = require('../ptds/ptds.routes');
 
 const router = Router();
 
@@ -43,5 +44,6 @@ router.put('/:id/clinicas', ...protegido('ATENDIMENTO_AGENDAR'), validate({
 
 // Documentos do atendimento
 router.use('/:id/evolucao', evolucoesRoutes);
+router.use('/:id/ptd', ptdsRoutes);
 
 module.exports = router;

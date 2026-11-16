@@ -65,7 +65,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-052](R-052_2026-11-16_impressao-ptd.md) | 2026-11-16 | 9.3 | Impressão do PTD | `f9fe951` |
 | [R-053](R-053_2026-11-16_impressao-ptg.md) | 2026-11-16 | 9.4 | Impressão do PTG | `416130c` |
 | [R-054](R-054_2026-11-16_impressao-anamneses.md) | 2026-11-16 | 9.5 | Impressão das anamneses | `b49689b` |
-| [R-055](R-055_2026-11-16_pwa-versao-offline.md) | 2026-11-16 | 10.2 | PWA: nova versão e sem internet | ver git log |
+| [R-055](R-055_2026-11-16_pwa-versao-offline.md) | 2026-11-16 | 10.2 | PWA: nova versão e sem internet | `7dc23d4` |
+| [R-056](R-056_2026-11-16_seguranca-api.md) | 2026-11-16 | 11.1 | Segurança da API | ver git log |
 
 ## Modelo
 

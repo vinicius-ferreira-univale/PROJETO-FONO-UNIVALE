@@ -39,6 +39,12 @@ if (env.producao) {
   if (faltando.length) {
     throw new Error(`Variáveis obrigatórias ausentes no ambiente: ${faltando.join(', ')}`);
   }
+  // Segredos fracos ou repetidos permitem forjar sessões: a API não sobe.
+  const { segredoAcesso, segredoRenovacao } = env.auth;
+  if (segredoAcesso.length < 32 || segredoRenovacao.length < 32 || segredoAcesso === segredoRenovacao) {
+    throw new Error('JWT_SEGREDO e JWT_SEGREDO_RENOVACAO precisam ter 32+ caracteres e ser diferentes entre si.');
+  }
+  if (env.driveEscritaHabilitada) console.warn('[env] Escrita no Google Drive LIGADA (DRIVE_ESCRITA_HABILITADA=true).');
 }
 
 module.exports = env;

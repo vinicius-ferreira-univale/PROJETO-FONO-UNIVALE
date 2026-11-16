@@ -6,12 +6,21 @@
 ## Checklist base
 - [ ] `.env`, chaves e certificados fora do git (já no `.gitignore`). O que for versionado por engano continua no histórico: trocar antes do deploy.
 - [ ] Guias de acesso a servidor/VPS só em `docs/infra/` (fora do git).
-- [ ] Rate limit no login; senhas com bcrypt (RNF03); JWT com expiração curta + refresh; usuário BLOQUEADO perde acesso no próximo pedido.
-- [ ] Permissões conferidas no servidor a cada requisição, incluindo o filtro de escopo VINCULADOS (RNF06, RN07).
+- [x] Rate limit no login (5 erros/15 min por IP + e-mail) e **limite geral** de 600 pedidos/min por IP; senhas com bcrypt (RNF03); JWT com expiração curta + refresh; usuário BLOQUEADO perde acesso no próximo pedido.
+- [x] Permissões conferidas no servidor a cada requisição, incluindo o filtro de escopo VINCULADOS (RNF06, RN07). Conferência automática: `npm run conferir:permissoes -w backend`.
 - [ ] Banco sem porta pública; usuário do app sem privilégio de root; senha diferente da do servidor.
 - [ ] HTTPS obrigatório (PWA e upload exigem).
 - [ ] Chaves de API coladas em conversas com IA: gerar novas antes da produção.
 - [ ] Migrações pendentes executadas em ordem no banco de produção ([database/README.md](../database/README.md)).
+
+## Implementado na etapa 11.1 (`backend/src/middlewares/seguranca.js`)
+- **Cabeçalhos** em toda a `/api`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, CSP `default-src 'none'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `Cross-Origin-Resource-Policy: same-origin` e, em produção, HSTS (1 ano).
+- **`Cache-Control: no-store`** em toda resposta da API: dados de saúde não ficam no cache do navegador nem de proxies (LGPD). O PWA também não guarda a API (`vite.config.js`).
+- **CORS:** a API não envia cabeçalhos CORS, então só a mesma origem a chama pelo navegador. No deploy, servir o front e a `/api` no **mesmo domínio** (proxy reverso). Se um dia houver outro domínio, liberar só ele.
+- **Segredos:** em produção a API não sobe sem as variáveis obrigatórias, nem com `JWT_SEGREDO`/`JWT_SEGREDO_RENOVACAO` com menos de 32 caracteres ou iguais. Também avisa no log quando a escrita no Drive está ligada.
+- **Erros:** em produção, erro inesperado responde "Erro interno…" sem detalhes técnicos; o detalhe fica só no log do servidor.
+- **Cookie de renovação:** `httpOnly`, `sameSite: strict`, `secure` em produção, limitado a `/api/auth`.
+- **Índices (P16):** ficam para depois de haver volume real. A revisão será uma migração proposta ao dono.
 
 ## Específicos do APP FONO
 - [ ] **LGPD — dados de saúde:** `VIEW` gravado ao abrir documento clínico e ficha de paciente; antes/depois em toda alteração ([auditoria](modulos/transversal-auditoria-lgpd.md)).

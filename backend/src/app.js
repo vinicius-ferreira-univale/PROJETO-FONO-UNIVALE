@@ -1,6 +1,7 @@
 // Monta o Express: middlewares globais, rotas de /api e tratamento único de erros.
 const express = require('express');
 const { errorHandler, naoEncontrado } = require('./middlewares/errorHandler');
+const { cabecalhosSeguranca, limiteRequisicoes } = require('./middlewares/seguranca');
 const healthRoutes = require('./modules/health/health.routes');
 const authRoutes = require('./modules/auth/auth.routes');
 const pacientesRoutes = require('./modules/pacientes/pacientes.routes');
@@ -19,7 +20,8 @@ function criarApp() {
   const app = express();
 
   app.disable('x-powered-by');
-  app.set('trust proxy', 1); // IP real atrás de proxy (auditoria)
+  app.set('trust proxy', 1); // IP real atrás de proxy (auditoria e limite por IP)
+  app.use('/api', cabecalhosSeguranca, limiteRequisicoes());
   app.use(express.json({ limit: '1mb' }));
 
   app.use('/api/health', healthRoutes);

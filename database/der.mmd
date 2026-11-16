@@ -1,0 +1,313 @@
+erDiagram
+    PERFIS ||--o{ PERFIS_PERMISSOES : "pode"
+    PERMISSOES ||--o{ PERFIS_PERMISSOES : ""
+    PESSOAS |o--o{ PERFIS_PERMISSOES : "alterou"
+    PESSOAS ||--o| PROFESSORES : "é"
+    PESSOAS ||--o| ALUNOS : "é"
+    PESSOAS ||--o| PACIENTES : "é"
+    PESSOAS ||--o| FUNCIONARIOS : "é"
+
+    PESSOAS ||--o| RESPONSAVEIS : "é"
+    RESPONSAVEIS ||--o{ RESPONSAVEIS_PACIENTES : ""
+    PACIENTES ||--o{ RESPONSAVEIS_PACIENTES : ""
+
+    PACIENTES ||--o{ PACIENTES_ALUNOS : "histórico"
+    ALUNOS ||--o{ PACIENTES_ALUNOS : "responsável"
+    PACIENTES ||--o{ PACIENTES_SITUACOES_HISTORICO : ""
+
+    ALUNOS ||--o{ MATRICULA : ""
+    GRUPO ||--o{ MATRICULA : ""
+    PERIODO_LETIVO ||--o{ MATRICULA : ""
+
+    PACIENTES ||--o{ ATENDIMENTOS : ""
+    ATENDIMENTOS ||--o{ ATENDIMENTOS_PARTICIPANTES : "equipe"
+    ALUNOS ||--o{ ATENDIMENTOS_PARTICIPANTES : ""
+    PROFESSORES ||--o{ ATENDIMENTOS_PARTICIPANTES : ""
+
+    ATENDIMENTOS ||--|| EVOLUCOES : "obrigatória"
+    ATENDIMENTOS ||--o| PTDS : "obrigatório"
+    EVOLUCOES ||--o{ EVOLUCOES_HISTORICO : "versões"
+    PACIENTES ||--o| PTGS : "1 plano geral"
+    PROFESSORES ||--o{ PTGS : "aprova"
+    PACIENTES ||--o{ ANAMNESES : ""
+    ATENDIMENTOS |o--o{ ANAMNESES : "opcional"
+    PROFESSORES ||--o{ ANAMNESES : "aprova"
+    PACIENTES ||--o{ ATENDIMENTOS_PASTAS_DRIVE : "linha do tempo"
+    PROFESSORES ||--o{ PTDS : "aprova"
+    PROFESSORES ||--o{ EVOLUCOES : "aprova"
+
+    ATENDIMENTOS ||--o{ ATENDIMENTOS_CLINICAS : "N clínicas"
+    PESSOAS ||--o{ CONFIGURACOES : "alterou"
+    CLINICAS ||--o{ ATENDIMENTOS_CLINICAS : ""
+    ATENDIMENTOS ||--o| ATENDIMENTOS_PASTAS_DRIVE : "1 pasta"
+
+    NOTIFICACOES ||--o{ NOTIFICACOES_LEITURAS : ""
+    PESSOAS ||--o{ NOTIFICACOES_LEITURAS : "leu"
+    PESSOAS ||--o{ NOTIFICACOES : "gerou"
+    PESSOAS ||--o{ MODELOS_TEXTO : "criou"
+    PESSOAS ||--o{ LOGS_AUDITORIA : ""
+
+    PESSOAS {
+        int id_pessoa PK
+        varchar tipo_pessoa "disjunta"
+        varchar nome_completo
+        char cpf "UK com tipo"
+        date data_nascimento
+        varchar email
+        varchar telefone
+        varchar whatsapp
+        datetime data_cadastro
+    }
+    PROFESSORES {
+        int id_professor PK
+        int id_pessoa FK,UK
+        varchar tipo_pessoa FK
+        varchar registro_crfa
+        bool coordenador
+        varchar email_login UK
+        varchar senha_hash
+        datetime ultimo_acesso
+        varchar situacao
+    }
+    ALUNOS {
+        int id_aluno PK
+        int id_pessoa FK,UK
+        varchar tipo_pessoa FK
+        varchar ra UK
+        varchar email_login UK
+        varchar senha_hash
+        datetime ultimo_acesso
+        varchar situacao
+    }
+    PACIENTES {
+        int id_paciente PK
+        int id_pessoa FK,UK
+        varchar tipo_pessoa FK
+        varchar cod_prontuario UK
+        varchar local_fisico_prontuario
+        char cns UK
+        varchar situacao
+    }
+    RESPONSAVEIS {
+        int id_responsavel PK
+        int id_pessoa FK,UK
+        varchar tipo_pessoa FK
+        varchar situacao
+    }
+    CONFIGURACOES {
+        varchar chave PK
+        varchar valor
+        varchar descricao
+        int id_pessoa_alteracao FK
+        datetime data_hora_alteracao
+    }
+    RESPONSAVEIS_PACIENTES {
+        int id_responsavel_paciente PK
+        int id_responsavel FK
+        int id_paciente FK
+        varchar grau_parentesco
+        varchar observacoes
+    }
+    PACIENTES_ALUNOS {
+        int id_paciente_aluno PK
+        int id_paciente FK
+        int id_aluno FK
+        date data_inicio
+        date data_fim
+        bool responsavel_atual "1 atual por paciente"
+        varchar motivo_alteracao
+        int id_pessoa_registro FK
+    }
+    PACIENTES_SITUACOES_HISTORICO {
+        int id_historico PK
+        int id_paciente FK
+        varchar situacao_anterior
+        varchar situacao_nova
+        varchar motivo
+        int id_pessoa_registro FK
+        datetime data_hora
+    }
+    PERIODO_LETIVO {
+        int id_periodo_letivo PK
+        varchar periodo UK
+        date data_inicial
+        date data_final
+        varchar situacao
+    }
+    GRUPO {
+        int id_grupo PK
+        varchar grupo UK
+        varchar situacao
+    }
+    MATRICULA {
+        int id_matricula PK
+        int id_grupo FK
+        int id_aluno FK
+        int id_periodo_letivo FK
+        date data_matricula_inicio
+        date data_matricula_final
+        varchar situacao "1 ATIVA por aluno e período"
+    }
+    ATENDIMENTOS {
+        int id_atendimento PK
+        int id_paciente FK
+        datetime data_hora_agendada
+        datetime data_hora_atendimento
+        varchar situacao
+        bool falta_justificada
+        varchar justificativa_situacao
+        int id_pessoa_situacao FK
+        datetime data_hora_situacao
+    }
+    ATENDIMENTOS_PARTICIPANTES {
+        int id_participante PK
+        int id_atendimento FK
+        int id_aluno FK "ou"
+        int id_professor FK "ou"
+        varchar tipo_participacao "EXECUTOU/ACOMPANHOU/SUPERVISIONOU"
+        bool autor_evolucao
+        int responsavel_unico "1 SUPERVISIONOU por atend."
+        varchar observacoes
+    }
+    EVOLUCOES {
+        int id_evolucao PK
+        int id_atendimento FK,UK
+        text texto
+        varchar situacao "RASCUNHO/AGUARDANDO_APROVACAO/APROVADO"
+        int id_pessoa_criacao FK
+        int id_pessoa_ultima_alteracao FK
+        int id_professor_aprovacao FK
+        datetime data_hora_aprovacao
+    }
+    MODELOS_TEXTO {
+        int id_modelo PK
+        varchar nome_botao UK
+        text texto
+        int ordem
+        varchar situacao
+        int id_pessoa_criacao FK
+    }
+    PTDS {
+        int id_ptd PK
+        int id_atendimento FK,UK
+        varchar diagnostico_fonoaudiologico
+        text alteracoes
+        text objetivos_especificos
+        text estrategias
+        text resultado
+        text referencias
+        varchar situacao "RASCUNHO/AGUARDANDO_APROVACAO/APROVADO/CONCLUIDO"
+        int id_pessoa_criacao FK
+        int id_pessoa_ultima_alteracao FK
+        int id_professor_aprovacao FK
+        datetime data_hora_aprovacao
+    }
+    PTGS {
+        int id_ptg PK
+        int id_paciente FK,UK
+        date data_avaliacao
+        varchar hipotese_diagnostica
+        text alteracoes
+        text objetivos_especificos
+        text estrategias
+        varchar situacao "RASCUNHO/AGUARDANDO_APROVACAO/APROVADO"
+        int id_pessoa_criacao FK
+        int id_pessoa_ultima_alteracao FK
+        int id_professor_aprovacao FK
+        datetime data_hora_aprovacao
+    }
+    ANAMNESES {
+        int id_anamnese PK
+        int id_paciente FK
+        int id_atendimento FK
+        varchar tipo_formulario
+        varchar versao_formulario
+        date data_avaliacao
+        text queixa_principal
+        varchar encaminhado_por
+        json respostas
+        varchar situacao "RASCUNHO/AGUARDANDO_APROVACAO/APROVADO"
+        int id_pessoa_criacao FK
+        int id_pessoa_ultima_alteracao FK
+        int id_professor_aprovacao FK
+        datetime data_hora_aprovacao
+    }
+    EVOLUCOES_HISTORICO {
+        int id_evolucao_historico PK
+        int id_evolucao FK
+        text texto_anterior
+        int id_pessoa_alteracao FK
+        datetime data_hora_alteracao
+    }
+    FUNCIONARIOS {
+        int id_funcionario PK
+        int id_pessoa FK,UK
+        varchar tipo_pessoa FK
+        varchar cargo
+        varchar email_login UK
+        varchar senha_hash
+        varchar situacao
+    }
+    CLINICAS {
+        int id_clinica PK
+        varchar clinica UK
+        varchar situacao
+    }
+    ATENDIMENTOS_CLINICAS {
+        int id_atendimento_clinica PK
+        int id_clinica FK
+        int id_atendimento FK
+        varchar observacoes
+    }
+    ATENDIMENTOS_PASTAS_DRIVE {
+        int id_pasta_drive PK
+        int id_atendimento FK,UK
+        int id_paciente FK
+        int sequencia "UK por paciente"
+        varchar drive_folder_id UK
+        varchar drive_folder_url
+        varchar nome_pasta
+        int id_pessoa_criacao FK
+    }
+    NOTIFICACOES {
+        int id_notificacao PK
+        varchar tipo_evento
+        varchar mensagem
+        varchar tabela_ref
+        int id_ref
+        varchar perfil_destino "NULL = todos"
+        int id_pessoa_autor FK
+        datetime data_hora
+    }
+    NOTIFICACOES_LEITURAS {
+        int id_notificacao PK,FK
+        int id_pessoa PK,FK
+        datetime data_hora_leitura
+    }
+    LOGS_AUDITORIA {
+        bigint id_log PK
+        int id_pessoa FK
+        varchar acao
+        varchar tabela
+        int id_registro
+        json dados_antes
+        json dados_depois
+        datetime data_hora
+    }
+    PERFIS {
+        varchar codigo PK "PROFESSOR/COORDENADOR/ALUNO/FUNCIONARIO"
+        varchar descricao
+    }
+    PERMISSOES {
+        varchar codigo PK "ex.: DOCUMENTO_APROVAR"
+        varchar modulo
+        varchar descricao
+        bool usa_escopo
+    }
+    PERFIS_PERMISSOES {
+        varchar perfil PK,FK
+        varchar codigo_permissao PK,FK
+        varchar escopo "TODOS/VINCULADOS"
+        int id_pessoa_alteracao FK
+        datetime data_hora_alteracao
+    }

@@ -1,0 +1,121 @@
+4. Perguntas sobre os relacionamentos
+
+A. Especialização de PESSOAS
+
+Q1.
+
+b) Disjunta: cada pessoa tem só uma categoria. Se Maria for paciente, ganha um cadastro separado.
+
+------------
+
+Q2. Responsáveis e especialização parcial. RESPONSAVEIS também passam a ser uma categoria de PESSOAS?
+Exemplo: a Sra. Ana é responsável por dois filhos pacientes e, depois, também passa a ser atendida. Ou um professor da clínica é pai de um paciente.
+
+a) Sim (sugerida): RESPONSAVEIS vira subtipo, e o CPF e o WhatsApp vêm de PESSOAS sem duplicar.
+b) Não: RESPONSAVEIS continua uma tabela independente.
+
+------------
+
+Q3. 
+
+a) A secretária vira uma nova categoria (FUNCIONARIOS ou COLABORADORES) com login.
+
+------------
+
+Q4. 
+
+a) Uma flag coordenador em PROFESSORES (sugerida).
+
+B. Paciente e estagiário
+
+------------
+
+Q5.
+
+a) 1 estagiário ativo por paciente por vez, com histórico (sugerida): relação N:N ao longo do tempo, com data_inicio/data_fim e unicidade só do vínculo ativo.
+
+------------
+
+Q6. 
+
+b) Quem atende vai no atendimento e o vínculo fica separado (sugerida): MATRICULA_ATENDIMENTOS continua N:N, com papel (TITULAR / SUBSTITUTO / OBSERVADOR).
+
+------------
+
+C. Atendimento
+
+Q7. 
+
+b) Pode ser outro professor (sugerida): PTDS.id_professor_revisor fica como FK própria.
+
+------------
+
+Q8. Atendimento e clínica. Um atendimento acontece em uma única clínica (área)?
+Exemplo: na mesma sessão, João faz uma audiometria (Audiologia) e terapia de linguagem.
+
+a) Uma clínica por atendimento (sugerida): ATENDIMENTOS.id_clinica como FK; remover ATENDIMENTOS_CLINICAS.
+b) Várias clínicas: mantém a tabela N:N.
+
+------------
+
+Q9. Paciente em mais de uma clínica. Um paciente pode estar em tratamento em duas clínicas ao mesmo tempo, com estagiários diferentes?
+Exemplo: João está em Linguagem com Pedro e em Voz com Carla.
+Se a resposta for sim, o vínculo da Q5 passa a ser por clínica: PACIENTES_ESTAGIARIOS ganha id_clinica, e a regra vira “1 estagiário ativo por paciente por clínica”.
+
+------------
+
+Q10. 
+
+a) 1:1 com histórico (sugerida): uma evolução vigente por atendimento, com as versões guardadas em EVOLUCOES_HISTORICO.
+
+E no caso do atendimento cancelado, o que a evolução registra: o motivo, quem cancelou, se a sessão foi reagendada?
+
+Evolução registra somente que o atendimento foi cancelado, logo não houve evolução.
+
+------------
+
+Q11. 
+
+Sim, PTD é obrigatório antes de todo atendimento, mas provavelmente deve existir exceção.
+
+------------
+
+Q12. Faltas e semestre. O “semestre” que conta as faltas do paciente é o mesmo PERIODO_LETIVO acadêmico?
+Exemplo: João falta em 10/12 (fim do 2026/2) e em 05/02 (começo do 2027/1). São semestres diferentes, então a contagem zera?
+
+a) A falta é uma situação do atendimento (sugerida): cada atendimento tem no máximo uma falta, e ATENDIMENTOS ganha id_periodo_letivo como FK.
+b) Uma tabela FALTAS separada (1 atendimento : 0..1 falta), com o atestado.
+
+Quando o paciente chega a 3 faltas, o que acontece? Ele é desligado automaticamente (situação DESLIGADO) ou o sistema só gera um alerta para a coordenação?
+
+------------
+
+Q13. Exames. Um atendimento pode ter vários exames, e um exame pode aparecer em vários atendimentos (N:N)?
+Exemplo: em 05/11, João faz audiometria e imitanciometria, e cada uma tem um laudo em PDF.
+
+Sugestão: criar ATENDIMENTOS_EXAMES (id_atendimento, id_exame, resultado, id_midia) e deixar CLINICAS_EXAMES só como catálogo do que cada clínica oferece, sem resultado. Concorda?
+
+------------
+
+Q14. 
+
+a) Sempre a um atendimento.
+
+------------
+
+Q15. Anamnese e triagem. Quantas anamneses e triagens cada paciente tem? Elas mudam?
+Exemplo: João faz a triagem na entrada e a anamnese no 1º atendimento, e a clínica refaz a anamnese a cada ano para reavaliação.
+
+Cardinalidade: 1:1 com o paciente ou 1:N com data (sugerida)? Ela se liga a um atendimento específico?
+Estrutura: os formulários mudam com frequência (o que favorece a opção B, genérica) ou são estáveis (opção A, tabelas fixas, mais simples para relatórios)?
+
+Q16. Notificações gerais. Para quem vai uma notificação “geral”?
+Exemplo: “Aviso a todos os estagiários do Grupo B”, “a todos os alunos de 2026/2” ou “a todos os professores”.
+
+a) Expandir para os destinatários individuais no envio (sugerida): N:N notificação–pessoa, o que permite controlar quem leu.
+b) Guardar o alvo (grupo, perfil ou período) e resolver na hora da leitura.
+
+Q17. Responsáveis. A relação N:N responsável–paciente já existe. Um paciente adulto pode ficar sem responsável (0..N)? É preciso marcar o responsável legal principal, que assina documentos e recebe os avisos?
+
+Q18. Matrícula. Um aluno pode estar em dois grupos no mesmo período letivo?
+Exemplo: Pedro está no Grupo A (Linguagem) e no Grupo C (Voz) em 2026/2. O UNIQUE atual (grupo, aluno, período) permite isso. Essa é a intenção?

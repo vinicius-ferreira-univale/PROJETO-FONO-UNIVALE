@@ -1,0 +1,84 @@
+import { useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router';
+import { Alert, Button, Card, CardBody, Field, Input, LoadingState } from '../../components/ui';
+import { useSessao } from './sessao';
+
+export default function LoginPage() {
+  const { status, entrar } = useSessao();
+  const navegar = useNavigate();
+  const local = useLocation();
+  const voltarPara = local.state?.voltarPara || '/';
+
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [verSenha, setVerSenha] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState(null);
+
+  if (status === 'carregando') return <LoadingState className="min-h-tela" texto="Abrindo…" />;
+  if (status === 'logado') return <Navigate to={voltarPara} replace />;
+
+  async function enviar(evento) {
+    evento.preventDefault();
+    setErro(null);
+    setEnviando(true);
+    try {
+      await entrar(email, senha);
+      navegar(voltarPara, { replace: true });
+    } catch (e) {
+      setErro(e);
+      setEnviando(false);
+    }
+  }
+
+  const porCampo = erro?.porCampo || {};
+
+  return (
+    <main className="flex min-h-tela items-center justify-center px-4 py-10">
+      <div className="w-full max-w-sm">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primaria text-xl font-bold text-primaria-texto">F</span>
+          <h1 className="mt-3 text-2xl font-semibold">APP FONO</h1>
+          <p className="text-sm text-texto-suave">Clínica-Escola de Fonoaudiologia · UNIVALE</p>
+        </div>
+
+        <Card>
+          <CardBody>
+            <form onSubmit={enviar} className="flex flex-col gap-4" noValidate>
+              {erro && !Object.keys(porCampo).length && <Alert tom="perigo">{erro.message}</Alert>}
+
+              <Field rotulo="E-mail" erro={porCampo.email}>
+                <Input
+                  type="email"
+                  autoComplete="username"
+                  inputMode="email"
+                  autoCapitalize="none"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoFocus
+                />
+              </Field>
+
+              <Field rotulo="Senha" erro={porCampo.senha}>
+                <Input
+                  type={verSenha ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}
+                />
+              </Field>
+              <label className="-mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-texto-suave">
+                <input type="checkbox" checked={verSenha} onChange={(e) => setVerSenha(e.target.checked)} className="h-4 w-4" />
+                Mostrar senha
+              </label>
+
+              <Button type="submit" bloco carregando={enviando}>Entrar</Button>
+            </form>
+          </CardBody>
+        </Card>
+
+        <p className="mt-4 text-center text-sm text-texto-suave">Esqueceu a senha? Procure a coordenação da clínica.</p>
+      </div>
+    </main>
+  );
+}

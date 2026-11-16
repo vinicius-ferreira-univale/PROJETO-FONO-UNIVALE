@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
-import { AppLayout } from './components/layout/AppLayout';
+import LayoutComSessao from './features/auth/LayoutComSessao';
+import LoginPage from './features/auth/LoginPage';
 import InicioPage from './features/inicio/InicioPage';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
@@ -9,8 +10,10 @@ import VitrinePage from './features/dev/VitrinePage';
 const emConstrucao = (path, titulo, etapa) => ({ path, element: <EmConstrucaoPage titulo={titulo} etapa={etapa} /> });
 
 export const roteador = createBrowserRouter([
+  { path: '/login', element: <LoginPage /> },
   {
-    element: <AppLayout />,
+    // Tudo aqui dentro exige login; o menu mostra só o que o perfil pode abrir.
+    element: <LayoutComSessao />,
     children: [
       { index: true, element: <InicioPage /> },
       emConstrucao('agenda', 'Agenda', '6.4'),
@@ -27,6 +30,6 @@ export const roteador = createBrowserRouter([
       { path: '*', element: <NaoEncontradoPage /> },
     ],
   },
-  // Só em desenvolvimento: vitrine dos componentes base (fora do layout).
+  // Só em desenvolvimento: vitrine dos componentes base (sem login).
   ...(import.meta.env.DEV ? [{ path: '/vitrine', element: <VitrinePage /> }] : []),
 ]);

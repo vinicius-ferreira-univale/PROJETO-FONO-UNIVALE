@@ -30,7 +30,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-017](R-017_2026-11-16_app-shell.md) | 2026-11-16 | 3.5 | Estrutura das telas (app shell) | 5576014 |
 | [R-018](R-018_2026-11-16_pwa-base.md) | 2026-11-16 | 3.6 | PWA base | ecdb5f5 |
 | [R-019](R-019_2026-11-16_login-backend.md) | 2026-11-16 | 4.1 | Login no backend | 8f7503e |
-| [R-020](R-020_2026-11-16_permissoes-na-api.md) | 2026-11-16 | 4.2 | Permissões e escopo na API | ver git log |
+| [R-020](R-020_2026-11-16_permissoes-na-api.md) | 2026-11-16 | 4.2 | Permissões e escopo na API | baeab25 |
+| [R-021](R-021_2026-11-16_login-no-front.md) | 2026-11-16 | 4.3 | Login no front e menu por permissão | ver git log |
 
 ## Modelo
 

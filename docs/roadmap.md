@@ -80,7 +80,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 |---|---|---|---|---|---|
 | 4.1 | Login: `VW_LOGINS` + bcrypt, JWT (acesso + refresh), `GET /auth/me`, auditoria de LOGIN | Back | [M01](modulos/m01-acesso-e-permissoes.md) RF01–02 | ☑️ | R-019 |
 | 4.2 | Permissões: carregar C1 no login, middleware `autenticar` + `exigirPermissao`, `shared/permissoes.js`, helper `filtroEscopoPaciente` | Back | M01 RN05–07, RN46 | ☑️ | R-020 |
-| 4.3 | Tela de login, sessão no front, rota protegida, menu montado pelas permissões, sair | Front | M01 | ⏳ | |
+| 4.3 | Tela de login, sessão no front, rota protegida, menu montado pelas permissões, sair | Front | M01 | ☑️ | R-021 |
 | 4.4 | Equipe: CRUD de professores, alunos e funcionários (transação PESSOAS + subtipo, e-mail único entre categorias) | Back | [M02](modulos/m02-cadastros.md) RF06, B-02, B-03 | 🔒 P11 | |
 | 4.5 | Telas da equipe (lista padrão + formulário) | Front | M02 | ⏳ | |
 | 4.6 | Pacientes e responsáveis: CRUD, vínculo responsável ↔ paciente, busca por nome/CPF/RA/prontuário | Back | M02 RF07–09 | ⏳ | |

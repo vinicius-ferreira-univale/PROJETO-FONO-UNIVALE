@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ToastProvider } from './components/ui';
+import { SessaoProvider } from './features/auth/sessao';
 import { clienteConsultas } from './lib/consultas';
 import { roteador } from './rotas';
 import './index.css';
@@ -10,9 +11,11 @@ import './index.css';
 createRoot(document.getElementById('raiz')).render(
   <StrictMode>
     <QueryClientProvider client={clienteConsultas}>
-      <ToastProvider>
-        <RouterProvider router={roteador} />
-      </ToastProvider>
+      <SessaoProvider>
+        <ToastProvider>
+          <RouterProvider router={roteador} />
+        </ToastProvider>
+      </SessaoProvider>
     </QueryClientProvider>
   </StrictMode>,
 );

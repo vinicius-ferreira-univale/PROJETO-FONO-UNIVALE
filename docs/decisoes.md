@@ -87,3 +87,8 @@
 ## ADR-12 — Impressões pelo navegador
 - **Decisão:** as folhas oficiais (evolução, PTD, PTG, anamneses) são páginas do próprio PWA em `/imprimir/*`, no layout dos modelos, e saem por "Imprimir" do navegador (ou "Salvar como PDF"). Não há geração de PDF no servidor.
 - **Por quê:** nenhum dado clínico sai do sistema para um serviço de PDF, funciona no celular e no computador e não pede biblioteca nova. Os logos são arquivos que o dono coloca em `frontend/public/impressao/`.
+
+## ADR-13 — Quem recebe as permissões novas (P19)
+- **Decisão:** coordenação: equipe, acadêmico e clínicas (migração 001); professores: situação do paciente e aviso manual (001).
+  Resposta do dono à P19: a **secretária** também cadastra a equipe e as clínicas, e os **alunos** também publicam aviso (migração 002).
+- **Por quê:** a secretaria faz o cadastro no dia a dia; aviso de aluno serve para recados da turma. Acadêmico e situação do paciente seguem só com coordenação/professores.

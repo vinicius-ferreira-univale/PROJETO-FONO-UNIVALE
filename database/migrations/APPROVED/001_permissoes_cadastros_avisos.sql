@@ -3,8 +3,8 @@
 -- Título:        Códigos de permissão que faltavam (equipe, acadêmico, clínicas, situação do paciente, aviso manual)
 -- Etapa / ref.:  1.3 (B-01) / R-060
 -- Proposta em:   2026-11-16
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-16 (dono) | produção: PENDENTE
 -- Motivo:        Sem código no catálogo, ninguém pode fazer a ação (sem linha = negado). Destrava as etapas
 --                4.4/4.5/4.8b (equipe), 5.1–5.3 (acadêmico), 5.4b/5.5b (situação do paciente), 6.1 (clínicas)
 --                e 8.7 (aviso manual). Distribuição mínima: cada código só para quem certamente precisa;

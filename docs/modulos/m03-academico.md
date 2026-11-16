@@ -39,7 +39,7 @@ Troca de grupo = encerrar a ATIVA e criar outra ATIVA, **na mesma transação**.
 `PERIODOS_LETIVOS`, `GRUPOS`, `MATRICULAS` (coluna gerada `aluno_ativo`).
 
 ## Permissões
-`ACADEMICO_GERENCIAR` (coordenação — migração 001, [P19](../pendencias.md)). Ler as listas de períodos e grupos basta estar logado.
+`ACADEMICO_GERENCIAR` (coordenação — migração 001, ADR-13). Ler as listas de períodos e grupos basta estar logado.
 
 ## API (etapas 5.1–5.2)
 | Rota | Permissão | Faz |

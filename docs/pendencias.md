@@ -26,7 +26,6 @@
 | P15 | Permissão com os dois escopos para o mesmo perfil: confirmar que **TODOS prevalece** sobre VINCULADOS (já é o que a C1 faz). | Só confirmação | 4.2 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P17 | Triagem Infantil — nomeação das 29 figuras: o papel só lista as palavras. O sistema marca **acerto / troca / omissão** por figura (como a documentação previa) + campo para anotar a produção da criança. Está bom? Precisa de "distorção" ou de marcar nomeação × imitação por figura? | Nova versão do esquema (1.1) | — | [M09](modulos/m09-anamneses.md) |
 | P18 | Folha de evolução impressa: o sistema imprime **só as evoluções aprovadas** (rascunho e "aguardando" ficam fora, com aviso na tela). Está certo, ou a folha deve sair com tudo, marcando o que não foi aprovado? | Só código | 9.2 | [M06](modulos/m06-evolucao.md) |
-| P19 | Permissões novas (migração 001): **coordenação** cadastra equipe, acadêmico e clínicas; **professores** mudam a situação do paciente e publicam aviso. A secretária deve também cadastrar alunos/professores ou clínicas? Algum aluno publica aviso? | Linha em `PERFIS_PERMISSOES` | 1.3 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P16 | Índices e desempenho: revisar após consultas reais e volume representativo. | Migração de índices | 11.1 | — |
 
 P16 é técnica (dono), não da clínica.

@@ -73,4 +73,5 @@ Para saber o que falta rodar: **abrir `migrations/PENDING/`**. Pasta vazia = ban
 
 | Nº | Arquivo | Título | Etapa | Status | Local | Produção |
 |---|---|---|---|---|---|---|
-| 001 | [001_permissoes_cadastros_avisos.sql](migrations/PENDING/001_permissoes_cadastros_avisos.sql) | Códigos de permissão: equipe, acadêmico, clínicas, situação do paciente, aviso manual | 1.3 | Proposta | Pendente | Pendente |
+| 001 | [001_permissoes_cadastros_avisos.sql](migrations/APPROVED/001_permissoes_cadastros_avisos.sql) | Códigos de permissão: equipe, acadêmico, clínicas, situação do paciente, aviso manual | 1.3 | Executada | 2026-11-16 | Pendente |
+| 002 | [002_permissoes_secretaria_alunos.sql](migrations/PENDING/002_permissoes_secretaria_alunos.sql) | Secretária cadastra equipe e clínicas; alunos publicam aviso (P19) | 1.3 | Proposta | Pendente | Pendente |

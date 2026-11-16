@@ -56,7 +56,7 @@ A lista final é definida na implementação ([P9](../pendencias.md)); nenhum ev
 | `GET /api/notificacoes/novas` | login | `{ novas }` — contagem para o indicador do menu |
 | `PUT /api/notificacoes/:id/lida` | login | Marca como lida para quem pediu; aviso que a pessoa não vê → 404 |
 | `PUT /api/notificacoes/lidas` | login | Marca todas como lidas |
-| `POST /api/notificacoes` `{ mensagem, perfil? }` | `AVISO_PUBLICAR` (professores — migração 001) | Aviso manual (RF43, etapa 8.7): sem perfil = todos; com perfil = só ele. Até 255 caracteres; fica lido para quem escreveu; auditoria `INSERT` |
+| `POST /api/notificacoes` `{ mensagem, perfil? }` | `AVISO_PUBLICAR` (professores e alunos — migrações 001/002) | Aviso manual (RF43, etapa 8.7): sem perfil = todos; com perfil = só ele. Até 255 caracteres; fica lido para quem escreveu; auditoria `INSERT` |
 
 Tela `Avisos` (`/notificacoes`, etapa 8.6): lista paginada com a bolinha de "nova", o filtro "Só as novas" e o botão "Marcar todas como lidas". Tocar num aviso marca como lido e abre o registro, se a pessoa tiver permissão.
 O menu mostra o número de avisos novos (no celular, também no botão "Mais"). A contagem é conferida a cada minuto e quando a janela volta ao foco, sem push.
@@ -69,4 +69,4 @@ Perfis da sessão: o professor coordenador vê também os avisos para `COORDENAD
 - [x] Quem não tem permissão vê o aviso, mas não abre o registro.
 
 ## Perguntas em aberto
-- [ ] [P9](../pendencias.md) — lista final de eventos. Aviso manual: `AVISO_PUBLICAR` para professores (migração 001; [P19](../pendencias.md)).
+- [ ] [P9](../pendencias.md) — lista final de eventos. Aviso manual: `AVISO_PUBLICAR` para professores e alunos (ADR-13).

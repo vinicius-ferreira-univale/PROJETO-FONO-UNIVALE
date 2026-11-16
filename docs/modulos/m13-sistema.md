@@ -26,7 +26,7 @@ Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão q
 `CLINICAS`, `MODELOS_TEXTO`, `CONFIGURACOES` (chaves conhecidas: `drive_pasta_raiz_id`, `vivver_url`).
 
 ## Permissões
-`MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor), `CLINICA_GERENCIAR` (coordenação — migração 001, [P19](../pendencias.md)).
+`MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor), `CLINICA_GERENCIAR` (coordenação e secretaria — migrações 001/002, ADR-13).
 
 ## API (modelos de texto — etapa 7.2)
 | Rota | Permissão | Faz |

@@ -73,3 +73,12 @@ export function useTrocarAlunoResponsavel(idPaciente) {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['pacientes'] }),
   });
 }
+
+/** Mudar a situação do paciente: { situacao, motivo }. A ficha recarrega com o histórico. */
+export function useMudarSituacao(idPaciente) {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: (dados) => api.put(`/pacientes/${idPaciente}/situacao`, dados),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['pacientes'] }),
+  });
+}

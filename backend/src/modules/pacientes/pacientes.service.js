@@ -10,9 +10,19 @@ const pacientesRepository = require('./pacientes.repository');
 const responsaveisRepository = require('./responsaveis.repository');
 const responsaveisPacientesRepository = require('./responsaveisPacientes.repository');
 const pacientesAlunosRepository = require('./pacientesAlunos.repository');
+const pacientesSituacoesRepository = require('./pacientesSituacoes.repository');
 const alunosRepository = require('../pessoas/alunos.repository');
 const notificacoes = require('../notificacoes/notificacoes.service');
 const { hoje } = require('../../shared/utils/datas');
+
+// Mudanças de situação permitidas (docs/modulos/m04-pacientes.md). Desligar por faltas é sempre decisão manual (RN12).
+const TRANSICOES = Object.freeze({
+  ATIVO: ['INATIVO', 'ALTA', 'DESLIGADO'],
+  INATIVO: ['ATIVO'],
+  ALTA: ['ARQUIVADO'],
+  DESLIGADO: ['ATIVO', 'ARQUIVADO'],
+  ARQUIVADO: [],
+});
 
 const CAMPOS_EDITAVEIS = [...pessoasRepository.CAMPOS, ...pacientesRepository.CAMPOS];
 
@@ -35,8 +45,12 @@ const pacientesService = {
     const paciente = await obterOuFalhar(idPaciente);
     const responsaveis = await responsaveisPacientesRepository.listarDoPaciente(idPaciente);
     const alunosHistorico = await pacientesAlunosRepository.historico(idPaciente);
+    const situacoesHistorico = await pacientesSituacoesRepository.historico(idPaciente);
     await auditoria.registrarAcesso(ctx, 'PACIENTES', idPaciente);
-    return { ...paciente, responsaveis, alunos_historico: alunosHistorico };
+    return {
+      ...paciente, responsaveis, alunos_historico: alunosHistorico, situacoes_historico: situacoesHistorico,
+      situacoes_possiveis: TRANSICOES[paciente.situacao] || [],
+    };
   },
 
   async criar(dados, ctx) {
@@ -108,6 +122,27 @@ const pacientesService = {
    * Define ou troca o aluno responsável (RN09): encerra o vínculo atual (data de fim = hoje, com motivo)
    * e cria o novo, na mesma transação. Gera o aviso PACIENTE_ATRIBUIDO.
    */
+  /** RF14/RN11: muda a situação com motivo, gravando o histórico. Ex.: ATIVO → DESLIGADO "3 faltas sem justificativa". */
+  async mudarSituacao(idPaciente, { situacao, motivo }, ctx) {
+    return withTransaction(async (cx) => {
+      const atual = await pacientesSituacoesRepository.travarSituacao(idPaciente, cx);
+      if (!atual) throw notFound('Paciente não encontrado.');
+      if (atual === situacao) throw badRequest('O paciente já está nesta situação.');
+      if (!TRANSICOES[atual]?.includes(situacao)) {
+        throw badRequest(`Não é possível passar de ${atual} para ${situacao}.`, [{ campo: 'situacao', mensagem: 'Mudança não permitida.' }]);
+      }
+      const idHistorico = await pacientesSituacoesRepository.inserir({
+        id_paciente: idPaciente, situacao_anterior: atual, situacao_nova: situacao, motivo, id_pessoa_registro: ctx.idPessoa,
+      }, cx);
+      await pacientesSituacoesRepository.gravarSituacao(idPaciente, situacao, cx);
+      await auditoria.registrar(ctx, {
+        acao: auditoria.ACOES.UPDATE, tabela: 'PACIENTES', idRegistro: idPaciente,
+        antes: { situacao: atual }, depois: { situacao, motivo, id_paciente_situacao_historico: idHistorico },
+      }, cx);
+      return { situacao, situacoes_possiveis: TRANSICOES[situacao], historico: await pacientesSituacoesRepository.historico(idPaciente, cx) };
+    });
+  },
+
   async trocarAlunoResponsavel(idPaciente, { id_aluno, motivo }, ctx) {
     return withTransaction(async (cx) => {
       const paciente = await obterOuFalhar(idPaciente, cx);

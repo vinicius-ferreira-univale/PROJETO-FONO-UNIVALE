@@ -36,6 +36,15 @@ router.get('/:id', ...protegido('PACIENTE_VER'), validate({ params: paramId }), 
 router.post('/', ...protegido('PACIENTE_CADASTRAR'), validate({ body: esquemaPaciente }), controller.criar);
 router.put('/:id', ...protegido('PACIENTE_CADASTRAR'), validate({ params: paramId, body: esquemaPaciente.partial() }), controller.atualizar);
 
+// Situação do paciente (alta, desligamento…): motivo obrigatório, histórico (RF14, RN11). Permissão da migração 001.
+router.put('/:id/situacao', ...protegido('PACIENTE_SITUACAO_ALTERAR'), validate({
+  params: paramId,
+  body: z.object({
+    situacao: z.enum(SITUACOES, { error: 'Situação inválida.' }),
+    motivo: z.string().trim().min(3, 'Informe o motivo.').max(500),
+  }),
+}), controller.mudarSituacao);
+
 // Aluno responsável (com histórico; troca exige motivo)
 router.put('/:id/aluno-responsavel', ...protegido('ALUNO_RESPONSAVEL_TROCAR'), validate({
   params: paramId,

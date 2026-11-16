@@ -96,9 +96,9 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 5.2 | Matrículas e troca de grupo (transação) | Back | M03 RF11, RN13 | 🔒 1.3 | |
 | 5.3 | Telas acadêmicas (períodos, grupos, matrículas) | Front | M03 | 🔒 1.3 | |
 | 5.4a | Aluno responsável: definir/trocar em transação, histórico, aviso `PACIENTE_ATRIBUIDO` + `GET /api/alunos/opcoes` | Back | [M04](modulos/m04-pacientes.md) RF12 | ☑️ | R-025 |
-| 5.4b | Situação do paciente (alta, desligamento…) com histórico e motivo | Back | M04 RF14 | 🔒 1.3 | |
+| 5.4b | Situação do paciente (alta, desligamento…) com histórico e motivo | Back | M04 RF14 | ☑️ (vale após a migração 001) | R-063 |
 | 5.5a | Ficha do paciente: dados, responsáveis, aluno responsável (troca + histórico) | Front | M04 RF13 | ☑️ | R-023, R-026 |
-| 5.5b | Ficha: situação do paciente e histórico de situação | Front | M04 RF14 | 🔒 1.3 | |
+| 5.5b | Ficha: situação do paciente e histórico de situação | Front | M04 RF14 | ☑️ | R-063 |
 
 ## Fase 6 — Agenda e atendimentos (M13 clínicas, M05) · *marco: secretária usando*
 

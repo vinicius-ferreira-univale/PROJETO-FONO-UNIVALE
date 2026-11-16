@@ -20,6 +20,10 @@ const pacientesController = {
     return ok(res, await pacientesService.atualizar(req.validado.params.id, req.body, auditoria.contexto(req)), { message: 'Paciente atualizado.' });
   },
 
+  async mudarSituacao(req, res) {
+    return ok(res, await pacientesService.mudarSituacao(req.validado.params.id, req.body, auditoria.contexto(req)), { message: 'Situação do paciente atualizada.' });
+  },
+
   async trocarAlunoResponsavel(req, res) {
     const historico = await pacientesService.trocarAlunoResponsavel(req.validado.params.id, req.body, auditoria.contexto(req));
     return ok(res, historico, { message: 'Aluno responsável atualizado.' });

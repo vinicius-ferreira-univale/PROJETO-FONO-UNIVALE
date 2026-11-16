@@ -72,7 +72,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-059](R-059_2026-11-16_pastas-migracoes.md) | 2026-11-16 | — | Migrações em PENDING e APPROVED | `bfcfa05` |
 | [R-060](R-060_2026-11-16_permissoes-migracao-001.md) | 2026-11-16 | 1.3 | Permissões que faltavam (migração 001) | `4756c17` |
 | [R-061](R-061_2026-11-16_cadastro-clinicas.md) | 2026-11-16 | 6.1 | Cadastro de clínicas | `5a70b4a` |
-| [R-062](R-062_2026-11-16_aviso-manual.md) | 2026-11-16 | 8.7 | Aviso manual | ver git log |
+| [R-062](R-062_2026-11-16_aviso-manual.md) | 2026-11-16 | 8.7 | Aviso manual | `9af7f6d` |
+| [R-063](R-063_2026-11-16_situacao-paciente.md) | 2026-11-16 | 5.4b–5.5b | Situação do paciente com histórico | ver git log |
 
 ## Modelo
 

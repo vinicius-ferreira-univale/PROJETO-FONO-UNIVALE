@@ -58,7 +58,15 @@ Toda mudança grava uma linha em `PACIENTES_SITUACOES_HISTORICOS` (anterior, nov
 | RN12 | O desligamento por faltas é **sempre manual**. O sistema só mostra a contagem. | **API** (não automatizar) |
 
 ## Permissões
-`PACIENTE_VER` (com escopo), `ALUNO_RESPONSAVEL_TROCAR` (professor; secretária a confirmar em [P3](../pendencias.md)). Mudança de situação: definir código ([B-01](../backlog.md)).
+`PACIENTE_VER` (com escopo), `ALUNO_RESPONSAVEL_TROCAR` (professor; secretária a confirmar em [P3](../pendencias.md)). Mudança de situação: `PACIENTE_SITUACAO_ALTERAR` (professores — migração 001, [P19](../pendencias.md)).
+
+## API (situação — etapas 5.4b/5.5b)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `PUT /api/pacientes/:id/situacao` `{ situacao, motivo }` | `PACIENTE_SITUACAO_ALTERAR` | Muda seguindo o diagrama acima (outra mudança → 400), grava o histórico e a auditoria na mesma transação |
+| `GET /api/pacientes/:id` | `PACIENTE_VER` (escopo) | A ficha passa a trazer `situacoes_historico` e `situacoes_possiveis` |
+
+Na ficha, o cartão **Situação** mostra a situação atual e o histórico (de → para, motivo, quem, quando), com o botão **Mudar** para quem pode.
 
 ## API (etapa 5.4a)
 | Rota | Permissão | Faz |

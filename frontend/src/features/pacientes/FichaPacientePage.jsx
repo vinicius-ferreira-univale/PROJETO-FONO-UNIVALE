@@ -8,6 +8,7 @@ import { usePaciente } from './api';
 import { PacienteForm } from './PacienteForm';
 import { ResponsaveisDoPaciente } from './ResponsaveisDoPaciente';
 import { AlunoResponsavel } from './AlunoResponsavel';
+import { SituacaoPaciente } from './SituacaoPaciente';
 import { PtgEditor } from '../ptgs/PtgEditor';
 import { AnamnesesDoPaciente } from '../anamneses/AnamnesesDoPaciente';
 
@@ -76,6 +77,8 @@ export default function FichaPacientePage() {
         </Card>
 
         <AlunoResponsavel paciente={p} />
+
+        <SituacaoPaciente paciente={p} className="lg:col-span-3" />
 
         <ResponsaveisDoPaciente paciente={p} className="lg:col-span-3" />
 

@@ -8,7 +8,8 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "conferir:erros": "node scripts/conferir-erros-banco.js",
-    "senha": "node scripts/senha.js"
+    "senha": "node scripts/senha.js",
+    "conferir:permissoes": "node scripts/conferir-permissoes.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

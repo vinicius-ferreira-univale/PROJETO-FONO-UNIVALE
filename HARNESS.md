@@ -110,9 +110,9 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - Validação com **Zod** via `validate({ body | params | query })` de `shared/validate` nas rotas; valores já convertidos em `req.validado` (peças prontas em `campos`).
 - SQL sempre parametrizado (`?`), sem ORM. Fluxos multi-tabela (pessoa + subtipo, troca de responsável, histórico da evolução,
   sequência da pasta do Drive) usam `withTransaction` de `config/db.js`.
-- **Permissões:** toda rota de `/api` passa por `exigirPermissao('CODIGO')`. Os códigos ficam em `shared/permissoes.js`, espelho da
+- **Permissões:** toda rota de `/api` usa `...protegido('CODIGO')` (login + permissão; `protegido()` = só login), de `middlewares/exigirPermissao`. Os códigos ficam em `shared/permissoes.js`, espelho da
   tabela `PERMISSOES` (mudou um, muda o outro). Permissão com escopo `VINCULADOS` → toda consulta de paciente/atendimento/documento/mídia
-  filtra por `VW_ACESSO_ALUNO_PACIENTE` (helper único `filtroEscopoPaciente`).
+  filtra por `VW_ACESSO_ALUNO_PACIENTE` (helpers únicos `filtroEscopoPaciente` e `exigirAcessoPaciente` de `shared/escopo`; paciente fora do escopo responde 404). Catálogos conferidos com `npm run conferir:permissoes -w backend`.
 - **Auditoria (LGPD):** abrir documento clínico ou ficha de paciente grava `VIEW` em `LOGS_AUDITORIA`; gravações gravam antes/depois.
   Usar o serviço único `auditoria.registrar(...)`, nunca SQL solto.
 - Documento clínico nunca é apagado (sem rota DELETE para evolução, PTD, PTG, anamnese, atendimento).

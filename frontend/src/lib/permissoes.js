@@ -1,0 +1,26 @@
+// Mesma lista de backend/src/shared/permissoes.js (espelho da tabela PERMISSOES).
+// A tela esconde o que o usuário não pode fazer; quem garante é a API (RNF06).
+export const PERMISSOES = Object.freeze({
+  PACIENTE_VER: 'PACIENTE_VER',
+  PACIENTE_CADASTRAR: 'PACIENTE_CADASTRAR',
+  RESPONSAVEL_CADASTRAR: 'RESPONSAVEL_CADASTRAR',
+  ALUNO_RESPONSAVEL_TROCAR: 'ALUNO_RESPONSAVEL_TROCAR',
+  ATENDIMENTO_AGENDAR: 'ATENDIMENTO_AGENDAR',
+  FALTA_REGISTRAR: 'FALTA_REGISTRAR',
+  EQUIPE_GERENCIAR: 'EQUIPE_GERENCIAR',
+  DOCUMENTO_LER: 'DOCUMENTO_LER',
+  DOCUMENTO_EDITAR: 'DOCUMENTO_EDITAR',
+  DOCUMENTO_APROVAR: 'DOCUMENTO_APROVAR',
+  MIDIA_ENVIAR: 'MIDIA_ENVIAR',
+  MODELO_TEXTO_GERENCIAR: 'MODELO_TEXTO_GERENCIAR',
+  CONFIGURACAO_GERENCIAR: 'CONFIGURACAO_GERENCIAR',
+  PERMISSAO_GERENCIAR: 'PERMISSAO_GERENCIAR',
+  RELATORIO_VER: 'RELATORIO_VER',
+});
+
+/** true se o usuário tem a permissão (qualquer escopo). Sem código = basta estar logado. */
+export function pode(usuario, codigo) {
+  if (!usuario) return false;
+  if (!codigo) return true;
+  return Boolean(usuario.permissoes?.[codigo]);
+}

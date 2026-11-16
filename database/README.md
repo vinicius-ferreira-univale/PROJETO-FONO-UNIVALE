@@ -28,6 +28,23 @@ mysql -u root -p < database/02_seed_dev.sql      # só em desenvolvimento
 mysql -u root -p < database/03_consultas_apoio.sql   # opcional: confere as consultas
 ```
 
+### Recriar o banco de desenvolvimento
+O `01_schema.sql` não apaga nada. Se o banco já existe com uma estrutura diferente (erros como `Unknown column` no seed
+ou `VW_... doesn't exist` nas consultas), apague **só o banco local de desenvolvimento** e rode tudo de novo:
+
+```sql
+DROP DATABASE IF EXISTS clinica_fonoaudiologia;   -- SÓ em desenvolvimento, nunca em produção
+```
+
+Conferir se a criação foi completa (deve dar 30 tabelas e 3 views):
+
+```sql
+SELECT table_type, COUNT(*) FROM information_schema.tables
+ WHERE table_schema = 'clinica_fonoaudiologia' GROUP BY table_type;
+```
+
+No MySQL Workbench, se um script parar no meio, o **primeiro** erro do *Action Output* é a causa; os seguintes costumam ser consequência dele.
+
 Em servidor Linux, o MySQL diferencia maiúsculas nos nomes de tabela: use os nomes exatamente como no `01_schema.sql`.
 Senhas do seed são marcadores; gere hashes reais com o script da etapa 2.6 antes de testar o login.
 

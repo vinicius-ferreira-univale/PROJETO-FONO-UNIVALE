@@ -1,12 +1,16 @@
 import { Link } from 'react-router';
+import { Card, EmptyState, Page } from '../../components/ui';
 
 export default function NaoEncontradoPage() {
   return (
-    <main className="mx-auto flex min-h-tela max-w-xl flex-col items-start justify-center gap-3 px-4">
-      <p className="text-sm font-medium text-texto-suave">Erro 404</p>
-      <h1 className="text-2xl font-semibold">Página não encontrada</h1>
-      <p className="text-texto-suave">O endereço não existe ou foi alterado.</p>
-      <Link to="/" className="font-medium text-primaria hover:underline">Voltar ao início</Link>
-    </main>
+    <Page>
+      <Card className="mt-6">
+        <EmptyState
+          titulo="Página não encontrada"
+          descricao="O endereço não existe ou foi alterado."
+          acao={<Link to="/" className="font-medium text-primaria hover:underline">Voltar ao início</Link>}
+        />
+      </Card>
+    </Page>
   );
 }

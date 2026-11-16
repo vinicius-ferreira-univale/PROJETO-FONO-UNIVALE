@@ -1,12 +1,32 @@
 import { createBrowserRouter } from 'react-router';
+import { AppLayout } from './components/layout/AppLayout';
 import InicioPage from './features/inicio/InicioPage';
+import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
 
-// Uma rota por tela. O layout com menu (app shell) entra na etapa 3.5; rotas protegidas na 4.3.
+// Telas ainda não feitas: rota já existe e mostra a etapa do roadmap que a entrega.
+const emConstrucao = (path, titulo, etapa) => ({ path, element: <EmConstrucaoPage titulo={titulo} etapa={etapa} /> });
+
 export const roteador = createBrowserRouter([
-  { path: '/', element: <InicioPage /> },
-  // Só em desenvolvimento: vitrine dos componentes base.
+  {
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <InicioPage /> },
+      emConstrucao('agenda', 'Agenda', '6.4'),
+      emConstrucao('pacientes', 'Pacientes', '4.7'),
+      emConstrucao('documentos', 'Documentos', '7.4'),
+      emConstrucao('notificacoes', 'Avisos', '8.6'),
+      emConstrucao('relatorios', 'Relatórios', '8.10'),
+      emConstrucao('cadastros/equipe', 'Equipe', '4.5'),
+      emConstrucao('cadastros/academico', 'Períodos e grupos', '5.3'),
+      emConstrucao('cadastros/clinicas', 'Clínicas', '6.1'),
+      emConstrucao('sistema/modelos-texto', 'Modelos de texto', '7.2'),
+      emConstrucao('sistema/configuracoes', 'Configurações', '8.1'),
+      emConstrucao('sistema/permissoes', 'Permissões', '8.12'),
+      { path: '*', element: <NaoEncontradoPage /> },
+    ],
+  },
+  // Só em desenvolvimento: vitrine dos componentes base (fora do layout).
   ...(import.meta.env.DEV ? [{ path: '/vitrine', element: <VitrinePage /> }] : []),
-  { path: '*', element: <NaoEncontradoPage /> },
 ]);

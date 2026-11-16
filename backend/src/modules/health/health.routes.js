@@ -3,7 +3,7 @@ const healthController = require('./health.controller');
 
 const router = Router();
 
-// Pública: usada para saber se a API está no ar (o banco entra na etapa 2.2).
+// Pública: diz se a API e o banco estão no ar.
 router.get('/', healthController.verificar);
 
 module.exports = router;

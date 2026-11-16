@@ -1,15 +1,10 @@
-const { version } = require('../../../package.json');
+const healthService = require('./health.service');
 
 const healthController = {
-  verificar(req, res) {
-    res.json({
-      data: {
-        status: 'ok',
-        servico: 'app-fono-api',
-        versao: version,
-        data_hora: new Date().toISOString(),
-      },
-    });
+  // 200 com o banco no ar; 503 se o banco não responde (a API em si está de pé).
+  async verificar(req, res) {
+    const data = await healthService.verificar();
+    res.status(data.banco === 'ok' ? 200 : 503).json({ data });
   },
 };
 

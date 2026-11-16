@@ -5,7 +5,7 @@
 | Data | 2026-11-16 |
 | Fase / etapa | 2.1 — estrutura do monorepo e backend |
 | Branch / commit | desenvolvimento / commit `feat(etapa-2.1)` (ver git log) |
-| Status | Concluído — aguardando validação |
+| Status | Validado pelo dono (2026-11-16) |
 
 ## Pedido
 O dono validou a execução do banco (01, 02, 03 sem erros) e pediu para prosseguir. Etapas 0, 1.1, 1.2 e 1.4 marcadas como validadas;
@@ -29,9 +29,9 @@ a 1.3 (códigos de permissão que faltam) segue aguardando decisão de quem rece
 - Express 5 (versão atual; trata erros de funções `async` sozinho, o que simplifica a etapa 2.3).
 
 ## Ação necessária do dono
-- [ ] Na raiz: `npm install`, depois `npm run dev:back`.
-- [ ] Abrir <http://localhost:3001/api/health> e ver `"status": "ok"`.
-- [ ] Validar a etapa 2.1.
+- [x] Na raiz: `npm install`, depois `npm run dev:back`.
+- [x] Abrir <http://localhost:3001/api/health> e ver `"status": "ok"`.
+- [x] Validar a etapa 2.1.
 
 ## Verificação realizada
 - `npm install` ok (66 pacotes); `node --check` em todos os arquivos.

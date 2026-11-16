@@ -13,6 +13,7 @@ const configuracoesRoutes = require('./modules/sistema/configuracoes.routes');
 const anamnesesRoutes = require('./modules/anamneses/anamneses.routes');
 const painelRoutes = require('./modules/relatorios/painel.routes');
 const relatoriosRoutes = require('./modules/relatorios/relatorios.routes');
+const notificacoesRoutes = require('./modules/notificacoes/notificacoes.routes');
 
 function criarApp() {
   const app = express();
@@ -33,6 +34,7 @@ function criarApp() {
   app.use('/api/anamneses', anamnesesRoutes.porId);
   app.use('/api/painel', painelRoutes);
   app.use('/api/relatorios', relatoriosRoutes);
+  app.use('/api/notificacoes', notificacoesRoutes);
 
   app.use('/api', naoEncontrado);
   app.use(errorHandler);

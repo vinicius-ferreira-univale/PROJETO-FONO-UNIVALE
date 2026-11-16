@@ -138,7 +138,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 8.2 | Cliente Google Drive com trava `DRIVE_ESCRITA_HABILITADA`; criar pasta com sequência por paciente (C7, transação) | Back | [M10](modulos/m10-midias-drive.md) RF39 | 🔒 P5, P8 | |
 | 8.3 | Sessão de upload resumível + confirmação de envio + auditoria `MIDIA_ENVIADA` | Back | M10 RF38 | ⏳ | |
 | 8.4 | Envio de mídia na tela do atendimento (câmera/arquivo no celular, progresso, retomar) + abrir pasta no Drive | Front | M10 RF38, RF40 | ⏳ | |
-| 8.5 | Notificações: serviço `notificar`, eventos ligados nos módulos, quadro (C8), marcar como lida | Back | [M11](modulos/m11-notificacoes.md) RF41–42 | 🔒 P9 | |
+| 8.5 | Notificações: serviço `notificar`, eventos ligados nos módulos, quadro (C8), marcar como lida | Back | [M11](modulos/m11-notificacoes.md) RF41–42 | ☑️ (lista final de eventos: P9) | R-048 |
 | 8.6 | Quadro de notificações + indicador de "nova" no menu | Front | M11 | ⏳ | |
 | 8.7 | Aviso manual para todos ou para um perfil (back + tela) | Back + Front | M11 RF43 | ⏳ | |
 | 8.8 | Painel de pendências (C6, C6b, C6c) | Back | [M12](modulos/m12-relatorios.md) RF44 | ☑️ | R-044 |

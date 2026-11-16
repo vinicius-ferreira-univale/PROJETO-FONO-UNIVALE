@@ -40,6 +40,25 @@ A lista final é definida na implementação ([P9](../pendencias.md)); nenhum ev
 ## Dados
 `NOTIFICACOES`, `NOTIFICACOES_LEITURAS`.
 
+## Eventos já ligados
+| Evento | Onde |
+|---|---|
+| `DOCUMENTO_AGUARDANDO_APROVACAO` / `DOCUMENTO_APROVADO` | Núcleo de documentos (evolução, PTD, PTG, anamnese) |
+| `PTD_CRIADO` | PTD |
+| `PACIENTE_ATRIBUIDO` | Troca do aluno responsável |
+
+`ATENDIMENTO_AGENDADO` / `CANCELADO` existem no catálogo, mas ainda não são gerados: esperam a lista final da P9, porque podem gerar muitos avisos.
+
+## API (quadro — etapa 8.5)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/notificacoes?pagina&porPagina&novas=1` | login | Quadro (C8), dos mais recentes para os mais antigos: `mensagem`, `tipo_evento`, `autor`, `perfil_destino`, `nova`, `tabela_ref` + `id_destino` (onde abrir: evolução/PTD → atendimento; PTG → paciente; o resto → o próprio registro) |
+| `GET /api/notificacoes/novas` | login | `{ novas }` — contagem para o indicador do menu |
+| `PUT /api/notificacoes/:id/lida` | login | Marca como lida para quem pediu; aviso que a pessoa não vê → 404 |
+| `PUT /api/notificacoes/lidas` | login | Marca todas como lidas |
+
+Perfis da sessão: o professor coordenador vê também os avisos para `COORDENADOR`. Ler de novo não duplica a leitura (`uk_notificacoes_leituras_notificacao_pessoa`).
+
 ## Critérios de aceite
 - [ ] O indicador de "nova" some só para quem leu.
 - [ ] Um aviso para o perfil ALUNO não aparece para a secretária.

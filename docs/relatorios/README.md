@@ -57,7 +57,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-044](R-044_2026-11-16_painel-pendencias-api.md) | 2026-11-16 | 8.8 | Painel de pendências (API) | `a756a78` |
 | [R-045](R-045_2026-11-16_painel-inicial.md) | 2026-11-16 | 8.9 | Painel inicial por perfil | `3a635be` |
 | [R-046](R-046_2026-11-16_relatorio-faltas.md) | 2026-11-16 | 8.10 | Relatório de faltas | `55f0bbf` |
-| [R-047](R-047_2026-11-16_relatorio-extensionistas.md) | 2026-11-16 | 8.11 | Relatório de extensionistas | ver git log |
+| [R-047](R-047_2026-11-16_relatorio-extensionistas.md) | 2026-11-16 | 8.11 | Relatório de extensionistas | `a4f4de3` |
+| [R-048](R-048_2026-11-16_notificacoes-quadro-api.md) | 2026-11-16 | 8.5 | Quadro de notificações (API) | ver git log |
 
 ## Modelo
 

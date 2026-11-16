@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens de cor do tema (canais RGB, para funcionar com opacidade do Tailwind: bg-primaria/10). */
+@layer base {
+  :root {
+    color-scheme: light;
+    --cor-fundo: 246 248 250;
+    --cor-superficie: 255 255 255;
+    --cor-superficie-2: 241 245 249;
+    --cor-borda: 226 232 240;
+    --cor-texto: 15 23 42;
+    --cor-texto-suave: 87 100 120;
+    --cor-primaria: 13 118 128;
+    --cor-primaria-forte: 10 94 102;
+    --cor-primaria-texto: 255 255 255;
+    --cor-primaria-suave: 224 243 244;
+    --cor-sucesso: 21 128 61;
+    --cor-sucesso-suave: 220 252 231;
+    --cor-alerta: 180 83 9;
+    --cor-alerta-suave: 254 243 199;
+    --cor-perigo: 190 18 60;
+    --cor-perigo-suave: 255 228 230;
+    --cor-info: 29 78 216;
+    --cor-info-suave: 219 234 254;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --cor-fundo: 11 17 26;
+    --cor-superficie: 19 27 38;
+    --cor-superficie-2: 28 38 52;
+    --cor-borda: 45 58 76;
+    --cor-texto: 226 232 240;
+    --cor-texto-suave: 148 163 184;
+    --cor-primaria: 45 180 190;
+    --cor-primaria-forte: 94 205 212;
+    --cor-primaria-texto: 6 30 33;
+    --cor-primaria-suave: 18 52 58;
+    --cor-sucesso: 74 222 128;
+    --cor-sucesso-suave: 20 52 34;
+    --cor-alerta: 251 191 36;
+    --cor-alerta-suave: 60 44 12;
+    --cor-perigo: 251 113 133;
+    --cor-perigo-suave: 68 20 32;
+    --cor-info: 96 165 250;
+    --cor-info-suave: 20 38 72;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-fundo text-texto antialiased text-[15px];
+  }
+}

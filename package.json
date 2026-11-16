@@ -3,11 +3,14 @@
   "private": true,
   "description": "APP FONO — Clínica-Escola de Fonoaudiologia UNIVALE",
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "dev:back": "npm run dev -w backend",
-    "start:back": "npm run start -w backend"
+    "start:back": "npm run start -w backend",
+    "dev:front": "npm run dev -w frontend",
+    "build:front": "npm run build -w frontend"
   },
   "engines": {
     "node": ">=22"

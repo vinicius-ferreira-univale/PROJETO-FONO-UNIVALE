@@ -67,7 +67,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
-| 3.1 | `frontend/` com Vite + React + Tailwind, tokens de tema claro/escuro, `cn()`, React Router, script `dev:front` | Front | HARNESS | ⏳ | |
+| 3.1 | `frontend/` com Vite + React + Tailwind, tokens de tema claro/escuro, `cn()`, React Router, script `dev:front` | Front | HARNESS | ☑️ | R-013 |
 | 3.2 | Componentes base parte 1: Button, Card, Field/Input/Select/Textarea, Badge, `BadgeSituacao` | Front | HARNESS | ⏳ | |
 | 3.3 | Componentes base parte 2: Modal, Page/PageHeader, LoadingState/EmptyState/Alert, Toast | Front | HARNESS | ⏳ | |
 | 3.4 | Cliente HTTP (token, erro padrão), provider TanStack Query, `lib/format` (dd/mm/aaaa, idade), `lib/dominio` (valores dos CHECK do schema) | Front | HARNESS | ⏳ | |

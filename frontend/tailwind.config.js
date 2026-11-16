@@ -1,0 +1,51 @@
+// Tema por variáveis CSS (src/index.css): a classe `dark` no <html> troca os valores.
+// As telas usam só estes nomes (bg-fundo, text-texto, bg-primaria…), nunca `dark:` nem cores fixas.
+const cor = (nome) => `rgb(var(--cor-${nome}) / <alpha-value>)`;
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        fundo: cor('fundo'),
+        superficie: cor('superficie'),
+        'superficie-2': cor('superficie-2'),
+        borda: cor('borda'),
+        texto: cor('texto'),
+        'texto-suave': cor('texto-suave'),
+        primaria: cor('primaria'),
+        'primaria-forte': cor('primaria-forte'),
+        'primaria-texto': cor('primaria-texto'),
+        'primaria-suave': cor('primaria-suave'),
+        sucesso: cor('sucesso'),
+        'sucesso-suave': cor('sucesso-suave'),
+        alerta: cor('alerta'),
+        'alerta-suave': cor('alerta-suave'),
+        perigo: cor('perigo'),
+        'perigo-suave': cor('perigo-suave'),
+        info: cor('info'),
+        'info-suave': cor('info-suave'),
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+      },
+      minHeight: { tela: '100dvh' },
+      height: { tela: '100dvh' },
+      padding: {
+        'seguro-baixo': 'env(safe-area-inset-bottom)',
+        'seguro-topo': 'env(safe-area-inset-top)',
+      },
+      keyframes: {
+        'entrar-baixo': { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        aparecer: { from: { opacity: '0' }, to: { opacity: '1' } },
+      },
+      animation: {
+        'entrar-baixo': 'entrar-baixo 160ms ease-out',
+        aparecer: 'aparecer 120ms ease-out',
+      },
+    },
+  },
+  plugins: [],
+};

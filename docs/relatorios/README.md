@@ -61,7 +61,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-048](R-048_2026-11-16_notificacoes-quadro-api.md) | 2026-11-16 | 8.5 | Quadro de notificações (API) | `7a9b3e0` |
 | [R-049](R-049_2026-11-16_notificacoes-tela.md) | 2026-11-16 | 8.6 | Tela de avisos + indicador no menu | `7bd5bf5` |
 | [R-050](R-050_2026-11-16_base-impressao.md) | 2026-11-16 | 9.1 | Base de impressão | `8ae0531` |
-| [R-051](R-051_2026-11-16_folha-evolucao.md) | 2026-11-16 | 9.2 | Folha de evolução impressa | ver git log |
+| [R-051](R-051_2026-11-16_folha-evolucao.md) | 2026-11-16 | 9.2 | Folha de evolução impressa | `4dd11b5` |
+| [R-052](R-052_2026-11-16_impressao-ptd.md) | 2026-11-16 | 9.3 | Impressão do PTD | ver git log |
 
 ## Modelo
 

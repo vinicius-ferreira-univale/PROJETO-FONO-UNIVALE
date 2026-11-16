@@ -153,7 +153,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 |---|---|---|---|---|---|
 | 9.1 | Base de impressão: página A4, cabeçalho da clínica, `@media print`, botão Imprimir | Front | RNF09 | ☑️ | R-050 |
 | 9.2 | Folha de evolução (C4) + página de participantes (C4b) | Back + Front | M06 RF25 | ☑️ | R-051 |
-| 9.3 | Impressão do PTD (`modelo_ptd.pdf`) | Front | M07 RF30 | ⏳ | |
+| 9.3 | Impressão do PTD (`modelo_ptd.pdf`) | Front | M07 RF30 | ☑️ | R-052 |
 | 9.4 | Impressão do PTG (`modelo_ptg.pdf`) | Front | M08 RF33 | ⏳ | |
 | 9.5 | Impressão das anamneses a partir do esquema (as 4) | Front | M09 RF37 | ⏳ | |
 

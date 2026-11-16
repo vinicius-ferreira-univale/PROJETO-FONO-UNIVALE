@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import {
   Alert, BadgeSituacao, Button, Card, CardBody, CardHeader, Field, Input, LoadingState, TextoNumerado, Textarea, useToast,
 } from '../../components/ui';
@@ -13,6 +14,7 @@ const vazio = Object.fromEntries(CAMPOS.map((c) => [c, '']));
 /** PTD do atendimento: planejamento (aprovação 1) e resultado depois da sessão (aprovação 2). */
 export function PtdEditor({ idAtendimento }) {
   const { usuario, pode } = useSessao();
+  const navegar = useNavigate();
   const consulta = usePtd(idAtendimento);
   const salvar = useSalvarPtd(idAtendimento);
   const toast = useToast();
@@ -64,7 +66,12 @@ export function PtdEditor({ idAtendimento }) {
         descricao={ptd
           ? [`Criado por ${nomeCurto(ptd.criado_por)}`, ptd.aprovado_por && `aprovado por ${nomeCurto(ptd.aprovado_por)} em ${dataHora(ptd.data_hora_aprovacao)}`].filter(Boolean).join(' · ')
           : 'Não bloqueia o atendimento: sem PTD aprovado, ele aparece como pendente.'}
-        acoes={situacao && <BadgeSituacao situacao={situacao} />}
+        acoes={situacao && (
+          <>
+            <BadgeSituacao situacao={situacao} />
+            <Button variante="fantasma" tamanho="sm" onClick={() => navegar(`/imprimir/atendimentos/${idAtendimento}/ptd`)}>Imprimir</Button>
+          </>
+        )}
       />
       <CardBody className="flex flex-col gap-4">
         {erro && !Object.keys(porCampo).length && <Alert tom="perigo">{erro.message}</Alert>}

@@ -72,13 +72,21 @@ Criar um PTD gera `PTD_CRIADO` ([M11](m11-notificacoes.md)).
 | `GET /api/atendimentos/:id/ptd` | `DOCUMENTO_LER` (escopo) | `{ ptd \| null, equipe, data_avaliacao_ptg, resultado_liberado }`; abrir grava VIEW |
 | `PUT /api/atendimentos/:id/ptd` `{ diagnostico_fonoaudiologico, alteracao, objetivo_especifico, estrategia, resultado, referencia, acao }` | `DOCUMENTO_EDITAR` (aprovar: professor) | Campo ausente mantém o valor; resultado só depois do planejamento aprovado; resultado vazio → APROVADO, preenchido → CONCLUIDO; criar gera `PTD_CRIADO` |
 
+## Impressão (etapa 9.3)
+Botão **Imprimir** no cartão do PTD → `/imprimir/atendimentos/:id/ptd`. É uma folha paisagem no modelo `modelo_ptd.pdf`:
+- cabeçalho: Paciente, Idade (na data do atendimento), Data Avaliação (do PTG), Diagnóstico Fonoaudiológico, Estagiários (alunos da equipe) e Supervisor;
+- tabela DATA (dd/mm) · ALTERAÇÃO(ÕES) · OBJETIVO ESPECÍFICO · ESTRATÉGIA · RESULTADO, com o texto quebrando de página e o cabeçalho repetido;
+- "Referências:" e as assinaturas: quem criou o PTD (aluno) e quem aprovou (ou, sem aprovação, o professor supervisor).
+
+PTD ainda não aprovado: a tela avisa, mas o aviso não sai no papel. Sem mudança na API: a tela usa o PTD, o atendimento e a ficha do paciente.
+
 ## Critérios de aceite
 - [ ] Rascunho → enviar → professor aprova (APROVADO, sem resultado).
 - [ ] O campo RESULTADO só fica editável depois do planejamento aprovado.
 - [ ] Preencher o resultado volta para AGUARDANDO_APROVACAO; a aprovação leva a CONCLUIDO.
 - [ ] O atendimento é registrado mesmo com o PTD em rascunho, e o PTD aparece como pendente.
 - [ ] Criar um PTD gera notificação geral.
-- [ ] A impressão segue `modelo_ptd.pdf`.
+- [x] A impressão segue `modelo_ptd.pdf`.
 
 ## Perguntas em aberto
 - [ ] [P13](../pendencias.md) — transições depois de CONCLUIDO.

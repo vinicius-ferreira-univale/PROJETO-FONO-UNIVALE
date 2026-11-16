@@ -17,6 +17,7 @@ import VitrineFormularioPage from './features/dev/VitrineFormularioPage';
 import VitrineImpressaoPage from './features/dev/VitrineImpressaoPage';
 import { LayoutImpressao } from './components/impressao/Impressao';
 import FolhaEvolucaoImpressao from './features/evolucoes/FolhaEvolucaoImpressao';
+import PtdImpressao from './features/ptds/PtdImpressao';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
@@ -32,6 +33,7 @@ export const roteador = createBrowserRouter([
     element: <LayoutImpressao />,
     children: [
       { path: 'pacientes/:id/evolucoes', element: <FolhaEvolucaoImpressao /> },
+      { path: 'atendimentos/:id/ptd', element: <PtdImpressao /> },
     ],
   },
   {

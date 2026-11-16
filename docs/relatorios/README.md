@@ -47,7 +47,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-034](R-034_2026-11-16_ptd-api.md) | 2026-11-16 | 7.5 | PTD na API | f74f8f1 |
 | [R-035](R-035_2026-11-16_tela-do-ptd.md) | 2026-11-16 | 7.6 | Tela do PTD | 9d26315 |
 | [R-036](R-036_2026-11-16_ptg.md) | 2026-11-16 | 7.14 | PTG (API e tela) | aca119d |
-| [R-037](R-037_2026-11-16_anamneses-api.md) | 2026-11-16 | 7.7 | Anamneses na API e esquemas compartilhados | ver git log |
+| [R-037](R-037_2026-11-16_anamneses-api.md) | 2026-11-16 | 7.7 | Anamneses na API e esquemas compartilhados | 6c17b45 |
+| [R-038](R-038_2026-11-16_motor-de-formulario.md) | 2026-11-16 | 7.8 | Motor de formulário e telas de anamnese | ver git log |
 
 ## Modelo
 

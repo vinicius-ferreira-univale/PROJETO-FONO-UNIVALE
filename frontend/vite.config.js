@@ -38,6 +38,8 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
+    // Os esquemas das anamneses ficam em ../formularios (compartilhados com o backend).
+    fs: { allow: ['..'] },
     // Em desenvolvimento, /api vai para o backend: sem CORS.
     proxy: {
       '/api': 'http://localhost:3001',

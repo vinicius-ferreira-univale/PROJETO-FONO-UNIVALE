@@ -9,6 +9,7 @@ import { PacienteForm } from './PacienteForm';
 import { ResponsaveisDoPaciente } from './ResponsaveisDoPaciente';
 import { AlunoResponsavel } from './AlunoResponsavel';
 import { PtgEditor } from '../ptgs/PtgEditor';
+import { AnamnesesDoPaciente } from '../anamneses/AnamnesesDoPaciente';
 
 function Dado({ rotulo, children }) {
   return (
@@ -73,6 +74,8 @@ export default function FichaPacientePage() {
         <AlunoResponsavel paciente={p} />
 
         <ResponsaveisDoPaciente paciente={p} className="lg:col-span-3" />
+
+        <AnamnesesDoPaciente paciente={p} className="lg:col-span-3" />
 
         <PtgEditor paciente={p} className="lg:col-span-3" />
       </div>

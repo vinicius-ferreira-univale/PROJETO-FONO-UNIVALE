@@ -8,6 +8,8 @@ import FichaPacientePage from './features/pacientes/FichaPacientePage';
 import AgendaPage from './features/agenda/AgendaPage';
 import AtendimentoPage from './features/agenda/AtendimentoPage';
 import ModelosTextoPage from './features/sistema/ModelosTextoPage';
+import AnamnesePage from './features/anamneses/AnamnesePage';
+import VitrineFormularioPage from './features/dev/VitrineFormularioPage';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
@@ -25,6 +27,8 @@ export const roteador = createBrowserRouter([
       { path: 'minha-conta', element: <MinhaContaPage /> },
       { path: 'agenda', element: <AgendaPage /> },
       { path: 'atendimentos/:id', element: <AtendimentoPage /> },
+      { path: 'pacientes/:idPaciente/anamneses/nova', element: <AnamnesePage /> },
+      { path: 'anamneses/:id', element: <AnamnesePage /> },
       { path: 'pacientes', element: <PacientesPage /> },
       { path: 'pacientes/:id', element: <FichaPacientePage /> },
       emConstrucao('documentos', 'Documentos pendentes', '8.8 e 8.9'),
@@ -40,5 +44,8 @@ export const roteador = createBrowserRouter([
     ],
   },
   // Só em desenvolvimento: vitrine dos componentes base (sem login).
-  ...(import.meta.env.DEV ? [{ path: '/vitrine', element: <VitrinePage /> }] : []),
+  ...(import.meta.env.DEV ? [
+    { path: '/vitrine', element: <VitrinePage /> },
+    { path: '/vitrine/formulario', element: <VitrineFormularioPage /> },
+  ] : []),
 ]);

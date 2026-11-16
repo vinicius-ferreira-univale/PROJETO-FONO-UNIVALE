@@ -23,7 +23,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-010](R-010_2026-11-16_catalogo-de-erros-do-banco.md) | 2026-11-16 | 2.4 | Catálogo de erros do banco | 943ed34 |
 | [R-011](R-011_2026-11-16_servico-de-auditoria.md) | 2026-11-16 | 2.5 | Serviço de auditoria | 8cc48ac |
 | [R-012](R-012_2026-11-16_senhas-e-acessos-de-desenvolvimento.md) | 2026-11-16 | 2.6 | Senhas e acessos de desenvolvimento | 1e3c0c5 |
-| [R-013](R-013_2026-11-16_estrutura-frontend.md) | 2026-11-16 | 3.1 | Estrutura do frontend | ver git log |
+| [R-013](R-013_2026-11-16_estrutura-frontend.md) | 2026-11-16 | 3.1 | Estrutura do frontend | 153ae42 |
+| [R-014](R-014_2026-11-16_componentes-base-1.md) | 2026-11-16 | 3.2 | Componentes base, parte 1 | ver git log |
 
 ## Modelo
 

@@ -92,3 +92,11 @@ export function opcoes(mapa) {
 export function rotulo(mapa, valor) {
   return mapa[valor]?.rotulo ?? valor ?? '—';
 }
+
+/** Tipos de documento clínico do painel de pendências. */
+export const TIPO_DOCUMENTO = {
+  EVOLUCAO: { rotulo: 'Evolução', tom: 'info' },
+  PTD: { rotulo: 'PTD', tom: 'primaria' },
+  PTG: { rotulo: 'PTG', tom: 'primaria' },
+  ANAMNESE: { rotulo: 'Anamnese', tom: 'neutro' },
+};

@@ -35,9 +35,13 @@ O professor abre o sistema e vê o que está pendente; a coordenação acompanha
 
 - `aguardando_aprovacao` / `rascunhos` (C6): evolução, PTD, PTG e anamnese, com `documento`, `id`, `id_atendimento`, `id_paciente`, `paciente`, `data_referencia` e `data_hora_alteracao`.
 - `ptd_pendente` (C6b): atendimento **realizado** cujo PTD não está concluído (`situacao_ptd` nulo = nem foi criado). Só avisa, não bloqueia.
+- Telas (etapa 8.9):
+  - **Início**: quatro números das pendências (para quem lê documentos), cada um levando à lista, mais a agenda de hoje (para quem vê pacientes). A secretária vê só a agenda.
+  - **Documentos** (`/documentos`): as quatro listas, abrindo o atendimento (evolução e PTD), a ficha (PTG) ou a anamnese.
+  - Ordem: o professor vê primeiro o que aguarda a aprovação dele; o aluno vê primeiro os rascunhos.
 - `sem_evolucao` (C6c): atendimento realizado, cancelado ou com falta e sem evolução. O REMARCADO fica de fora até a resposta da P6.
 
 ## Critérios de aceite
-- [ ] O painel do professor lista evoluções, PTDs, PTGs e anamneses aguardando aprovação (C6).
+- [x] O painel do professor lista evoluções, PTDs, PTGs e anamneses aguardando aprovação (C6).
 - [ ] O relatório de extensionistas do período bate com o seed de desenvolvimento (contagens de executou/acompanhou por aluno).
 - [ ] Uma substituição (responsável na data não executou, outro aluno executou) aparece no relatório (C5b).

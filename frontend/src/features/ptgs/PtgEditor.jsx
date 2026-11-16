@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import {
   Alert, BadgeSituacao, Button, Card, CardBody, CardHeader, Field, Input, LoadingState, TextoNumerado, useToast,
 } from '../../components/ui';
@@ -11,6 +12,7 @@ const CAMPOS = ['data_avaliacao', 'hipotese_diagnostica', 'alteracao', 'objetivo
 /** PTG do paciente (um por paciente), na ficha. */
 export function PtgEditor({ paciente, className }) {
   const { usuario, pode } = useSessao();
+  const navegar = useNavigate();
   const consulta = usePtg(paciente.id_paciente, pode('DOCUMENTO_LER'));
   const salvar = useSalvarPtg(paciente.id_paciente);
   const toast = useToast();
@@ -52,7 +54,12 @@ export function PtgEditor({ paciente, className }) {
         descricao={ptg
           ? [`Criado por ${nomeCurto(ptg.criado_por)}`, ptg.aprovado_por && `supervisor: ${nomeCurto(ptg.aprovado_por)} (aprovado em ${dataHora(ptg.data_hora_aprovacao)})`].filter(Boolean).join(' · ')
           : 'Um por paciente, feito a partir dos PTDs.'}
-        acoes={situacao && <BadgeSituacao situacao={situacao} />}
+        acoes={situacao && (
+          <>
+            <BadgeSituacao situacao={situacao} />
+            <Button variante="fantasma" tamanho="sm" onClick={() => navegar(`/imprimir/pacientes/${paciente.id_paciente}/ptg`)}>Imprimir</Button>
+          </>
+        )}
       />
       <CardBody className="flex flex-col gap-4">
         {erro && !Object.keys(porCampo).length && <Alert tom="perigo">{erro.message}</Alert>}

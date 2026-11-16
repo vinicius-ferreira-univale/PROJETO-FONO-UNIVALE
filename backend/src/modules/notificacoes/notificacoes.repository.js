@@ -71,11 +71,12 @@ const notificacoesRepository = {
   },
 
   /** Marca como lida; ler de novo não muda nada (a UNIQUE garante uma leitura por pessoa). */
-  async marcarLida({ idNotificacao, idPessoa }) {
+  async marcarLida({ idNotificacao, idPessoa }, conexao) {
     await db.query(
       `INSERT INTO NOTIFICACOES_LEITURAS (id_notificacao, id_pessoa, data_hora_leitura) VALUES (?, ?, ?)
        ON DUPLICATE KEY UPDATE id_notificacao_leitura = id_notificacao_leitura`,
       [idNotificacao, idPessoa, agora()],
+      conexao,
     );
   },
 

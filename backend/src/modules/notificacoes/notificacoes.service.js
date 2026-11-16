@@ -1,7 +1,9 @@
 // Quadro de avisos (docs/modulos/m11-notificacoes.md). Os módulos chamam notificar(...) nos eventos relevantes.
-// A lista final de eventos depende da P9; o aviso manual (8.7), da permissão da B-01.
+// A lista final de eventos depende da P9. Aviso manual (8.7): permissão AVISO_PUBLICAR (migração 001).
 const { notFound } = require('../../shared/errors');
+const { withTransaction } = require('../../config/db');
 const { limites, meta } = require('../../shared/paginacao');
+const auditoria = require('../auditoria/auditoria.service');
 const notificacoesRepository = require('./notificacoes.repository');
 
 const EVENTOS = Object.freeze({
@@ -49,6 +51,18 @@ const notificacoesService = {
     if (!(await notificacoesRepository.visivel({ idNotificacao, perfis: quem.perfis }))) throw notFound('Aviso não encontrado.');
     await notificacoesRepository.marcarLida({ idNotificacao, idPessoa: quem.idPessoa });
     return { id_notificacao: idNotificacao, nova: false };
+  },
+
+  /** RF43: aviso escrito por professor/coordenação, para todos (perfil null) ou para um perfil. Fica como lido para quem escreveu. */
+  async publicarAviso({ mensagem, perfil }, ctx) {
+    return withTransaction(async (cx) => {
+      const id = await notificacoesService.notificar(ctx, { evento: EVENTOS.AVISO_MANUAL, mensagem, perfil }, cx);
+      await notificacoesRepository.marcarLida({ idNotificacao: id, idPessoa: ctx.idPessoa }, cx);
+      await auditoria.registrar(ctx, {
+        acao: auditoria.ACOES.INSERT, tabela: 'NOTIFICACOES', idRegistro: id, depois: { mensagem, perfil_destino: perfil },
+      }, cx);
+      return { id_notificacao: id };
+    });
   },
 
   async marcarTodasLidas(usuario) {

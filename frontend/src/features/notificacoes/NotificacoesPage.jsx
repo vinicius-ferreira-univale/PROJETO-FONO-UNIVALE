@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import {
   Alert, Badge, Button, Card, Checkbox, EmptyState, LoadingState, Page, PageHeader, Paginacao, ResumoLista, useToast,
@@ -7,6 +8,7 @@ import { PERFIL, rotulo } from '../../lib/dominio';
 import { dataHora } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useMarcarLida, useNotificacoes } from './api';
+import { NovoAviso } from './NovoAviso';
 
 // Onde abrir o registro de origem, e a permissão para abrir (sem ela, o aviso aparece, mas não abre).
 const DESTINOS = {
@@ -27,6 +29,7 @@ export default function NotificacoesPage() {
   const filtros = { pagina: params.get('pagina') || 1, novas: params.get('novas') === '1' ? 1 : undefined };
   const consulta = useNotificacoes(filtros);
   const marcar = useMarcarLida();
+  const [escrevendo, setEscrevendo] = useState(false);
   const lista = consulta.data?.data || [];
   const meta = consulta.data?.meta;
 
@@ -54,7 +57,12 @@ export default function NotificacoesPage() {
       <PageHeader
         titulo="Avisos"
         descricao="Avisos automáticos do sistema e recados da coordenação."
-        acoes={<Button variante="secundaria" onClick={marcarTodas} carregando={marcar.isPending && marcar.variables === null}>Marcar todas como lidas</Button>}
+        acoes={(
+          <>
+            <Button variante="secundaria" onClick={marcarTodas} carregando={marcar.isPending && marcar.variables === null}>Marcar todas como lidas</Button>
+            {pode('AVISO_PUBLICAR') && <Button onClick={() => setEscrevendo(true)}>Novo aviso</Button>}
+          </>
+        )}
       />
       <div className="mb-2">
         <Checkbox rotulo="Só as novas" checked={Boolean(filtros.novas)} onChange={(e) => mudar('novas', e.target.checked ? '1' : '')} />
@@ -99,6 +107,7 @@ export default function NotificacoesPage() {
         </ul>
       )}
       <Paginacao meta={meta} onPagina={(p) => mudar('pagina', String(p))} />
+      {escrevendo && <NovoAviso onFechar={() => setEscrevendo(false)} />}
     </Page>
   );
 }

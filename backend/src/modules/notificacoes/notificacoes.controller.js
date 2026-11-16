@@ -1,4 +1,5 @@
-const { ok } = require('../../shared/http');
+const { ok, created } = require('../../shared/http');
+const auditoria = require('../auditoria/auditoria.service');
 const notificacoesService = require('./notificacoes.service');
 
 const notificacoesController = {
@@ -13,6 +14,10 @@ const notificacoesController = {
 
   async marcarLida(req, res) {
     return ok(res, await notificacoesService.marcarLida(req.usuario, req.validado.params.id));
+  },
+
+  async publicarAviso(req, res) {
+    return created(res, await notificacoesService.publicarAviso(req.body, auditoria.contexto(req)), { message: 'Aviso publicado.' });
   },
 
   async marcarTodasLidas(req, res) {

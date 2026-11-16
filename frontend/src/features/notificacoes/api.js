@@ -27,3 +27,12 @@ export function useMarcarLida() {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['notificacoes'] }),
   });
 }
+
+/** Aviso manual: { mensagem, perfil | null }. */
+export function usePublicarAviso() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: (dados) => api.post('/notificacoes', dados),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['notificacoes'] }),
+  });
+}

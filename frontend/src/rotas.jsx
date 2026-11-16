@@ -27,7 +27,7 @@ export const roteador = createBrowserRouter([
       { path: 'atendimentos/:id', element: <AtendimentoPage /> },
       { path: 'pacientes', element: <PacientesPage /> },
       { path: 'pacientes/:id', element: <FichaPacientePage /> },
-      emConstrucao('documentos', 'Documentos', '7.4'),
+      emConstrucao('documentos', 'Documentos pendentes', '8.8 e 8.9'),
       emConstrucao('notificacoes', 'Avisos', '8.6'),
       emConstrucao('relatorios', 'Relatórios', '8.10'),
       emConstrucao('cadastros/equipe', 'Equipe', '4.5'),

@@ -104,8 +104,8 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
-| 6.1 | Cadastro de clínicas (back + tela) | Back + Front | [M13](modulos/m13-sistema.md) RF49 | ⏳ | |
-| 6.2 | Atendimentos: agendar, remarcar (gera novo), cancelar, clínicas envolvidas, filtro de escopo | Back | [M05](modulos/m05-agenda-e-atendimentos.md) RF15 | ⏳ | |
+| 6.1 | Cadastro de clínicas (back + tela) | Back + Front | [M13](modulos/m13-sistema.md) RF49 | 🔒 1.3 | |
+| 6.2 | Atendimentos: agendar, remarcar (gera novo), cancelar, clínicas envolvidas, filtro de escopo | Back | [M05](modulos/m05-agenda-e-atendimentos.md) RF15 | ☑️ | R-027 |
 | 6.3 | Equipe do atendimento, registrar REALIZADO (exige SUPERVISIONOU), falta (justificada, quem/quando), contagem de faltas (C3) | Back | M05 RF16–18, RN19, RN22–24 | 🔒 P2 | |
 | 6.4 | Agenda dia/semana com filtros por clínica, professor e aluno (aluno vê só os seus) | Front | M05 RF19 | ⏳ | |
 | 6.5 | Tela do atendimento: detalhes, equipe, realizar/faltar/cancelar, alerta de faltas (destaque em 2) | Front | M05 RF16–18 | ⏳ | |

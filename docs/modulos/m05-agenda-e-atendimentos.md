@@ -60,6 +60,19 @@ stateDiagram-v2
 ## Permissões
 `ATENDIMENTO_AGENDAR`, `FALTA_REGISTRAR` (secretária), `EQUIPE_GERENCIAR` (professor; [P2](../pendencias.md)), `PACIENTE_VER` com escopo para a agenda do aluno.
 
+## API (etapa 6.2)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/atendimentos?inicio=&fim=&id_clinica=&id_professor=&id_aluno=&id_paciente=&situacao=` | `PACIENTE_VER` (escopo) | Agenda do período (até 62 dias): paciente, prontuário, clínicas, professor responsável. Aluno vê só os seus pacientes |
+| `GET /api/atendimentos/:id` | `PACIENTE_VER` (escopo) | Atendimento + clínicas + equipe; fora do escopo → 404 |
+| `POST /api/atendimentos` `{ id_paciente, data_hora_agendada, clinicas: [ids] }` | `ATENDIMENTO_AGENDAR` | Agenda (pelo menos uma clínica ativa) |
+| `PUT /api/atendimentos/:id/remarcar` `{ data_hora_agendada, justificativa? }` | `ATENDIMENTO_AGENDAR` | O atual vira REMARCADO (quem/quando) e nasce outro AGENDADO com as mesmas clínicas |
+| `PUT /api/atendimentos/:id/cancelar` `{ justificativa }` | `ATENDIMENTO_AGENDAR` | CANCELADO com justificativa, quem e quando |
+| `PUT /api/atendimentos/:id/clinicas` `{ clinicas }` | `ATENDIMENTO_AGENDAR` | Troca as clínicas |
+| `GET /api/clinicas/opcoes` | login | Clínicas ativas para escolher |
+
+Só atendimento AGENDADO pode ser remarcado, cancelado ou ter clínicas trocadas (outro estado → 409). Equipe, realização e falta: etapa 6.3.
+
 ## Critérios de aceite
 - [ ] A secretária agenda um atendimento com duas clínicas.
 - [ ] Adicionar um segundo professor como SUPERVISIONOU é recusado; um aluno como SUPERVISIONOU também.

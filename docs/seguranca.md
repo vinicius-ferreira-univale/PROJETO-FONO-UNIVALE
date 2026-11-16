@@ -39,5 +39,5 @@
 - `JWT_SEGREDO` e `JWT_SEGREDO_RENOVACAO` obrigatórios em produção (a API não sobe sem eles).
 
 ## Encontrados neste projeto
-- `database/04_senhas_dev.sql` — senha conhecida (`Fono@2026`) para os usuários fictícios: **nunca** executar fora do ambiente de desenvolvimento.
+- `database/04_senhas_dev.sql` — senha conhecida (`123456`) para os usuários fictícios: **nunca** executar fora do ambiente de desenvolvimento.
 - `docs/legado/reuniao/notas_reuniao_28-10-2026.docx` — conferir se contém dados pessoais antes de tornar o repositório público.

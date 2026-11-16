@@ -25,7 +25,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-012](R-012_2026-11-16_senhas-e-acessos-de-desenvolvimento.md) | 2026-11-16 | 2.6 | Senhas e acessos de desenvolvimento | 1e3c0c5 |
 | [R-013](R-013_2026-11-16_estrutura-frontend.md) | 2026-11-16 | 3.1 | Estrutura do frontend | 153ae42 |
 | [R-014](R-014_2026-11-16_componentes-base-1.md) | 2026-11-16 | 3.2 | Componentes base, parte 1 | 6b338f0 |
-| [R-015](R-015_2026-11-16_componentes-base-2.md) | 2026-11-16 | 3.3 | Componentes base, parte 2 | ver git log |
+| [R-015](R-015_2026-11-16_componentes-base-2.md) | 2026-11-16 | 3.3 | Componentes base, parte 2 | e279db2 |
+| [R-016](R-016_2026-11-16_cliente-http-e-formatacao.md) | 2026-11-16 | 3.4 | Cliente HTTP, cache, formatação e domínio | ver git log |
 
 ## Modelo
 

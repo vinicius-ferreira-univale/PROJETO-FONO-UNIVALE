@@ -1,8 +1,20 @@
+import { Badge, Button, Card, CardBody } from '../../components/ui';
 import { useTema } from '../../lib/tema';
+import { useSaudeApi } from './api';
 
-// Tela provisória: mostra que o tema e os tokens funcionam. Vira o painel inicial na etapa 8.9.
+// Tela provisória: confirma tema e ligação com a API. Vira o painel inicial na etapa 8.9.
 export default function InicioPage() {
   const { tema, alternar } = useTema();
+  const saude = useSaudeApi();
+
+  const estadoApi = saude.isPending
+    ? <Badge>verificando…</Badge>
+    : saude.isError
+      ? <Badge tom="perigo">fora do ar</Badge>
+      : <Badge tom="sucesso">no ar</Badge>;
+  const estadoBanco = saude.data?.banco === 'ok'
+    ? <Badge tom="sucesso">ok</Badge>
+    : saude.data ? <Badge tom="perigo">indisponível</Badge> : <Badge>—</Badge>;
 
   return (
     <main className="mx-auto flex min-h-tela max-w-xl flex-col justify-center gap-6 px-4 py-10">
@@ -12,16 +24,16 @@ export default function InicioPage() {
         <p className="mt-2 text-texto-suave">Agenda, prontuário e documentos clínicos com aprovação do professor.</p>
       </div>
 
-      <div className="rounded-xl border border-borda bg-superficie p-4">
-        <p className="text-sm text-texto-suave">Tema atual: <strong className="text-texto">{tema}</strong></p>
-        <button
-          type="button"
-          onClick={alternar}
-          className="mt-3 rounded-lg bg-primaria px-4 py-2 font-medium text-primaria-texto hover:bg-primaria-forte"
-        >
-          Alternar tema
-        </button>
-      </div>
+      <Card>
+        <CardBody className="flex flex-col gap-3">
+          <div className="flex items-center justify-between"><span className="text-texto-suave">API</span>{estadoApi}</div>
+          <div className="flex items-center justify-between"><span className="text-texto-suave">Banco de dados</span>{estadoBanco}</div>
+          <div className="flex items-center justify-between">
+            <span className="text-texto-suave">Tema: {tema}</span>
+            <Button variante="secundaria" tamanho="sm" onClick={alternar}>Alternar tema</Button>
+          </div>
+        </CardBody>
+      </Card>
     </main>
   );
 }

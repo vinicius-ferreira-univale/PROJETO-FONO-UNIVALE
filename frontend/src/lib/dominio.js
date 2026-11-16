@@ -1,5 +1,5 @@
 // Valores fixos do domínio (espelho dos CHECK de database/01_schema.sql), com rótulo e tom para a tela.
-// Telas nunca escrevem 'AGUARDANDO_APROVACAO' na mão: usam daqui.
+// Telas nunca escrevem 'AGUARDANDO_APROVACAO' na mão: usam daqui. Mudou um CHECK no banco → muda aqui.
 
 export const SITUACAO_DOCUMENTO = {
   RASCUNHO: { rotulo: 'Rascunho', tom: 'neutro' },
@@ -7,3 +7,88 @@ export const SITUACAO_DOCUMENTO = {
   APROVADO: { rotulo: 'Aprovado', tom: 'sucesso' },
   CONCLUIDO: { rotulo: 'Concluído', tom: 'primaria' },
 };
+
+export const SITUACAO_ATENDIMENTO = {
+  AGENDADO: { rotulo: 'Agendado', tom: 'info' },
+  REALIZADO: { rotulo: 'Realizado', tom: 'sucesso' },
+  FALTOU: { rotulo: 'Faltou', tom: 'perigo' },
+  CANCELADO: { rotulo: 'Cancelado', tom: 'neutro' },
+  REMARCADO: { rotulo: 'Remarcado', tom: 'alerta' },
+};
+
+export const TIPO_PARTICIPACAO = {
+  SUPERVISIONOU: { rotulo: 'Supervisionou', tom: 'primaria' },
+  EXECUTOU: { rotulo: 'Executou', tom: 'sucesso' },
+  ACOMPANHOU: { rotulo: 'Acompanhou', tom: 'neutro' },
+};
+
+export const SITUACAO_PACIENTE = {
+  ATIVO: { rotulo: 'Ativo', tom: 'sucesso' },
+  INATIVO: { rotulo: 'Inativo', tom: 'neutro' },
+  ALTA: { rotulo: 'Alta', tom: 'primaria' },
+  DESLIGADO: { rotulo: 'Desligado', tom: 'perigo' },
+  ARQUIVADO: { rotulo: 'Arquivado', tom: 'neutro' },
+};
+
+export const SITUACAO_USUARIO = {
+  ATIVO: { rotulo: 'Ativo', tom: 'sucesso' },
+  INATIVO: { rotulo: 'Inativo', tom: 'neutro' },
+  BLOQUEADO: { rotulo: 'Bloqueado', tom: 'perigo' },
+};
+
+/** Clínicas, grupos, modelos de texto, responsáveis. */
+export const SITUACAO_CADASTRO = {
+  ATIVO: { rotulo: 'Ativo', tom: 'sucesso' },
+  INATIVO: { rotulo: 'Inativo', tom: 'neutro' },
+};
+
+export const SITUACAO_PERIODO = {
+  ATIVO: { rotulo: 'Ativo', tom: 'sucesso' },
+  ENCERRADO: { rotulo: 'Encerrado', tom: 'neutro' },
+  CANCELADO: { rotulo: 'Cancelado', tom: 'perigo' },
+};
+
+export const SITUACAO_MATRICULA = {
+  ATIVA: { rotulo: 'Ativa', tom: 'sucesso' },
+  ENCERRADA: { rotulo: 'Encerrada', tom: 'neutro' },
+  TRANCADA: { rotulo: 'Trancada', tom: 'alerta' },
+  CANCELADA: { rotulo: 'Cancelada', tom: 'perigo' },
+};
+
+export const TIPO_PESSOA = {
+  PROFESSOR: { rotulo: 'Professor(a)', tom: 'primaria' },
+  ALUNO: { rotulo: 'Aluno(a)', tom: 'info' },
+  FUNCIONARIO: { rotulo: 'Funcionário(a)', tom: 'neutro' },
+  PACIENTE: { rotulo: 'Paciente', tom: 'sucesso' },
+  RESPONSAVEL: { rotulo: 'Responsável', tom: 'neutro' },
+};
+
+/** Perfis de acesso (o perfil vem da categoria de login; COORDENADOR soma ao professor). */
+export const PERFIL = {
+  PROFESSOR: { rotulo: 'Professor(a)', tom: 'primaria' },
+  COORDENADOR: { rotulo: 'Coordenação', tom: 'primaria' },
+  ALUNO: { rotulo: 'Aluno(a)', tom: 'info' },
+  FUNCIONARIO: { rotulo: 'Secretaria', tom: 'neutro' },
+};
+
+export const ESCOPO = {
+  TODOS: { rotulo: 'Todos os pacientes', tom: 'primaria' },
+  VINCULADOS: { rotulo: 'Só pacientes vinculados', tom: 'info' },
+};
+
+export const TIPO_FORMULARIO = {
+  TRIAGEM_INFANTIL_MO: { rotulo: 'Anamnese/Triagem Infantil (MO)', tom: 'info' },
+  TRIAGEM_ADULTO: { rotulo: 'Anamnese Adulto + Triagem', tom: 'info' },
+  ANAMNESE_VOCAL: { rotulo: 'Anamnese Vocal (Clínica de Voz)', tom: 'info' },
+  ANAMNESE_LINGUAGEM_INFANTIL: { rotulo: 'Anamnese Linguagem Infantil', tom: 'info' },
+};
+
+/** Lista para <Select opcoes={opcoes(SITUACAO_PACIENTE)} />. */
+export function opcoes(mapa) {
+  return Object.entries(mapa).map(([valor, { rotulo }]) => ({ valor, rotulo }));
+}
+
+/** Rótulo de um valor (ou o próprio valor, se desconhecido). */
+export function rotulo(mapa, valor) {
+  return mapa[valor]?.rotulo ?? valor ?? '—';
+}

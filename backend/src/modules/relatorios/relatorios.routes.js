@@ -1,0 +1,15 @@
+const { Router } = require('express');
+const { validate, campos, z } = require('../../shared/validate');
+const { protegido } = require('../../middlewares/exigirPermissao');
+const controller = require('./relatorios.controller');
+
+const router = Router();
+const periodo = z.object({ inicio: campos.data, fim: campos.data });
+
+router.get('/faltas', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.faltas);
+router.get('/faltas/:idPaciente', ...protegido('RELATORIO_VER'), validate({
+  params: z.object({ idPaciente: campos.id }),
+  query: periodo,
+}), controller.faltasDoPaciente);
+
+module.exports = router;

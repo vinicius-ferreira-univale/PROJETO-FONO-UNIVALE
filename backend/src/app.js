@@ -12,6 +12,7 @@ const modelosTextoRoutes = require('./modules/sistema/modelosTexto.routes');
 const configuracoesRoutes = require('./modules/sistema/configuracoes.routes');
 const anamnesesRoutes = require('./modules/anamneses/anamneses.routes');
 const painelRoutes = require('./modules/relatorios/painel.routes');
+const relatoriosRoutes = require('./modules/relatorios/relatorios.routes');
 
 function criarApp() {
   const app = express();
@@ -31,6 +32,7 @@ function criarApp() {
   app.use('/api/configuracoes', configuracoesRoutes);
   app.use('/api/anamneses', anamnesesRoutes.porId);
   app.use('/api/painel', painelRoutes);
+  app.use('/api/relatorios', relatoriosRoutes);
 
   app.use('/api', naoEncontrado);
   app.use(errorHandler);

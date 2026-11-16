@@ -41,6 +41,16 @@ O professor abre o sistema e vê o que está pendente; a coordenação acompanha
   - Ordem: o professor vê primeiro o que aguarda a aprovação dele; o aluno vê primeiro os rascunhos.
 - `sem_evolucao` (C6c): atendimento realizado, cancelado ou com falta e sem evolução. O REMARCADO fica de fora até a resposta da P6.
 
+## API (relatórios — etapa 8.10)
+Período por datas (`inicio`, `fim`, até 400 dias). A tela começa no **semestre atual** (jan–jun ou jul–dez) até existir o cadastro de períodos letivos (5.x).
+
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/relatorios/faltas?inicio&fim` | `RELATORIO_VER` (escopo) | `{ limite_faltas: 3, pacientes }`: para cada paciente com falta no período, `atendimentos` (agendado/realizado/faltou), `faltas_justificadas` e `faltas_nao_justificadas`. Os que têm mais faltas não justificadas vêm primeiro |
+| `GET /api/relatorios/faltas/:idPaciente?inicio&fim` | `RELATORIO_VER` (escopo) | As faltas do paciente no período: data, justificada ou não, justificativa, quem registrou |
+
+Tela `Relatórios → Faltas` (`/relatorios?relatorio=faltas&inicio=…&fim=…`): busca por nome ou prontuário, tabela no computador e cartões no celular. O selo das não justificadas fica **amarelo com 2** e **vermelho com 3 ou mais** (RN24). Tocar no paciente abre as datas das faltas.
+
 ## Critérios de aceite
 - [x] O painel do professor lista evoluções, PTDs, PTGs e anamneses aguardando aprovação (C6).
 - [ ] O relatório de extensionistas do período bate com o seed de desenvolvimento (contagens de executou/acompanhou por aluno).

@@ -1,0 +1,20 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { api } from '../../lib/api';
+
+/** Faltas por paciente no período: { limite_faltas, pacientes: [...] }. */
+export function useRelatorioFaltas(periodo) {
+  return useQuery({
+    queryKey: ['relatorios', 'faltas', periodo],
+    queryFn: async () => (await api.get('/relatorios/faltas', periodo)).data,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** As faltas de um paciente no período (detalhe). */
+export function useFaltasDoPaciente(idPaciente, periodo) {
+  return useQuery({
+    queryKey: ['relatorios', 'faltas', idPaciente, periodo],
+    queryFn: async () => (await api.get(`/relatorios/faltas/${idPaciente}`, periodo)).data,
+    enabled: Boolean(idPaciente),
+  });
+}

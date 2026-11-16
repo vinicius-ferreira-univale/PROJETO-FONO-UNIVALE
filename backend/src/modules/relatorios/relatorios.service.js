@@ -1,0 +1,37 @@
+// Relatórios da coordenação (RF45, RF46). Só exibição: decisões (ex.: desligar paciente) são da clínica.
+const { badRequest } = require('../../shared/errors');
+const { filtroEscopoPaciente } = require('../../shared/escopo');
+const { periodo } = require('../../shared/utils/datas');
+const relatoriosRepository = require('./relatorios.repository');
+
+const MAX_DIAS = 400; // um ano letivo com folga
+const LIMITE_FALTAS = 3; // RN24: limite interno de faltas não justificadas por semestre
+
+function intervalo({ inicio, fim }) {
+  const dias = (Date.parse(fim) - Date.parse(inicio)) / 86_400_000;
+  if (dias < 0) throw badRequest('A data final não pode ser antes da inicial.');
+  if (dias > MAX_DIAS) throw badRequest(`Escolha um período de até ${MAX_DIAS} dias.`);
+  return periodo(inicio, fim);
+}
+
+const relatoriosService = {
+  LIMITE_FALTAS,
+
+  async faltas(usuario, filtros) {
+    const pacientes = await relatoriosRepository.faltasPorPaciente({
+      ...intervalo(filtros),
+      escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente'),
+    });
+    return { limite_faltas: LIMITE_FALTAS, pacientes }; // SUM já vem como número (decimalNumbers no pool)
+  },
+
+  async faltasDoPaciente(usuario, idPaciente, filtros) {
+    return relatoriosRepository.faltasDoPaciente({
+      idPaciente,
+      ...intervalo(filtros),
+      escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente'),
+    });
+  },
+};
+
+module.exports = relatoriosService;

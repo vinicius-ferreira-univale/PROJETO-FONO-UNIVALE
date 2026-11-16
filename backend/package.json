@@ -11,7 +11,8 @@
     "senha": "node scripts/senha.js",
     "conferir:permissoes": "node scripts/conferir-permissoes.js",
     "conferir:sql": "node scripts/conferir-sql.js",
-    "conferir": "npm run conferir:sql && npm run conferir:erros && npm run conferir:permissoes"
+    "conferir": "npm run conferir:sql && npm run conferir:erros && npm run conferir:permissoes && npm run conferir:formularios",
+    "conferir:formularios": "node scripts/conferir-formularios.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

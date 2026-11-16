@@ -121,7 +121,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 7.4 | Tela da evolução: botões de modelo no cursor, **Copiar evolução**, aprovar, ver histórico | Front | M06 RF21–22 | ☑️ | R-033 |
 | 7.5 | PTD: duas fases (planejamento/resultado), não bloqueia atendimento | Back | [M07](modulos/m07-ptd.md) RF26–28 | ☑️ | R-034 |
 | 7.6 | Tela do PTD: colunas numeradas, resultado só após aprovar, levar resultado para a evolução (RF29) | Front | M07 | ☑️ | R-035 |
-| 7.7 | Anamneses: API + validação do JSON contra o esquema (pacote de esquemas compartilhado) | Back | [M09](modulos/m09-anamneses.md) RF34–35 | ⏳ | |
+| 7.7 | Anamneses: API + validação do JSON contra o esquema (pacote de esquemas compartilhado) | Back | [M09](modulos/m09-anamneses.md) RF34–35 | ☑️ | R-037 |
 | 7.8 | Motor de formulário no front: renderiza esquema, todos os tipos de campo, `origem` (pré-preenchimento), rascunho/enviar | Front | M09 RF36 | ⏳ | |
 | 7.9 | Esquema `TRIAGEM_ADULTO` v1.0 (transcrição do PDF) | Front | M09 | ⏳ | |
 | 7.10 | Esquema `TRIAGEM_INFANTIL_MO` v1.0 (inclui 29 figuras `lista_itens`) | Front | M09 | ⏳ | |

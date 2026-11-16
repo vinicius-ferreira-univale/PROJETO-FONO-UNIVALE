@@ -100,6 +100,19 @@ Os campos de cada seção são transcritos dos PDFs para os arquivos de esquema.
 ## Dados sensíveis
 Dados de saúde e, às vezes, de terceiros (pais e família). Valem RN07, RNF02 e a [auditoria](transversal-auditoria-lgpd.md).
 
+## Implementação (etapa 7.7)
+- Esquemas em [`formularios/`](../../formularios/README.md) (raiz do repositório), em JSON: lidos pelo backend (validação) e pelo frontend (tela). `formularios/versoes.json` diz a versão atual de cada tipo.
+- Conferência dos esquemas: `npm run conferir:formularios -w backend` (também roda em `npm run conferir`).
+
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/pacientes/:id/anamneses` | `DOCUMENTO_LER` (escopo) | Lista do paciente (tipo, versão, data, queixa, situação) |
+| `POST /api/pacientes/:id/anamneses` `{ tipo_formulario, data_avaliacao, id_atendimento?, resposta, acao }` | `DOCUMENTO_EDITAR` | Nova anamnese na versão atual do formulário; valida a resposta; atendimento precisa ser do mesmo paciente |
+| `GET /api/anamneses/:id` | `DOCUMENTO_LER` (escopo) | Anamnese completa; abrir grava VIEW |
+| `PUT /api/anamneses/:id` `{ data_avaliacao?, resposta?, acao }` | `DOCUMENTO_EDITAR` | Altera validando com a **versão em que foi criada** |
+
+Campos `obrigatorio` só são cobrados ao enviar/aprovar (rascunho pode ficar incompleto). Campo inexistente na versão → recusado.
+
 ## Critérios de aceite
 - [ ] Os 4 formulários existem como esquemas versionados (`1.0`) transcritos dos PDFs.
 - [ ] Nome, nascimento, idade, prontuário e responsáveis vêm preenchidos do cadastro.

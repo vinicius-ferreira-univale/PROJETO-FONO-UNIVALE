@@ -5,6 +5,7 @@ const { esquemaPaginacao } = require('../../shared/paginacao');
 const { camposPessoa, esquemaPessoa } = require('../pessoas/pessoas.esquemas');
 const controller = require('./pacientes.controller');
 const ptgsRoutes = require('../ptgs/ptgs.routes');
+const anamnesesRoutes = require('../anamneses/anamneses.routes');
 
 const router = Router();
 
@@ -47,5 +48,6 @@ router.delete('/:id/responsaveis/:idVinculo', ...protegido('RESPONSAVEL_CADASTRA
 
 // Documentos do paciente
 router.use('/:id/ptg', ptgsRoutes);
+router.use('/:id/anamneses', anamnesesRoutes.doPaciente);
 
 module.exports = router;

@@ -20,7 +20,8 @@ Para ver o DER como imagem: abrir o `der.mmd` em [mermaid.live](https://mermaid.
 
 ## Criar o banco (desenvolvimento)
 
-Requer **MySQL 8.0.16+** (CHECK constraints ativos), InnoDB e utf8mb4.
+Requer **MySQL 8.0.16+** (CHECK constraints ativos), InnoDB, utf8mb4 com collation `utf8mb4_0900_ai_ci` (padrão do MySQL 8;
+o banco e a conexão precisam usar a mesma, senão comparações com variáveis dão `Illegal mix of collations`).
 
 ```bash
 mysql -u root -p < database/01_schema.sql        # banco vazio

@@ -17,7 +17,7 @@
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS clinica_fonoaudiologia
-  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;   -- padrão do MySQL 8 (igual ao da conexão)
 USE clinica_fonoaudiologia;
 
 -- =====================================================================

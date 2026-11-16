@@ -30,7 +30,7 @@ cliente MySQL, script de carga ou migration.
    atributo no singular, PK simples `id_<tabela no singular>`, sem chave composta (associativa ganha PK própria + `UNIQUE`), FK com o nome da PK referenciada,
    palavras separadas por `_`.
    Depois do cabeçalho, o SQL: comentários curtos em português explicando o "porquê"; `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
-   COLLATE=utf8mb4_unicode_ci` em tabela nova; chaves e índices nomeados (`idx_<tabela>_<coluna>`, `fk_<tabela>_<referência>`);
+   COLLATE=utf8mb4_0900_ai_ci` em tabela nova (mesma collation do banco; outra causa "Illegal mix of collations"); chaves e índices nomeados (`idx_<tabela>_<coluna>`, `fk_<tabela>_<referência>`);
    domínio do negócio em português, espelho de sistema externo com os nomes da API dele. Dados iniciais opcionais vão num bloco separado e comentado como opcional.
 5. Acrescente a linha no índice de `database/README.md`: `| NNN | [arquivo](migrations/arquivo) | — | Título | Etapa | Proposta | Pendente | Pendente |`.
 6. Cite a migração no relatório da etapa e avise o dono, em linguagem simples, o que ela faz e que precisa ser executada antes de testar.

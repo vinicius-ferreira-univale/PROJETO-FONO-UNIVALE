@@ -16,6 +16,12 @@ export const PERMISSOES = Object.freeze({
   CONFIGURACAO_GERENCIAR: 'CONFIGURACAO_GERENCIAR',
   PERMISSAO_GERENCIAR: 'PERMISSAO_GERENCIAR',
   RELATORIO_VER: 'RELATORIO_VER',
+  // Migração 001 (etapa 1.3): até o dono executar, ninguém tem estes códigos (ação negada).
+  USUARIO_GERENCIAR: 'USUARIO_GERENCIAR',
+  ACADEMICO_GERENCIAR: 'ACADEMICO_GERENCIAR',
+  PACIENTE_SITUACAO_ALTERAR: 'PACIENTE_SITUACAO_ALTERAR',
+  CLINICA_GERENCIAR: 'CLINICA_GERENCIAR',
+  AVISO_PUBLICAR: 'AVISO_PUBLICAR',
 });
 
 /** true se o usuário tem a permissão (qualquer escopo). Sem código = basta estar logado. */

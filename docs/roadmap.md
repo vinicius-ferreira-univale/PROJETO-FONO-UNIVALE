@@ -48,7 +48,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 0 | Ponto de restauração (git init, branch `desenvolvimento`, commit do estado recebido) | Docs | — | ✅ | R-001 |
 | 1.1 | Harness, reestruturação da documentação por assunto, roadmap | Docs | — | ✅ | R-000, R-001 |
 | 1.2 | Banco no padrão de nomes do dono: schema, consultas, seed, dicionário e DER gerados, módulos atualizados | Banco + Docs | HARNESS | ✅ | R-003, R-004 |
-| 1.3 | Catálogo de permissões: códigos que faltam (equipe, acadêmico, situação do paciente, clínicas, aviso manual) e quem recebe | Banco | B-01 | ⏳ | |
+| 1.3 | Catálogo de permissões: códigos que faltam (equipe, acadêmico, situação do paciente, clínicas, aviso manual) e quem recebe | Banco | B-01 | ☑️ migração 001 proposta (dono executa; P19) | R-060 |
 | 1.4 | Executar schema + seed + consultas num MySQL 8 local vazio e informar o resultado | Dono | B-06 | ✅ | R-005, R-006 |
 | 1.5 | Levar à clínica as perguntas P1–P4, P6, P11, P13–P15 (bloqueiam as Fases 4–7) | Dono | [pendências](pendencias.md) | ⏳ | |
 

@@ -6,8 +6,17 @@ const { PERMISSOES } = require('../src/shared/permissoes');
 
 const raiz = path.join(__dirname, '..', '..');
 const sql = fs.readFileSync(path.join(raiz, 'database', '01_schema.sql'), 'utf8');
-const bloco = sql.match(/INSERT INTO PERMISSOES[\s\S]*?;/)[0];
-const banco = [...bloco.matchAll(/\('([A-Z_]+)'/g)].map((m) => m[1]).sort();
+const codigosDe = (texto) => {
+  const bloco = texto.match(/INSERT INTO PERMISSOES[\s\S]*?;/);
+  return bloco ? [...bloco[0].matchAll(/\('([A-Z_]+)'/g)].map((m) => m[1]) : [];
+};
+// Schema + migrações (PENDING e APPROVED): código proposto já pode existir no código, negado até o dono executar.
+const pastaMigracoes = path.join(raiz, 'database', 'migrations');
+const migracoes = ['PENDING', 'APPROVED'].flatMap((pasta) => {
+  const dir = path.join(pastaMigracoes, pasta);
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).map((f) => path.join(dir, f)) : [];
+});
+const banco = [...codigosDe(sql), ...migracoes.flatMap((f) => codigosDe(fs.readFileSync(f, 'utf8')))].sort();
 
 const front = fs.readFileSync(path.join(raiz, 'frontend', 'src', 'lib', 'permissoes.js'), 'utf8');
 const frontend = [...front.matchAll(/^\s+([A-Z_]+): '\1'/gm)].map((m) => m[1]).sort();

@@ -73,4 +73,4 @@ Para saber o que falta rodar: **abrir `migrations/PENDING/`**. Pasta vazia = ban
 
 | Nº | Arquivo | Título | Etapa | Status | Local | Produção |
 |---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — |
+| 001 | [001_permissoes_cadastros_avisos.sql](migrations/PENDING/001_permissoes_cadastros_avisos.sql) | Códigos de permissão: equipe, acadêmico, clínicas, situação do paciente, aviso manual | 1.3 | Proposta | Pendente | Pendente |

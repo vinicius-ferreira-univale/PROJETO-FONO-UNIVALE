@@ -2,20 +2,24 @@ import { useState } from 'react';
 import { useTema } from '../../lib/tema';
 import { SITUACAO_DOCUMENTO } from '../../lib/dominio';
 import {
-  Badge, BadgeSituacao, Button, Card, CardBody, CardHeader, Checkbox, Field, Input, Select, Textarea,
+  Alert, Badge, BadgeSituacao, Button, Card, CardBody, CardHeader, Checkbox, EmptyState, Field, Input,
+  LoadingState, Modal, PageHeader, Select, Textarea, useToast,
 } from '../../components/ui';
 
 // Vitrine dos componentes base (só em desenvolvimento: /vitrine). Serve para conferir visual e tema.
 export default function VitrinePage() {
   const { tema, alternar } = useTema();
   const [nome, setNome] = useState('');
+  const [modalAberto, setModalAberto] = useState(false);
+  const toast = useToast();
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Vitrine de componentes</h1>
-        <Button variante="secundaria" tamanho="sm" onClick={alternar}>Tema: {tema}</Button>
-      </div>
+      <PageHeader
+        titulo="Vitrine de componentes"
+        descricao="Só em desenvolvimento. Confira no claro, no escuro e em 360 px."
+        acoes={<Button variante="secundaria" tamanho="sm" onClick={alternar}>Tema: {tema}</Button>}
+      />
 
       <Card>
         <CardHeader titulo="Botões" descricao="Variantes e tamanhos" />
@@ -65,6 +69,44 @@ export default function VitrinePage() {
           ))}
         </CardBody>
       </Card>
+
+      <Card>
+        <CardHeader titulo="Avisos e estados" />
+        <CardBody className="flex flex-col gap-3">
+          <Alert tom="alerta" titulo="2 faltas não justificadas neste semestre">O limite interno é 3; a decisão é da clínica.</Alert>
+          <Alert tom="perigo" titulo="Não foi possível salvar">Este paciente já tem um aluno responsável atual.</Alert>
+          <Alert tom="sucesso">Evolução aprovada.</Alert>
+          <LoadingState />
+          <EmptyState titulo="Nenhum paciente encontrado" descricao="Confira a busca ou cadastre um paciente novo." acao={<Button tamanho="sm">Novo paciente</Button>} />
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader titulo="Janela e mensagens" />
+        <CardBody className="flex flex-wrap gap-2">
+          <Button onClick={() => setModalAberto(true)}>Abrir janela</Button>
+          <Button variante="secundaria" onClick={() => toast.sucesso('Paciente salvo.')}>Mensagem de sucesso</Button>
+          <Button variante="secundaria" onClick={() => toast.erro('Não foi possível salvar. Tente de novo.')}>Mensagem de erro</Button>
+        </CardBody>
+      </Card>
+
+      <Modal
+        aberto={modalAberto}
+        onFechar={() => setModalAberto(false)}
+        titulo="Registrar falta"
+        descricao="Atendimento de 12/11 às 15:00"
+        rodape={(
+          <>
+            <Button variante="secundaria" onClick={() => setModalAberto(false)}>Cancelar</Button>
+            <Button onClick={() => { setModalAberto(false); toast.sucesso('Falta registrada.'); }}>Registrar</Button>
+          </>
+        )}
+      >
+        <div className="flex flex-col gap-4">
+          <Checkbox rotulo="Falta justificada (ex.: atestado)" />
+          <Field rotulo="Justificativa"><Textarea rows={3} /></Field>
+        </div>
+      </Modal>
     </main>
   );
 }

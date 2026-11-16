@@ -24,6 +24,11 @@
 - [ ] Backup diário do banco de produção, com teste de restauração.
 - [ ] Uploads: validar tipo/tamanho antes de abrir a sessão de upload; URL da sessão só para quem tem `MIDIA_ENVIAR` naquele paciente.
 
+## Decisões da sessão (etapa 4.1) a revisar no deploy
+- Limite de tentativas de login em memória: com mais de uma instância da API, mover para armazenamento compartilhado.
+- O token de renovação não fica guardado no banco: "sair" apaga o cookie, mas um cookie copiado antes continua válido até expirar (7 dias), **exceto** se a conta for bloqueada/inativada (a renovação confere no banco). Se a clínica exigir "derrubar sessões", criar lista de tokens revogados (migração).
+- `JWT_SEGREDO` e `JWT_SEGREDO_RENOVACAO` obrigatórios em produção (a API não sobe sem eles).
+
 ## Encontrados neste projeto
 - `database/04_senhas_dev.sql` — senha conhecida (`Fono@2026`) para os usuários fictícios: **nunca** executar fora do ambiente de desenvolvimento.
 - `docs/legado/reuniao/notas_reuniao_28-10-2026.docx` — conferir se contém dados pessoais antes de tornar o repositório público.

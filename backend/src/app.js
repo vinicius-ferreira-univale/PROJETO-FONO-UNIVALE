@@ -2,6 +2,7 @@
 const express = require('express');
 const { errorHandler, naoEncontrado } = require('./middlewares/errorHandler');
 const healthRoutes = require('./modules/health/health.routes');
+const authRoutes = require('./modules/auth/auth.routes');
 
 function criarApp() {
   const app = express();
@@ -11,6 +12,7 @@ function criarApp() {
   app.use(express.json({ limit: '1mb' }));
 
   app.use('/api/health', healthRoutes);
+  app.use('/api/auth', authRoutes);
 
   app.use('/api', naoEncontrado);
   app.use(errorHandler);

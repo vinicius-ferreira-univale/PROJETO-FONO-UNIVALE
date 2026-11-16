@@ -50,6 +50,19 @@ PERFIS (PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO)
 5. **Alteração de permissões** exige `PERMISSAO_GERENCIAR` e grava em `LOGS_AUDITORIA`.
 6. **Cache:** ao mudar `PERFIS_PERMISSOES`, sessões abertas só veem a mudança no próximo login (ou ao renovar o token). Usuário BLOQUEADO perde o acesso no próximo pedido (checar situação ao renovar).
 
+## API (implementada na 4.1)
+
+| Rota | Faz | Resposta |
+|---|---|---|
+| `POST /api/auth/entrar` `{ email, senha }` | Login. Grava LOGIN/LOGIN_FALHA na auditoria e `ultimo_acesso`. 5 erros em 15 min por IP+e-mail → 429. | `{ token, usuario }` + cookie httpOnly `app_fono_renovacao` (7 dias, só `/api/auth`) |
+| `POST /api/auth/renovar` | Novo par de tokens se a conta continua ATIVA. | igual ao `entrar` |
+| `POST /api/auth/sair` | Apaga o cookie de renovação. | `{ message }` |
+| `GET /api/auth/eu` | Usuário da sessão. | `usuario` |
+
+`usuario` = `{ id_pessoa, nome, email, perfil, perfis (inclui COORDENADOR), id_categoria, permissoes: { CODIGO: 'TODOS'|'VINCULADOS' } }`.
+Token de acesso: 15 min, enviado em `Authorization: Bearer`. Cada pedido confere no banco se a conta segue ATIVA e recarrega as permissões.
+Mensagens: credencial errada e e-mail inexistente dão a mesma resposta ("E-mail ou senha incorretos.").
+
 ## Catálogo de permissões
 
 | Código | Módulo | Ação | Escopo? |

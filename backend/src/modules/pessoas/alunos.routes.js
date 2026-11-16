@@ -7,7 +7,7 @@ const controller = require('./alunos.controller');
 
 const router = Router();
 
-router.get('/opcoes', ...protegido(['ALUNO_RESPONSAVEL_TROCAR', 'EQUIPE_GERENCIAR']), validate({
+router.get('/opcoes', ...protegido(['ALUNO_RESPONSAVEL_TROCAR', 'EQUIPE_GERENCIAR', 'ACADEMICO_GERENCIAR']), validate({
   query: z.object({ busca: z.string().trim().max(100).optional() }),
 }), controller.opcoes);
 

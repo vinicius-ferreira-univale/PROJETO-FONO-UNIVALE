@@ -53,6 +53,8 @@ Troca de grupo = encerrar a ATIVA e criar outra ATIVA, **na mesma transação**.
 
 Tudo com auditoria. Sem exclusão.
 
+Tela `Cadastros → Períodos e grupos` (etapa 5.3), com as abas **Matrículas** (por período: matricular, trocar grupo, trancar, cancelar), **Períodos** e **Grupos** (aba na URL: `?aba=`).
+
 ## Critérios de aceite
-- [ ] Matricular um aluno em um segundo grupo ATIVO no mesmo período é recusado com mensagem clara.
+- [x] Matricular um aluno em um segundo grupo ATIVO no mesmo período vira **troca** (a anterior é encerrada); no mesmo grupo é recusado com mensagem clara.
 - [x] Trocar de grupo encerra a matrícula anterior com data final e cria a nova, na mesma operação.

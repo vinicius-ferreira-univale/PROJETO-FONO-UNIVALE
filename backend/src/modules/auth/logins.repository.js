@@ -41,6 +41,18 @@ const loginsRepository = {
     return Boolean(linha?.coordenador);
   },
 
+  async buscarHash(perfil, idCategoria) {
+    const categoria = CATEGORIAS[perfil];
+    if (!categoria) return null;
+    const [linha] = await db.query(`SELECT senha_hash FROM ${categoria.tabela} WHERE ${categoria.pk} = ?`, [idCategoria]);
+    return linha?.senha_hash ?? null;
+  },
+
+  async atualizarSenha(perfil, idCategoria, senhaHash, conexao) {
+    const categoria = CATEGORIAS[perfil];
+    await db.query(`UPDATE ${categoria.tabela} SET senha_hash = ? WHERE ${categoria.pk} = ?`, [senhaHash, idCategoria], conexao);
+  },
+
   async registrarAcesso(perfil, idCategoria) {
     const categoria = CATEGORIAS[perfil];
     if (!categoria) return;

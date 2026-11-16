@@ -33,7 +33,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-020](R-020_2026-11-16_permissoes-na-api.md) | 2026-11-16 | 4.2 | Permissões e escopo na API | baeab25 |
 | [R-021](R-021_2026-11-16_login-no-front.md) | 2026-11-16 | 4.3 | Login no front e menu por permissão | 2fc16b4 |
 | [R-022](R-022_2026-11-16_pacientes-e-responsaveis-api.md) | 2026-11-16 | 4.6 | Pacientes e responsáveis na API | 96da944 |
-| [R-023](R-023_2026-11-16_telas-de-pacientes.md) | 2026-11-16 | 4.7 | Telas de pacientes e responsáveis | ver git log |
+| [R-023](R-023_2026-11-16_telas-de-pacientes.md) | 2026-11-16 | 4.7 | Telas de pacientes e responsáveis | 73a3ca5 |
+| [R-024](R-024_2026-11-16_troca-da-propria-senha.md) | 2026-11-16 | 4.8a | Troca da própria senha | ver git log |
 
 ## Modelo
 

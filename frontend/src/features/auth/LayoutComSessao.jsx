@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { MENU } from '../../components/layout/menu';
 import { Icone } from '../../components/ui';
@@ -21,10 +21,10 @@ function Usuario() {
 
   return (
     <div className="mt-2 flex items-center justify-between gap-2 rounded-lg px-3 py-2">
-      <div className="min-w-0">
+      <Link to="/minha-conta" className="min-w-0 rounded-md hover:underline" title="Minha conta">
         <p className="truncate text-sm font-medium">{nomeCurto(usuario.nome)}</p>
         <p className="truncate text-xs text-texto-suave">{rotulo(PERFIL, perfil)}</p>
-      </div>
+      </Link>
       <button
         type="button"
         onClick={async () => { await sair(); navegar('/login', { replace: true }); }}

@@ -50,6 +50,19 @@ const authController = {
     return ok(res, null, { message: 'Sessão encerrada.' });
   },
 
+  async trocarSenha(req, res) {
+    const chave = `senha|${req.usuario.id_pessoa}`;
+    limiteLogin.conferir(chave);
+    try {
+      await authService.trocarSenha(req.usuario, req.body, auditoria.contexto(req));
+      limiteLogin.limpar(chave);
+    } catch (erro) {
+      if (erro.code === 'SENHA_ATUAL_INCORRETA') limiteLogin.registrarFalha(chave);
+      throw erro;
+    }
+    return ok(res, null, { message: 'Senha alterada.' });
+  },
+
   async eu(req, res) {
     return ok(res, req.usuario);
   },

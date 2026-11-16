@@ -58,6 +58,7 @@ PERFIS (PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO)
 | `POST /api/auth/renovar` | Novo par de tokens se a conta continua ATIVA. | igual ao `entrar` |
 | `POST /api/auth/sair` | Apaga o cookie de renovação. | `{ message }` |
 | `GET /api/auth/eu` | Usuário da sessão. | `usuario` |
+| `POST /api/auth/senha` `{ senha_atual, senha_nova }` | Troca a própria senha (mín. 8, com letra e número; 5 erros da senha atual → 429). Auditada. | `{ message }` |
 
 `usuario` = `{ id_pessoa, nome, email, perfil, perfis (inclui COORDENADOR), id_categoria, permissoes: { CODIGO: 'TODOS'|'VINCULADOS' } }`.
 Token de acesso: 15 min, enviado em `Authorization: Bearer`. Cada pedido confere no banco se a conta segue ATIVA e recarrega as permissões.

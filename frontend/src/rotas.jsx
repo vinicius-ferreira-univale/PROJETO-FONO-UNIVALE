@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import LayoutComSessao from './features/auth/LayoutComSessao';
 import LoginPage from './features/auth/LoginPage';
+import MinhaContaPage from './features/auth/MinhaContaPage';
 import InicioPage from './features/inicio/InicioPage';
 import PacientesPage from './features/pacientes/PacientesPage';
 import FichaPacientePage from './features/pacientes/FichaPacientePage';
@@ -18,6 +19,7 @@ export const roteador = createBrowserRouter([
     element: <LayoutComSessao />,
     children: [
       { index: true, element: <InicioPage /> },
+      { path: 'minha-conta', element: <MinhaContaPage /> },
       emConstrucao('agenda', 'Agenda', '6.4'),
       { path: 'pacientes', element: <PacientesPage /> },
       { path: 'pacientes/:id', element: <FichaPacientePage /> },

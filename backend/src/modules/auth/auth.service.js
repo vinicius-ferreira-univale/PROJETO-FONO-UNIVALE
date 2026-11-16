@@ -1,7 +1,7 @@
 // Login, renovação e dados da sessão (docs/modulos/m01-acesso-e-permissoes.md).
 const jwt = require('jsonwebtoken');
 const env = require('../../config/env');
-const { unauthorized, forbidden, conflict } = require('../../shared/errors');
+const { unauthorized, forbidden, conflict, badRequest } = require('../../shared/errors');
 const { conferir, gerarHash } = require('../../shared/senha');
 const auditoria = require('../auditoria/auditoria.service');
 const loginsRepository = require('./logins.repository');
@@ -97,6 +97,24 @@ const authService = {
     const conta = await loginsRepository.buscarConta(Number(dados.sub), dados.perfil);
     if (!conta || conta.situacao !== 'ATIVO') throw unauthorized(MSG_SESSAO);
     return { usuario: await montarUsuario(conta), ...gerarTokens(conta) };
+  },
+
+  /** Troca da própria senha: confere a atual antes. */
+  async trocarSenha(usuario, { senha_atual, senha_nova }, ctx) {
+    const hash = await loginsRepository.buscarHash(usuario.perfil, usuario.id_categoria);
+    if (!(await conferir(senha_atual, hash))) {
+      const erro = badRequest('A senha atual não confere.', [{ campo: 'senha_atual', mensagem: 'A senha atual não confere.' }]);
+      erro.code = 'SENHA_ATUAL_INCORRETA';
+      throw erro;
+    }
+    if (senha_atual === senha_nova) {
+      throw badRequest('A nova senha precisa ser diferente da atual.', [{ campo: 'senha_nova', mensagem: 'Use uma senha diferente da atual.' }]);
+    }
+    await loginsRepository.atualizarSenha(usuario.perfil, usuario.id_categoria, await gerarHash(senha_nova));
+    await auditoria.registrar(ctx, {
+      acao: auditoria.ACOES.UPDATE, tabela: loginsRepository.CATEGORIAS[usuario.perfil].tabela, idRegistro: usuario.id_categoria,
+      depois: { alteracao: 'senha trocada pelo próprio usuário' },
+    });
   },
 
   /** Usuário do token de acesso, conferido no banco a cada pedido (bloqueado perde o acesso na hora). */

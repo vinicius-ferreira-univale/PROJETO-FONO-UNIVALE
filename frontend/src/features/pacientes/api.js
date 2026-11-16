@@ -54,3 +54,22 @@ export function useVinculosResponsavel(idPaciente) {
     desfazer: useMutation({ mutationFn: (idVinculo) => api.delete(`/pacientes/${idPaciente}/responsaveis/${idVinculo}`), onSuccess: aoTerminar }),
   };
 }
+
+/** Alunos ativos para escolher (busca por nome ou RA). */
+export function useAlunosOpcoes(busca, habilitado = true) {
+  return useQuery({
+    queryKey: ['alunos', 'opcoes', busca],
+    queryFn: async () => (await api.get('/alunos/opcoes', { busca: busca || undefined })).data,
+    enabled: habilitado,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Define/troca o aluno responsável; a ficha e a lista recarregam. */
+export function useTrocarAlunoResponsavel(idPaciente) {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: (dados) => api.put(`/pacientes/${idPaciente}/aluno-responsavel`, dados),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['pacientes'] }),
+  });
+}

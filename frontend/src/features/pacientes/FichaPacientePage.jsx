@@ -7,6 +7,7 @@ import { useSessao } from '../auth/sessao';
 import { usePaciente } from './api';
 import { PacienteForm } from './PacienteForm';
 import { ResponsaveisDoPaciente } from './ResponsaveisDoPaciente';
+import { AlunoResponsavel } from './AlunoResponsavel';
 
 function Dado({ rotulo, children }) {
   return (
@@ -68,13 +69,7 @@ export default function FichaPacientePage() {
           </CardBody>
         </Card>
 
-        <Card>
-          <CardHeader titulo="Aluno responsável" />
-          <CardBody>
-            <p>{texto(p.aluno_responsavel)}</p>
-            <p className="mt-1 text-sm text-texto-suave">Troca e histórico na etapa 5.5.</p>
-          </CardBody>
-        </Card>
+        <AlunoResponsavel paciente={p} />
 
         <ResponsaveisDoPaciente paciente={p} className="lg:col-span-3" />
       </div>

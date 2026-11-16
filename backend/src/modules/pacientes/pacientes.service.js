@@ -1,0 +1,107 @@
+// Pacientes e vínculo com responsáveis (docs/modulos/m02-cadastros.md, m04-pacientes.md).
+const { withTransaction } = require('../../config/db');
+const { notFound, badRequest } = require('../../shared/errors');
+const { filtroEscopoPaciente, exigirAcessoPaciente } = require('../../shared/escopo');
+const { limites, meta } = require('../../shared/paginacao');
+const { escolher, mergeDefined } = require('../../shared/utils/objetos');
+const auditoria = require('../auditoria/auditoria.service');
+const pessoasRepository = require('../pessoas/pessoas.repository');
+const pacientesRepository = require('./pacientes.repository');
+const responsaveisRepository = require('./responsaveis.repository');
+const responsaveisPacientesRepository = require('./responsaveisPacientes.repository');
+
+const CAMPOS_EDITAVEIS = [...pessoasRepository.CAMPOS, ...pacientesRepository.CAMPOS];
+
+async function obterOuFalhar(idPaciente, conexao) {
+  const paciente = await pacientesRepository.buscarPorId(idPaciente, conexao);
+  if (!paciente) throw notFound('Paciente não encontrado.');
+  return paciente;
+}
+
+const pacientesService = {
+  async listar(usuario, filtros) {
+    const escopo = filtroEscopoPaciente(usuario, 'PACIENTE_VER', 'pc.id_paciente');
+    const { itens, total } = await pacientesRepository.listar({ escopo, busca: filtros.busca, situacao: filtros.situacao, ...limites(filtros) });
+    return { itens, meta: meta(filtros, total) };
+  },
+
+  /** Ficha do paciente: dados + responsáveis. Abrir a ficha grava VIEW na auditoria (LGPD). */
+  async obter(usuario, idPaciente, ctx) {
+    await exigirAcessoPaciente(usuario, 'PACIENTE_VER', idPaciente);
+    const paciente = await obterOuFalhar(idPaciente);
+    const responsaveis = await responsaveisPacientesRepository.listarDoPaciente(idPaciente);
+    await auditoria.registrarAcesso(ctx, 'PACIENTES', idPaciente);
+    return { ...paciente, responsaveis };
+  },
+
+  async criar(dados, ctx) {
+    return withTransaction(async (cx) => {
+      const idPessoa = await pessoasRepository.inserir('PACIENTE', dados, cx);
+      const idPaciente = await pacientesRepository.inserir(idPessoa, dados, cx);
+      const criado = await pacientesRepository.buscarPorId(idPaciente, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.INSERT, tabela: 'PACIENTES', idRegistro: idPaciente, depois: criado }, cx);
+      return criado;
+    });
+  },
+
+  async atualizar(idPaciente, dados, ctx) {
+    return withTransaction(async (cx) => {
+      const antes = await obterOuFalhar(idPaciente, cx);
+      const novo = mergeDefined(escolher(antes, CAMPOS_EDITAVEIS), escolher(dados, CAMPOS_EDITAVEIS));
+      await pessoasRepository.atualizar(antes.id_pessoa, escolher(novo, pessoasRepository.CAMPOS), cx);
+      await pacientesRepository.atualizar(idPaciente, escolher(novo, pacientesRepository.CAMPOS), cx);
+      const depois = await pacientesRepository.buscarPorId(idPaciente, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.UPDATE, tabela: 'PACIENTES', idRegistro: idPaciente, antes, depois }, cx);
+      return depois;
+    });
+  },
+
+  /**
+   * Liga um responsável ao paciente: existente (id_responsavel) ou novo (novo: { nome_completo, … }), na mesma operação.
+   */
+  async vincularResponsavel(idPaciente, { id_responsavel, novo, grau_parentesco, observacao }, ctx) {
+    return withTransaction(async (cx) => {
+      await obterOuFalhar(idPaciente, cx);
+      let idResponsavel = id_responsavel;
+      if (novo) {
+        const idPessoa = await pessoasRepository.inserir('RESPONSAVEL', novo, cx);
+        idResponsavel = await responsaveisRepository.inserir(idPessoa, cx);
+        await auditoria.registrar(ctx, { acao: auditoria.ACOES.INSERT, tabela: 'RESPONSAVEIS', idRegistro: idResponsavel, depois: novo }, cx);
+      } else if (!(await responsaveisRepository.buscarPorId(idResponsavel, cx))) {
+        throw notFound('Responsável não encontrado.');
+      }
+      const vinculo = { id_responsavel: idResponsavel, id_paciente: idPaciente, grau_parentesco, observacao };
+      const idVinculo = await responsaveisPacientesRepository.inserir(vinculo, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.INSERT, tabela: 'RESPONSAVEIS_PACIENTES', idRegistro: idVinculo, depois: vinculo }, cx);
+      return responsaveisPacientesRepository.listarDoPaciente(idPaciente, cx);
+    });
+  },
+
+  async atualizarVinculo(idPaciente, idVinculo, dados, ctx) {
+    return withTransaction(async (cx) => {
+      const antes = await responsaveisPacientesRepository.buscarPorId(idVinculo, cx);
+      if (!antes || antes.id_paciente !== idPaciente) throw notFound('Vínculo não encontrado.');
+      const novo = mergeDefined(antes, escolher(dados, ['grau_parentesco', 'observacao']));
+      await responsaveisPacientesRepository.atualizar(idVinculo, novo, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.UPDATE, tabela: 'RESPONSAVEIS_PACIENTES', idRegistro: idVinculo, antes, depois: novo }, cx);
+      return responsaveisPacientesRepository.listarDoPaciente(idPaciente, cx);
+    });
+  },
+
+  /** Desfaz o vínculo (não apaga o responsável nem o paciente). */
+  async desvincular(idPaciente, idVinculo, ctx) {
+    return withTransaction(async (cx) => {
+      const antes = await responsaveisPacientesRepository.buscarPorId(idVinculo, cx);
+      if (!antes || antes.id_paciente !== idPaciente) throw notFound('Vínculo não encontrado.');
+      await responsaveisPacientesRepository.excluir(idVinculo, cx);
+      await auditoria.registrar(ctx, { acao: auditoria.ACOES.DELETE, tabela: 'RESPONSAVEIS_PACIENTES', idRegistro: idVinculo, antes }, cx);
+      return responsaveisPacientesRepository.listarDoPaciente(idPaciente, cx);
+    });
+  },
+
+  validarVinculo({ id_responsavel, novo }) {
+    if (Boolean(id_responsavel) === Boolean(novo)) throw badRequest('Escolha um responsável já cadastrado ou cadastre um novo.');
+  },
+};
+
+module.exports = pacientesService;

@@ -42,6 +42,17 @@ const campos = {
   textoObrigatorio: (max) => z.string().trim().min(1, 'Campo obrigatório.').max(max),
   textoOpcional: (max) => z.string().trim().max(max).nullish().transform((v) => (v === '' ? null : v)),
   cpf: z.string().transform((v) => v.replace(/\D/g, '')).pipe(z.string().length(11, 'CPF deve ter 11 dígitos.')),
+  /** Só números (telefone, CNS…). */
+  digitos: (min, max, mensagem) => z.string().transform((v) => v.replace(/\D/g, '')).pipe(z.string().min(min, mensagem).max(max, mensagem)),
+  email: z.string().trim().toLowerCase().email('Informe um e-mail válido.').max(100),
 };
 
-module.exports = { validate, campos, z };
+/**
+ * Campo opcional: '' vira null (apaga); ausente (undefined) continua ausente — no PUT, mergeDefined mantém o valor atual.
+ *   cpf: opcional(campos.cpf)
+ */
+function opcional(esquema) {
+  return z.preprocess((v) => (typeof v === 'string' && v.trim() === '' ? null : v), esquema.nullish());
+}
+
+module.exports = { validate, campos, opcional, z };

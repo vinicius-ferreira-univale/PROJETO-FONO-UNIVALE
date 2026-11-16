@@ -1,0 +1,41 @@
+const { Router } = require('express');
+const { validate, campos, opcional, z } = require('../../shared/validate');
+const { protegido } = require('../../middlewares/exigirPermissao');
+const { esquemaPaginacao } = require('../../shared/paginacao');
+const { camposPessoa, esquemaPessoa } = require('../pessoas/pessoas.esquemas');
+const controller = require('./pacientes.controller');
+
+const router = Router();
+
+const SITUACOES = ['ATIVO', 'INATIVO', 'ALTA', 'DESLIGADO', 'ARQUIVADO'];
+
+const esquemaPaciente = z.object({
+  ...camposPessoa,
+  cod_prontuario: campos.textoObrigatorio(20),
+  local_fisico_prontuario: opcional(z.string().trim().max(200)),
+  cns: opcional(campos.digitos(15, 15, 'O Cartão Nacional de Saúde tem 15 números.')),
+});
+
+const esquemaVinculo = z.object({
+  id_responsavel: campos.id.optional(),
+  novo: esquemaPessoa.optional(),
+  grau_parentesco: opcional(z.string().trim().max(50)),
+  observacao: opcional(z.string().trim().max(500)),
+});
+
+const paramId = z.object({ id: campos.id });
+const paramVinculo = z.object({ id: campos.id, idVinculo: campos.id });
+
+router.get('/', ...protegido('PACIENTE_VER'), validate({
+  query: z.object({ busca: z.string().trim().max(100).optional(), situacao: z.enum(SITUACOES).optional(), ...esquemaPaginacao }),
+}), controller.listar);
+router.get('/:id', ...protegido('PACIENTE_VER'), validate({ params: paramId }), controller.obter);
+router.post('/', ...protegido('PACIENTE_CADASTRAR'), validate({ body: esquemaPaciente }), controller.criar);
+router.put('/:id', ...protegido('PACIENTE_CADASTRAR'), validate({ params: paramId, body: esquemaPaciente.partial() }), controller.atualizar);
+
+// Responsáveis do paciente
+router.post('/:id/responsaveis', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramId, body: esquemaVinculo }), controller.vincularResponsavel);
+router.put('/:id/responsaveis/:idVinculo', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramVinculo, body: esquemaVinculo.pick({ grau_parentesco: true, observacao: true }) }), controller.atualizarVinculo);
+router.delete('/:id/responsaveis/:idVinculo', ...protegido('RESPONSAVEL_CADASTRAR'), validate({ params: paramVinculo }), controller.desvincular);
+
+module.exports = router;

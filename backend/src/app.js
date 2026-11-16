@@ -3,6 +3,8 @@ const express = require('express');
 const { errorHandler, naoEncontrado } = require('./middlewares/errorHandler');
 const healthRoutes = require('./modules/health/health.routes');
 const authRoutes = require('./modules/auth/auth.routes');
+const pacientesRoutes = require('./modules/pacientes/pacientes.routes');
+const responsaveisRoutes = require('./modules/pacientes/responsaveis.routes');
 
 function criarApp() {
   const app = express();
@@ -13,6 +15,8 @@ function criarApp() {
 
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
+  app.use('/api/pacientes', pacientesRoutes);
+  app.use('/api/responsaveis', responsaveisRoutes);
 
   app.use('/api', naoEncontrado);
   app.use(errorHandler);

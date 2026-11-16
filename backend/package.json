@@ -9,7 +9,9 @@
     "start": "node src/server.js",
     "conferir:erros": "node scripts/conferir-erros-banco.js",
     "senha": "node scripts/senha.js",
-    "conferir:permissoes": "node scripts/conferir-permissoes.js"
+    "conferir:permissoes": "node scripts/conferir-permissoes.js",
+    "conferir:sql": "node scripts/conferir-sql.js",
+    "conferir": "npm run conferir:sql && npm run conferir:erros && npm run conferir:permissoes"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

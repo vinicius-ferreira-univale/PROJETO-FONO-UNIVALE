@@ -47,6 +47,19 @@ Cadastrar quem usa o sistema (professores, alunos, secretária) e quem é atendi
 ## Permissões
 `PACIENTE_CADASTRAR`, `RESPONSAVEL_CADASTRAR` (secretária). Cadastro de professores/alunos/funcionários: definir permissão (hoje não há código no catálogo — ver [B-01](../backlog.md)).
 
+## API (pacientes e responsáveis — etapa 4.6)
+
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/pacientes?busca=&situacao=&pagina=&porPagina=` | `PACIENTE_VER` (com escopo) | Lista paginada; busca por nome, prontuário, CPF ou CNS; traz o aluno responsável atual (diferencia homônimos pelo prontuário) |
+| `GET /api/pacientes/:id` | `PACIENTE_VER` (com escopo) | Ficha + responsáveis; grava VIEW na auditoria; fora do escopo → 404 |
+| `POST /api/pacientes` · `PUT /api/pacientes/:id` | `PACIENTE_CADASTRAR` | Cria/edita (PESSOAS + PACIENTES na mesma transação; PUT parcial) |
+| `POST /api/pacientes/:id/responsaveis` | `RESPONSAVEL_CADASTRAR` | Liga um responsável existente (`id_responsavel`) **ou** cadastra e liga um novo (`novo: {…}`) |
+| `PUT` · `DELETE /api/pacientes/:id/responsaveis/:idVinculo` | `RESPONSAVEL_CADASTRAR` | Edita parentesco/observação · desfaz o vínculo (não apaga ninguém) |
+| `GET /api/responsaveis?busca=` · `GET /:id` · `POST` · `PUT /:id` | `RESPONSAVEL_CADASTRAR` | Cadastro de responsáveis (busca por nome, CPF, telefone) |
+
+Campos vazios (`""`) apagam o valor; campo ausente no PUT mantém o atual. CPF, telefone e CNS são gravados só com números.
+
 ## Critérios de aceite
 - [ ] Cadastrar uma paciente com o mesmo CPF de uma aluna funciona (são duas pessoas).
 - [ ] Cadastrar dois pacientes com o mesmo CPF é recusado com mensagem clara.

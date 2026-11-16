@@ -12,6 +12,48 @@ const SELECT_EVOLUCAO = `
     LEFT JOIN PESSOAS pa ON pa.id_pessoa = pr.id_pessoa`;
 
 const evolucoesRepository = {
+  /** C4: evoluções APROVADAS do paciente, em ordem cronológica (data real do atendimento, ou a agendada). */
+  async folhaDoPaciente(idPaciente) {
+    return db.query(
+      `SELECT e.id_evolucao, a.id_atendimento, COALESCE(a.data_hora_atendimento, a.data_hora_agendada) AS data_hora, e.texto
+         FROM EVOLUCOES e
+         JOIN ATENDIMENTOS a ON a.id_atendimento = e.id_atendimento
+        WHERE a.id_paciente = ? AND e.situacao = 'APROVADO'
+        ORDER BY data_hora, a.id_atendimento`,
+      [idPaciente],
+    );
+  },
+
+  /** Quantas evoluções do paciente ainda não foram aprovadas (ficam fora da folha). */
+  async contarNaoAprovadas(idPaciente) {
+    const [{ total }] = await db.query(
+      `SELECT COUNT(*) AS total
+         FROM EVOLUCOES e
+         JOIN ATENDIMENTOS a ON a.id_atendimento = e.id_atendimento
+        WHERE a.id_paciente = ? AND e.situacao <> 'APROVADO'`,
+      [idPaciente],
+    );
+    return total;
+  },
+
+  /** C4b: quem participou de cada atendimento com evolução aprovada (página final, assinável). */
+  async participantesDaFolha(idPaciente) {
+    return db.query(
+      `SELECT a.id_atendimento, COALESCE(a.data_hora_atendimento, a.data_hora_agendada) AS data_hora,
+              pe.nome_completo, ap.tipo_participacao, ap.autor_evolucao,
+              COALESCE(al.ra, pr.registro_crfa) AS identificacao, (al.id_aluno IS NOT NULL) AS aluno
+         FROM ATENDIMENTOS_PARTICIPANTES ap
+         JOIN ATENDIMENTOS a      ON a.id_atendimento = ap.id_atendimento
+         JOIN EVOLUCOES e         ON e.id_atendimento = a.id_atendimento AND e.situacao = 'APROVADO'
+         LEFT JOIN ALUNOS al      ON al.id_aluno      = ap.id_aluno
+         LEFT JOIN PROFESSORES pr ON pr.id_professor  = ap.id_professor
+         JOIN PESSOAS pe          ON pe.id_pessoa     = COALESCE(al.id_pessoa, pr.id_pessoa)
+        WHERE a.id_paciente = ?
+        ORDER BY data_hora, a.id_atendimento, FIELD(ap.tipo_participacao, 'SUPERVISIONOU', 'EXECUTOU', 'ACOMPANHOU'), pe.nome_completo`,
+      [idPaciente],
+    );
+  },
+
   async buscarPorAtendimento(idAtendimento, conexao) {
     const [linha] = await db.query(`${SELECT_EVOLUCAO} WHERE e.id_atendimento = ?`, [idAtendimento], conexao);
     return linha || null;

@@ -10,6 +10,15 @@ export function useEvolucao(idAtendimento) {
   });
 }
 
+/** Folha de evolução do paciente (impressão): { paciente, evolucoes, participantes, nao_aprovadas }. */
+export function useFolhaEvolucao(idPaciente) {
+  return useQuery({
+    queryKey: ['evolucao', 'folha', Number(idPaciente)],
+    queryFn: async () => (await api.get(`/pacientes/${idPaciente}/evolucoes/folha`)).data,
+    enabled: Boolean(idPaciente),
+  });
+}
+
 /** Salvar rascunho, enviar ou aprovar: { texto, acao, autores? }. */
 export function useSalvarEvolucao(idAtendimento) {
   const cliente = useQueryClient();

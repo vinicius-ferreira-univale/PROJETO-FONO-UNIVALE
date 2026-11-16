@@ -57,13 +57,24 @@ Sem integração técnica. Como PWA instalada, o usuário mantém o APP FONO e o
 
 A evolução pode ser escrita em qualquer situação do atendimento (inclusive antes de marcar como realizado).
 
+## Impressão (etapa 9.2)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/pacientes/:id/evolucoes/folha` | `DOCUMENTO_LER` (escopo) | `{ paciente, evolucoes, participantes, nao_aprovadas }`: evoluções **aprovadas** em ordem cronológica (C4) e quem participou de cada atendimento (C4b). Cada evolução incluída grava `VIEW` |
+
+Tela `/imprimir/pacientes/:id/evolucoes` (botão **Folha de evolução** na ficha):
+- folha retrato no modelo `folha_evolucao.pdf`: logos, "PACIENTE / Nº PRONT." e a tabela DATA/HORA × EVOLUÇÃO, com o cabeçalho da tabela repetido em cada página;
+- página final **PARTICIPANTES DOS ATENDIMENTOS**: data/hora, nome, participação, RA/CRFa e uma coluna em branco para assinatura (`*` = autor da evolução).
+
+Rascunhos e evoluções aguardando aprovação ficam fora da folha, com aviso na tela ([P18](../pendencias.md)).
+
 ## Critérios de aceite
 - [ ] Os botões de modelo de texto aparecem na ordem cadastrada e inserem o texto na posição do cursor.
 - [ ] O aluno salva e a evolução fica AGUARDANDO_APROVACAO; o professor aprova; o aluno altera e ela volta para AGUARDANDO_APROVACAO.
 - [ ] Cada alteração gera uma linha em `EVOLUCOES_HISTORICOS` com o texto anterior.
 - [ ] **Copiar evolução** copia o texto puro.
 - [ ] Atendimento FALTOU/CANCELADO sem evolução aparece no painel de pendências.
-- [ ] A folha de evolução impressa sai em ordem cronológica com a página de participantes.
+- [x] A folha de evolução impressa sai em ordem cronológica com a página de participantes.
 
 ## Perguntas em aberto
 - [ ] [P6](../pendencias.md) — REMARCADO exige evolução?

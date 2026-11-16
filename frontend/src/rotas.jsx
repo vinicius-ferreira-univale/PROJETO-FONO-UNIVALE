@@ -16,6 +16,7 @@ import NotificacoesPage from './features/notificacoes/NotificacoesPage';
 import VitrineFormularioPage from './features/dev/VitrineFormularioPage';
 import VitrineImpressaoPage from './features/dev/VitrineImpressaoPage';
 import { LayoutImpressao } from './components/impressao/Impressao';
+import FolhaEvolucaoImpressao from './features/evolucoes/FolhaEvolucaoImpressao';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
@@ -26,10 +27,12 @@ const emConstrucao = (path, titulo, etapa) => ({ path, element: <EmConstrucaoPag
 export const roteador = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   {
-    // Impressões oficiais (RNF09): login, sem menu; as folhas entram nas etapas 9.2–9.5.
+    // Impressões oficiais (RNF09): login, sem menu.
     path: '/imprimir',
     element: <LayoutImpressao />,
-    children: [],
+    children: [
+      { path: 'pacientes/:id/evolucoes', element: <FolhaEvolucaoImpressao /> },
+    ],
   },
   {
     // Tudo aqui dentro exige login; o menu mostra só o que o perfil pode abrir.

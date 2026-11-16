@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Alert, Badge, Button, Card, CardBody, CardHeader, LoadingState, Page, PageHeader } from '../../components/ui';
 import { SITUACAO_PACIENTE } from '../../lib/dominio';
 import { cpf, data, idade, telefone, texto } from '../../lib/format';
@@ -23,6 +23,7 @@ function Dado({ rotulo, children }) {
 /** Ficha do paciente. Abrir grava VIEW na auditoria (feito pela API). Outras abas entram nas etapas 5.5, 6.x e 7.x. */
 export default function FichaPacientePage() {
   const { id } = useParams();
+  const navegar = useNavigate();
   const { pode } = useSessao();
   const consulta = usePaciente(id);
   const [editando, setEditando] = useState(false);
@@ -49,6 +50,9 @@ export default function FichaPacientePage() {
         acoes={(
           <>
             <Badge tom={situacao?.tom}>{situacao?.rotulo ?? p.situacao}</Badge>
+            {pode('DOCUMENTO_LER') && (
+              <Button variante="secundaria" onClick={() => navegar(`/imprimir/pacientes/${id}/evolucoes`)}>Folha de evolução</Button>
+            )}
             {pode('PACIENTE_CADASTRAR') && <Button variante="secundaria" onClick={() => setEditando(true)}>Editar</Button>}
           </>
         )}

@@ -43,7 +43,7 @@ router.put('/:id/clinicas', ...protegido('ATENDIMENTO_AGENDAR'), validate({
 }), controller.trocarClinicas);
 
 // Documentos do atendimento
-router.use('/:id/evolucao', evolucoesRoutes);
+router.use('/:id/evolucao', evolucoesRoutes.porAtendimento);
 router.use('/:id/ptd', ptdsRoutes);
 
 module.exports = router;

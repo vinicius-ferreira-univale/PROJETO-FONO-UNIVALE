@@ -1,4 +1,4 @@
-// Evolução: /api/atendimentos/:id/evolucao (uma por atendimento).
+// Evolução: /api/atendimentos/:id/evolucao (uma por atendimento) e a folha do paciente: /api/pacientes/:id/evolucoes/folha.
 const { Router } = require('express');
 const { validate, campos, z } = require('../../shared/validate');
 const { protegido } = require('../../middlewares/exigirPermissao');
@@ -19,4 +19,8 @@ router.put('/', ...protegido(['DOCUMENTO_EDITAR', 'DOCUMENTO_APROVAR']), validat
   }),
 }), controller.salvar);
 
-module.exports = router;
+// Folha de evolução do paciente (impressão, RF25): só evoluções aprovadas.
+const doPaciente = Router({ mergeParams: true });
+doPaciente.get('/folha', ...protegido('DOCUMENTO_LER'), validate({ params: paramId }), controller.folha);
+
+module.exports = { porAtendimento: router, doPaciente };

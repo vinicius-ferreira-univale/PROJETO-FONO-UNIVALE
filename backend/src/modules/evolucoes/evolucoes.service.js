@@ -6,6 +6,7 @@ const { exigirAcessoPaciente } = require('../../shared/escopo');
 const documentos = require('../documentos/documentos.service');
 const atendimentosRepository = require('../atendimentos/atendimentos.repository');
 const atendimentosParticipantesRepository = require('../atendimentos/atendimentosParticipantes.repository');
+const pacientesRepository = require('../pacientes/pacientes.repository');
 const evolucoesRepository = require('./evolucoes.repository');
 
 async function atendimentoComAcesso(usuario, idAtendimento, codigo, conexao) {
@@ -19,6 +20,28 @@ async function atendimentoComAcesso(usuario, idAtendimento, codigo, conexao) {
 }
 
 const evolucoesService = {
+  /**
+   * Folha de evolução do paciente para impressão (RF25): evoluções aprovadas + participantes (C4, C4b).
+   * Cada evolução incluída grava VIEW (LGPD).
+   */
+  async folha(usuario, idPaciente, ctx) {
+    await exigirAcessoPaciente(usuario, 'DOCUMENTO_LER', idPaciente);
+    const paciente = await pacientesRepository.buscarPorId(idPaciente);
+    if (!paciente) throw notFound('Paciente não encontrado.');
+    const [evolucoes, participantes, naoAprovadas] = await Promise.all([
+      evolucoesRepository.folhaDoPaciente(idPaciente),
+      evolucoesRepository.participantesDaFolha(idPaciente),
+      evolucoesRepository.contarNaoAprovadas(idPaciente),
+    ]);
+    for (const e of evolucoes) await documentos.registrarLeitura(ctx, 'EVOLUCOES', e.id_evolucao);
+    return {
+      paciente: { id_paciente: paciente.id_paciente, nome_completo: paciente.nome_completo, cod_prontuario: paciente.cod_prontuario },
+      evolucoes,
+      participantes: participantes.map((p) => ({ ...p, autor_evolucao: Boolean(p.autor_evolucao), aluno: Boolean(p.aluno) })),
+      nao_aprovadas: naoAprovadas,
+    };
+  },
+
   /** Evolução do atendimento (ou null) + versões anteriores + equipe (para marcar autores). Abrir grava VIEW. */
   async obter(usuario, idAtendimento, ctx) {
     await atendimentoComAcesso(usuario, idAtendimento, 'DOCUMENTO_LER');

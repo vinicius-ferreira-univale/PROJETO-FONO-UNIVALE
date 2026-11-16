@@ -9,6 +9,10 @@ const MENSAGENS = {
 };
 
 const evolucoesController = {
+  async folha(req, res) {
+    return ok(res, await evolucoesService.folha(req.usuario, req.validado.params.id, auditoria.contexto(req)));
+  },
+
   async obter(req, res) {
     return ok(res, await evolucoesService.obter(req.usuario, req.validado.params.id, auditoria.contexto(req)));
   },

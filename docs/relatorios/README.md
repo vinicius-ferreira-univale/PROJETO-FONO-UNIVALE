@@ -37,7 +37,9 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-024](R-024_2026-11-16_troca-da-propria-senha.md) | 2026-11-16 | 4.8a | Troca da própria senha | a6cadc1 |
 | [R-025](R-025_2026-11-16_troca-do-aluno-responsavel.md) | 2026-11-16 | 5.4a | Troca do aluno responsável (API) | a61d5f0 |
 | [R-026](R-026_2026-11-16_aluno-responsavel-na-ficha.md) | 2026-11-16 | 5.5a | Aluno responsável na ficha | a77935b |
-| [R-027](R-027_2026-11-16_atendimentos-api.md) | 2026-11-16 | 6.2 | Atendimentos na API | ver git log |
+| [R-027](R-027_2026-11-16_atendimentos-api.md) | 2026-11-16 | 6.2 | Atendimentos na API | 6607534 |
+| [R-028](R-028_2026-11-16_tela-da-agenda.md) | 2026-11-16 | 6.4 | Tela da agenda | ver git log |
+| [R-029](R-029_2026-11-16_tela-do-atendimento.md) | 2026-11-16 | 6.5a | Tela do atendimento | ver git log |
 
 ## Modelo
 

@@ -5,6 +5,8 @@ import MinhaContaPage from './features/auth/MinhaContaPage';
 import InicioPage from './features/inicio/InicioPage';
 import PacientesPage from './features/pacientes/PacientesPage';
 import FichaPacientePage from './features/pacientes/FichaPacientePage';
+import AgendaPage from './features/agenda/AgendaPage';
+import AtendimentoPage from './features/agenda/AtendimentoPage';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
@@ -20,7 +22,8 @@ export const roteador = createBrowserRouter([
     children: [
       { index: true, element: <InicioPage /> },
       { path: 'minha-conta', element: <MinhaContaPage /> },
-      emConstrucao('agenda', 'Agenda', '6.4'),
+      { path: 'agenda', element: <AgendaPage /> },
+      { path: 'atendimentos/:id', element: <AtendimentoPage /> },
       { path: 'pacientes', element: <PacientesPage /> },
       { path: 'pacientes/:id', element: <FichaPacientePage /> },
       emConstrucao('documentos', 'Documentos', '7.4'),

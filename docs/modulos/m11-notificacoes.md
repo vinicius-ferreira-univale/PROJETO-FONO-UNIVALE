@@ -57,12 +57,15 @@ A lista final é definida na implementação ([P9](../pendencias.md)); nenhum ev
 | `PUT /api/notificacoes/:id/lida` | login | Marca como lida para quem pediu; aviso que a pessoa não vê → 404 |
 | `PUT /api/notificacoes/lidas` | login | Marca todas como lidas |
 
+Tela `Avisos` (`/notificacoes`, etapa 8.6): lista paginada com a bolinha de "nova", o filtro "Só as novas" e o botão "Marcar todas como lidas". Tocar num aviso marca como lido e abre o registro, se a pessoa tiver permissão.
+O menu mostra o número de avisos novos (no celular, também no botão "Mais"). A contagem é conferida a cada minuto e quando a janela volta ao foco, sem push.
+
 Perfis da sessão: o professor coordenador vê também os avisos para `COORDENADOR`. Ler de novo não duplica a leitura (`uk_notificacoes_leituras_notificacao_pessoa`).
 
 ## Critérios de aceite
-- [ ] O indicador de "nova" some só para quem leu.
-- [ ] Um aviso para o perfil ALUNO não aparece para a secretária.
-- [ ] Quem não tem permissão vê o aviso, mas não abre o registro.
+- [x] O indicador de "nova" some só para quem leu.
+- [x] Um aviso para o perfil ALUNO não aparece para a secretária.
+- [x] Quem não tem permissão vê o aviso, mas não abre o registro.
 
 ## Perguntas em aberto
 - [ ] [P9](../pendencias.md) — lista final de eventos. Aviso manual: definir permissão ([B-01](../backlog.md)).

@@ -12,6 +12,7 @@ import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
 import AnamnesePage from './features/anamneses/AnamnesePage';
 import PendenciasPage from './features/painel/PendenciasPage';
 import RelatoriosPage from './features/relatorios/RelatoriosPage';
+import NotificacoesPage from './features/notificacoes/NotificacoesPage';
 import VitrineFormularioPage from './features/dev/VitrineFormularioPage';
 import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
@@ -35,7 +36,7 @@ export const roteador = createBrowserRouter([
       { path: 'pacientes', element: <PacientesPage /> },
       { path: 'pacientes/:id', element: <FichaPacientePage /> },
       { path: 'documentos', element: <PendenciasPage /> },
-      emConstrucao('notificacoes', 'Avisos', '8.6'),
+      { path: 'notificacoes', element: <NotificacoesPage /> },
       { path: 'relatorios', element: <RelatoriosPage /> },
       emConstrucao('cadastros/equipe', 'Equipe', '4.5'),
       emConstrucao('cadastros/academico', 'Períodos e grupos', '5.3'),

@@ -4,6 +4,7 @@ import { MENU } from '../../components/layout/menu';
 import { Icone } from '../../components/ui';
 import { PERFIL, rotulo } from '../../lib/dominio';
 import { nomeCurto } from '../../lib/format';
+import { useNovasNotificacoes } from '../notificacoes/api';
 import { RotaProtegida } from './RotaProtegida';
 import { useSessao } from './sessao';
 
@@ -47,5 +48,6 @@ export default function LayoutComSessao() {
 
 function LayoutInterno() {
   const { pode } = useSessao();
-  return <AppLayout menu={filtrarMenu(MENU, pode)} rodapeMenu={<Usuario />} />;
+  const novas = useNovasNotificacoes();
+  return <AppLayout menu={filtrarMenu(MENU, pode)} rodapeMenu={<Usuario />} contadores={{ '/notificacoes': novas.data || 0 }} />;
 }

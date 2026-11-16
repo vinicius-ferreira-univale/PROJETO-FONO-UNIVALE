@@ -63,7 +63,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-050](R-050_2026-11-16_base-impressao.md) | 2026-11-16 | 9.1 | Base de impressão | `8ae0531` |
 | [R-051](R-051_2026-11-16_folha-evolucao.md) | 2026-11-16 | 9.2 | Folha de evolução impressa | `4dd11b5` |
 | [R-052](R-052_2026-11-16_impressao-ptd.md) | 2026-11-16 | 9.3 | Impressão do PTD | `f9fe951` |
-| [R-053](R-053_2026-11-16_impressao-ptg.md) | 2026-11-16 | 9.4 | Impressão do PTG | ver git log |
+| [R-053](R-053_2026-11-16_impressao-ptg.md) | 2026-11-16 | 9.4 | Impressão do PTG | `416130c` |
+| [R-054](R-054_2026-11-16_impressao-anamneses.md) | 2026-11-16 | 9.5 | Impressão das anamneses | ver git log |
 
 ## Modelo
 

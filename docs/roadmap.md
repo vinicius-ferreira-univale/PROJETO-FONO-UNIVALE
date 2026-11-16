@@ -155,7 +155,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 9.2 | Folha de evolução (C4) + página de participantes (C4b) | Back + Front | M06 RF25 | ☑️ | R-051 |
 | 9.3 | Impressão do PTD (`modelo_ptd.pdf`) | Front | M07 RF30 | ☑️ | R-052 |
 | 9.4 | Impressão do PTG (`modelo_ptg.pdf`) | Front | M08 RF33 | ☑️ | R-053 |
-| 9.5 | Impressão das anamneses a partir do esquema (as 4) | Front | M09 RF37 | ⏳ | |
+| 9.5 | Impressão das anamneses a partir do esquema (as 4) | Front | M09 RF37 | ☑️ | R-054 |
 
 ## Fase 10 — PWA e mobile
 

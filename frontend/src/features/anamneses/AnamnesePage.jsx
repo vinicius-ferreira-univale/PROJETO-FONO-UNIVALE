@@ -74,7 +74,12 @@ export default function AnamnesePage() {
         titulo={rotulo(TIPO_FORMULARIO, tipo)}
         descricao={`${paciente.data.nome_completo} · pront. ${paciente.data.cod_prontuario} · versão ${versao}${anamnese ? ` · criada por ${nomeCurto(anamnese.criado_por)} em ${dataHora(anamnese.data_hora_criacao)}` : ''}`}
         voltar={`/pacientes/${idPaciente}`}
-        acoes={situacao && <BadgeSituacao situacao={situacao} />}
+        acoes={situacao && (
+          <>
+            <BadgeSituacao situacao={situacao} />
+            <Button variante="secundaria" onClick={() => navegar(`/imprimir/anamneses/${anamnese.id_anamnese}`)}>Imprimir</Button>
+          </>
+        )}
       />
       {erro && !Object.keys(porCampo).length && <Alert tom="perigo" className="mb-4">{erro.message}</Alert>}
 

@@ -113,6 +113,13 @@ Dados de saúde e, às vezes, de terceiros (pais e família). Valem RN07, RNF02 
 
 Campos `obrigatorio` só são cobrados ao enviar/aprovar (rascunho pode ficar incompleto). Campo inexistente na versão → recusado.
 
+## Impressão (etapa 9.5)
+Botão **Imprimir** na anamnese → `/imprimir/anamneses/:id`. A folha é montada a partir do **esquema da versão em que a anamnese foi preenchida**, então serve aos 4 formulários e às versões futuras:
+- cabeçalho da clínica, título do formulário, data da avaliação e versão;
+- cada seção com seus campos, no jeito do papel: "( X )" no que foi marcado e "( )" no resto, "Outro: ___" com o texto, Sim/Não, e a tabela item × opção das listas (ex.: as 29 figuras da triagem infantil);
+- campo sem resposta sai com a linha em branco, para completar à mão se precisar;
+- assinaturas: acadêmico (quem criou) e supervisor (quem aprovou).
+
 ## Critérios de aceite
 - [x] Os 4 formulários existem como esquemas versionados (`1.0`) transcritos dos PDFs.
 - [ ] Nome, nascimento, idade, prontuário e responsáveis vêm preenchidos do cadastro.

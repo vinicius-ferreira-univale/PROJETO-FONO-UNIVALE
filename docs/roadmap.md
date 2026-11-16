@@ -134,7 +134,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
-| 8.1 | Configurações (pasta raiz do Drive, link do Vivver): back + tela, com auditoria | Back + Front | M13 RF47 | ⏳ | |
+| 8.1 | Configurações (pasta raiz do Drive, link do Vivver): back + tela, com auditoria | Back + Front | M13 RF47 | ☑️ | R-043 |
 | 8.2 | Cliente Google Drive com trava `DRIVE_ESCRITA_HABILITADA`; criar pasta com sequência por paciente (C7, transação) | Back | [M10](modulos/m10-midias-drive.md) RF39 | 🔒 P5, P8 | |
 | 8.3 | Sessão de upload resumível + confirmação de envio + auditoria `MIDIA_ENVIADA` | Back | M10 RF38 | ⏳ | |
 | 8.4 | Envio de mídia na tela do atendimento (câmera/arquivo no celular, progresso, retomar) + abrir pasta no Drive | Front | M10 RF38, RF40 | ⏳ | |

@@ -18,3 +18,29 @@ export function useSalvarModeloTexto() {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['modelos-texto'] }),
   });
 }
+
+/** Configurações do sistema (tela do professor): chaves conhecidas com valor, quem alterou e quando. */
+export function useConfiguracoes() {
+  return useQuery({
+    queryKey: ['configuracoes'],
+    queryFn: async () => (await api.get('/configuracoes')).data,
+  });
+}
+
+/** Configurações que qualquer usuário logado lê (ex.: { vivver_url }). */
+export function useConfiguracoesPublicas(habilitado = true) {
+  return useQuery({
+    queryKey: ['configuracoes', 'publicas'],
+    queryFn: async () => (await api.get('/configuracoes/publicas')).data,
+    staleTime: 30 * 60_000,
+    enabled: habilitado,
+  });
+}
+
+export function useSalvarConfiguracao() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ chave, valor }) => api.put(`/configuracoes/${chave}`, { valor }),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['configuracoes'] }),
+  });
+}

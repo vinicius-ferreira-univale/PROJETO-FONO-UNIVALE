@@ -6,7 +6,7 @@ import { copiarTexto } from '../../lib/copiar';
 import { TIPO_PARTICIPACAO, rotulo } from '../../lib/dominio';
 import { dataHora, nomeCurto } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
-import { useModelosTexto } from '../sistema/api';
+import { useConfiguracoesPublicas, useModelosTexto } from '../sistema/api';
 import { useEvolucao, useSalvarEvolucao } from './api';
 import { aoInserirNaEvolucao } from './eventos';
 
@@ -16,6 +16,7 @@ export function EvolucaoEditor({ idAtendimento }) {
   const consulta = useEvolucao(idAtendimento);
   const podeEditar = pode('DOCUMENTO_EDITAR') || pode('DOCUMENTO_APROVAR');
   const modelos = useModelosTexto(false, podeEditar);
+  const vivverUrl = useConfiguracoesPublicas().data?.vivver_url;
   const salvar = useSalvarEvolucao(idAtendimento);
   const toast = useToast();
   const campo = useRef(null);
@@ -146,7 +147,12 @@ export function EvolucaoEditor({ idAtendimento }) {
         )}
 
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
-          <Button variante="secundaria" onClick={copiar} disabled={!texto}>Copiar evolução</Button>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <Button variante="secundaria" onClick={copiar} disabled={!texto}>Copiar evolução</Button>
+            {vivverUrl && (
+              <Button variante="fantasma" onClick={() => window.open(vivverUrl, '_blank', 'noopener,noreferrer')}>Abrir Vivver</Button>
+            )}
+          </div>
           {podeEditar && (
             <div className="flex flex-col gap-2 sm:flex-row">
               {emRascunho && (

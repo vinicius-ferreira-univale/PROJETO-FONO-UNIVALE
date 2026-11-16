@@ -35,6 +35,20 @@ Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão q
 | `POST /api/modelos-texto` · `PUT /api/modelos-texto/:id` | `MODELO_TEXTO_GERENCIAR` | Cria/edita (nome do botão, texto, ordem; inativar pelo PUT). Sem exclusão |
 | `GET /api/clinicas/opcoes` | login | Clínicas ativas (o cadastro é a 6.1) |
 
+## API (configurações — etapa 8.1)
+As chaves conhecidas ficam num catálogo no código (`configuracoes.catalogo.js`): rótulo, descrição, regra do valor e se qualquer usuário logado pode ler. Uma chave fora do catálogo é recusada.
+
+| Chave | Valor aceito | Quem lê |
+|---|---|---|
+| `drive_pasta_raiz_id` | Código da pasta, ou o link inteiro do Drive (o sistema extrai e guarda só o código) | Só quem gerencia |
+| `vivver_url` | Endereço `http(s)://…` | Qualquer usuário logado (botão **Abrir Vivver** ao lado de **Copiar evolução**) |
+
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/configuracoes` | `CONFIGURACAO_GERENCIAR` | Todas as chaves do catálogo, com valor, quem alterou e quando (vazio = ainda não configurada) |
+| `GET /api/configuracoes/publicas` | login | `{ vivver_url }` |
+| `PUT /api/configuracoes/:chave` `{ valor }` | `CONFIGURACAO_GERENCIAR` | Grava (cria se não existe), com quem/quando e auditoria `INSERT`/`UPDATE` |
+
 ## Critérios de aceite
-- [ ] Alterar a pasta raiz do Drive grava quem alterou e quando.
+- [x] Alterar a pasta raiz do Drive grava quem alterou e quando.
 - [ ] Desativar um modelo de texto tira o botão da tela da evolução.

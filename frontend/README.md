@@ -34,3 +34,9 @@ Só os nomes do tema, nunca cores fixas nem `dark:` nas telas:
 | Estados | `sucesso`, `alerta`, `perigo`, `info` (+ `-suave` para fundos) |
 
 Os valores ficam em `src/index.css` (`:root` claro e `.dark` escuro). Para ajustar a paleta, edite só ali.
+
+## PWA (instalar como aplicativo)
+- Configuração em `vite.config.js` (`VitePWA`): nome, cores e ícones do manifest.
+- O service worker guarda só a "casca" do app (HTML/JS/CSS/ícones). **Respostas da API nunca ficam em cache** (dados de saúde, LGPD).
+- A instalação só aparece no build de produção servido por HTTPS ou `localhost`: `npm run build:front` e `npx vite preview` (dentro de `frontend/`).
+- Ícones em `public/` gerados por `python frontend/scripts/gerar_icones.py` (troque a cor `FUNDO` no script para refazer).

@@ -72,7 +72,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 3.3 | Componentes base parte 2: Modal, Page/PageHeader, LoadingState/EmptyState/Alert, Toast | Front | HARNESS | ☑️ | R-015 |
 | 3.4 | Cliente HTTP (token, erro padrão), provider TanStack Query, `lib/format` (dd/mm/aaaa, idade), `lib/dominio` (valores dos CHECK do schema) | Front | HARNESS | ☑️ | R-016 |
 | 3.5 | App shell: menu lateral no computador, barra inferior no celular, rotas, página 404 | Front | HARNESS | ☑️ | R-017 |
-| 3.6 | PWA base: manifest, ícones, service worker, instalação no PC e no celular | Front | RNF01 | ⏳ | |
+| 3.6 | PWA base: manifest, ícones, service worker, instalação no PC e no celular | Front | RNF01 | ☑️ | R-018 |
 
 ## Fase 4 — Acesso e cadastros (M01, M02)
 

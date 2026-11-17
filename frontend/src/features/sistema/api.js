@@ -61,3 +61,20 @@ export function useSalvarClinica() {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['clinicas'] }),
   });
 }
+
+/** Permissões por perfil (RF04): { perfis, permissoes, concessoes }. */
+export function usePermissoesPerfis() {
+  return useQuery({
+    queryKey: ['permissoes-perfis'],
+    queryFn: async () => (await api.get('/permissoes')).data,
+  });
+}
+
+/** Concede (escopo TODOS/VINCULADOS) ou retira (escopo null) uma permissão de um perfil. */
+export function useDefinirPermissao() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ idPerfil, idPermissao, escopo }) => api.put(`/permissoes/${idPerfil}/${idPermissao}`, { escopo }),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['permissoes-perfis'] }),
+  });
+}

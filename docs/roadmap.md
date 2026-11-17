@@ -145,7 +145,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 8.9 | Painel inicial por perfil (professor, secretária, aluno) | Front | M12 | ☑️ | R-045 |
 | 8.10 | Relatório de faltas por paciente e período (back + tela) | Back + Front | M12 RF45 | ☑️ | R-046 |
 | 8.11 | Relatório de participação dos extensionistas + substituições (back + tela) | Back + Front | M12 RF46 | ☑️ | R-047 |
-| 8.12 | Tela de permissões por perfil (coordenadora) | Back + Front | M01 RF04 | 🔒 P4 | |
+| 8.12 | Tela de permissões por perfil (coordenadora) | Back + Front | M01 RF04 | ☑️ (quem administra: P4) | R-070 |
 
 ## Fase 9 — Impressões no layout oficial (RNF09)
 

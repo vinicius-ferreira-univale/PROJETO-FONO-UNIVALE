@@ -47,7 +47,7 @@ PERFIS (PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO)
 2. **Em cada rota:** middleware `exigirPermissao('DOCUMENTO_APROVAR')`.
 3. **Escopo VINCULADOS:** toda consulta que envolve paciente recebe o filtro `id_paciente IN (SELECT id_paciente FROM VW_ACESSO_ALUNO_PACIENTE WHERE id_aluno = ?)` — vale também para atendimentos, documentos e mídias, sempre pelo paciente (helper `filtroEscopoPaciente`).
 4. **Regras estruturais** não dependem da tabela: mesmo que alguém configure "aluno aprova documento", o banco recusa (aprovador precisa ser professor).
-5. **Alteração de permissões** exige `PERMISSAO_GERENCIAR` e grava em `LOGS_AUDITORIA`.
+5. **Alteração de permissões** exige `PERMISSAO_GERENCIAR` e grava em `LOGS_AUDITORIA`. A API recusa retirar `PERMISSAO_GERENCIAR` se quem está mexendo perderia o acesso ou se ninguém ativo ficaria com ela (ADR-15). Escopo `VINCULADOS` só em permissão com `usa_escopo = 1`.
 6. **Cache:** ao mudar `PERFIS_PERMISSOES`, sessões abertas só veem a mudança no próximo login (ou ao renovar o token). Usuário BLOQUEADO perde o acesso no próximo pedido (checar situação ao renovar).
 
 ## API (implementada na 4.1)
@@ -58,6 +58,8 @@ PERFIS (PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO)
 | `POST /api/auth/renovar` | Novo par de tokens se a conta continua ATIVA. | igual ao `entrar` |
 | `POST /api/auth/sair` | Apaga o cookie de renovação. | `{ message }` |
 | `GET /api/auth/eu` | Usuário da sessão. | `usuario` |
+| `GET /api/permissoes` (8.12, `PERMISSAO_GERENCIAR`) | Grade de permissões por perfil. | `{ perfis, permissoes, concessoes }` |
+| `PUT /api/permissoes/:idPerfil/:idPermissao` `{ escopo: 'TODOS' \| 'VINCULADOS' \| null }` | Concede, muda o escopo ou retira (`null`). Auditoria INSERT/UPDATE/DELETE. | linha nova ou `null` |
 | `POST /api/auth/senha` `{ senha_atual, senha_nova }` | Troca a própria senha (mín. 8, com letra e número; 5 erros da senha atual → 429). Auditada. | `{ message }` |
 
 `usuario` = `{ id_pessoa, nome, email, perfil, perfis (inclui COORDENADOR), id_categoria, permissoes: { CODIGO: 'TODOS'|'VINCULADOS' } }`.
@@ -110,7 +112,7 @@ Mensagens: credencial errada e e-mail inexistente dão a mesma resposta ("E-mail
 ## Telas
 - Login (sem cadastro público); troca de senha; menu montado pelas permissões da sessão.
 - Gestão de usuários (bloquear/inativar/redefinir senha) — junto com os cadastros de [M02](m02-cadastros.md).
-- Permissões por perfil (RF04): grade perfil × permissão com escopo, só para `PERMISSAO_GERENCIAR`.
+- Permissões por perfil (RF04, etapa 8.12 — `/sistema/permissoes`): uma aba por perfil, permissões agrupadas por módulo, botões Não / Todos os pacientes / Só os vinculados; cada toque salva. Só para `PERMISSAO_GERENCIAR`.
 
 A tela **esconde** o que o usuário não pode fazer, mas a garantia é sempre da API (RNF06). Um mesmo endpoint pode servir perfis diferentes com filtros diferentes (ex.: `GET /pacientes`: secretária e professor veem todos; aluno vê os vinculados).
 

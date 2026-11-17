@@ -9,6 +9,7 @@ import AgendaPage from './features/agenda/AgendaPage';
 import AtendimentoPage from './features/agenda/AtendimentoPage';
 import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
+import PermissoesPage from './features/sistema/PermissoesPage';
 import ClinicasPage from './features/sistema/ClinicasPage';
 import AcademicoPage from './features/academico/AcademicoPage';
 import EquipePage from './features/equipe/EquipePage';
@@ -23,12 +24,10 @@ import FolhaEvolucaoImpressao from './features/evolucoes/FolhaEvolucaoImpressao'
 import PtdImpressao from './features/ptds/PtdImpressao';
 import PtgImpressao from './features/ptgs/PtgImpressao';
 import AnamneseImpressao from './features/anamneses/AnamneseImpressao';
-import EmConstrucaoPage from './features/inicio/EmConstrucaoPage';
 import NaoEncontradoPage from './features/inicio/NaoEncontradoPage';
 import VitrinePage from './features/dev/VitrinePage';
 
 // Telas ainda não feitas: rota já existe e mostra a etapa do roadmap que a entrega.
-const emConstrucao = (path, titulo, etapa) => ({ path, element: <EmConstrucaoPage titulo={titulo} etapa={etapa} /> });
 
 export const roteador = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -63,7 +62,7 @@ export const roteador = createBrowserRouter([
       { path: 'cadastros/clinicas', element: <ClinicasPage /> },
       { path: 'sistema/modelos-texto', element: <ModelosTextoPage /> },
       { path: 'sistema/configuracoes', element: <ConfiguracoesPage /> },
-      emConstrucao('sistema/permissoes', 'Permissões', '8.12'),
+      { path: 'sistema/permissoes', element: <PermissoesPage /> },
       { path: '*', element: <NaoEncontradoPage /> },
     ],
   },

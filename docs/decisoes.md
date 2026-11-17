@@ -98,3 +98,9 @@
   Pessoa e subtipo (`PESSOAS` + `PROFESSORES`/`ALUNOS`/`FUNCIONARIOS`) são gravados na mesma transação, com o `tipo_pessoa` do subtipo (RN01). Sem trigger.
 - **Por quê:** o login procura o e-mail nas três categorias; e-mail repetido deixaria o login ambíguo. A transação já garante a consistência sem lógica escondida no banco.
   Se a clínica preferir garantia no banco, vira migração (tabela de logins única) sem mudar a tela.
+
+## ADR-15 — A tela de permissões nunca deixa o sistema sem administrador (8.12)
+- **Decisão:** retirar `PERMISSAO_GERENCIAR` de um perfil é recusado quando (a) quem está mexendo perderia o próprio acesso à tela,
+  ou (b) nenhuma pessoa ativa ficaria com essa permissão. A conferência é feita na mesma transação, depois da mudança: se recusar, nada é gravado.
+  Quem administra continua provisório (coordenação) até a resposta da [P4](pendencias.md); mudar isso é dar a permissão a outro perfil pela própria tela.
+- **Por quê:** sem essa trava, um clique errado deixaria a clínica sem ninguém capaz de corrigir as permissões, e só um SQL do dono resolveria.

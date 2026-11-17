@@ -36,3 +36,39 @@ export function useAcoesAtendimento() {
     trocarClinicas: useMutation({ mutationFn: ({ id, clinicas }) => api.put(`/atendimentos/${id}/clinicas`, { clinicas }), onSuccess: aoTerminar }),
   };
 }
+
+/** RN24: faltas não justificadas do paciente no semestre da data: { nao_justificadas, limite }. */
+export function useFaltasPaciente(idPaciente, dataReferencia) {
+  return useQuery({
+    queryKey: ['atendimentos', 'faltas', Number(idPaciente), dataReferencia],
+    queryFn: async () => (await api.get('/atendimentos/faltas', { id_paciente: idPaciente, data: dataReferencia })).data,
+    enabled: Boolean(idPaciente),
+  });
+}
+
+/** Professores ativos para escolher o responsável (busca por nome ou CRFa). */
+export function useProfessoresOpcoes(busca, habilitado = true) {
+  return useQuery({
+    queryKey: ['professores', 'opcoes', busca],
+    queryFn: async () => (await api.get('/alunos/professores-opcoes', { busca: busca || undefined })).data,
+    enabled: habilitado,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Equipe, realização e falta (etapa 6.3). A evolução também recarrega: os autores vêm da equipe. */
+export function useAcoesEquipe(idAtendimento) {
+  const cliente = useQueryClient();
+  const aoTerminar = () => {
+    cliente.invalidateQueries({ queryKey: ['atendimentos'] });
+    cliente.invalidateQueries({ queryKey: ['evolucao', Number(idAtendimento)] });
+  };
+  const base = `/atendimentos/${idAtendimento}`;
+  return {
+    incluir: useMutation({ mutationFn: (dados) => api.post(`${base}/equipe`, dados), onSuccess: aoTerminar }),
+    alterar: useMutation({ mutationFn: ({ idParticipante, dados }) => api.put(`${base}/equipe/${idParticipante}`, dados), onSuccess: aoTerminar }),
+    remover: useMutation({ mutationFn: (idParticipante) => api.delete(`${base}/equipe/${idParticipante}`), onSuccess: aoTerminar }),
+    realizar: useMutation({ mutationFn: (dados) => api.put(`${base}/realizar`, dados), onSuccess: aoTerminar }),
+    registrarFalta: useMutation({ mutationFn: (dados) => api.put(`${base}/falta`, dados), onSuccess: aoTerminar }),
+  };
+}

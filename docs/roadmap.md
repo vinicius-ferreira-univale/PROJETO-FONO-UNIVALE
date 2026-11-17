@@ -109,7 +109,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 6.3 | Equipe do atendimento, registrar REALIZADO (exige SUPERVISIONOU), falta (justificada, quem/quando), contagem de faltas (C3) | Back | M05 RF16–18, RN19, RN22–24 | ☑️ (quem recebe EQUIPE_GERENCIAR: P2) | R-068 |
 | 6.4 | Agenda dia/semana com filtros por clínica, professor e aluno (aluno vê só os seus) | Front | M05 RF19 | ☑️ | R-028 |
 | 6.5a | Tela do atendimento: dados, clínicas, equipe (leitura), remarcar, cancelar | Front | M05 RF15 | ☑️ | R-029 |
-| 6.5b | Tela do atendimento: montar equipe, realizar, registrar falta, alerta de faltas (destaque em 2) | Front | M05 RF16–18 | 🔒 P2 (depende da 6.3) | |
+| 6.5b | Tela do atendimento: montar equipe, realizar, registrar falta, alerta de faltas (destaque em 2) | Front | M05 RF16–18 | ☑️ (quem vê os botões: P2) | R-069 |
 
 ## Fase 7 — Documentos clínicos (M06–M09) · *marco: fluxo aluno → professor → Vivver*
 

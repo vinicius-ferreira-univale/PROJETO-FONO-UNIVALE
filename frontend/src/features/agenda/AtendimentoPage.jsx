@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import {
-  Alert, Badge, Button, Card, CardBody, CardHeader, EmptyState, Field, Input, LoadingState, Modal, Page, PageHeader, Textarea, useToast,
+  Alert, Badge, Button, Card, CardBody, CardHeader, Field, Input, LoadingState, Modal, Page, PageHeader, Textarea, useToast,
 } from '../../components/ui';
-import { SITUACAO_ATENDIMENTO, TIPO_PARTICIPACAO } from '../../lib/dominio';
-import { data, dataHora, diaSemana, hora, texto } from '../../lib/format';
+import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
+import { data, dataHora, diaSemana, hora } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useAcoesAtendimento, useAtendimento } from './api';
 import { EscolherClinicas } from './EscolherClinicas';
+import { EquipeAtendimento } from './EquipeAtendimento';
+import { AlertaFaltas, Realizar, RegistrarFalta } from './SessaoAtendimento';
 import { EvolucaoEditor } from '../evolucoes/EvolucaoEditor';
 import { PtdEditor } from '../ptds/PtdEditor';
 
@@ -107,7 +109,7 @@ function TrocarClinicas({ atendimento, onFechar }) {
   );
 }
 
-/** Tela do atendimento. Equipe, realização e falta entram na etapa 6.3; PTD na 7.5/7.6. */
+/** Tela do atendimento: dados, clínicas, equipe, realizar/falta (6.5b), evolução e PTD. */
 export default function AtendimentoPage() {
   const { id } = useParams();
   const { pode } = useSessao();
@@ -139,6 +141,8 @@ export default function AtendimentoPage() {
         acoes={(
           <>
             <Badge tom={situacao?.tom}>{situacao?.rotulo ?? a.situacao}</Badge>
+            {agendado && pode('EQUIPE_GERENCIAR') && <Button onClick={() => setJanela('realizar')}>Realizado</Button>}
+            {agendado && pode('FALTA_REGISTRAR') && <Button variante="secundaria" onClick={() => setJanela('falta')}>Faltou</Button>}
             {agendado && podeAgendar && (
               <>
                 <Button variante="secundaria" onClick={() => setJanela('remarcar')}>Remarcar</Button>
@@ -149,9 +153,15 @@ export default function AtendimentoPage() {
         )}
       />
 
-      {a.justificativa_situacao && (
+      {a.situacao === 'FALTOU' && (
+        <Alert tom={a.falta_justificada ? 'info' : 'alerta'} titulo={a.falta_justificada ? 'Falta justificada' : 'Falta sem justificativa'} className="mb-4">
+          {a.justificativa_situacao || 'Sem observação.'}
+        </Alert>
+      )}
+      {a.situacao !== 'FALTOU' && a.justificativa_situacao && (
         <Alert tom="alerta" titulo={`Motivo (${situacao?.rotulo?.toLowerCase()})`} className="mb-4">{a.justificativa_situacao}</Alert>
       )}
+      {agendado && <AlertaFaltas atendimento={a} className="mb-4" />}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
@@ -172,21 +182,7 @@ export default function AtendimentoPage() {
           </CardBody>
         </Card>
 
-        <Card className="lg:col-span-2">
-          <CardHeader titulo="Equipe" descricao="Montagem da equipe, registro de realização e de falta: etapa 6.3." />
-          {a.equipe.length === 0 ? (
-            <EmptyState titulo="Equipe ainda não definida" />
-          ) : (
-            <ul className="divide-y divide-borda">
-              {a.equipe.map((p) => (
-                <li key={p.id_atendimento_participante} className="flex items-center justify-between gap-2 px-4 py-2.5">
-                  <span>{p.nome} <span className="text-sm text-texto-suave">{p.ra ? `RA ${p.ra}` : texto(p.registro_crfa)}</span></span>
-                  <Badge tom={TIPO_PARTICIPACAO[p.tipo_participacao]?.tom}>{TIPO_PARTICIPACAO[p.tipo_participacao]?.rotulo}</Badge>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
+        <EquipeAtendimento atendimento={a} podeGerenciar={pode('EQUIPE_GERENCIAR')} />
       </div>
 
       {pode('DOCUMENTO_LER') && (
@@ -202,6 +198,8 @@ export default function AtendimentoPage() {
       {janela === 'remarcar' && <Remarcar atendimento={a} onFechar={fechar} />}
       {janela === 'cancelar' && <Cancelar atendimento={a} onFechar={fechar} />}
       {janela === 'clinicas' && <TrocarClinicas atendimento={a} onFechar={fechar} />}
+      {janela === 'realizar' && <Realizar atendimento={a} onFechar={fechar} />}
+      {janela === 'falta' && <RegistrarFalta atendimento={a} onFechar={fechar} />}
     </Page>
   );
 }

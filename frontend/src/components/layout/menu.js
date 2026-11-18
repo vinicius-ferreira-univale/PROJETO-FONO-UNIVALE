@@ -16,6 +16,7 @@ export const MENU = [
     grupo: 'Gestão clínica',
     itens: [
       { rota: '/pacientes', rotulo: 'Pacientes', icone: 'paciente', permissao: 'PACIENTE_VER', principal: true },
+      { rota: '/cadastros/responsaveis', rotulo: 'Responsáveis', icone: 'pacientes', permissao: 'RESPONSAVEL_CADASTRAR' },
       { rota: '/cadastros/clinicas', rotulo: 'Clínicas', icone: 'clinica', permissao: 'CLINICA_GERENCIAR' },
       { rota: '/cadastros/exames', rotulo: 'Exames', icone: 'exame', permissao: 'CLINICA_GERENCIAR' },
     ],

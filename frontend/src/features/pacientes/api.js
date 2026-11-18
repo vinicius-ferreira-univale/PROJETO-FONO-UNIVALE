@@ -82,3 +82,32 @@ export function useMudarSituacao(idPaciente) {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['pacientes'] }),
   });
 }
+
+/** Tela de Responsáveis (12.4): lista paginada { data, meta } com a quantidade de pacientes de cada um. */
+export function useListaResponsaveis(filtros) {
+  return useQuery({
+    queryKey: ['responsaveis', 'tela', filtros],
+    queryFn: () => api.get('/responsaveis', filtros),
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** Ficha do responsável com os pacientes vinculados (abrir grava VIEW, LGPD). */
+export function useResponsavel(id) {
+  return useQuery({
+    queryKey: ['responsaveis', 'ficha', Number(id)],
+    queryFn: async () => (await api.get(`/responsaveis/${id}`)).data,
+    enabled: Boolean(id),
+  });
+}
+
+export function useSalvarResponsavel() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, dados }) => (id ? api.put(`/responsaveis/${id}`, dados) : api.post('/responsaveis', dados)),
+    onSuccess: () => {
+      cliente.invalidateQueries({ queryKey: ['responsaveis'] });
+      cliente.invalidateQueries({ queryKey: ['pacientes'] });
+    },
+  });
+}

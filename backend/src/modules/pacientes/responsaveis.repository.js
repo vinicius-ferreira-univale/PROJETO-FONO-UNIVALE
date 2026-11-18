@@ -21,7 +21,12 @@ const responsaveisRepository = {
       `SELECT COUNT(*) AS total FROM RESPONSAVEIS r JOIN PESSOAS pe ON pe.id_pessoa = r.id_pessoa WHERE ${where}`,
       params,
     );
-    const itens = await db.query(`${SELECT_RESPONSAVEL} WHERE ${where} ORDER BY pe.nome_completo LIMIT ? OFFSET ?`, [...params, limite, deslocamento]);
+    // Na lista, também quantos pacientes cada responsável tem (tela de Responsáveis, 12.4).
+    const comContagem = SELECT_RESPONSAVEL.replace(
+      'pe.whatsapp',
+      'pe.whatsapp, (SELECT COUNT(*) FROM RESPONSAVEIS_PACIENTES rp WHERE rp.id_responsavel = r.id_responsavel) AS pacientes',
+    );
+    const itens = await db.query(`${comContagem} WHERE ${where} ORDER BY r.situacao, pe.nome_completo LIMIT ? OFFSET ?`, [...params, limite, deslocamento]);
     return { itens, total };
   },
 

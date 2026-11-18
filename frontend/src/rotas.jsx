@@ -11,6 +11,7 @@ import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
 import PermissoesPage from './features/sistema/PermissoesPage';
 import ExamesPage from './features/sistema/ExamesPage';
+import ResponsaveisPage from './features/pacientes/ResponsaveisPage';
 import ClinicasPage from './features/sistema/ClinicasPage';
 import AcademicoPage from './features/academico/AcademicoPage';
 import EquipePage from './features/equipe/EquipePage';
@@ -62,6 +63,7 @@ export const roteador = createBrowserRouter([
       { path: 'cadastros/academico', element: <AcademicoPage /> },
       { path: 'cadastros/clinicas', element: <ClinicasPage /> },
       { path: 'cadastros/exames', element: <ExamesPage /> },
+      { path: 'cadastros/responsaveis', element: <ResponsaveisPage /> },
       { path: 'sistema/modelos-texto', element: <ModelosTextoPage /> },
       { path: 'sistema/configuracoes', element: <ConfiguracoesPage /> },
       { path: 'sistema/permissoes', element: <PermissoesPage /> },

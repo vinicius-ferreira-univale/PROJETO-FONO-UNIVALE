@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Alert, Button, Field, Input, LoadingState, Modal, useToast } from '../../components/ui';
 import { cn } from '../../lib/cn';
-import { idade } from '../../lib/format';
+import { data, diaSemana, idade } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { usePacientes } from '../pacientes/api';
-import { useAcoesAtendimento } from './api';
+import { useAcoesAtendimento, useClinicasOpcoes } from './api';
 import { EscolherClinicas } from './EscolherClinicas';
 
 /** Agendar atendimento: paciente (busca), data, hora e clínicas. */
@@ -18,6 +18,8 @@ export function AgendarForm({ dataInicial, pacienteInicial, onFechar, aoAgendar 
   const [erro, setErro] = useState(null);
   const pacientes = usePacientes({ busca: buscaAtrasada || undefined, situacao: 'ATIVO', porPagina: 8 });
   const { agendar } = useAcoesAtendimento();
+  const opcoesClinicas = useClinicasOpcoes();
+  const nomesClinicas = (opcoesClinicas.data || []).filter((c) => clinicas.includes(c.id_clinica)).map((c) => c.clinica);
   const toast = useToast();
   const porCampo = erro?.porCampo || {};
 
@@ -37,7 +39,7 @@ export function AgendarForm({ dataInicial, pacienteInicial, onFechar, aoAgendar 
     <Modal
       aberto
       onFechar={onFechar}
-      titulo="Agendar atendimento"
+      titulo="Novo atendimento"
       rodape={(
         <>
           <Button variante="secundaria" onClick={onFechar}>Cancelar</Button>
@@ -85,6 +87,17 @@ export function AgendarForm({ dataInicial, pacienteInicial, onFechar, aoAgendar 
         </div>
 
         <EscolherClinicas valor={clinicas} onMudar={setClinicas} erro={porCampo.clinicas} />
+
+        {/* Resumo antes de confirmar (como no protótipo) */}
+        <div className="rounded-xl border border-primaria/25 bg-primaria-suave/60 px-4 py-3 text-sm">
+          <p className="mb-2 font-semibold text-primaria">Resumo do agendamento</p>
+          <dl className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+            <div><dt className="inline text-texto-suave">Paciente: </dt><dd className="inline font-medium">{paciente?.nome_completo || <em className="font-normal text-texto-suave">não escolhido</em>}</dd></div>
+            <div><dt className="inline text-texto-suave">Quando: </dt><dd className="inline font-medium">{dia ? `${diaSemana(dia)}, ${data(dia)}${hora ? ` às ${hora}` : ''}` : '—'}</dd></div>
+            <div className="sm:col-span-2"><dt className="inline text-texto-suave">Clínicas: </dt><dd className="inline font-medium">{nomesClinicas.join(', ') || <em className="font-normal text-texto-suave">nenhuma</em>}</dd></div>
+          </dl>
+          <p className="mt-2 text-xs text-texto-suave">Nasce como "Agendado". A equipe, a realização e a falta são registradas na tela do atendimento.</p>
+        </div>
       </div>
     </Modal>
   );

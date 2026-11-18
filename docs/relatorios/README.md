@@ -92,7 +92,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-079](R-079_2026-11-17_listas-acoes.md) | 2026-11-17 | 12.2 | Listas com Ver/Editar/Inativar e janelas modais | `48ba128` |
 | [R-080](R-080_2026-11-17_exames-clinicas.md) | 2026-11-17 | 12.8 | Exames dentro das clínicas (migração 003) | `a8b8432` |
 | [R-081](R-081_2026-11-17_menu-prototipo.md) | 2026-11-17 | 12.3 | Menu no estilo do protótipo e cor da marca | `7004ff0` |
-| [R-082](R-082_2026-11-17_tela-responsaveis.md) | 2026-11-17 | 12.4 | Tela de Responsáveis | ver git log |
+| [R-082](R-082_2026-11-17_tela-responsaveis.md) | 2026-11-17 | 12.4 | Tela de Responsáveis | `82bb350` |
+| [R-083](R-083_2026-11-17_agenda-mes-lista.md) | 2026-11-17 | 12.5 | Agenda com visões Mês e Lista e resumo do agendamento | ver git log |
 
 ## Modelo
 

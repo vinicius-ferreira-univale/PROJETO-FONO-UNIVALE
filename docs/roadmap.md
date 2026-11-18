@@ -184,7 +184,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 12.1 | Cabeçalho de fora a fora (marca; avisos, tema e menu do usuário à direita), menu lateral limpo, sombras e cantos novos, janela modal no centro com fundo translúcido desfocado | Front | ADR-18 | ☑️ | R-078 |
 | 12.3 | Menu no estilo do protótipo: lateral escuro e recolhível, grupos (Principal, Gestão clínica, Gestão acadêmica, Administração), ícones próprios, trilha no cabeçalho, atalhos Alunos/Professores/Secretaria/Matrículas/Períodos; cor principal = azul da marca | Front | ADR-21 | ☑️ | R-081 |
 | 12.4 | Tela de Responsáveis (lista, Ver, Editar, Inativar, pacientes vinculados) | Back + Front | análise do protótipo | ☑️ | R-082 |
-| 12.5 | Agenda: visão Lista e Mês (com "+" no dia), janela de novo atendimento com resumo e equipe | Front | análise do protótipo | ⏳ | |
+| 12.5 | Agenda: visão Lista e Mês (com "+" no dia), janela de novo atendimento com resumo | Front | análise do protótipo | ☑️ (equipe continua na tela do atendimento) | R-083 |
 | 12.6 | Dashboard da coordenação/secretaria: cartões e gráficos (atendimentos por mês e por situação) | Back + Front | análise do protótipo | ⏳ | |
 | 12.7 | Grupos em cartões com membros; pacientes com local físico | Back + Front | análise do protótipo | ⏳ | |
 | 12.8 | **Exames dentro das clínicas:** catálogo de exames (CRUD) e vínculo clínica × exame no cadastro da clínica | Banco + Back + Front | ADR-20 | ☑️ (vale após a migração 003) | R-080 |

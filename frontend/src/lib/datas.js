@@ -36,3 +36,23 @@ export function fimDeSemana(iso) {
   const dia = paraData(iso).getUTCDay();
   return dia === 0 || dia === 6;
 }
+
+/** Primeiro dia do mês: '2026-11-17' → '2026-11-01'. */
+export function inicioMes(iso) {
+  return `${iso.slice(0, 7)}-01`;
+}
+
+/** Último dia do mês: '2026-11-17' → '2026-11-30'. */
+export function fimMes(iso) {
+  const d = paraData(inicioMes(iso));
+  d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCDate(0);
+  return paraIso(d);
+}
+
+/** Mesmo dia 1, n meses depois (ou antes): somarMeses('2026-11-17', 1) → '2026-12-01'. */
+export function somarMeses(iso, n) {
+  const d = paraData(inicioMes(iso));
+  d.setUTCMonth(d.getUTCMonth() + n);
+  return paraIso(d);
+}

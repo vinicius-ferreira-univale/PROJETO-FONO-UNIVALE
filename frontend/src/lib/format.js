@@ -100,3 +100,10 @@ export function tamanhoArquivo(bytes) {
   }
   return `${v.toLocaleString('pt-BR', { maximumFractionDigits: i ? 1 : 0 })} ${unidades[i]}`;
 }
+
+/** '2026-11-17' → 'novembro de 2026' */
+export function mesAno(valor) {
+  if (!valor) return '—';
+  const [a, m] = String(valor).slice(0, 7).split('-').map(Number);
+  return new Date(Date.UTC(a, m - 1, 15)).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}

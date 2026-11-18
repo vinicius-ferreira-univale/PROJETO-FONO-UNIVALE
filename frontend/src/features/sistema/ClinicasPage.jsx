@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import {
-  AcoesLinha, Alert, Badge, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input, LoadingState, Modal,
-  Page, PageHeader, Tabela, useToast,
+  AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input,
+  LoadingState, Modal, Page, PageHeader, Select, Tabela, textoResumo, useToast, useVisaoLista,
 } from '../../components/ui';
-import { SITUACAO_CADASTRO } from '../../lib/dominio';
+import { SITUACAO_CADASTRO, opcoes } from '../../lib/dominio';
+import { filtrarPorTexto } from '../../lib/busca';
 import { plural } from '../../lib/format';
 import { useClinicas, useDefinirExamesClinica, useExames, useSalvarClinica } from './api';
 
@@ -122,7 +123,12 @@ export default function ClinicasPage() {
   const examesDa = (c) => (examesConsulta.data?.vinculos || [])
     .filter((v) => v.id_clinica === c.id_clinica).map((v) => ({ id_exame: v.id_exame, exame: v.exame }));
   const [janela, setJanela] = useState(null); // { tipo: 'nova' | 'ver' | 'editar' | 'situacao', clinica? }
-  const lista = consulta.data || [];
+  const todos = consulta.data || [];
+  const [busca, setBusca] = useState('');
+  const [situacaoFiltro, setSituacaoFiltro] = useState('');
+  const [visao, setVisao] = useVisaoLista('clinicas');
+  const lista = filtrarPorTexto(todos, busca, (c) => [c.clinica]) .filter((x) => !situacaoFiltro || x.situacao === situacaoFiltro);
+  const temFiltro = Boolean(busca || situacaoFiltro);
   const fechar = () => setJanela(null);
 
   const acoes = (c) => (
@@ -155,15 +161,28 @@ export default function ClinicasPage() {
           {examesConsulta.error.message} (migração 003 do banco).
         </Alert>
       )}
+      <BarraFiltros
+        busca={busca}
+        onBusca={setBusca}
+        placeholder="Buscar clínica pelo nome…"
+        temFiltro={temFiltro}
+        onLimpar={() => { setBusca(''); setSituacaoFiltro(''); }}
+        resumo={consulta.isSuccess ? textoResumo(lista.length, 'clínica', 'clínicas') : undefined}
+        visao={visao}
+        onVisao={setVisao}
+      >
+        <Select aria-label="Situação" vazio="Todas as situações" value={situacaoFiltro} onChange={(e) => setSituacaoFiltro(e.target.value)} opcoes={opcoes(SITUACAO_CADASTRO)} className="h-10 sm:w-48" />
+      </BarraFiltros>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
-      {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo="Nenhuma clínica cadastrada" /></Card>}
+      {consulta.isSuccess && lista.length === 0 && temFiltro && <Card><EmptyState titulo="Nada encontrado" descricao="Confira a busca ou limpe os filtros." /></Card>}
+      {consulta.isSuccess && todos.length === 0 && <Card><EmptyState titulo="Nenhuma clínica cadastrada" /></Card>}
       {lista.length > 0 && (
         <>
-          <div className="hidden md:block">
+          <div className={visao === 'lista' ? 'hidden md:block' : 'hidden'}>
             <Tabela colunas={colunas} linhas={lista} chave="id_clinica" onLinha={(c) => setJanela({ tipo: 'ver', clinica: c })} />
           </div>
-          <div className="md:hidden">
+          <div className={visao === 'lista' ? 'md:hidden' : ''}>
             <Cartoes
               linhas={lista}
               chave="id_clinica"

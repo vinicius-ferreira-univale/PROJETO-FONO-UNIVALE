@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
-  AcoesLinha, Alert, Badge, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input, LoadingState, Modal,
-  Page, PageHeader, Select, Tabela, useToast,
+  AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input,
+  LoadingState, Modal, Page, PageHeader, Select, Tabela, textoResumo, useToast, useVisaoLista, VisaoRegistros,
 } from '../../components/ui';
+import { filtrarPorTexto } from '../../lib/busca';
 import { cn } from '../../lib/cn';
 import { SITUACAO_CADASTRO, SITUACAO_MATRICULA, SITUACAO_PERIODO, opcoes, rotulo } from '../../lib/dominio';
 import { data, plural } from '../../lib/format';
@@ -79,7 +80,12 @@ function FormPeriodo({ periodo, onFechar }) {
 function Periodos() {
   const consulta = usePeriodos();
   const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar', periodo? }
-  const lista = consulta.data || [];
+  const todos = consulta.data || [];
+  const [busca, setBusca] = useState('');
+  const [situacaoFiltro, setSituacaoFiltro] = useState('');
+  const [visao, setVisao] = useVisaoLista('periodos');
+  const lista = filtrarPorTexto(todos, busca, (p) => [p.periodo]) .filter((x) => !situacaoFiltro || x.situacao === situacaoFiltro);
+  const temFiltro = Boolean(busca || situacaoFiltro);
   const fechar = () => setJanela(null);
   const situacao = (p) => <Badge tom={SITUACAO_PERIODO[p.situacao]?.tom}>{SITUACAO_PERIODO[p.situacao]?.rotulo}</Badge>;
   // Sem lixeira: o período é encerrado ou cancelado pela situação, na edição (ADR-19).
@@ -97,15 +103,28 @@ function Periodos() {
   return (
     <>
       <div className="mb-3 flex justify-end"><Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo período</Button></div>
+      <BarraFiltros
+        busca={busca}
+        onBusca={setBusca}
+        placeholder="Buscar período (ex.: 2026/2)…"
+        temFiltro={temFiltro}
+        onLimpar={() => { setBusca(''); setSituacaoFiltro(''); }}
+        resumo={consulta.isSuccess ? textoResumo(lista.length, 'período', 'períodos') : undefined}
+        visao={visao}
+        onVisao={setVisao}
+      >
+        <Select aria-label="Situação" vazio="Todas as situações" value={situacaoFiltro} onChange={(e) => setSituacaoFiltro(e.target.value)} opcoes={opcoes(SITUACAO_PERIODO)} className="h-10 sm:w-48" />
+      </BarraFiltros>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
-      {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo="Nenhum período cadastrado" descricao='Comece pelo semestre atual, ex.: "2026/2".' /></Card>}
+      {consulta.isSuccess && lista.length === 0 && temFiltro && <Card><EmptyState titulo="Nada encontrado" descricao="Confira a busca ou limpe os filtros." /></Card>}
+      {consulta.isSuccess && todos.length === 0 && <Card><EmptyState titulo="Nenhum período cadastrado" descricao='Comece pelo semestre atual, ex.: "2026/2".' /></Card>}
       {lista.length > 0 && (
         <>
-          <div className="hidden md:block">
+          <div className={visao === 'lista' ? 'hidden md:block' : 'hidden'}>
             <Tabela colunas={colunas} linhas={lista} chave="id_periodo_letivo" onLinha={(p) => setJanela({ tipo: 'ver', periodo: p })} />
           </div>
-          <div className="md:hidden">
+          <div className={visao === 'lista' ? 'md:hidden' : ''}>
             <Cartoes
               linhas={lista}
               chave="id_periodo_letivo"
@@ -197,7 +216,13 @@ function MudarSituacaoGrupo({ grupo, onFechar }) {
 function Grupos() {
   const consulta = useGrupos();
   const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar' | 'situacao', grupo? }
-  const lista = consulta.data || [];
+  const todos = consulta.data || [];
+  const [busca, setBusca] = useState('');
+  const [situacaoFiltro, setSituacaoFiltro] = useState('');
+  const [visao, setVisao] = useVisaoLista('grupos');
+  const lista = filtrarPorTexto(todos, busca, (g) => [g.grupo, ...g.alunos.map((a) => a.nome_completo)])
+    .filter((g) => !situacaoFiltro || g.situacao === situacaoFiltro);
+  const temFiltro = Boolean(busca || situacaoFiltro);
   const fechar = () => setJanela(null);
   const situacao = (g) => <Badge tom={SITUACAO_CADASTRO[g.situacao]?.tom}>{SITUACAO_CADASTRO[g.situacao]?.rotulo}</Badge>;
   const acoes = (g) => (
@@ -212,12 +237,32 @@ function Grupos() {
   return (
     <>
       <div className="mb-3 flex justify-end"><Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo grupo</Button></div>
+      <BarraFiltros
+        busca={busca}
+        onBusca={setBusca}
+        placeholder="Buscar grupo ou aluno…"
+        temFiltro={temFiltro}
+        onLimpar={() => { setBusca(''); setSituacaoFiltro(''); }}
+        resumo={consulta.isSuccess ? textoResumo(lista.length, 'grupo', 'grupos') : undefined}
+        visao={visao}
+        onVisao={setVisao}
+      >
+        <Select aria-label="Situação" vazio="Todas as situações" value={situacaoFiltro} onChange={(e) => setSituacaoFiltro(e.target.value)} opcoes={opcoes(SITUACAO_CADASTRO)} className="h-10 sm:w-48" />
+      </BarraFiltros>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
-      {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo="Nenhum grupo cadastrado" /></Card>}
+      {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo={temFiltro ? 'Nada encontrado' : 'Nenhum grupo cadastrado'} /></Card>}
       {lista.length > 0 && (
-        // Cartões com os alunos de matrícula ativa (como no protótipo), em todas as telas.
-        <Cartoes
+        // Lista (tabela) ou cartões com os alunos de matrícula ativa (como no protótipo).
+        <VisaoRegistros
+          visao={visao}
+          colunas={[
+            { titulo: 'Grupo', render: (g) => <span className="font-medium">{g.grupo}</span> },
+            { titulo: 'Alunos', render: (g) => plural(g.alunos.length, 'aluno matriculado', 'alunos matriculados') },
+            { titulo: 'Períodos', render: (g) => g.periodos.join(', ') || <span className="text-texto-suave">—</span> },
+            { titulo: 'Situação', render: situacao },
+            { titulo: 'Ações', render: acoes, direita: true, className: 'w-36' },
+          ]}
           linhas={lista}
           chave="id_grupo"
           onLinha={(g) => setJanela({ tipo: 'ver', grupo: g })}

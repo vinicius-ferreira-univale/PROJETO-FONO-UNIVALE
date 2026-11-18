@@ -5,25 +5,68 @@ import { Input } from './Field';
 
 // Padrão visual de listas (HARNESS): barra de filtros → resumo → tabela (computador) ou cartões (celular) → paginação.
 
-/** Busca + filtros que valem na hora + "Limpar filtros". */
-export function BarraFiltros({ busca, onBusca, placeholder = 'Buscar…', temFiltro, onLimpar, children }) {
+/**
+ * Barra de filtros padrão (Fase 12.13): um cartão do tamanho do conteúdo.
+ * Esquerda: busca + filtros (children) + "Limpar filtros". Direita: resumo ("8 clínicas") + Lista/Cartões.
+ * <BarraFiltros busca={…} onBusca={…} placeholder="…" temFiltro onLimpar resumo="8 clínicas" visao={visao} onVisao={setVisao}>…</BarraFiltros>
+ */
+export function BarraFiltros({ busca, onBusca, placeholder = 'Buscar…', temFiltro, onLimpar, resumo, visao, onVisao, children }) {
   return (
-    <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-      <Input
-        type="search"
-        value={busca}
-        onChange={(e) => onBusca(e.target.value)}
-        placeholder={placeholder}
-        aria-label={placeholder}
-        className="sm:max-w-sm"
-      />
-      {children}
-      {temFiltro && (
-        <Button variante="fantasma" tamanho="sm" onClick={onLimpar} className="self-start sm:self-auto">
-          Limpar filtros
-        </Button>
+    <div className="mb-4 flex flex-col gap-3 rounded-xl border border-borda bg-superficie p-3 shadow-cartao lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+        {onBusca && (
+          <div className="relative sm:w-72">
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-texto-suave" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" strokeLinecap="round" />
+            </svg>
+            <Input
+              type="search"
+              value={busca}
+              onChange={(e) => onBusca(e.target.value)}
+              placeholder={placeholder}
+              aria-label={placeholder}
+              className="h-10 pl-9"
+            />
+          </div>
+        )}
+        {children}
+        {temFiltro && (
+          <Button variante="fantasma" tamanho="sm" onClick={onLimpar} className="self-start sm:self-auto">
+            Limpar filtros
+          </Button>
+        )}
+      </div>
+      {(resumo !== undefined || onVisao) && (
+        <div className="flex items-center justify-between gap-3 lg:justify-end">
+          {resumo !== undefined && <span className="whitespace-nowrap text-sm text-texto-suave" aria-live="polite">{resumo}</span>}
+          {onVisao && <AlternarVisao visao={visao} onMudar={onVisao} />}
+        </div>
       )}
     </div>
+  );
+}
+
+/** "8 clínicas" / "1 clínica" / "Buscando…" para o resumo da barra. */
+export function textoResumo(total, singular, plural, carregando = false) {
+  if (carregando && total === undefined) return 'Buscando…';
+  if (total === undefined || total === null) return '';
+  return `${total} ${total === 1 ? singular : plural}`;
+}
+
+/**
+ * Registros em Lista (tabela no computador; cartões no celular) ou Cartões (sempre), conforme `visao`.
+ * Mesmas props de Tabela + Cartoes: colunas, linhas, chave, onLinha, render (cartão), acoes (rodapé do cartão).
+ */
+export function VisaoRegistros({ visao = 'lista', colunas, linhas, chave, onLinha, render, acoes }) {
+  return (
+    <>
+      <div className={visao === 'lista' ? 'hidden md:block' : 'hidden'}>
+        <Tabela colunas={colunas} linhas={linhas} chave={chave} onLinha={onLinha} />
+      </div>
+      <div className={visao === 'lista' ? 'md:hidden' : ''}>
+        <Cartoes linhas={linhas} chave={chave} onLinha={onLinha} render={render} acoes={acoes} />
+      </div>
+    </>
   );
 }
 
@@ -66,13 +109,13 @@ export function AlternarVisao({ visao, onMudar }) {
       type="button"
       onClick={() => onMudar(valor)}
       aria-pressed={visao === valor}
-      className={cn('h-8 rounded-md px-3 text-sm', visao === valor ? 'bg-superficie text-texto shadow-sm' : 'text-texto-suave hover:text-texto')}
+      className={cn('h-8 rounded-md px-3 text-sm transition-colors', visao === valor ? 'bg-primaria font-medium text-primaria-texto shadow-cartao' : 'text-texto-suave hover:text-texto')}
     >
       {rotulo}
     </button>
   );
   return (
-    <div className="hidden rounded-lg bg-superficie-2 p-0.5 lg:inline-flex">
+    <div className="hidden shrink-0 rounded-lg border border-borda bg-superficie-2 p-0.5 md:inline-flex" role="group" aria-label="Visão">
       {botao('lista', 'Lista')}
       {botao('cartoes', 'Cartões')}
     </div>

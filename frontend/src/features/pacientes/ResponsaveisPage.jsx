@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import {
-  AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Confirmar, Detalhes, EmptyState, Field, Icone, Input, LoadingState,
-  Modal, Page, PageHeader, Paginacao, ResumoLista, Tabela, useToast,
+  AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Confirmar, Detalhes, EmptyState, Field, Icone, Input,
+  LoadingState, Modal, Page, PageHeader, Paginacao, ResumoLista, Tabela, textoResumo, useToast, useVisaoLista,
 } from '../../components/ui';
 import { SITUACAO_CADASTRO } from '../../lib/dominio';
 import { cpf, data, plural, telefone, texto } from '../../lib/format';
@@ -136,6 +136,7 @@ export default function ResponsaveisPage() {
   const consulta = useListaResponsaveis({ busca: buscaAtrasada || undefined, pagina, porPagina: 20 });
   const lista = consulta.data?.data || [];
   const meta = consulta.data?.meta;
+  const [visao, setVisao] = useVisaoLista('responsaveis');
   const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar' | 'situacao', responsavel? }
   const fechar = () => setJanela(null);
 
@@ -176,17 +177,19 @@ export default function ResponsaveisPage() {
         placeholder="Nome, CPF ou telefone"
         temFiltro={Boolean(busca)}
         onLimpar={() => { setBusca(''); setParams({}, { replace: true }); }}
+        resumo={textoResumo(meta?.total, 'responsável', 'responsáveis', consulta.isFetching)}
+        visao={visao}
+        onVisao={setVisao}
       />
-      <ResumoLista total={meta?.total} singular="responsável" plural="responsáveis" carregando={consulta.isFetching} />
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
       {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo={busca ? 'Ninguém encontrado' : 'Nenhum responsável cadastrado'} /></Card>}
       {lista.length > 0 && (
         <>
-          <div className="hidden md:block">
+          <div className={visao === 'lista' ? 'hidden md:block' : 'hidden'}>
             <Tabela colunas={colunas} linhas={lista} chave="id_responsavel" onLinha={(r) => setJanela({ tipo: 'ver', responsavel: r })} />
           </div>
-          <div className="md:hidden">
+          <div className={visao === 'lista' ? 'md:hidden' : ''}>
             <Cartoes
               linhas={lista}
               chave="id_responsavel"

@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
 import { cn } from '../../lib/cn';
 
-/** Área de conteúdo de uma tela: alinhada à esquerda, com as mesmas margens da trilha (Fase 12.12). */
-export function Page({ largura = 'normal', className, children }) {
+/** Área de conteúdo: 80% da largura, centralizada, igual em todas as telas (Fase 12.13). `largura` fica por compatibilidade. */
+export function Page({ largura, className, children }) {
   return (
-    <div className={cn('w-full px-4 pb-8 pt-4 sm:px-6 lg:px-8', largura === 'larga' ? 'max-w-[1600px]' : 'max-w-6xl', className)}>
+    <div className={cn('mx-auto w-full px-4 pb-10 pt-6 sm:px-6 lg:w-4/5 lg:px-0', className)}>
       {children}
     </div>
   );

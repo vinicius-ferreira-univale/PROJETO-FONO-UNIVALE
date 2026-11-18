@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import {
-  AcoesLinha, Alert, Badge, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input, LoadingState, Modal,
-  Page, PageHeader, Tabela, Textarea, useToast,
+  AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input,
+  LoadingState, Modal, Page, PageHeader, Select, Tabela, Textarea, textoResumo, useToast, useVisaoLista,
 } from '../../components/ui';
-import { SITUACAO_CADASTRO } from '../../lib/dominio';
+import { SITUACAO_CADASTRO, opcoes } from '../../lib/dominio';
+import { filtrarPorTexto } from '../../lib/busca';
 import { useModelosTexto, useSalvarModeloTexto } from './api';
 
 function FormModelo({ modelo, proximaOrdem, onFechar }) {
@@ -93,7 +94,12 @@ const Chip = ({ children }) => (
 export default function ModelosTextoPage() {
   const consulta = useModelosTexto(true);
   const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar' | 'situacao', modelo? }
-  const lista = consulta.data || [];
+  const todos = consulta.data || [];
+  const [busca, setBusca] = useState('');
+  const [situacaoFiltro, setSituacaoFiltro] = useState('');
+  const [visao, setVisao] = useVisaoLista('modelos-texto');
+  const lista = filtrarPorTexto(todos, busca, (m) => [m.nome_botao, m.texto]) .filter((x) => !situacaoFiltro || x.situacao === situacaoFiltro);
+  const temFiltro = Boolean(busca || situacaoFiltro);
   const proximaOrdem = lista.reduce((max, m) => Math.max(max, m.ordem), 0) + 1;
   const fechar = () => setJanela(null);
 
@@ -122,17 +128,30 @@ export default function ModelosTextoPage() {
         descricao="Textos-padrão que viram botões na tela da evolução, na ordem abaixo."
         acoes={<Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo modelo</Button>}
       />
+      <BarraFiltros
+        busca={busca}
+        onBusca={setBusca}
+        placeholder="Buscar no botão ou no texto…"
+        temFiltro={temFiltro}
+        onLimpar={() => { setBusca(''); setSituacaoFiltro(''); }}
+        resumo={consulta.isSuccess ? textoResumo(lista.length, 'modelo', 'modelos') : undefined}
+        visao={visao}
+        onVisao={setVisao}
+      >
+        <Select aria-label="Situação" vazio="Todas as situações" value={situacaoFiltro} onChange={(e) => setSituacaoFiltro(e.target.value)} opcoes={opcoes(SITUACAO_CADASTRO)} className="h-10 sm:w-48" />
+      </BarraFiltros>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
-      {consulta.isSuccess && lista.length === 0 && (
+      {consulta.isSuccess && lista.length === 0 && temFiltro && <Card><EmptyState titulo="Nada encontrado" descricao="Confira a busca ou limpe os filtros." /></Card>}
+      {consulta.isSuccess && todos.length === 0 && (
         <Card><EmptyState titulo="Nenhum modelo cadastrado" descricao='Comece por "FALTOU" e "CANCELADO".' /></Card>
       )}
       {lista.length > 0 && (
         <>
-          <div className="hidden md:block">
+          <div className={visao === 'lista' ? 'hidden md:block' : 'hidden'}>
             <Tabela colunas={colunas} linhas={lista} chave="id_modelo_texto" onLinha={(m) => setJanela({ tipo: 'ver', modelo: m })} />
           </div>
-          <div className="md:hidden">
+          <div className={visao === 'lista' ? 'md:hidden' : ''}>
             <Cartoes
               linhas={lista}
               chave="id_modelo_texto"

@@ -180,3 +180,20 @@
 - **Análise do print:** Tailwind (paleta padrão) + ícones **lucide** + gráficos **Recharts** (a dica "Realizados : 22" com faixa cinza é a padrão do Recharts). **Não há sinais de shadcn/ui**.
 - **Como reproduzimos:** com tokens do tema, Tailwind e SVG, sem instalar Recharts, shadcn nem lucide. O HARNESS proíbe bibliotecas de UI, a instalação de pacotes está bloqueada neste ambiente, e o resultado visual é o mesmo.
 - **Gráfico de rosca:** a orientação de visualização prefere barras, mas o dono pediu os tipos do protótipo. A rosca leva a legenda com nome e número, então a cor nunca aparece sozinha.
+
+## ADR-25 — Professor, secretaria e coordenação fazem o CRUD dos cadastros (12.13, migração 005; substitui a "consulta só" da ADR-22)
+- **Decisão (dono, 18/11):** "professor, secretaria, coordenador e admin devem poder realizar o CRUD para cadastro no sistema".
+  - **PROFESSOR** (e a coordenação, que soma o perfil): pacientes, responsáveis, equipe, clínicas e exames, acadêmico.
+  - **Secretaria:** também o acadêmico (os demais ela já tinha).
+  - Não existe perfil "admin": a coordenação faz esse papel.
+  - **Aluno:** continua sem cadastros.
+- **Não muda:** "excluir" continua inativando (ADR-19); paciente e documento clínico nunca são apagados; **agendar e registrar falta** esperam a P1 da clínica.
+- **Por quê:** nos testes, nenhum perfil conseguia cadastrar pacientes (nem a coordenação), e o professor só consultava a equipe. Isso não atende o uso da clínica-escola.
+
+## ADR-26 — Padrão de páginas e listas: 80% centralizado, trilha no cabeçalho, barra de filtros única, Lista/Cartões (12.13)
+- **Decisão (dono, 18/11):**
+  - **conteúdo:** 80% da largura, centralizado, em todas as telas;
+  - **trilha** no cabeçalho, com a tela atual em destaque (o título repetido saiu);
+  - **filtros:** num **cartão único** do tamanho do conteúdo (busca + filtros à esquerda; "N registros" + Lista/Cartões à direita);
+  - **toda lista de cadastro** oferece Lista ou Cartões, e a escolha de cada tela fica guardada no navegador.
+- **Exceções, porque não são listas de cadastro:** Agenda (Dia/Semana/Mês/Lista próprios), Documentos pendentes, Avisos, Relatórios, Matrículas, Permissões e Configurações.

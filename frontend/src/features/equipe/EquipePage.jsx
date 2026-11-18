@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
-  AcoesLinha, Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, Confirmar, EmptyState, Field, Icone, Input, LoadingState, Modal, Page, PageHeader,
-  Paginacao, ResumoLista, Select, Tabela, useToast, useVisaoLista,
+  AcoesLinha, Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, Confirmar, EmptyState, Field, Icone, Input,
+  LoadingState, Modal, Page, PageHeader, Paginacao, ResumoLista, Select, Tabela, textoResumo, useToast, useVisaoLista,
 } from '../../components/ui';
 import { PERFIL, SITUACAO_USUARIO, opcoes, rotulo } from '../../lib/dominio';
 import { cpf, dataHora, telefone, texto } from '../../lib/format';
@@ -216,14 +216,14 @@ export default function EquipePage() {
         onBusca={(v) => { setBusca(v); mudar('busca', v.trim()); }}
         placeholder="Nome, e-mail, RA ou CPF"
         temFiltro={temFiltro}
+        resumo={textoResumo(meta?.total, 'cadastro', 'cadastros', consulta.isFetching)}
+        visao={visao}
+        onVisao={setVisao}
         onLimpar={() => { setBusca(''); setParams({}, { replace: true }); }}
       >
-        <Select aria-label="Tipo" vazio="Todos os tipos" opcoes={TIPOS.map((t) => ({ valor: t, rotulo: PERFIL[t].rotulo }))} value={tipo} onChange={(e) => mudar('tipo', e.target.value)} className="sm:w-48" />
-        <Select aria-label="Acesso" vazio="Qualquer acesso" opcoes={opcoes(SITUACAO_USUARIO)} value={situacao} onChange={(e) => mudar('situacao', e.target.value)} className="sm:w-48" />
+        <Select aria-label="Tipo" vazio="Todos os tipos" opcoes={TIPOS.map((t) => ({ valor: t, rotulo: PERFIL[t].rotulo }))} value={tipo} onChange={(e) => mudar('tipo', e.target.value)} className="h-10 sm:w-48" />
+        <Select aria-label="Acesso" vazio="Qualquer acesso" opcoes={opcoes(SITUACAO_USUARIO)} value={situacao} onChange={(e) => mudar('situacao', e.target.value)} className="h-10 sm:w-48" />
       </BarraFiltros>
-      <ResumoLista total={meta?.total} singular="cadastro" plural="cadastros" carregando={consulta.isFetching}>
-        <AlternarVisao visao={visao} onMudar={setVisao} />
-      </ResumoLista>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
       {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo={temFiltro ? 'Ninguém encontrado' : 'Nenhum cadastro'} /></Card>}

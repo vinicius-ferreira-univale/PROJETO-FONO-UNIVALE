@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import {
-  AcoesLinha, Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, EmptyState, Icone, LoadingState, Modal, Page, PageHeader,
-  Paginacao, ResumoLista, Select, Tabela, useVisaoLista,
+  AcoesLinha, Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, EmptyState, Icone, LoadingState, Modal, Page,
+  PageHeader, Paginacao, ResumoLista, Select, Tabela, textoResumo, useVisaoLista,
 } from '../../components/ui';
 import { SITUACAO_PACIENTE, opcoes } from '../../lib/dominio';
 import { data, idade, nomeCurto, texto } from '../../lib/format';
@@ -111,6 +111,9 @@ export default function PacientesPage() {
         onBusca={aoBuscar}
         placeholder="Nome, prontuário, CPF ou CNS"
         temFiltro={temFiltro}
+        resumo={textoResumo(meta?.total, 'paciente', 'pacientes', consulta.isFetching)}
+        visao={visao}
+        onVisao={setVisao}
         onLimpar={() => { setBusca(''); setParams({}, { replace: true }); }}
       >
         <Select
@@ -119,13 +122,10 @@ export default function PacientesPage() {
           opcoes={opcoes(SITUACAO_PACIENTE)}
           value={situacao}
           onChange={(e) => mudar('situacao', e.target.value)}
-          className="sm:w-56"
+          className="h-10 sm:w-56"
         />
       </BarraFiltros>
 
-      <ResumoLista total={meta?.total} singular="paciente" plural="pacientes" carregando={consulta.isFetching}>
-        <AlternarVisao visao={visao} onMudar={setVisao} />
-      </ResumoLista>
 
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar os pacientes">{consulta.error.message}</Alert>}

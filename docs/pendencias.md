@@ -9,7 +9,7 @@
 
 | # | Pergunta | Impacto quando decidir | Bloqueia | Módulo |
 |---|---|---|---|---|
-| P1 | Professores também agendam, cadastram pacientes e responsáveis e registram faltas, ou só a secretária? | Linhas em `PERFIS_PERMISSOES` (migração) | 4.6 / 6.2 | [M01](modulos/m01-acesso-e-permissoes.md) |
+| P1 | Professores também agendam, cadastram pacientes e responsáveis e registram faltas, ou só a secretária? **(18/11: o dono decidiu que professores cadastram — ADR-25/migração 005; falta a clínica dizer sobre agendar e registrar falta.)** | Linhas em `PERFIS_PERMISSOES` (migração) | 4.6 / 6.2 | [M01](modulos/m01-acesso-e-permissoes.md) |
 | P2 | Quem monta a equipe do atendimento: a secretária ao agendar, o professor, ou o aluno se adicionando? | Linhas em `PERFIS_PERMISSOES` (`EQUIPE_GERENCIAR`) | 6.3 | [M05](modulos/m05-agenda-e-atendimentos.md) |
 | P3 | A secretária pode trocar o aluno responsável? | Linha em `PERFIS_PERMISSOES` | 5.4 | [M04](modulos/m04-pacientes.md) |
 | P4 | Quem administra as permissões: só a coordenadora (provisório) ou todos os professores? | Linha em `PERFIS_PERMISSOES` | 8.12 | [M01](modulos/m01-acesso-e-permissoes.md) |

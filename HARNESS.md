@@ -124,7 +124,8 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - Tema claro/escuro por variáveis no `tailwind.config.js` (classe `dark` troca as variáveis); telas não usam `dark:` nem cores fixas no JSX.
 - Componentes base em `src/components/ui/` (Button, Card, Field/Input/Select/Textarea, Badge, Modal, MenuSuspenso, Page/PageHeader,
   LoadingState/EmptyState/Alert, Toast) — reutilizar antes de criar markup novo.
-- **Layout (Fase 12, ADR-23):** menu lateral **azul-escuro de altura inteira** (marca + recolher no topo, grupos); cabeçalho fino só sobre o conteúdo (nome da tela; avisos, tema e usuário à direita); trilha no começo do conteúdo; `Page` alinhada à esquerda.
+- **Layout (Fase 12, ADR-23/26):** menu lateral **azul-escuro de altura inteira** (marca + recolher no topo, grupos); cabeçalho fino só sobre o conteúdo (**trilha com a tela atual em destaque**; avisos, tema e usuário à direita); `Page` = **80% da largura, centralizada**, em todas as telas.
+- **Listas de cadastro (ADR-26):** `BarraFiltros` (cartão: busca + filtros à esquerda; `resumo` + Lista/Cartões à direita) → `VisaoRegistros` (tabela ou cartões, `useVisaoLista` por tela). Cadastro pequeno filtra na própria lista com `filtrarPorTexto` (`lib/busca`).
   Janela modal sempre **no centro**, com fundo translúcido desfocado; sombras pelos tokens `shadow-cartao/elevado/flutuante`.
 - Código por feature: `src/features/<modulo>/` (páginas, componentes, `api.js` com os hooks).
 - Dados do servidor via **TanStack Query** nos `api.js`; telas não usam axios nem `useEffect` para buscar dados.

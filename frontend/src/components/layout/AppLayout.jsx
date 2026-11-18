@@ -8,7 +8,7 @@ import { MENU, itensPlanos } from './menu';
 
 // Estrutura de todas as telas internas (Fase 12):
 //  • computador (lg+): menu lateral azul-escuro de altura inteira (marca + recolher no topo, grupos); cabeçalho fino só sobre o
-//    conteúdo (nome da tela; avisos, tema e usuário à direita); trilha no começo do conteúdo;
+//    conteúdo (trilha com a tela atual em destaque; avisos, tema e usuário à direita);
 //  • celular: cabeçalho com a marca + barra inferior com 4 atalhos e "Mais". Avisos, tema e usuário sempre à direita.
 
 const CHAVE_RECOLHIDO = 'app-fono:menu-recolhido';
@@ -207,7 +207,19 @@ export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) 
           <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <span className="lg:hidden"><Marca /></span>
-              {ativo && <span className="hidden truncate text-[15px] text-texto-suave lg:block">{ativo.rotulo}</span>}
+              {ativo && (
+                <nav aria-label="Você está em" className="hidden min-w-0 items-center gap-2 text-sm md:flex">
+                  <Link to="/" aria-label="Início" className="text-texto-suave transition-colors hover:text-primaria"><Icone nome="inicio" className="h-4 w-4" /></Link>
+                  {grupoAtivo && grupoAtivo !== 'Principal' && (
+                    <>
+                      <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
+                      <span className="text-texto-suave">{grupoAtivo}</span>
+                    </>
+                  )}
+                  <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
+                  <span className="truncate rounded-md bg-primaria-suave px-2 py-0.5 font-semibold text-primaria">{ativo.rotulo}</span>
+                </nav>
+              )}
             </div>
 
             <div className="flex items-center gap-1 sm:gap-1.5">
@@ -234,19 +246,6 @@ export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) 
 
         {/* Conteúdo: espaço embaixo para a barra do celular */}
         <main className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
-          {ativo && ativo.rota !== '/' && (
-            <nav aria-label="Você está em" className="flex min-w-0 items-center gap-2 px-4 pt-5 text-sm sm:px-6 lg:px-8">
-              <Link to="/" aria-label="Início" className="text-texto-suave hover:text-texto"><Icone nome="inicio" className="h-4 w-4" /></Link>
-              {grupoAtivo && grupoAtivo !== 'Principal' && (
-                <>
-                  <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
-                  <span className="text-texto-suave">{grupoAtivo}</span>
-                </>
-              )}
-              <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
-              <span className="truncate font-medium text-texto">{ativo.rotulo}</span>
-            </nav>
-          )}
           <Outlet />
         </main>
       </div>

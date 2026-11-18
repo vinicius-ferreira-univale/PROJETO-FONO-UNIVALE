@@ -32,14 +32,16 @@ function TabelaFolha({ colunas, linhas }) {
 }
 
 /** Conteúdo depois de carregar (o hook do relatório é escolhido pela URL; a chave do componente muda junto). */
-function Conteudo({ relatorio, periodo, situacao }) {
+function Conteudo({ relatorio, periodo, situacao, dias }) {
   const { usuario } = useSessao();
   const consulta = relatorio.useDados(periodo, { situacao });
   if (consulta.isPending) return <LoadingState />;
   if (consulta.isError) return <Alert tom="perigo" titulo="Não foi possível gerar o relatório">{consulta.error.message}</Alert>;
   const dados = consulta.data;
+  const ctx = { periodo, situacao, dias };
   const filtros = [`Período: ${data(periodo.inicio)} a ${data(periodo.fim)}`];
   if (situacao) filtros.push(`Situação: ${SITUACAO_ATENDIMENTO[situacao]?.rotulo || situacao}`);
+  if (relatorio.filtroTexto) filtros.push(relatorio.filtroTexto(ctx));
 
   return (
     <Folha orientacao={relatorio.orientacao}>
@@ -49,14 +51,14 @@ function Conteudo({ relatorio, periodo, situacao }) {
         <span>Gerado por {usuario?.nome} em {dataHora(agoraISO())}</span>
       </div>
       <div className="mb-4 flex flex-wrap gap-2">
-        {relatorio.resumo(dados).map((r) => (
+        {relatorio.resumo(dados, ctx).map((r) => (
           <div key={r.rotulo} className="min-w-[30mm] border border-tinta px-2 py-1">
             <p className="text-[10px] uppercase">{r.rotulo}</p>
             <p className="text-[16px] font-bold tabular-nums">{r.valor}</p>
           </div>
         ))}
       </div>
-      {relatorio.secoes(dados).map((s, i) => (
+      {relatorio.secoes(dados, ctx).map((s, i) => (
         // eslint-disable-next-line react/no-array-index-key
         <section key={i} className="mb-4">
           {s.titulo && <h2 className="mb-1 text-[13px] font-bold uppercase">{s.titulo}</h2>}
@@ -74,5 +76,5 @@ export default function RelatorioImpressao() {
   const padrao = semestreAtual();
   const relatorio = relatorioPorId(params.get('relatorio'));
   const periodo = { inicio: params.get('inicio') || padrao.inicio, fim: params.get('fim') || padrao.fim };
-  return <Conteudo key={relatorio.id} relatorio={relatorio} periodo={periodo} situacao={params.get('situacao') || ''} />;
+  return <Conteudo key={relatorio.id} relatorio={relatorio} periodo={periodo} situacao={params.get('situacao') || ''} dias={Number(params.get('dias')) || 90} />;
 }

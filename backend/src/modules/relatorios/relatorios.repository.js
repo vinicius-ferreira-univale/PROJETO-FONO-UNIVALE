@@ -21,6 +21,32 @@ const relatoriosRepository = {
     );
   },
 
+  /**
+   * Pacientes (13.3): todos do escopo, com aluno responsável, último atendimento realizado, próximo agendado
+   * e quantos foram realizados no período. Sem conteúdo clínico.
+   */
+  async pacientes({ inicio, fim, agora, escopo }) {
+    return db.query(
+      `SELECT pc.id_paciente, pe.nome_completo AS paciente, pc.cod_prontuario, pc.situacao, pe.data_nascimento,
+              pe.data_hora_cadastro, pal.nome_completo AS aluno_responsavel,
+              (SELECT MAX(a.data_hora_agendada) FROM ATENDIMENTOS a
+                WHERE a.id_paciente = pc.id_paciente AND a.situacao = 'REALIZADO') AS ultimo_atendimento,
+              (SELECT MIN(a.data_hora_agendada) FROM ATENDIMENTOS a
+                WHERE a.id_paciente = pc.id_paciente AND a.situacao = 'AGENDADO' AND a.data_hora_agendada >= ?) AS proximo_atendimento,
+              (SELECT COUNT(*) FROM ATENDIMENTOS a
+                WHERE a.id_paciente = pc.id_paciente AND a.situacao = 'REALIZADO'
+                  AND a.data_hora_agendada BETWEEN ? AND ?) AS realizados_periodo
+         FROM PACIENTES pc
+         JOIN PESSOAS pe ON pe.id_pessoa = pc.id_pessoa
+         LEFT JOIN PACIENTES_ALUNOS pa ON pa.id_paciente = pc.id_paciente AND pa.responsavel_atual = 1
+         LEFT JOIN ALUNOS al ON al.id_aluno = pa.id_aluno
+         LEFT JOIN PESSOAS pal ON pal.id_pessoa = al.id_pessoa
+        WHERE ${escopo.sql}
+        ORDER BY pe.nome_completo`,
+      [agora, inicio, fim, ...escopo.params],
+    );
+  },
+
   /** Cancelamentos e remarcações do período (13.2), com o motivo e quem registrou. */
   async cancelamentos({ inicio, fim, escopo }) {
     return db.query(

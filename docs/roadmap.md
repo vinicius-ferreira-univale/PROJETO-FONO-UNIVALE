@@ -207,7 +207,7 @@ Catálogo proposto em [m12-relatorios.md](modulos/m12-relatorios.md#catálogo-pr
 |---|---|---|---|---|---|
 | 13.1 | Base: catálogo de relatórios, impressão/PDF única (`/imprimir/relatorios`), relatório **Atendimentos do período** (números por situação + lista, até 400 dias); Faltas e Extensionistas imprimíveis | Back + Front | ADR-28 | ☑️ | R-097 |
 | 13.2 | Atendimentos: por clínica, por professor, por dia da semana/horário; remarcações e cancelamentos com motivo | Back + Front | ADR-28 | ☑️ | R-102 |
-| 13.3 | Pacientes: por situação (com aluno responsável), novos no período, sem atendimento há X dias, faixa etária | Back + Front | ADR-28 | ⏳ | — |
+| 13.3 | Pacientes: por situação (com aluno responsável), novos no período, sem atendimento há X dias, faixa etária | Back + Front | ADR-28 | ☑️ | R-103 |
 | 13.4 | Acadêmico: pacientes por aluno (carga), matrículas por grupo/período, alunos sem paciente | Back + Front | ADR-28 | ⏳ | — |
 | 13.5 | Documentos clínicos: pendências por aluno/professor, tempo até aprovação, anamneses por tipo e inativadas, evoluções atrasadas | Back + Front | ADR-28 | ⏳ | — |
 | 13.6 | BI: painel do período com gráficos (imprimível), comparação entre períodos; exportação **CSV/Excel** (a decidir) | Back + Front | ADR-28 | ⏳ | — |

@@ -1,9 +1,10 @@
 // Catálogo dos relatórios (13.1): nome, aba e o que vai para a impressão/PDF de cada um.
 // Relatório novo = uma entrada aqui + a tela dele (RelatoriosPage) + a rota da API. A impressão é a mesma para todos.
-import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
-import { dataHora, nomeCurto, prontuario, texto } from '../../lib/format';
+import { SITUACAO_ATENDIMENTO, SITUACAO_PACIENTE } from '../../lib/dominio';
+import { data, dataHora, idade, nomeCurto, prontuario, texto } from '../../lib/format';
 import { AGRUPAMENTOS, agruparPor, presenca } from './agrupar';
-import { useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioExtensionistas, useRelatorioFaltas } from './api';
+import { useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
+import { novosNoPeriodo, porFaixa, porSituacao, semAtendimento } from './pacientes';
 
 const situacaoTexto = (s) => SITUACAO_ATENDIMENTO[s]?.rotulo || s;
 
@@ -48,6 +49,20 @@ const resumoGeral = (dados) => {
     { rotulo: 'Presença', valor: pct(presenca(r)) },
   ];
 };
+
+/** Colunas da folha para listas de pacientes (13.3). */
+const colunasPacientes = (ultima = 'ultimo') => [
+  { titulo: 'Paciente', valor: (p) => p.paciente },
+  { titulo: 'Prontuário', valor: (p) => prontuario(p.cod_prontuario) },
+  { titulo: 'Idade', valor: (p) => (p.data_nascimento ? idade(p.data_nascimento) : '—') },
+  { titulo: 'Situação', valor: (p) => SITUACAO_PACIENTE[p.situacao]?.rotulo || p.situacao },
+  { titulo: 'Aluno responsável', valor: (p) => (p.aluno_responsavel ? nomeCurto(p.aluno_responsavel) : '—') },
+  ultima === 'cadastro'
+    ? { titulo: 'Cadastrado em', valor: (p) => data(p.data_hora_cadastro) }
+    : { titulo: 'Último atend.', valor: (p) => (p.ultimo_atendimento ? data(p.ultimo_atendimento) : 'nunca') },
+  { titulo: 'Próximo', valor: (p) => (p.proximo_atendimento ? data(p.proximo_atendimento) : '—') },
+  { titulo: 'Realizados no período', valor: (p) => p.realizados_periodo, direita: true },
+];
 
 export const RELATORIOS = [
   {
@@ -125,6 +140,57 @@ export const RELATORIOS = [
         { titulo: 'Registrado por', valor: (c) => (c.registrado_por ? nomeCurto(c.registrado_por) : '—') },
       ],
       linhas: dados,
+    }],
+  },
+  {
+    id: 'pacientes-situacao',
+    grupo: 'pacientes',
+    rotulo: 'Por situação',
+    titulo: 'Pacientes por situação',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioPacientes(periodo, true),
+    resumo: (dados) => [{ rotulo: 'Total', valor: dados.length }, ...porSituacao(dados).filter((s) => s.total).map((s) => ({ rotulo: s.rotulo, valor: s.total }))],
+    secoes: (dados) => [{ colunas: colunasPacientes(), linhas: dados }],
+  },
+  {
+    id: 'pacientes-novos',
+    grupo: 'pacientes',
+    rotulo: 'Novos no período',
+    titulo: 'Pacientes novos no período',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioPacientes(periodo, true),
+    resumo: (dados, ctx) => [{ rotulo: 'Novos no período', valor: novosNoPeriodo(dados, ctx.periodo).length }],
+    secoes: (dados, ctx) => [{ colunas: colunasPacientes('cadastro'), linhas: novosNoPeriodo(dados, ctx.periodo) }],
+  },
+  {
+    id: 'pacientes-sem-atendimento',
+    grupo: 'pacientes',
+    rotulo: 'Sem atendimento',
+    titulo: 'Pacientes ativos sem atendimento recente',
+    orientacao: 'paisagem',
+    filtroTexto: (ctx) => `Sem atendimento realizado há mais de ${ctx.dias} dias`,
+    useDados: (periodo) => useRelatorioPacientes(periodo, true),
+    resumo: (dados, ctx) => [
+      { rotulo: `Sem atendimento há +${ctx.dias} dias`, valor: semAtendimento(dados, ctx.dias).length },
+      { rotulo: 'Nunca atendidos', valor: semAtendimento(dados, ctx.dias).filter((p) => !p.ultimo_atendimento).length },
+    ],
+    secoes: (dados, ctx) => [{ colunas: colunasPacientes(), linhas: semAtendimento(dados, ctx.dias) }],
+  },
+  {
+    id: 'pacientes-faixa-etaria',
+    grupo: 'pacientes',
+    rotulo: 'Faixa etária',
+    titulo: 'Pacientes por faixa etária',
+    orientacao: 'retrato',
+    useDados: (periodo) => useRelatorioPacientes(periodo, true),
+    resumo: (dados) => [{ rotulo: 'Pacientes', valor: dados.length }, { rotulo: 'Ativos', valor: dados.filter((p) => p.situacao === 'ATIVO').length }],
+    secoes: (dados) => [{
+      colunas: [
+        { titulo: 'Faixa etária', valor: (f) => f.faixa },
+        { titulo: 'Pacientes', valor: (f) => f.total, direita: true },
+        { titulo: 'Ativos', valor: (f) => f.ativos, direita: true },
+      ],
+      linhas: porFaixa(dados),
     }],
   },
   {

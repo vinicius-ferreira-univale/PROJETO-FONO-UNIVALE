@@ -50,3 +50,13 @@ export function useRelatorioCancelamentos(periodo, ativo = true) {
     enabled: ativo,
   });
 }
+
+/** Pacientes (13.3): situação, aluno responsável, último/próximo atendimento, realizados no período. */
+export function useRelatorioPacientes(periodo, ativo = true) {
+  return useQuery({
+    queryKey: ['relatorios', 'pacientes', periodo],
+    queryFn: async () => (await api.get('/relatorios/pacientes', periodo)).data,
+    placeholderData: keepPreviousData,
+    enabled: ativo,
+  });
+}

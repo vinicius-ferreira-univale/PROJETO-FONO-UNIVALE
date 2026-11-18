@@ -7,6 +7,7 @@ import { CancelamentosRelatorio } from './CancelamentosRelatorio';
 import { GRUPOS, RELATORIOS, relatorioPorId } from './catalogo';
 import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
+import { PacientesRelatorio } from './PacientesRelatorio';
 import { semestreAtual } from './periodo';
 
 /**
@@ -22,13 +23,14 @@ export default function RelatoriosPage() {
   const periodo = { inicio: params.get('inicio') || padrao.inicio, fim: params.get('fim') || padrao.fim };
   const periodoValido = Boolean(periodo.inicio && periodo.fim && periodo.inicio <= periodo.fim);
   const situacao = params.get('situacao') || '';
+  const dias = Number(params.get('dias')) || 90;
   const doGrupo = RELATORIOS.filter((r) => r.grupo === atual.grupo);
 
   function mudar(chave, valor) {
     const novos = new URLSearchParams(params);
     if (valor) novos.set(chave, valor);
     else novos.delete(chave);
-    if (chave === 'relatorio') novos.delete('situacao');
+    if (chave === 'relatorio') { novos.delete('situacao'); novos.delete('dias'); }
     setParams(novos, { replace: true });
   }
 
@@ -36,6 +38,7 @@ export default function RelatoriosPage() {
   function imprimir() {
     const p = new URLSearchParams({ relatorio, inicio: periodo.inicio, fim: periodo.fim });
     if (situacao) p.set('situacao', situacao);
+    if (relatorio === 'pacientes-sem-atendimento') p.set('dias', String(dias));
     navegar(`/imprimir/relatorios?${p}`);
   }
 
@@ -81,6 +84,9 @@ export default function RelatoriosPage() {
         <AgrupadoRelatorio {...comum} tipos={['dia', 'horario']} chaveVisao="relatorio-dia-horario" titulos={{ dia: 'Por dia da semana', horario: 'Por horário' }} />
       )}
       {relatorio === 'cancelamentos' && <CancelamentosRelatorio {...comum} />}
+      {relatorio.startsWith('pacientes-') && (
+        <PacientesRelatorio key={relatorio} modo={relatorio.replace('pacientes-', '')} {...comum} dias={dias} onDias={(d) => mudar('dias', String(d))} />
+      )}
       {relatorio === 'faltas' && <FaltasRelatorio {...comum} />}
       {relatorio === 'extensionistas' && <ExtensionistasRelatorio {...comum} />}
     </Page>

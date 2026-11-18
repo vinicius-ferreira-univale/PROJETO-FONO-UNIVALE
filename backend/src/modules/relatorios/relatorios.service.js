@@ -1,7 +1,7 @@
 // Relatórios da coordenação (RF45, RF46). Só exibição: decisões (ex.: desligar paciente) são da clínica.
 const { badRequest } = require('../../shared/errors');
 const { filtroEscopoPaciente } = require('../../shared/escopo');
-const { periodo } = require('../../shared/utils/datas');
+const { agora, periodo } = require('../../shared/utils/datas');
 const auditoria = require('../auditoria/auditoria.service');
 const relatoriosRepository = require('./relatorios.repository');
 const atendimentosRepository = require('../atendimentos/atendimentos.repository');
@@ -62,6 +62,15 @@ const relatoriosService = {
       situacao: filtros.situacao,
     });
     return lista.map(({ justificativa_situacao: _motivo, ...a }) => a);
+  },
+
+  /** Pacientes (13.3): situação, aluno responsável, último/próximo atendimento e realizados no período. */
+  async pacientes(usuario, filtros) {
+    return relatoriosRepository.pacientes({
+      ...intervalo(filtros),
+      agora: agora(),
+      escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente'),
+    });
   },
 
   /** Cancelamentos e remarcações com motivo (13.2): mostra a justificativa, então cada um grava VIEW (LGPD). */

@@ -81,7 +81,7 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 | Atendimentos | Atendimentos do período (números por situação + lista) | ☑️ 13.1 |
 | Atendimentos | Por clínica · por professor · por dia da semana e horário (ocupação) · remarcações e cancelamentos com motivo | ☑️ 13.2 |
 | Pacientes | Faltas por paciente | ☑️ 8.10 (impressão 13.1) |
-| Pacientes | Por situação (ativo, alta, desligado…) com aluno responsável · novos no período · sem atendimento há X dias · faixa etária | 13.3 |
+| Pacientes | Por situação (ativo, alta, desligado…) com aluno responsável · novos no período · sem atendimento há X dias · faixa etária | ☑️ 13.3 |
 | Acadêmico | Participação dos extensionistas + substituições | ☑️ 8.11 (impressão 13.1) |
 | Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | 13.4 |
 | Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | 13.5 |
@@ -100,3 +100,14 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
   - o motivo pode ter dado de saúde, então **cada linha grava VIEW** na auditoria (LGPD).
 - **`/relatorios/atendimentos` deixou de devolver o motivo** (`justificativa_situacao`): ele só aparece no relatório de cancelamentos e nas faltas do paciente, ambos auditados.
 - Todos saem na folha de **Imprimir / PDF** (catálogo em `features/relatorios/catalogo.js`).
+
+## Relatórios de pacientes (13.3)
+- `GET /api/relatorios/pacientes?inicio&fim` (`RELATORIO_VER`, escopo): todos os pacientes, com situação, nascimento, data do cadastro, aluno responsável atual, **último atendimento realizado**, **próximo agendado** e **realizados no período**. Sem conteúdo clínico.
+- Na aba **Pacientes**:
+  - **Por situação:** números clicáveis (filtram) e lista;
+  - **Novos no período:** pela data do cadastro;
+  - **Sem atendimento:** só pacientes ATIVOS, há mais de 30, 60, 90 ou 180 dias (escolha na tela, vai para a impressão), incluindo quem nunca foi atendido; os mais antigos primeiro;
+  - **Faixa etária:** 0–2, 3–5, 6–11, 12–17, 18–59, 60+ e sem data, com total e ativos (barras);
+  - **Faltas** (já existia).
+- Clicar no paciente abre a ficha. Todos saem em Imprimir / PDF.
+- As faixas etárias e os prazos de "sem atendimento" são propostas: a clínica pode pedir outros.

@@ -95,7 +95,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-082](R-082_2026-11-17_tela-responsaveis.md) | 2026-11-17 | 12.4 | Tela de Responsáveis | `82bb350` |
 | [R-083](R-083_2026-11-17_agenda-mes-lista.md) | 2026-11-17 | 12.5 | Agenda com visões Mês e Lista e resumo do agendamento | `6c9b596` |
 | [R-084](R-084_2026-11-17_dashboard.md) | 2026-11-17 | 12.6 | Dashboard com indicadores e gráficos | `1bfd969` |
-| [R-085](R-085_2026-11-17_grupos-pacientes.md) | 2026-11-17 | 12.7 | Grupos com membros e local físico dos pacientes | ver git log |
+| [R-085](R-085_2026-11-17_grupos-pacientes.md) | 2026-11-17 | 12.7 | Grupos com membros e local físico dos pacientes | `29fa778` |
+| [R-086](R-086_2026-11-18_equipe-consulta.md) | 2026-11-18 | 12.9 | Equipe visível para todos menos alunos (professor só consulta) | ver git log |
 
 ## Modelo
 

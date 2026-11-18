@@ -157,3 +157,10 @@
   - **cor principal = azul da marca** das impressões oficiais (`#2f4f9a`).
 - **O cabeçalho continua de fora a fora** (pedido da 12.1): a marca fica sobre o mesmo fundo escuro do menu, o que dá o visual do protótipo sem desfazer o pedido anterior.
 - **Por quê:** aproxima o sistema do protótipo aprovado e faz o sistema combinar com o papel impresso, sem criar telas repetidas.
+
+## ADR-22 — Equipe visível para todos, exceto alunos; professor só consulta (12.9, migração 004)
+- **Decisão (dono, 18/11):** os itens **Alunos, Professores, Secretaria e Toda a equipe** aparecem para todos os perfis, **menos o aluno**.
+  - Quem não gerencia **só consulta** (listas e ficha), pela permissão nova `EQUIPE_VER`, dada a PROFESSOR e FUNCIONARIO (a coordenação herda pelo perfil professor).
+  - Cadastrar, editar, inativar, bloquear e redefinir senha continuam com `USUARIO_GERENCIAR` (coordenação e, com a 002, secretaria). A tela esconde os botões, e a API recusa.
+  - O ajuste fino fica na tela de **Permissões**.
+- **Por quê:** o professor precisa achar alunos e colegas (RA, grupo, contato) no dia a dia. Dar a ele o poder de alterar cadastros e senhas de outras pessoas seria arriscado.

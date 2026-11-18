@@ -187,6 +187,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 12.5 | Agenda: visão Lista e Mês (com "+" no dia), janela de novo atendimento com resumo | Front | análise do protótipo | ☑️ (equipe continua na tela do atendimento) | R-083 |
 | 12.6 | Dashboard da coordenação/secretaria: cartões e gráficos (atendimentos por mês e por situação) | Back + Front | análise do protótipo | ☑️ | R-084 |
 | 12.7 | Grupos em cartões com membros; pacientes com local físico (CPF sai da lista) | Back + Front | análise do protótipo | ☑️ | R-085 |
+| 12.9 | Alunos, Professores, Secretaria e Toda a equipe visíveis para todos, exceto alunos: professores **só consultam** (permissão `EQUIPE_VER`) | Banco + Back + Front | ADR-22 | ☑️ (vale após a migração 004) | R-086 |
 | 12.8 | **Exames dentro das clínicas:** catálogo de exames (CRUD) e vínculo clínica × exame no cadastro da clínica | Banco + Back + Front | ADR-20 | ☑️ (vale após a migração 003) | R-080 |
 | 12.2 | Padrão de listas: lista ao entrar + "Novo", ícones Ver/Editar/Excluir(=inativar), cadastro e edição em janela modal em todas as telas de cadastro | Front | ADR-19 | ☑️ | R-079 |
 

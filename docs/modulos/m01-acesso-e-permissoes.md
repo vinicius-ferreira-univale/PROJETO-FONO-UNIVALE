@@ -84,6 +84,7 @@ Mensagens: credencial errada e e-mail inexistente dão a mesma resposta ("E-mail
 | `MODELO_TEXTO_GERENCIAR` | Sistema | Criar e editar modelos de texto | não |
 | `CONFIGURACAO_GERENCIAR` | Sistema | Alterar configurações | não |
 | `PERMISSAO_GERENCIAR` | Sistema | Alterar as permissões | não |
+| `EQUIPE_VER` | Cadastros | Consultar professores, alunos e funcionários, sem alterar (migração 004, ADR-22): professores e secretaria; aluno não | não |
 | `RELATORIO_VER` | Relatórios | Ver relatórios e painel | não |
 
 ## Carga inicial (definida com a clínica em 12/11/2026; está no fim de `01_schema.sql`)

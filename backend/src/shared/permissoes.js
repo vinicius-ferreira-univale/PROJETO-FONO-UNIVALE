@@ -23,6 +23,8 @@ const PERMISSOES = Object.freeze({
   PACIENTE_SITUACAO_ALTERAR: 'PACIENTE_SITUACAO_ALTERAR',
   CLINICA_GERENCIAR: 'CLINICA_GERENCIAR',
   AVISO_PUBLICAR: 'AVISO_PUBLICAR',
+  // Migração 004 (12.9): consultar a equipe sem alterar (professores e secretaria).
+  EQUIPE_VER: 'EQUIPE_VER',
 });
 
 module.exports = { PERMISSOES };

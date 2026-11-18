@@ -1,4 +1,4 @@
-// Equipe: /api/equipe — professores, alunos e funcionários (permissão USUARIO_GERENCIAR, migrações 001/002).
+// Equipe: /api/equipe — professores, alunos e funcionários. Alterar: USUARIO_GERENCIAR (migrações 001/002); consultar: também EQUIPE_VER (004).
 // Na URL o tipo vai no plural: /api/equipe/professores/3, /api/equipe/alunos/7, /api/equipe/funcionarios/1.
 const { Router } = require('express');
 const { validate, campos, opcional, z } = require('../../shared/validate');
@@ -9,6 +9,8 @@ const controller = require('./equipe.controller');
 
 const router = Router();
 const GERENCIAR = 'USUARIO_GERENCIAR';
+// Consultar (listas e ficha): quem gerencia ou quem só vê a equipe (EQUIPE_VER, migração 004 — professores e secretaria).
+const CONSULTAR = [GERENCIAR, 'EQUIPE_VER'];
 const TIPOS = ['PROFESSOR', 'ALUNO', 'FUNCIONARIO'];
 const PLURAL = { professores: 'PROFESSOR', alunos: 'ALUNO', funcionarios: 'FUNCIONARIO' };
 
@@ -36,7 +38,7 @@ const esquemaCriar = z.discriminatedUnion('tipo', [
 // Edição parcial: a API só grava as colunas da categoria do cadastro (lista fechada no repository).
 const esquemaEditar = z.object({ ...base, ...proprios }).partial();
 
-router.get('/', ...protegido(GERENCIAR), validate({
+router.get('/', ...protegido(CONSULTAR), validate({
   query: z.object({
     tipo: z.enum(TIPOS).optional(),
     situacao: z.enum(['ATIVO', 'INATIVO', 'BLOQUEADO']).optional(),
@@ -45,7 +47,7 @@ router.get('/', ...protegido(GERENCIAR), validate({
   }),
 }), controller.listar);
 router.post('/', ...protegido(GERENCIAR), validate({ body: esquemaCriar }), controller.criar);
-router.get('/:tipo/:id', ...protegido(GERENCIAR), validate({ params: paramMembro }), controller.obter);
+router.get('/:tipo/:id', ...protegido(CONSULTAR), validate({ params: paramMembro }), controller.obter);
 router.put('/:tipo/:id', ...protegido(GERENCIAR), validate({ params: paramMembro, body: esquemaEditar }), controller.atualizar);
 router.put('/:tipo/:id/situacao', ...protegido(GERENCIAR), validate({
   params: paramMembro,

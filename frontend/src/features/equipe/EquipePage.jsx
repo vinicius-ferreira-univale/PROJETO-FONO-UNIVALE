@@ -62,7 +62,8 @@ function RedefinirSenha({ membro, onFechar }) {
 
 /** Ficha do membro: dados, acesso (ativar/inativar/bloquear) e senha (RF03, RF05). */
 function FichaMembro({ item, inicial = null, onFechar }) {
-  const { usuario } = useSessao();
+  const { usuario, pode } = useSessao();
+  const podeGerenciar = pode('USUARIO_GERENCIAR'); // quem só consulta (EQUIPE_VER) vê os dados, sem botões
   const consulta = useMembro(item.tipo, item.id);
   const situacao = useSituacaoMembro();
   const toast = useToast();
@@ -100,6 +101,7 @@ function FichaMembro({ item, inicial = null, onFechar }) {
             <div><dt className="text-xs uppercase text-texto-suave">CPF</dt><dd>{cpf(m.cpf)}</dd></div>
             <div><dt className="text-xs uppercase text-texto-suave">Telefone</dt><dd>{telefone(m.telefone)}</dd></div>
           </dl>
+          {podeGerenciar && (
           <div className="flex flex-wrap gap-2 border-t border-borda pt-4">
             <Button variante="secundaria" onClick={() => setJanela('editar')}>Editar</Button>
             <Button variante="secundaria" onClick={() => setJanela('senha')}>Redefinir senha</Button>
@@ -107,7 +109,8 @@ function FichaMembro({ item, inicial = null, onFechar }) {
             {!proprio && m.situacao === 'ATIVO' && <Button variante="fantasma" onClick={() => mudar('INATIVO')} carregando={situacao.isPending}>Inativar</Button>}
             {!proprio && m.situacao !== 'BLOQUEADO' && <Button variante="perigo" onClick={() => mudar('BLOQUEADO')} carregando={situacao.isPending}>Bloquear</Button>}
           </div>
-          {proprio && <p className="text-sm text-texto-suave">Este é o seu cadastro: você não pode inativar ou bloquear o próprio acesso.</p>}
+          )}
+          {podeGerenciar && proprio && <p className="text-sm text-texto-suave">Este é o seu cadastro: você não pode inativar ou bloquear o próprio acesso.</p>}
         </div>
       )}
     </Modal>
@@ -152,7 +155,8 @@ export default function EquipePage() {
   const situacao = params.get('situacao') || '';
   const pagina = Number(params.get('pagina')) || 1;
   const [visao, setVisao] = useVisaoLista('equipe');
-  const { usuario } = useSessao();
+  const { usuario, pode } = useSessao();
+  const podeGerenciar = pode('USUARIO_GERENCIAR'); // professores só consultam (EQUIPE_VER, ADR-22)
   const [janela, setJanela] = useState(null); // { tipo: 'ver' | 'editar' | 'acesso', membro } | { tipo: 'novo' }
   const fechar = () => setJanela(null);
   const abrir = (m) => setJanela({ tipo: 'ver', membro: m });
@@ -175,9 +179,9 @@ export default function EquipePage() {
       <AcoesLinha
         nome={m.nome_completo}
         onVer={() => abrir(m)}
-        onEditar={() => setJanela({ tipo: 'editar', membro: m })}
-        onInativar={!proprio && m.situacao === 'ATIVO' ? () => setJanela({ tipo: 'acesso', membro: m }) : undefined}
-        onReativar={!proprio && m.situacao !== 'ATIVO' ? () => setJanela({ tipo: 'acesso', membro: m }) : undefined}
+        onEditar={podeGerenciar ? () => setJanela({ tipo: 'editar', membro: m }) : undefined}
+        onInativar={podeGerenciar && !proprio && m.situacao === 'ATIVO' ? () => setJanela({ tipo: 'acesso', membro: m }) : undefined}
+        onReativar={podeGerenciar && !proprio && m.situacao !== 'ATIVO' ? () => setJanela({ tipo: 'acesso', membro: m }) : undefined}
       />
     );
   };
@@ -204,7 +208,7 @@ export default function EquipePage() {
       <PageHeader
         titulo={TITULOS[tipo]?.titulo || 'Toda a equipe'}
         descricao={TITULOS[tipo]?.descricao || 'Professores, alunos e secretaria com acesso ao sistema.'}
-        acoes={<Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> {TITULOS[tipo]?.novo || 'Novo cadastro'}</Button>}
+        acoes={podeGerenciar && <Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> {TITULOS[tipo]?.novo || 'Novo cadastro'}</Button>}
       />
       <BarraFiltros
         busca={busca}

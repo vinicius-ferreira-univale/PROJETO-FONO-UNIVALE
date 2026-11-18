@@ -1,6 +1,9 @@
 // Itens do menu (Fase 12.3, no estilo do protótipo apresentado ao dono). `permissao`: código de PERMISSOES necessário
 // para ver o item (null = qualquer usuário logado). `principal`: aparece na barra inferior do celular (máx. 4).
 // A rota pode ter filtro (`?tipo=ALUNO`): o item fica ativo só quando o filtro bate (ver itemAtivo no AppLayout).
+// Alunos, Professores, Secretaria e Toda a equipe: todos menos alunos (ADR-22); alterar continua com USUARIO_GERENCIAR.
+const VER_EQUIPE = ['USUARIO_GERENCIAR', 'EQUIPE_VER'];
+
 export const MENU = [
   {
     grupo: 'Principal',
@@ -24,8 +27,8 @@ export const MENU = [
   {
     grupo: 'Gestão acadêmica',
     itens: [
-      { rota: '/cadastros/equipe?tipo=ALUNO', rotulo: 'Alunos', icone: 'aluno', permissao: 'USUARIO_GERENCIAR' },
-      { rota: '/cadastros/equipe?tipo=PROFESSOR', rotulo: 'Professores', icone: 'professor', permissao: 'USUARIO_GERENCIAR' },
+      { rota: '/cadastros/equipe?tipo=ALUNO', rotulo: 'Alunos', icone: 'aluno', permissao: VER_EQUIPE },
+      { rota: '/cadastros/equipe?tipo=PROFESSOR', rotulo: 'Professores', icone: 'professor', permissao: VER_EQUIPE },
       { rota: '/cadastros/academico?aba=grupos', rotulo: 'Grupos', icone: 'grupos', permissao: 'ACADEMICO_GERENCIAR' },
       { rota: '/cadastros/academico?aba=matriculas', rotulo: 'Matrículas', icone: 'matriculas', permissao: 'ACADEMICO_GERENCIAR' },
       { rota: '/cadastros/academico?aba=periodos', rotulo: 'Períodos letivos', icone: 'periodos', permissao: 'ACADEMICO_GERENCIAR' },
@@ -34,8 +37,8 @@ export const MENU = [
   {
     grupo: 'Administração',
     itens: [
-      { rota: '/cadastros/equipe?tipo=FUNCIONARIO', rotulo: 'Secretaria', icone: 'secretaria', permissao: 'USUARIO_GERENCIAR' },
-      { rota: '/cadastros/equipe', rotulo: 'Toda a equipe', icone: 'pacientes', permissao: 'USUARIO_GERENCIAR' },
+      { rota: '/cadastros/equipe?tipo=FUNCIONARIO', rotulo: 'Secretaria', icone: 'secretaria', permissao: VER_EQUIPE },
+      { rota: '/cadastros/equipe', rotulo: 'Toda a equipe', icone: 'pacientes', permissao: VER_EQUIPE },
       { rota: '/sistema/modelos-texto', rotulo: 'Modelos de texto', icone: 'texto', permissao: 'MODELO_TEXTO_GERENCIAR' },
       { rota: '/sistema/permissoes', rotulo: 'Permissões', icone: 'escudo', permissao: 'PERMISSAO_GERENCIAR' },
       { rota: '/sistema/configuracoes', rotulo: 'Configurações', icone: 'sistema', permissao: 'CONFIGURACAO_GERENCIAR' },

@@ -83,5 +83,42 @@ Para testar no celular: abrir o mesmo endereço pelo IP do computador na rede Wi
 - [ ] `SELECT * FROM ATENDIMENTOS_PASTAS_DRIVE;` mostra a pasta com `drive_folder_id` começando com `simulado-`. **(8.2)**
 - [ ] Tentar 6 logins errados seguidos com o mesmo e-mail: o sistema pede para esperar. **(4.1, 11.1)**
 
+## Rodada 6 — Novidades de 18/11 (40 min) · entre como **Aline**
+**Cadastro do paciente e ficha (12.15, 12.15b)**
+- [ ] Novo paciente **sem** nº de prontuário e com **Instagram**: salva; a ficha mostra "sem número" e o @.
+- [ ] Ficha → Responsáveis → Adicionar → **Escolher responsável**:
+  - a janela abre com a lista;
+  - escolher **dois**, cada um com o seu parentesco (select);
+  - clicar em Adicionar.
+- [ ] Ficha → Aluno responsável → **Trocar**: a lista abre numa janela; quem é o atual aparece marcado.
+- [ ] Ficha → **Anamneses**:
+  - [ ] escolher o tipo nas etiquetas → Começar → preencher → Salvar rascunho;
+  - [ ] fechar e abrir a seção;
+  - [ ] **Inativar**, informando o motivo;
+  - [ ] começar outra e **Descartar**.
+
+**Agenda, consulta e acadêmico (12.15b, 12.16)**
+- [ ] Agenda → Novo atendimento → **Escolher paciente** (janela). Com a janela aberta, **Esc** fecha só ela.
+- [ ] Menu **Atendimentos** (abaixo de Agenda):
+  - buscar paciente, filtrar por situação, trocar o período;
+  - alternar Lista/Cartões;
+  - abrir uma consulta.
+- [ ] Na consulta:
+  - Equipe, Mídias, Evolução e PTD **abrem e fecham**, e lembram como ficaram;
+  - Equipe → Incluir → Escolher aluno: quem já está na equipe aparece marcado.
+- [ ] Na evolução, escrever algo e clicar num modelo (ex.: FALTOU): pede **confirmação** antes de trocar o texto.
+- [ ] Acadêmico: abas na ordem **Grupos, Matrículas, Períodos letivos**. Matrícula → **Escolher aluno** (janela).
+
+**Relatórios (Fase 13)**: período do semestre; em cada um, **Imprimir / PDF**
+- [ ] **Visão geral → Painel do período:** 7 indicadores com a variação, gráfico por mês, rankings de clínicas e professores.
+- [ ] **Atendimentos:**
+  - Lista do período (clicar num número filtra);
+  - Por clínica; Por professor; Dia e horário;
+  - Cancelamentos e remarcações (com motivo).
+- [ ] **Pacientes:** Por situação; Novos no período; Sem atendimento (trocar para 30 dias); Faixa etária; Faltas.
+- [ ] **Acadêmico:** Extensionistas; Pacientes por aluno; Alunos sem paciente; Matrículas por grupo.
+- [ ] **Documentos:** Pendências por pessoa; Tempo até a aprovação; Anamneses; Evoluções atrasadas.
+- [ ] Conferir no banco: depois de abrir "Cancelamentos e remarcações", há `VIEW` de `ATENDIMENTOS` em `LOGS_AUDITORIA`.
+
 ## Depois de testar
 Mande algo como "validei as rodadas 1, 2 e 4; na 3, o item do PTD deu X". Eu atualizo o roadmap (☑️ → ✅) e corrijo o que aparecer.

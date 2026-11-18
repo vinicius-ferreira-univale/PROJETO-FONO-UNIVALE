@@ -116,7 +116,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-103](R-103_2026-11-18_relatorios-pacientes.md) | 2026-11-18 | 13.3 | Relatórios de pacientes: situação, novos, sem atendimento, faixa etária | 06a3bde |
 | [R-104](R-104_2026-11-18_relatorios-academicos.md) | 2026-11-18 | 13.4 | Relatórios acadêmicos: pacientes por aluno, alunos sem paciente, matrículas por grupo | e38eba0 |
 | [R-105](R-105_2026-11-18_relatorios-documentos.md) | 2026-11-18 | 13.5 | Relatórios de documentos: pendências, tempo até aprovação, anamneses, evoluções atrasadas | 8f77418 |
-| [R-106](R-106_2026-11-18_bi-painel-periodo.md) | 2026-11-18 | 13.6 | BI: painel do período comparado ao anterior, gráfico mensal e rankings | ver git log |
+| [R-106](R-106_2026-11-18_bi-painel-periodo.md) | 2026-11-18 | 13.6 | BI: painel do período comparado ao anterior, gráfico mensal e rankings | a044b7a |
+| [R-107](R-107_2026-11-18_roteiro-validacao-rodada-6.md) | 2026-11-18 | apoio | Roteiro de validação: rodada 6 com as entregas de 18/11 | ver git log |
 
 ## Modelo
 

@@ -84,7 +84,7 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 | Pacientes | Por situação (ativo, alta, desligado…) com aluno responsável · novos no período · sem atendimento há X dias · faixa etária | ☑️ 13.3 |
 | Acadêmico | Participação dos extensionistas + substituições | ☑️ 8.11 (impressão 13.1) |
 | Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | ☑️ 13.4 |
-| Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | 13.5 |
+| Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | ☑️ 13.5 |
 | BI | Painel do período com gráficos (imprimível) · comparação entre períodos · exportação CSV/Excel (a decidir) | 13.6 |
 
 ## Relatórios de atendimentos (13.2)
@@ -122,3 +122,14 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
   - **Alunos sem paciente**: ativos sem nenhum paciente ativo;
   - **Matrículas por grupo**: todos os períodos.
 - É relatório da coordenação: conta todos os pacientes, sem o filtro do aluno, porque alunos não têm `RELATORIO_VER`.
+
+## Relatórios de documentos clínicos (13.5)
+- `GET /api/relatorios/documentos?inicio&fim` (`RELATORIO_VER`, escopo) → `{ documentos, sem_evolucao }`:
+  - `documentos`: evoluções, PTDs, PTGs e anamneses **criados no período**, numa lista só, com tipo, paciente, situação, quem criou, quando, quem aprovou e quando. **Sem conteúdo clínico**, então sem VIEW;
+  - `sem_evolucao`: atendimentos já passados (realizado, falta, cancelado) do período **sem evolução** ou com evolução **em rascunho**, com dias desde o atendimento e a equipe.
+- Na aba **Documentos**:
+  - **Pendências por pessoa:** rascunhos e aguardando aprovação de quem criou, mais a lista;
+  - **Tempo até a aprovação:** média, mediana e o mais demorado, por tipo de documento e por professor que aprovou;
+  - **Anamneses:** por tipo e situação, mais a lista das inativadas (o motivo fica na anamnese);
+  - **Evoluções atrasadas:** os mais antigos primeiro.
+- Clicar abre o atendimento, a ficha ou a anamnese.

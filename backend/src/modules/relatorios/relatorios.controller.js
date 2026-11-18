@@ -23,6 +23,10 @@ const relatoriosController = {
     return ok(res, await relatoriosService.academico(req.usuario, req.validado.query));
   },
 
+  async documentos(req, res) {
+    return ok(res, await relatoriosService.documentos(req.usuario, req.validado.query));
+  },
+
   async cancelamentos(req, res) {
     return ok(res, await relatoriosService.cancelamentos(req.usuario, req.validado.query, auditoria.contexto(req)));
   },

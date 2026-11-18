@@ -70,3 +70,13 @@ export function useRelatorioAcademico(periodo, ativo = true) {
     enabled: ativo,
   });
 }
+
+/** Documentos clínicos (13.5): { documentos, sem_evolucao }. Só autoria, situação e datas. */
+export function useRelatorioDocumentos(periodo, ativo = true) {
+  return useQuery({
+    queryKey: ['relatorios', 'documentos', periodo],
+    queryFn: async () => (await api.get('/relatorios/documentos', periodo)).data,
+    placeholderData: keepPreviousData,
+    enabled: ativo,
+  });
+}

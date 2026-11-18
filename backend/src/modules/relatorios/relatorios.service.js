@@ -83,6 +83,17 @@ const relatoriosService = {
     return { alunos, matriculas };
   },
 
+  /** Documentos clínicos (13.5): lista dos 4 tipos criados no período + atendimentos sem evolução. Sem conteúdo clínico. */
+  async documentos(usuario, filtros) {
+    const { inicio, fim } = intervalo(filtros);
+    const escopo = filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente');
+    const [documentos, semEvolucao] = await Promise.all([
+      relatoriosRepository.documentos({ inicio, fim, escopo }),
+      relatoriosRepository.semEvolucao({ inicio, fim, agora: agora(), escopo }),
+    ]);
+    return { documentos, sem_evolucao: semEvolucao };
+  },
+
   /** Cancelamentos e remarcações com motivo (13.2): mostra a justificativa, então cada um grava VIEW (LGPD). */
   async cancelamentos(usuario, filtros, ctx) {
     const lista = await relatoriosRepository.cancelamentos({

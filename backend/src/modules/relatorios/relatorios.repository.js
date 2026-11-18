@@ -1,6 +1,15 @@
 // Consultas dos relatórios (C3, C5, C5b de database/03_consultas_apoio.sql). Escopo sempre em pc.id_paciente.
 const db = require('../../config/db');
 
+// Partes de cada documento clínico para o relatório 13.5 (só autoria, situação e datas — sem conteúdo clínico).
+// Cada parte expõe pc = PACIENTES (para o escopo) e d = a tabela do documento.
+const PARTES_DOCUMENTOS = [
+  { documento: 'EVOLUCAO', tabela: 'EVOLUCOES', id: 'id_evolucao', joins: 'JOIN ATENDIMENTOS a ON a.id_atendimento = d.id_atendimento JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente', atendimento: 'd.id_atendimento', tipo: 'NULL' },
+  { documento: 'PTD', tabela: 'PTDS', id: 'id_ptd', joins: 'JOIN ATENDIMENTOS a ON a.id_atendimento = d.id_atendimento JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente', atendimento: 'd.id_atendimento', tipo: 'NULL' },
+  { documento: 'PTG', tabela: 'PTGS', id: 'id_ptg', joins: 'JOIN PACIENTES pc ON pc.id_paciente = d.id_paciente', atendimento: 'NULL', tipo: 'NULL' },
+  { documento: 'ANAMNESE', tabela: 'ANAMNESES', id: 'id_anamnese', joins: 'JOIN PACIENTES pc ON pc.id_paciente = d.id_paciente', atendimento: 'd.id_atendimento', tipo: 'd.tipo_formulario' },
+];
+
 const relatoriosRepository = {
   /** C3 ampliada: por paciente com falta no período, faltas justificadas e não justificadas e atendimentos que contam. */
   async faltasPorPaciente({ inicio, fim, escopo }) {
@@ -83,6 +92,52 @@ const relatoriosRepository = {
          JOIN PERIODOS_LETIVOS pl ON pl.id_periodo_letivo = m.id_periodo_letivo
         GROUP BY pl.id_periodo_letivo, pl.periodo, pl.situacao, pl.data_inicio, g.id_grupo, g.grupo
         ORDER BY pl.data_inicio DESC, g.grupo`,
+    );
+  },
+
+  /** Documentos clínicos criados no período (13.5): os quatro tipos numa lista só, sem conteúdo clínico. */
+  async documentos({ inicio, fim, escopo }) {
+    const partes = PARTES_DOCUMENTOS.map((p) => `
+      SELECT '${p.documento}' AS documento, d.${p.id} AS id, ${p.atendimento} AS id_atendimento, pc.id_paciente,
+             pe.nome_completo AS paciente, ${p.tipo} AS tipo_formulario, d.situacao,
+             pcr.nome_completo AS criado_por, d.data_hora_criacao, d.data_hora_ultima_alteracao,
+             pap.nome_completo AS aprovado_por, d.data_hora_aprovacao
+        FROM ${p.tabela} d
+        ${p.joins}
+        JOIN PESSOAS pe ON pe.id_pessoa = pc.id_pessoa
+        JOIN PESSOAS pcr ON pcr.id_pessoa = d.id_pessoa_criacao
+        LEFT JOIN PROFESSORES pr ON pr.id_professor = d.id_professor_aprovacao
+        LEFT JOIN PESSOAS pap ON pap.id_pessoa = pr.id_pessoa
+       WHERE d.data_hora_criacao BETWEEN ? AND ? AND ${escopo.sql}`);
+    return db.query(
+      `${partes.join(' UNION ALL ')} ORDER BY data_hora_criacao DESC`,
+      PARTES_DOCUMENTOS.flatMap(() => [inicio, fim, ...escopo.params]),
+    );
+  },
+
+  /** Atendimentos já passados (realizado, falta, cancelado) do período sem evolução ou com evolução em rascunho (13.5). */
+  async semEvolucao({ inicio, fim, agora, escopo }) {
+    return db.query(
+      `SELECT a.id_atendimento, a.data_hora_agendada, a.situacao, pe.nome_completo AS paciente, pc.cod_prontuario,
+              e.situacao AS situacao_evolucao, DATEDIFF(?, a.data_hora_agendada) AS dias,
+              (SELECT pp.nome_completo FROM ATENDIMENTOS_PARTICIPANTES ap
+                 JOIN PROFESSORES pr ON pr.id_professor = ap.id_professor
+                 JOIN PESSOAS pp ON pp.id_pessoa = pr.id_pessoa
+                WHERE ap.id_atendimento = a.id_atendimento AND ap.tipo_participacao = 'SUPERVISIONOU') AS professor_responsavel,
+              (SELECT GROUP_CONCAT(pa2.nome_completo ORDER BY pa2.nome_completo SEPARATOR ', ') FROM ATENDIMENTOS_PARTICIPANTES ap2
+                 JOIN ALUNOS al ON al.id_aluno = ap2.id_aluno
+                 JOIN PESSOAS pa2 ON pa2.id_pessoa = al.id_pessoa
+                WHERE ap2.id_atendimento = a.id_atendimento) AS alunos
+         FROM ATENDIMENTOS a
+         JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente
+         JOIN PESSOAS pe ON pe.id_pessoa = pc.id_pessoa
+         LEFT JOIN EVOLUCOES e ON e.id_atendimento = a.id_atendimento
+        WHERE a.situacao IN ('REALIZADO', 'FALTOU', 'CANCELADO')
+          AND a.data_hora_agendada BETWEEN ? AND ? AND a.data_hora_agendada < ?
+          AND (e.id_evolucao IS NULL OR e.situacao = 'RASCUNHO')
+          AND ${escopo.sql}
+        ORDER BY a.data_hora_agendada`,
+      [agora, inicio, fim, agora, ...escopo.params],
     );
   },
 

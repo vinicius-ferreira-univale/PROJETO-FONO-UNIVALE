@@ -19,6 +19,7 @@ router.get('/atendimentos', ...protegido('RELATORIO_VER'), validate({
 }), controller.atendimentos);
 router.get('/pacientes', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.pacientes);
 router.get('/academico', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.academico);
+router.get('/documentos', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.documentos);
 router.get('/cancelamentos', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.cancelamentos);
 router.get('/extensionistas', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.extensionistas);
 

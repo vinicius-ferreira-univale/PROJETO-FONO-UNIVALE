@@ -1,11 +1,14 @@
 // Catálogo dos relatórios (13.1): nome, aba e o que vai para a impressão/PDF de cada um.
 // Relatório novo = uma entrada aqui + a tela dele (RelatoriosPage) + a rota da API. A impressão é a mesma para todos.
-import { SITUACAO_ATENDIMENTO, SITUACAO_PACIENTE } from '../../lib/dominio';
+import { SITUACAO_ATENDIMENTO, SITUACAO_DOCUMENTO, SITUACAO_PACIENTE, TIPO_FORMULARIO, rotulo } from '../../lib/dominio';
 import { data, dataHora, idade, nomeCurto, prontuario, texto } from '../../lib/format';
 import { AGRUPAMENTOS, agruparPor, presenca } from './agrupar';
-import { useRelatorioAcademico, useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
+import { useRelatorioAcademico, useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioDocumentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
 import { novosNoPeriodo, porFaixa, porSituacao, semAtendimento } from './pacientes';
 import { alunosSemPaciente, cargaDeAlunos } from './AcademicoRelatorio';
+import {
+  NOME_DOCUMENTO, anamnesesPorTipo, duracao, horasAteAprovar, pendenciasPorAutor, pendentes, porAprovador, porTipoDocumento, tempoAteAprovar,
+} from './documentos';
 
 const situacaoTexto = (s) => SITUACAO_ATENDIMENTO[s]?.rotulo || s;
 
@@ -19,6 +22,7 @@ export const GRUPOS = [
   { id: 'atendimentos', rotulo: 'Atendimentos', icone: 'atendimentos' },
   { id: 'pacientes', rotulo: 'Pacientes', icone: 'paciente' },
   { id: 'academico', rotulo: 'Acadêmico', icone: 'aluno' },
+  { id: 'documentos', rotulo: 'Documentos', icone: 'documentos' },
 ];
 
 const pct = (v) => (v === null ? '—' : `${v}%`);
@@ -72,6 +76,19 @@ const colunasAlunos = [
   { titulo: 'Pacientes atuais', valor: (a) => a.pacientes_atuais, direita: true },
   { titulo: 'Atendimentos no período', valor: (a) => a.atendimentos_periodo, direita: true },
 ];
+
+const situacaoDoc = (s) => SITUACAO_DOCUMENTO[s]?.rotulo || s;
+const secaoTempo = (dados, chave, titulo, rotuloGrupo) => ({
+  titulo,
+  colunas: [
+    { titulo: rotuloGrupo, valor: (l) => l.grupo },
+    { titulo: 'Aprovados', valor: (l) => l.aprovados, direita: true },
+    { titulo: 'Média', valor: (l) => duracao(l.media), direita: true },
+    { titulo: 'Mediana', valor: (l) => duracao(l.mediana), direita: true },
+    { titulo: 'Mais demorado', valor: (l) => duracao(l.maximo), direita: true },
+  ],
+  linhas: tempoAteAprovar(dados.documentos, chave),
+});
 
 export const RELATORIOS = [
   {
@@ -308,6 +325,102 @@ export const RELATORIOS = [
         { titulo: 'Encerradas/trocadas', valor: (m) => m.outras, direita: true },
       ],
       linhas: dados.matriculas,
+    }],
+  },
+  {
+    id: 'documentos-pendencias',
+    grupo: 'documentos',
+    rotulo: 'Pendências por pessoa',
+    titulo: 'Documentos pendentes por pessoa',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioDocumentos(periodo, true),
+    resumo: (dados) => [
+      { rotulo: 'Pendentes', valor: pendentes(dados.documentos).length },
+      { rotulo: 'Rascunhos', valor: dados.documentos.filter((d) => d.situacao === 'RASCUNHO').length },
+      { rotulo: 'Aguardando aprovação', valor: dados.documentos.filter((d) => d.situacao === 'AGUARDANDO_APROVACAO').length },
+    ],
+    secoes: (dados) => [
+      {
+        titulo: 'Por quem criou',
+        colunas: [
+          { titulo: 'Pessoa', valor: (l) => l.autor },
+          { titulo: 'Rascunhos', valor: (l) => l.RASCUNHO, direita: true },
+          { titulo: 'Aguardando aprovação', valor: (l) => l.AGUARDANDO_APROVACAO, direita: true },
+          { titulo: 'Total', valor: (l) => l.total, direita: true },
+        ],
+        linhas: pendenciasPorAutor(dados.documentos),
+      },
+      {
+        titulo: 'Documentos',
+        colunas: [
+          { titulo: 'Documento', valor: (d) => `${NOME_DOCUMENTO[d.documento]}${d.tipo_formulario ? ` · ${rotulo(TIPO_FORMULARIO, d.tipo_formulario)}` : ''}` },
+          { titulo: 'Paciente', valor: (d) => d.paciente },
+          { titulo: 'Criado por', valor: (d) => nomeCurto(d.criado_por) },
+          { titulo: 'Criado em', valor: (d) => dataHora(d.data_hora_criacao) },
+          { titulo: 'Situação', valor: (d) => situacaoDoc(d.situacao) },
+        ],
+        linhas: pendentes(dados.documentos),
+      },
+    ],
+  },
+  {
+    id: 'documentos-aprovacao',
+    grupo: 'documentos',
+    rotulo: 'Tempo até a aprovação',
+    titulo: 'Tempo até a aprovação dos documentos',
+    orientacao: 'retrato',
+    useDados: (periodo) => useRelatorioDocumentos(periodo, true),
+    resumo: (dados) => [{ rotulo: 'Aprovados no período', valor: dados.documentos.filter((d) => horasAteAprovar(d) !== null).length }],
+    secoes: (dados) => [
+      secaoTempo(dados, porTipoDocumento, 'Por tipo de documento', 'Documento'),
+      secaoTempo(dados, porAprovador, 'Por professor que aprovou', 'Professor'),
+    ],
+  },
+  {
+    id: 'documentos-anamneses',
+    grupo: 'documentos',
+    rotulo: 'Anamneses',
+    titulo: 'Anamneses por tipo e situação',
+    orientacao: 'retrato',
+    useDados: (periodo) => useRelatorioDocumentos(periodo, true),
+    resumo: (dados) => [
+      { rotulo: 'Anamneses', valor: dados.documentos.filter((d) => d.documento === 'ANAMNESE').length },
+      { rotulo: 'Inativadas', valor: dados.documentos.filter((d) => d.documento === 'ANAMNESE' && d.situacao === 'INATIVO').length },
+    ],
+    secoes: (dados) => [{
+      colunas: [
+        { titulo: 'Tipo', valor: (l) => l.tipo },
+        { titulo: 'Rascunho', valor: (l) => l.RASCUNHO, direita: true },
+        { titulo: 'Aguardando', valor: (l) => l.AGUARDANDO_APROVACAO, direita: true },
+        { titulo: 'Aprovadas', valor: (l) => l.APROVADO, direita: true },
+        { titulo: 'Inativadas', valor: (l) => l.INATIVO, direita: true },
+        { titulo: 'Total', valor: (l) => l.total, direita: true },
+      ],
+      linhas: anamnesesPorTipo(dados.documentos),
+    }],
+  },
+  {
+    id: 'documentos-sem-evolucao',
+    grupo: 'documentos',
+    rotulo: 'Evoluções atrasadas',
+    titulo: 'Atendimentos sem evolução enviada',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioDocumentos(periodo, true),
+    resumo: (dados) => [
+      { rotulo: 'Sem evolução', valor: dados.sem_evolucao.filter((a) => !a.situacao_evolucao).length },
+      { rotulo: 'Evolução em rascunho', valor: dados.sem_evolucao.filter((a) => a.situacao_evolucao).length },
+    ],
+    secoes: (dados) => [{
+      colunas: [
+        { titulo: 'Data', valor: (a) => dataHora(a.data_hora_agendada) },
+        { titulo: 'Paciente', valor: (a) => a.paciente },
+        { titulo: 'Atendimento', valor: (a) => situacaoTexto(a.situacao) },
+        { titulo: 'Professor', valor: (a) => (a.professor_responsavel ? nomeCurto(a.professor_responsavel) : '—') },
+        { titulo: 'Alunos', valor: (a) => a.alunos || '—' },
+        { titulo: 'Evolução', valor: (a) => (a.situacao_evolucao ? 'Rascunho' : 'Sem evolução') },
+        { titulo: 'Há (dias)', valor: (a) => a.dias, direita: true },
+      ],
+      linhas: dados.sem_evolucao,
     }],
   },
 ];

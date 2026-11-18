@@ -90,6 +90,7 @@ export default function RelatoriosPage() {
       )}
       {relatorio === 'faltas' && <FaltasRelatorio {...comum} />}
       {relatorio === 'extensionistas' && <ExtensionistasRelatorio {...comum} />}
+      {relatorio.startsWith('documentos-') && <DocumentosRelatorio key={relatorio} modo={relatorio.slice(11)} {...comum} />}
       {relatorio.startsWith('academico-') && <AcademicoRelatorio key={relatorio} modo={relatorio.replace('academico-', '')} {...comum} />}
     </Page>
   );

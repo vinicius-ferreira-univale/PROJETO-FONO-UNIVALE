@@ -434,10 +434,11 @@ function Matriculas() {
 
 // ---------------------------------------------------------------- Página
 
+// Mesma ordem e nomes do menu lateral (Gestão acadêmica): Grupos, Matrículas, Períodos letivos.
 const ABAS = [
-  { id: 'matriculas', rotulo: 'Matrículas', icone: 'matriculas', titulo: 'Matrículas', Componente: Matriculas },
-  { id: 'periodos', rotulo: 'Períodos', icone: 'periodos', titulo: 'Períodos letivos', Componente: Periodos },
   { id: 'grupos', rotulo: 'Grupos', icone: 'grupos', titulo: 'Grupos', Componente: Grupos },
+  { id: 'matriculas', rotulo: 'Matrículas', icone: 'matriculas', titulo: 'Matrículas', Componente: Matriculas },
+  { id: 'periodos', rotulo: 'Períodos letivos', icone: 'periodos', titulo: 'Períodos letivos', Componente: Periodos },
 ];
 
 /** Acadêmico (M03): períodos letivos, grupos (GP) e matrículas dos alunos. A aba fica na URL (?aba=). */

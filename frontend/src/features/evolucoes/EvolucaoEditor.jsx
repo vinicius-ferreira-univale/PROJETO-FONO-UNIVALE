@@ -55,19 +55,13 @@ export function EvolucaoEditor({ idAtendimento }) {
   const emRascunho = !evolucao || situacao === 'RASCUNHO';
   const alterado = texto !== (evolucao?.texto || '');
 
-  /** Insere o texto do modelo onde está o cursor (ou no fim). */
+  /** Troca todo o texto pelo do modelo (dono, 18/11: não concatenar); cursor no fim para completar. */
   function inserirModelo(modelo) {
     const el = campo.current;
-    const inicio = el?.selectionStart ?? texto.length;
-    const fim = el?.selectionEnd ?? texto.length;
-    const antes = texto.slice(0, inicio);
-    const separador = antes && !/\s$/.test(antes) ? ' ' : '';
-    const novo = `${antes}${separador}${modelo.texto}${texto.slice(fim)}`;
-    setTexto(novo);
+    setTexto(modelo.texto);
     requestAnimationFrame(() => {
-      const pos = inicio + separador.length + modelo.texto.length;
       el?.focus();
-      el?.setSelectionRange(pos, pos);
+      el?.setSelectionRange(modelo.texto.length, modelo.texto.length);
     });
   }
 

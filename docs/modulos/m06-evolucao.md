@@ -10,7 +10,7 @@
 O relato de cada atendimento. Depois de aprovada, a evolução é copiada (texto puro) e colada no **Vivver**. É obrigatória até para falta e cancelamento.
 
 ## Como funciona
-1. Na tela do atendimento, a equipe abre a evolução. Os **botões de modelo de texto** (cadastrados em [M13](m13-sistema.md)) inserem texto na posição do cursor (ex.: "FALTOU", "CANCELADO").
+1. Na tela do atendimento, a equipe abre a evolução. Os **botões de modelo de texto** (cadastrados em [M13](m13-sistema.md)) **substituem todo o texto** da evolução pelo texto do modelo (ex.: "FALTOU", "CANCELADO"); não somam um ao outro (dono, 18/11).
 2. Aluno salva → AGUARDANDO_APROVACAO; professor aprova (fluxo comum).
 3. A cada alteração, o texto anterior vai para `EVOLUCOES_HISTORICOS` (mesma transação).
 4. **Copiar evolução** copia o texto puro para colar no Vivver.
@@ -69,7 +69,7 @@ Tela `/imprimir/pacientes/:id/evolucoes` (botão **Folha de evolução** na fich
 Rascunhos e evoluções aguardando aprovação ficam fora da folha, com aviso na tela ([P18](../pendencias.md)).
 
 ## Critérios de aceite
-- [ ] Os botões de modelo de texto aparecem na ordem cadastrada e inserem o texto na posição do cursor.
+- [ ] Os botões de modelo de texto aparecem na ordem cadastrada e, ao clicar, trocam todo o texto pelo do modelo (sem concatenar).
 - [ ] O aluno salva e a evolução fica AGUARDANDO_APROVACAO; o professor aprova; o aluno altera e ela volta para AGUARDANDO_APROVACAO.
 - [ ] Cada alteração gera uma linha em `EVOLUCOES_HISTORICOS` com o texto anterior.
 - [ ] **Copiar evolução** copia o texto puro.

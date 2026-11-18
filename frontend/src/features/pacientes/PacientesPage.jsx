@@ -5,7 +5,7 @@ import {
   Paginacao, ResumoLista, Select, Tabela, useVisaoLista,
 } from '../../components/ui';
 import { SITUACAO_PACIENTE, opcoes } from '../../lib/dominio';
-import { cpf, data, idade, nomeCurto, texto } from '../../lib/format';
+import { data, idade, nomeCurto, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useSessao } from '../auth/sessao';
 import { usePaciente, usePacientes } from './api';
@@ -78,7 +78,7 @@ export default function PacientesPage() {
       ),
     },
     { titulo: 'Prontuário', render: (p) => <span className="tabular-nums">{p.cod_prontuario}</span> },
-    { titulo: 'CPF', render: (p) => <span className="tabular-nums">{cpf(p.cpf)}</span>, className: 'hidden xl:table-cell' },
+    { titulo: 'Local físico', render: (p) => <span className="text-sm text-texto-suave">{texto(p.local_fisico_prontuario)}</span>, className: 'hidden xl:table-cell' },
     { titulo: 'Aluno responsável', render: (p) => texto(p.aluno_responsavel && nomeCurto(p.aluno_responsavel)) },
     { titulo: 'Situação', render: (p) => <Situacao valor={p.situacao} /> },
     { titulo: 'Ações', render: acoes, direita: true, className: 'w-28' },

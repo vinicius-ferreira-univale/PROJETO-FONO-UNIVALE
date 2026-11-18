@@ -209,11 +209,6 @@ function Grupos() {
       onReativar={g.situacao !== 'ATIVO' ? () => setJanela({ tipo: 'situacao', grupo: g }) : undefined}
     />
   );
-  const colunas = [
-    { titulo: 'Grupo', render: (g) => <span className="font-medium">{g.grupo}</span> },
-    { titulo: 'Situação', render: situacao },
-    { titulo: 'Ações', render: acoes, direita: true, className: 'w-36' },
-  ];
   return (
     <>
       <div className="mb-3 flex justify-end"><Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo grupo</Button></div>
@@ -221,20 +216,38 @@ function Grupos() {
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
       {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo="Nenhum grupo cadastrado" /></Card>}
       {lista.length > 0 && (
-        <>
-          <div className="hidden md:block">
-            <Tabela colunas={colunas} linhas={lista} chave="id_grupo" onLinha={(g) => setJanela({ tipo: 'ver', grupo: g })} />
-          </div>
-          <div className="md:hidden">
-            <Cartoes
-              linhas={lista}
-              chave="id_grupo"
-              onLinha={(g) => setJanela({ tipo: 'ver', grupo: g })}
-              acoes={acoes}
-              render={(g) => <span className="flex items-center justify-between gap-3"><span className="font-medium">{g.grupo}</span>{situacao(g)}</span>}
-            />
-          </div>
-        </>
+        // Cartões com os alunos de matrícula ativa (como no protótipo), em todas as telas.
+        <Cartoes
+          linhas={lista}
+          chave="id_grupo"
+          onLinha={(g) => setJanela({ tipo: 'ver', grupo: g })}
+          acoes={acoes}
+          render={(g) => (
+            <span className="flex flex-col gap-3">
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block text-base font-semibold">{g.grupo}</span>
+                  <span className="block text-xs text-texto-suave">{g.periodos.length ? `Períodos: ${g.periodos.join(', ')}` : 'Sem matrícula ativa'}</span>
+                </span>
+                {situacao(g)}
+              </span>
+              <span className="inline-flex items-center gap-1.5 self-start rounded-lg bg-superficie-2 px-2.5 py-1 text-xs font-medium">
+                <Icone nome="aluno" className="h-4 w-4 text-primaria" /> {plural(g.alunos.length, 'aluno matriculado', 'alunos matriculados')}
+              </span>
+              {g.alunos.length > 0 && (
+                <span className="flex flex-col gap-1">
+                  {g.alunos.slice(0, 4).map((a) => (
+                    <span key={a.id_aluno} className="flex items-center justify-between gap-2 rounded-lg border border-borda/70 px-2.5 py-1.5 text-sm">
+                      <span className="truncate">{a.nome_completo}</span>
+                      <span className="shrink-0 font-mono text-[11px] text-texto-suave">RA {a.ra}</span>
+                    </span>
+                  ))}
+                  {g.alunos.length > 4 && <span className="text-xs text-texto-suave">e mais {g.alunos.length - 4}…</span>}
+                </span>
+              )}
+            </span>
+          )}
+        />
       )}
       {janela?.tipo === 'ver' && (
         <Modal
@@ -244,7 +257,18 @@ function Grupos() {
           tamanho="sm"
           rodape={(<><Button variante="secundaria" onClick={fechar}>Fechar</Button><Button onClick={() => setJanela({ tipo: 'editar', grupo: janela.grupo })}><Icone nome="editar" /> Editar</Button></>)}
         >
-          <Detalhes itens={[{ rotulo: 'Grupo', valor: janela.grupo.grupo }, { rotulo: 'Situação', valor: situacao(janela.grupo) }]} />
+          <Detalhes itens={[
+            { rotulo: 'Grupo', valor: janela.grupo.grupo },
+            { rotulo: 'Situação', valor: situacao(janela.grupo) },
+            {
+              rotulo: 'Alunos com matrícula ativa',
+              largo: true,
+              valor: janela.grupo.alunos.length
+                ? janela.grupo.alunos.map((a) => `${a.nome_completo} (RA ${a.ra}, ${a.periodo})`).join('\n')
+                : 'Nenhum aluno vinculado no momento.',
+            },
+          ]}
+          />
         </Modal>
       )}
       {(janela?.tipo === 'novo' || janela?.tipo === 'editar') && <FormGrupo grupo={janela.grupo || null} onFechar={fechar} />}

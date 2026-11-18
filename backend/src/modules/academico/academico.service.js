@@ -64,7 +64,14 @@ const academicoService = {
   },
 
   grupos: {
-    listar: () => gruposRepository.listar(),
+    // Cada grupo com os alunos de matrícula ativa (e os períodos em que aparecem).
+    listar: async () => {
+      const [grupos, membros] = await Promise.all([gruposRepository.listar(), gruposRepository.membrosAtivos()]);
+      return grupos.map((g) => {
+        const alunos = membros.filter((m) => m.id_grupo === g.id_grupo).map(({ id_grupo, ...resto }) => resto);
+        return { ...g, alunos, periodos: [...new Set(alunos.map((a) => a.periodo))] };
+      });
+    },
     ...cadastro(gruposRepository, 'GRUPOS', 'Grupo não encontrado.'),
   },
 

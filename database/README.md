@@ -21,6 +21,19 @@
 
 Para ver o DER como imagem: abrir o `der.mmd` em [mermaid.live](https://mermaid.live) (exporta PNG/SVG) ou no VS Code com uma extensão de Mermaid.
 
+## Instalação do zero em outro computador (2 arquivos)
+Para montar o banco **atual e completo** de uma vez, por exemplo no computador do serviço ou para uma apresentação:
+
+1. `instalacao/01_banco_completo.sql`:
+   - contém o `01_schema.sql` mais **todas** as migrações de `migrations/APPROVED/`, na ordem;
+   - rodar só onde ainda não existe o banco `clinica_fonoaudiologia`.
+2. `instalacao/02_dados_apresentacao.sql`:
+   - dados **fictícios**: equipe, clínicas, exames, pacientes, agenda, faltas e evoluções;
+   - logins com senha `123456`;
+   - as datas da agenda são relativas ao dia em que ele roda.
+
+Os dois são **gerados** por `python database/gerar_instalacao.py`. Não edite à mão: gere de novo sempre que uma migração for para `APPROVED/`.
+
 ## Criar o banco (desenvolvimento)
 
 Requer **MySQL 8.0.16+** (CHECK constraints ativos), InnoDB, utf8mb4 com collation `utf8mb4_0900_ai_ci` (padrão do MySQL 8;

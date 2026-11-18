@@ -148,3 +148,12 @@
   - **ainda não liga** exame ao atendimento nem guarda laudo: depende da clínica (P20). Arquivo de laudo, se vier, vai para a pasta do Drive do atendimento (M10).
 - **Por quê:** o protótipo apresentado separa clínica e exame, e a clínica oferece mais de um exame por área. Isso substitui a leitura antiga de "clínica = exame" (ADR-05).
 - **Antes da migração:** a tela de Clínicas continua funcionando, e a de Exames mostra o aviso "falta executar uma atualização do banco" (erro 1146 traduzido no `errosBanco`).
+
+## ADR-21 — Menu no estilo do protótipo e cor da marca (12.3)
+- **Decisão (dono: "pode prosseguir" sobre a análise do protótipo):**
+  - **menu lateral escuro e recolhível**, com grupos: Principal, Gestão clínica, Gestão acadêmica, Administração;
+  - **atalhos diretos** Alunos, Professores e Secretaria (a tela Equipe já filtrada) e Matrículas, Grupos e Períodos (abas do Acadêmico). Continua **um único cadastro de pessoas**: os atalhos são filtros, não telas duplicadas;
+  - **trilha** "Grupo › Tela" no cabeçalho;
+  - **cor principal = azul da marca** das impressões oficiais (`#2f4f9a`).
+- **O cabeçalho continua de fora a fora** (pedido da 12.1): a marca fica sobre o mesmo fundo escuro do menu, o que dá o visual do protótipo sem desfazer o pedido anterior.
+- **Por quê:** aproxima o sistema do protótipo aprovado e faz o sistema combinar com o papel impresso, sem criar telas repetidas.

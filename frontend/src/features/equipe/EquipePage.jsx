@@ -12,6 +12,12 @@ import { useEquipe, useMembro, useRedefinirSenha, useSituacaoMembro } from './ap
 import { MembroForm } from './MembroForm';
 
 const TIPOS = ['PROFESSOR', 'ALUNO', 'FUNCIONARIO'];
+// Atalhos do menu (Alunos, Professores, Secretaria) abrem esta tela já filtrada.
+const TITULOS = {
+  ALUNO: { titulo: 'Alunos', descricao: 'Alunos extensionistas com acesso ao sistema.', novo: 'Novo aluno' },
+  PROFESSOR: { titulo: 'Professores', descricao: 'Professores supervisores e coordenação.', novo: 'Novo professor' },
+  FUNCIONARIO: { titulo: 'Secretaria', descricao: 'Secretaria e demais colaboradores.', novo: 'Novo funcionário' },
+};
 const IDENTIFICADOR = { PROFESSOR: 'CRFa', ALUNO: 'RA', FUNCIONARIO: 'Cargo' };
 
 function Situacao({ valor }) {
@@ -195,7 +201,11 @@ export default function EquipePage() {
 
   return (
     <Page largura="larga">
-      <PageHeader titulo="Equipe" descricao="Professores, alunos e secretaria com acesso ao sistema." acoes={<Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo cadastro</Button>} />
+      <PageHeader
+        titulo={TITULOS[tipo]?.titulo || 'Toda a equipe'}
+        descricao={TITULOS[tipo]?.descricao || 'Professores, alunos e secretaria com acesso ao sistema.'}
+        acoes={<Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> {TITULOS[tipo]?.novo || 'Novo cadastro'}</Button>}
+      />
       <BarraFiltros
         busca={busca}
         onBusca={(v) => { setBusca(v); mudar('busca', v.trim()); }}
@@ -226,7 +236,7 @@ export default function EquipePage() {
       {janela?.tipo === 'ver' && <FichaMembro item={janela.membro} onFechar={fechar} />}
       {janela?.tipo === 'editar' && <FichaMembro item={janela.membro} inicial="editar" onFechar={fechar} />}
       {janela?.tipo === 'acesso' && <MudarAcesso membro={janela.membro} onFechar={fechar} />}
-      {janela?.tipo === 'novo' && <MembroForm onFechar={fechar} />}
+      {janela?.tipo === 'novo' && <MembroForm tipoInicial={tipo || undefined} onFechar={fechar} />}
     </Page>
   );
 }

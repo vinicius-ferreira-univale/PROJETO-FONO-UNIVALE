@@ -366,9 +366,9 @@ function Matriculas() {
 // ---------------------------------------------------------------- Página
 
 const ABAS = [
-  { id: 'matriculas', rotulo: 'Matrículas', Componente: Matriculas },
-  { id: 'periodos', rotulo: 'Períodos', Componente: Periodos },
-  { id: 'grupos', rotulo: 'Grupos', Componente: Grupos },
+  { id: 'matriculas', rotulo: 'Matrículas', titulo: 'Matrículas', Componente: Matriculas },
+  { id: 'periodos', rotulo: 'Períodos', titulo: 'Períodos letivos', Componente: Periodos },
+  { id: 'grupos', rotulo: 'Grupos', titulo: 'Grupos', Componente: Grupos },
 ];
 
 /** Acadêmico (M03): períodos letivos, grupos (GP) e matrículas dos alunos. A aba fica na URL (?aba=). */
@@ -377,7 +377,7 @@ export default function AcademicoPage() {
   const aba = ABAS.find((a) => a.id === params.get('aba')) || ABAS[0];
   return (
     <Page>
-      <PageHeader titulo="Períodos e grupos" descricao="Um grupo ativo por aluno em cada período. Trocar de grupo encerra a matrícula anterior." />
+      <PageHeader titulo={aba.titulo} descricao="Um grupo ativo por aluno em cada período. Trocar de grupo encerra a matrícula anterior." />
       <div role="tablist" className="mb-4 inline-flex rounded-lg bg-superficie-2 p-0.5">
         {ABAS.map((a) => (
           <button

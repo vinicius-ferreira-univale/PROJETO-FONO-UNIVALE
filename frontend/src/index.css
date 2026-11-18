@@ -12,10 +12,16 @@
     --cor-borda: 228 232 239;
     --cor-texto: 15 23 42;
     --cor-texto-suave: 87 100 120;
-    --cor-primaria: 13 118 128;
-    --cor-primaria-forte: 10 94 102;
+    /* Azul da marca da clínica (o mesmo das impressões oficiais) — Fase 12.3 */
+    --cor-primaria: 47 79 154;
+    --cor-primaria-forte: 35 60 122;
     --cor-primaria-texto: 255 255 255;
-    --cor-primaria-suave: 224 243 244;
+    --cor-primaria-suave: 232 238 250;
+    /* Menu lateral escuro */
+    --cor-menu: 17 27 46;
+    --cor-menu-texto: 203 213 225;
+    --cor-menu-suave: 120 136 160;
+    --cor-menu-hover: 30 43 68;
     --cor-sucesso: 21 128 61;
     --cor-sucesso-suave: 220 252 231;
     --cor-alerta: 180 83 9;
@@ -34,10 +40,14 @@
     --cor-borda: 38 49 66;
     --cor-texto: 226 232 240;
     --cor-texto-suave: 148 163 184;
-    --cor-primaria: 45 180 190;
-    --cor-primaria-forte: 94 205 212;
-    --cor-primaria-texto: 6 30 33;
-    --cor-primaria-suave: 18 52 58;
+    --cor-primaria: 122 156 235;
+    --cor-primaria-forte: 160 186 245;
+    --cor-primaria-texto: 10 20 45;
+    --cor-primaria-suave: 26 38 70;
+    --cor-menu: 8 12 20;
+    --cor-menu-texto: 203 213 225;
+    --cor-menu-suave: 110 125 150;
+    --cor-menu-hover: 22 31 48;
     --cor-sucesso: 74 222 128;
     --cor-sucesso-suave: 20 52 34;
     --cor-alerta: 251 191 36;

@@ -8,15 +8,15 @@ const TIPOS = ['PROFESSOR', 'ALUNO', 'FUNCIONARIO'];
 const COMUNS = ['nome_completo', 'cpf', 'data_nascimento', 'email', 'telefone', 'whatsapp', 'email_login'];
 const PROPRIOS = { PROFESSOR: ['registro_crfa'], ALUNO: ['ra'], FUNCIONARIO: ['cargo'] };
 
-function inicial(membro) {
+function inicial(membro, tipoInicial) {
   const base = Object.fromEntries([...COMUNS, 'registro_crfa', 'ra', 'cargo'].map((k) => [k, membro?.[k] ?? '']));
-  return { ...base, tipo: membro?.tipo || 'ALUNO', senha: '', coordenador: Boolean(membro?.coordenador) };
+  return { ...base, tipo: membro?.tipo || tipoInicial || 'ALUNO', senha: '', coordenador: Boolean(membro?.coordenador) };
 }
 
 /** Cadastro/edição de professor, aluno ou funcionário (com login). A senha inicial só aparece no cadastro novo. */
-export function MembroForm({ membro, onFechar }) {
+export function MembroForm({ membro, tipoInicial, onFechar }) {
   const { pode } = useSessao();
-  const [dados, setDados] = useState(() => inicial(membro));
+  const [dados, setDados] = useState(() => inicial(membro, tipoInicial));
   const [erro, setErro] = useState(null);
   const salvar = useSalvarMembro();
   const toast = useToast();

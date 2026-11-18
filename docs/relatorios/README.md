@@ -90,7 +90,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-077](R-077_2026-11-17_dados-demonstracao.md) | 2026-11-17 | — | Dados de demonstração (05_seed_demo.sql) | `75363f2` |
 | [R-078](R-078_2026-11-17_visual-cabecalho-modal.md) | 2026-11-17 | 12.1 | Visual moderno: cabeçalho, menu do usuário e janela modal | `3851dcb` |
 | [R-079](R-079_2026-11-17_listas-acoes.md) | 2026-11-17 | 12.2 | Listas com Ver/Editar/Inativar e janelas modais | `48ba128` |
-| [R-080](R-080_2026-11-17_exames-clinicas.md) | 2026-11-17 | 12.8 | Exames dentro das clínicas (migração 003) | ver git log |
+| [R-080](R-080_2026-11-17_exames-clinicas.md) | 2026-11-17 | 12.8 | Exames dentro das clínicas (migração 003) | `a8b8432` |
+| [R-081](R-081_2026-11-17_menu-prototipo.md) | 2026-11-17 | 12.3 | Menu no estilo do protótipo e cor da marca | ver git log |
 
 ## Modelo
 

@@ -182,7 +182,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
 | 12.1 | Cabeçalho de fora a fora (marca; avisos, tema e menu do usuário à direita), menu lateral limpo, sombras e cantos novos, janela modal no centro com fundo translúcido desfocado | Front | ADR-18 | ☑️ | R-078 |
-| 12.2 | Padrão de listas: lista ao entrar + "Novo", ícones Ver/Editar/Excluir, cadastro e edição em janela modal em todas as telas de cadastro | Front (+ Back se "excluir" exigir) | ADR-18 | ⏳ decisão do dono sobre "excluir" | |
+| 12.2 | Padrão de listas: lista ao entrar + "Novo", ícones Ver/Editar/Excluir(=inativar), cadastro e edição em janela modal em todas as telas de cadastro | Front | ADR-19 | ☑️ | R-079 |
 
 ## Futuro 💭
 - Subpasta do Drive por paciente (P5).

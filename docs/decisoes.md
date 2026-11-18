@@ -129,3 +129,12 @@
   - cartões, tabelas, botões e campos com cantos mais arredondados e sombras suaves (tokens `shadow-cartao`, `shadow-elevado`, `shadow-flutuante` no `tailwind.config.js`).
 - **Por quê:** visual mais atual e elegante, e os controles da conta onde as pessoas costumam procurar. Continua só com Tailwind e tema por variáveis.
 - **Fonte:** a pilha usa a Inter, se estiver instalada; senão, a fonte do sistema (Segoe UI, San Francisco, Roboto). A instalação local da Inter (`@fontsource-variable/inter`) ficou para o dono decidir.
+
+## ADR-19 — Nas listas, "excluir" é inativar (12.2)
+- **Decisão (resposta do dono em 17/11):** a lixeira das listas **inativa** o cadastro, com janela de confirmação; a seta circular reativa.
+  O cadastro some das listas de escolha (agendar, matricular, botões da evolução, login), mas o histórico continua.
+  - Clínicas, modelos de texto e grupos: situação `INATIVO`.
+  - Equipe: acesso `INATIVO` (ninguém inativa o próprio acesso; a API também recusa).
+  - **Paciente e períodos não têm lixeira:** o paciente sai pela situação na ficha (alta, desligamento, arquivamento) e o período, pela situação na edição (encerrado, cancelado).
+  - **Documento clínico nunca é apagado** (regra do HARNESS).
+- **Por quê:** apagar quebraria o histórico clínico e a auditoria exigida pela LGPD, e o banco recusaria na maioria dos casos (chaves estrangeiras). Não precisou de mudança no banco nem na API.

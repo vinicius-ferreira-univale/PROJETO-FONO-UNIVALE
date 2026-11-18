@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
-  Alert, Badge, Button, Card, Checkbox, EmptyState, Field, Input, LoadingState, Modal, Page, PageHeader, Select, useToast,
+  AcoesLinha, Alert, Badge, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input, LoadingState, Modal,
+  Page, PageHeader, Select, Tabela, useToast,
 } from '../../components/ui';
 import { cn } from '../../lib/cn';
 import { SITUACAO_CADASTRO, SITUACAO_MATRICULA, SITUACAO_PERIODO, opcoes, rotulo } from '../../lib/dominio';
@@ -77,31 +78,71 @@ function FormPeriodo({ periodo, onFechar }) {
 
 function Periodos() {
   const consulta = usePeriodos();
-  const [editando, setEditando] = useState(null);
+  const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar', periodo? }
   const lista = consulta.data || [];
+  const fechar = () => setJanela(null);
+  const situacao = (p) => <Badge tom={SITUACAO_PERIODO[p.situacao]?.tom}>{SITUACAO_PERIODO[p.situacao]?.rotulo}</Badge>;
+  // Sem lixeira: o período é encerrado ou cancelado pela situação, na edição (ADR-19).
+  const acoes = (p) => (
+    <AcoesLinha nome={p.periodo} onVer={() => setJanela({ tipo: 'ver', periodo: p })} onEditar={() => setJanela({ tipo: 'editar', periodo: p })} />
+  );
+  const colunas = [
+    { titulo: 'Período', render: (p) => <span className="font-medium">{p.periodo}</span> },
+    { titulo: 'Início', render: (p) => data(p.data_inicio) },
+    { titulo: 'Fim', render: (p) => data(p.data_fim) },
+    { titulo: 'Alunos ativos', render: (p) => p.alunos_ativos, direita: true },
+    { titulo: 'Situação', render: situacao },
+    { titulo: 'Ações', render: acoes, direita: true, className: 'w-28' },
+  ];
   return (
     <>
-      <div className="mb-3 flex justify-end"><Button onClick={() => setEditando('novo')}>Novo período</Button></div>
+      <div className="mb-3 flex justify-end"><Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo período</Button></div>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
       {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo="Nenhum período cadastrado" descricao='Comece pelo semestre atual, ex.: "2026/2".' /></Card>}
-      <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        {lista.map((p) => {
-          const s = SITUACAO_PERIODO[p.situacao];
-          return (
-            <li key={p.id_periodo_letivo}>
-              <button type="button" onClick={() => setEditando(p)} className="flex w-full items-start justify-between gap-3 rounded-xl border border-borda bg-superficie p-4 text-left hover:border-primaria/50">
-                <span>
-                  <span className="block font-medium">{p.periodo}</span>
-                  <span className="mt-0.5 block text-sm text-texto-suave">{data(p.data_inicio)} a {data(p.data_fim)} · {plural(p.alunos_ativos, 'aluno ativo', 'alunos ativos')}</span>
+      {lista.length > 0 && (
+        <>
+          <div className="hidden md:block">
+            <Tabela colunas={colunas} linhas={lista} chave="id_periodo_letivo" onLinha={(p) => setJanela({ tipo: 'ver', periodo: p })} />
+          </div>
+          <div className="md:hidden">
+            <Cartoes
+              linhas={lista}
+              chave="id_periodo_letivo"
+              onLinha={(p) => setJanela({ tipo: 'ver', periodo: p })}
+              acoes={acoes}
+              render={(p) => (
+                <span className="flex items-start justify-between gap-3">
+                  <span>
+                    <span className="block font-medium">{p.periodo}</span>
+                    <span className="mt-0.5 block text-sm text-texto-suave">{data(p.data_inicio)} a {data(p.data_fim)} · {plural(p.alunos_ativos, 'aluno ativo', 'alunos ativos')}</span>
+                  </span>
+                  {situacao(p)}
                 </span>
-                <Badge tom={s?.tom}>{s?.rotulo}</Badge>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {editando && <FormPeriodo periodo={editando === 'novo' ? null : editando} onFechar={() => setEditando(null)} />}
+              )}
+            />
+          </div>
+        </>
+      )}
+      {janela?.tipo === 'ver' && (
+        <Modal
+          aberto
+          onFechar={fechar}
+          titulo={`Período ${janela.periodo.periodo}`}
+          tamanho="sm"
+          rodape={(<><Button variante="secundaria" onClick={fechar}>Fechar</Button><Button onClick={() => setJanela({ tipo: 'editar', periodo: janela.periodo })}><Icone nome="editar" /> Editar</Button></>)}
+        >
+          <Detalhes itens={[
+            { rotulo: 'Período', valor: janela.periodo.periodo },
+            { rotulo: 'Situação', valor: situacao(janela.periodo) },
+            { rotulo: 'Início', valor: data(janela.periodo.data_inicio) },
+            { rotulo: 'Fim', valor: data(janela.periodo.data_fim) },
+            { rotulo: 'Alunos ativos', valor: janela.periodo.alunos_ativos },
+          ]}
+          />
+        </Modal>
+      )}
+      {(janela?.tipo === 'novo' || janela?.tipo === 'editar') && <FormPeriodo periodo={janela.periodo || null} onFechar={fechar} />}
     </>
   );
 }
@@ -126,30 +167,88 @@ function FormGrupo({ grupo, onFechar }) {
   );
 }
 
+/** Lixeira = inativar o grupo (ADR-19); seta circular = reativar. */
+function MudarSituacaoGrupo({ grupo, onFechar }) {
+  const salvar = useSalvarGrupo();
+  const toast = useToast();
+  const inativar = grupo.situacao === 'ATIVO';
+  async function confirmar() {
+    try {
+      const r = await salvar.mutateAsync({ id: grupo.id_grupo, dados: { situacao: inativar ? 'INATIVO' : 'ATIVO' } });
+      toast.sucesso(r.message);
+      onFechar();
+    } catch (e) {
+      toast.erro(e.message);
+    }
+  }
+  return (
+    <Confirmar
+      titulo={inativar ? `Inativar o grupo ${grupo.grupo}?` : `Reativar o grupo ${grupo.grupo}?`}
+      mensagem={inativar ? 'Ele deixa de aparecer ao matricular. As matrículas antigas continuam, e você pode reativar quando quiser.' : 'Ele volta a aparecer ao matricular.'}
+      rotuloConfirmar={inativar ? 'Inativar' : 'Reativar'}
+      perigo={inativar}
+      carregando={salvar.isPending}
+      onConfirmar={confirmar}
+      onFechar={onFechar}
+    />
+  );
+}
+
 function Grupos() {
   const consulta = useGrupos();
-  const [editando, setEditando] = useState(null);
+  const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar' | 'situacao', grupo? }
   const lista = consulta.data || [];
+  const fechar = () => setJanela(null);
+  const situacao = (g) => <Badge tom={SITUACAO_CADASTRO[g.situacao]?.tom}>{SITUACAO_CADASTRO[g.situacao]?.rotulo}</Badge>;
+  const acoes = (g) => (
+    <AcoesLinha
+      nome={g.grupo}
+      onVer={() => setJanela({ tipo: 'ver', grupo: g })}
+      onEditar={() => setJanela({ tipo: 'editar', grupo: g })}
+      onInativar={g.situacao === 'ATIVO' ? () => setJanela({ tipo: 'situacao', grupo: g }) : undefined}
+      onReativar={g.situacao !== 'ATIVO' ? () => setJanela({ tipo: 'situacao', grupo: g }) : undefined}
+    />
+  );
+  const colunas = [
+    { titulo: 'Grupo', render: (g) => <span className="font-medium">{g.grupo}</span> },
+    { titulo: 'Situação', render: situacao },
+    { titulo: 'Ações', render: acoes, direita: true, className: 'w-36' },
+  ];
   return (
     <>
-      <div className="mb-3 flex justify-end"><Button onClick={() => setEditando('novo')}>Novo grupo</Button></div>
+      <div className="mb-3 flex justify-end"><Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo grupo</Button></div>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
       {consulta.isSuccess && lista.length === 0 && <Card><EmptyState titulo="Nenhum grupo cadastrado" /></Card>}
-      <ul className="grid gap-2 sm:grid-cols-3 xl:grid-cols-4">
-        {lista.map((g) => {
-          const s = SITUACAO_CADASTRO[g.situacao];
-          return (
-            <li key={g.id_grupo}>
-              <button type="button" onClick={() => setEditando(g)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-borda bg-superficie p-4 text-left hover:border-primaria/50">
-                <span className="font-medium">{g.grupo}</span>
-                <Badge tom={s?.tom}>{s?.rotulo}</Badge>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {editando && <FormGrupo grupo={editando === 'novo' ? null : editando} onFechar={() => setEditando(null)} />}
+      {lista.length > 0 && (
+        <>
+          <div className="hidden md:block">
+            <Tabela colunas={colunas} linhas={lista} chave="id_grupo" onLinha={(g) => setJanela({ tipo: 'ver', grupo: g })} />
+          </div>
+          <div className="md:hidden">
+            <Cartoes
+              linhas={lista}
+              chave="id_grupo"
+              onLinha={(g) => setJanela({ tipo: 'ver', grupo: g })}
+              acoes={acoes}
+              render={(g) => <span className="flex items-center justify-between gap-3"><span className="font-medium">{g.grupo}</span>{situacao(g)}</span>}
+            />
+          </div>
+        </>
+      )}
+      {janela?.tipo === 'ver' && (
+        <Modal
+          aberto
+          onFechar={fechar}
+          titulo={`Grupo ${janela.grupo.grupo}`}
+          tamanho="sm"
+          rodape={(<><Button variante="secundaria" onClick={fechar}>Fechar</Button><Button onClick={() => setJanela({ tipo: 'editar', grupo: janela.grupo })}><Icone nome="editar" /> Editar</Button></>)}
+        >
+          <Detalhes itens={[{ rotulo: 'Grupo', valor: janela.grupo.grupo }, { rotulo: 'Situação', valor: situacao(janela.grupo) }]} />
+        </Modal>
+      )}
+      {(janela?.tipo === 'novo' || janela?.tipo === 'editar') && <FormGrupo grupo={janela.grupo || null} onFechar={fechar} />}
+      {janela?.tipo === 'situacao' && <MudarSituacaoGrupo grupo={janela.grupo} onFechar={fechar} />}
     </>
   );
 }

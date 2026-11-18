@@ -22,6 +22,7 @@ const CAMINHOS = {
   editar: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
   excluir: 'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6',
   menu: 'M4 6h16M4 12h16M4 18h16',
+  reativar: 'M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5',
 };
 
 export function Icone({ nome, className, ...props }) {

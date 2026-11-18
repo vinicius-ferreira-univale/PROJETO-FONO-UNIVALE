@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
-  Alert, Badge, Button, Card, Checkbox, EmptyState, Field, Input, LoadingState, Modal, Page, PageHeader, Textarea, useToast,
+  AcoesLinha, Alert, Badge, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input, LoadingState, Modal,
+  Page, PageHeader, Tabela, Textarea, useToast,
 } from '../../components/ui';
 import { SITUACAO_CADASTRO } from '../../lib/dominio';
 import { useModelosTexto, useSalvarModeloTexto } from './api';
@@ -58,18 +59,68 @@ function FormModelo({ modelo, proximaOrdem, onFechar }) {
   );
 }
 
+/** Liga/desliga o modelo (lixeira = inativar, ADR-19). */
+function MudarSituacao({ modelo, onFechar }) {
+  const salvar = useSalvarModeloTexto();
+  const toast = useToast();
+  const inativar = modelo.situacao === 'ATIVO';
+  async function confirmar() {
+    try {
+      const r = await salvar.mutateAsync({ id: modelo.id_modelo_texto, dados: { situacao: inativar ? 'INATIVO' : 'ATIVO' } });
+      toast.sucesso(r.message);
+      onFechar();
+    } catch (e) {
+      toast.erro(e.message);
+    }
+  }
+  return (
+    <Confirmar
+      titulo={inativar ? `Inativar o modelo "${modelo.nome_botao}"?` : `Reativar o modelo "${modelo.nome_botao}"?`}
+      mensagem={inativar ? 'O botão deixa de aparecer na tela da evolução. Você pode reativar quando quiser.' : 'O botão volta a aparecer na tela da evolução.'}
+      rotuloConfirmar={inativar ? 'Inativar' : 'Reativar'}
+      perigo={inativar}
+      carregando={salvar.isPending}
+      onConfirmar={confirmar}
+      onFechar={onFechar}
+    />
+  );
+}
+
+const Chip = ({ children }) => (
+  <span className="inline-flex rounded-lg border border-primaria/40 bg-primaria-suave px-3 py-1 text-sm font-medium text-primaria">{children}</span>
+);
+
 export default function ModelosTextoPage() {
   const consulta = useModelosTexto(true);
-  const [editando, setEditando] = useState(null); // null | 'novo' | modelo
+  const [janela, setJanela] = useState(null); // { tipo: 'novo' | 'ver' | 'editar' | 'situacao', modelo? }
   const lista = consulta.data || [];
   const proximaOrdem = lista.reduce((max, m) => Math.max(max, m.ordem), 0) + 1;
+  const fechar = () => setJanela(null);
+
+  const situacao = (m) => <Badge tom={SITUACAO_CADASTRO[m.situacao]?.tom}>{SITUACAO_CADASTRO[m.situacao]?.rotulo}</Badge>;
+  const acoes = (m) => (
+    <AcoesLinha
+      nome={m.nome_botao}
+      onVer={() => setJanela({ tipo: 'ver', modelo: m })}
+      onEditar={() => setJanela({ tipo: 'editar', modelo: m })}
+      onInativar={m.situacao === 'ATIVO' ? () => setJanela({ tipo: 'situacao', modelo: m }) : undefined}
+      onReativar={m.situacao !== 'ATIVO' ? () => setJanela({ tipo: 'situacao', modelo: m }) : undefined}
+    />
+  );
+  const colunas = [
+    { titulo: 'Ordem', render: (m) => m.ordem, className: 'w-20 tabular-nums text-texto-suave' },
+    { titulo: 'Botão', render: (m) => <Chip>{m.nome_botao}</Chip> },
+    { titulo: 'Texto', render: (m) => <span className="line-clamp-2 text-sm text-texto-suave">{m.texto}</span> },
+    { titulo: 'Situação', render: situacao },
+    { titulo: 'Ações', render: acoes, direita: true, className: 'w-36' },
+  ];
 
   return (
-    <Page>
+    <Page largura="larga">
       <PageHeader
         titulo="Modelos de texto"
         descricao="Textos-padrão que viram botões na tela da evolução, na ordem abaixo."
-        acoes={<Button onClick={() => setEditando('novo')}>Novo modelo</Button>}
+        acoes={<Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo modelo</Button>}
       />
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
@@ -77,28 +128,46 @@ export default function ModelosTextoPage() {
         <Card><EmptyState titulo="Nenhum modelo cadastrado" descricao='Comece por "FALTOU" e "CANCELADO".' /></Card>
       )}
       {lista.length > 0 && (
-        <ul className="flex flex-col gap-2">
-          {lista.map((m) => (
-            <li key={m.id_modelo_texto}>
-              <button
-                type="button"
-                onClick={() => setEditando(m)}
-                className="flex w-full items-start gap-3 rounded-xl border border-borda bg-superficie p-4 text-left hover:border-primaria/50"
-              >
-                <span className="w-8 shrink-0 pt-1 text-sm tabular-nums text-texto-suave">{m.ordem}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="inline-flex rounded-lg border border-primaria/40 bg-primaria-suave px-3 py-1 text-sm font-medium text-primaria">{m.nome_botao}</span>
+        <>
+          <div className="hidden md:block">
+            <Tabela colunas={colunas} linhas={lista} chave="id_modelo_texto" onLinha={(m) => setJanela({ tipo: 'ver', modelo: m })} />
+          </div>
+          <div className="md:hidden">
+            <Cartoes
+              linhas={lista}
+              chave="id_modelo_texto"
+              onLinha={(m) => setJanela({ tipo: 'ver', modelo: m })}
+              acoes={acoes}
+              render={(m) => (
+                <>
+                  <span className="flex items-start justify-between gap-2"><Chip>{m.nome_botao}</Chip>{situacao(m)}</span>
                   <span className="mt-2 block line-clamp-2 text-sm text-texto-suave">{m.texto}</span>
-                </span>
-                <Badge tom={SITUACAO_CADASTRO[m.situacao]?.tom}>{SITUACAO_CADASTRO[m.situacao]?.rotulo}</Badge>
-              </button>
-            </li>
-          ))}
-        </ul>
+                </>
+              )}
+            />
+          </div>
+        </>
       )}
-      {editando && (
-        <FormModelo modelo={editando === 'novo' ? null : editando} proximaOrdem={proximaOrdem} onFechar={() => setEditando(null)} />
+      {janela?.tipo === 'ver' && (
+        <Modal
+          aberto
+          onFechar={fechar}
+          titulo={janela.modelo.nome_botao}
+          rodape={(<><Button variante="secundaria" onClick={fechar}>Fechar</Button><Button onClick={() => setJanela({ tipo: 'editar', modelo: janela.modelo })}><Icone nome="editar" /> Editar</Button></>)}
+        >
+          <Detalhes itens={[
+            { rotulo: 'Botão', valor: <Chip>{janela.modelo.nome_botao}</Chip> },
+            { rotulo: 'Situação', valor: situacao(janela.modelo) },
+            { rotulo: 'Ordem', valor: janela.modelo.ordem },
+            { rotulo: 'Texto inserido na evolução', valor: janela.modelo.texto, largo: true },
+          ]}
+          />
+        </Modal>
       )}
+      {(janela?.tipo === 'novo' || janela?.tipo === 'editar') && (
+        <FormModelo modelo={janela.modelo || null} proximaOrdem={proximaOrdem} onFechar={fechar} />
+      )}
+      {janela?.tipo === 'situacao' && <MudarSituacao modelo={janela.modelo} onFechar={fechar} />}
     </Page>
   );
 }

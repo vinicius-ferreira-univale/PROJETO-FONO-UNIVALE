@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
-  Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, EmptyState, Field, Input, LoadingState, Modal, Page, PageHeader,
+  AcoesLinha, Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, Confirmar, EmptyState, Field, Icone, Input, LoadingState, Modal, Page, PageHeader,
   Paginacao, ResumoLista, Select, Tabela, useToast, useVisaoLista,
 } from '../../components/ui';
 import { PERFIL, SITUACAO_USUARIO, opcoes, rotulo } from '../../lib/dominio';
@@ -55,12 +55,12 @@ function RedefinirSenha({ membro, onFechar }) {
 }
 
 /** Ficha do membro: dados, acesso (ativar/inativar/bloquear) e senha (RF03, RF05). */
-function FichaMembro({ item, onFechar }) {
+function FichaMembro({ item, inicial = null, onFechar }) {
   const { usuario } = useSessao();
   const consulta = useMembro(item.tipo, item.id);
   const situacao = useSituacaoMembro();
   const toast = useToast();
-  const [janela, setJanela] = useState(null); // 'editar' | 'senha'
+  const [janela, setJanela] = useState(inicial); // 'editar' | 'senha'
   const m = consulta.data;
   const proprio = m?.id_pessoa === usuario.id_pessoa;
 
@@ -73,7 +73,11 @@ function FichaMembro({ item, onFechar }) {
     }
   }
 
-  if (janela === 'editar') return <MembroForm membro={m} onFechar={() => setJanela(null)} />;
+  if (janela === 'editar') {
+    if (!m) return <Modal aberto onFechar={onFechar} titulo={item.nome_completo}><LoadingState /></Modal>;
+    // Aberta pelo lápis da lista: ao fechar o formulário, volta para a lista.
+    return <MembroForm membro={m} onFechar={inicial === 'editar' ? onFechar : () => setJanela(null)} />;
+  }
   if (janela === 'senha') return <RedefinirSenha membro={m} onFechar={() => setJanela(null)} />;
 
   return (
@@ -104,6 +108,35 @@ function FichaMembro({ item, onFechar }) {
   );
 }
 
+/** Lixeira da lista = inativar o acesso (ADR-19); seta circular = reativar. */
+function MudarAcesso({ membro, onFechar }) {
+  const situacao = useSituacaoMembro();
+  const toast = useToast();
+  const inativar = membro.situacao === 'ATIVO';
+  async function confirmar() {
+    try {
+      const r = await situacao.mutateAsync({ tipo: membro.tipo, id: membro.id, situacao: inativar ? 'INATIVO' : 'ATIVO' });
+      toast.sucesso(r.message);
+      onFechar();
+    } catch (e) {
+      toast.erro(e.message);
+    }
+  }
+  return (
+    <Confirmar
+      titulo={inativar ? `Inativar o acesso de ${membro.nome_completo}?` : `Reativar o acesso de ${membro.nome_completo}?`}
+      mensagem={inativar
+        ? 'A pessoa não consegue mais entrar no sistema. O histórico (atendimentos, documentos) continua, e você pode reativar quando quiser.'
+        : 'A pessoa volta a entrar no sistema com a senha atual.'}
+      rotuloConfirmar={inativar ? 'Inativar' : 'Reativar'}
+      perigo={inativar}
+      carregando={situacao.isPending}
+      onConfirmar={confirmar}
+      onFechar={onFechar}
+    />
+  );
+}
+
 /** Equipe (RF06): professores, alunos e funcionários com login. */
 export default function EquipePage() {
   const [params, setParams] = useSearchParams();
@@ -113,8 +146,10 @@ export default function EquipePage() {
   const situacao = params.get('situacao') || '';
   const pagina = Number(params.get('pagina')) || 1;
   const [visao, setVisao] = useVisaoLista('equipe');
-  const [aberto, setAberto] = useState(null);
-  const [novo, setNovo] = useState(false);
+  const { usuario } = useSessao();
+  const [janela, setJanela] = useState(null); // { tipo: 'ver' | 'editar' | 'acesso', membro } | { tipo: 'novo' }
+  const fechar = () => setJanela(null);
+  const abrir = (m) => setJanela({ tipo: 'ver', membro: m });
 
   const consulta = useEquipe({ busca: buscaAtrasada || undefined, tipo: tipo || undefined, situacao: situacao || undefined, pagina, porPagina: 20 });
   const lista = consulta.data?.data || [];
@@ -128,12 +163,25 @@ export default function EquipePage() {
     setParams(novos, { replace: true });
   }
 
+  const acoes = (m) => {
+    const proprio = m.id_pessoa === usuario.id_pessoa; // ninguém inativa o próprio acesso
+    return (
+      <AcoesLinha
+        nome={m.nome_completo}
+        onVer={() => abrir(m)}
+        onEditar={() => setJanela({ tipo: 'editar', membro: m })}
+        onInativar={!proprio && m.situacao === 'ATIVO' ? () => setJanela({ tipo: 'acesso', membro: m }) : undefined}
+        onReativar={!proprio && m.situacao !== 'ATIVO' ? () => setJanela({ tipo: 'acesso', membro: m }) : undefined}
+      />
+    );
+  };
   const colunas = [
     { titulo: 'Nome', render: (m) => <span className="font-medium">{m.nome_completo}</span> },
     { titulo: 'Tipo', render: (m) => <>{rotulo(PERFIL, m.tipo)}{m.coordenador && <Badge tom="primaria" className="ml-1">Coord.</Badge>}</> },
     { titulo: 'RA / CRFa / Cargo', render: (m) => texto(m.identificador) },
     { titulo: 'E-mail de login', render: (m) => m.email_login, className: 'hidden xl:table-cell' },
     { titulo: 'Acesso', render: (m) => <Situacao valor={m.situacao} /> },
+    { titulo: 'Ações', render: (m) => acoes(m), direita: true, className: 'w-36' },
   ];
   const cartao = (m) => (
     <>
@@ -147,7 +195,7 @@ export default function EquipePage() {
 
   return (
     <Page largura="larga">
-      <PageHeader titulo="Equipe" descricao="Professores, alunos e secretaria com acesso ao sistema." acoes={<Button onClick={() => setNovo(true)}>Novo cadastro</Button>} />
+      <PageHeader titulo="Equipe" descricao="Professores, alunos e secretaria com acesso ao sistema." acoes={<Button onClick={() => setJanela({ tipo: 'novo' })}><Icone nome="adicionar" /> Novo cadastro</Button>} />
       <BarraFiltros
         busca={busca}
         onBusca={(v) => { setBusca(v); mudar('busca', v.trim()); }}
@@ -167,16 +215,18 @@ export default function EquipePage() {
       {lista.length > 0 && (
         <>
           <div className={visao === 'lista' ? 'hidden lg:block' : 'hidden'}>
-            <Tabela colunas={colunas} linhas={lista.map((m) => ({ ...m, chave: `${m.tipo}-${m.id}` }))} chave="chave" onLinha={setAberto} />
+            <Tabela colunas={colunas} linhas={lista.map((m) => ({ ...m, chave: `${m.tipo}-${m.id}` }))} chave="chave" onLinha={abrir} />
           </div>
           <div className={visao === 'lista' ? 'lg:hidden' : ''}>
-            <Cartoes linhas={lista.map((m) => ({ ...m, chave: `${m.tipo}-${m.id}` }))} chave="chave" onLinha={setAberto} render={cartao} />
+            <Cartoes linhas={lista.map((m) => ({ ...m, chave: `${m.tipo}-${m.id}` }))} chave="chave" onLinha={abrir} acoes={acoes} render={cartao} />
           </div>
           <Paginacao meta={meta} onPagina={(p) => mudar('pagina', String(p))} />
         </>
       )}
-      {aberto && <FichaMembro item={aberto} onFechar={() => setAberto(null)} />}
-      {novo && <MembroForm onFechar={() => setNovo(false)} />}
+      {janela?.tipo === 'ver' && <FichaMembro item={janela.membro} onFechar={fechar} />}
+      {janela?.tipo === 'editar' && <FichaMembro item={janela.membro} inicial="editar" onFechar={fechar} />}
+      {janela?.tipo === 'acesso' && <MudarAcesso membro={janela.membro} onFechar={fechar} />}
+      {janela?.tipo === 'novo' && <MembroForm onFechar={fechar} />}
     </Page>
   );
 }

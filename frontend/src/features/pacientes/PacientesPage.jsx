@@ -1,15 +1,26 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import {
-  Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, EmptyState, LoadingState, Page, PageHeader,
+  AcoesLinha, Alert, AlternarVisao, Badge, BarraFiltros, Button, Card, Cartoes, EmptyState, Icone, LoadingState, Modal, Page, PageHeader,
   Paginacao, ResumoLista, Select, Tabela, useVisaoLista,
 } from '../../components/ui';
 import { SITUACAO_PACIENTE, opcoes } from '../../lib/dominio';
 import { cpf, data, idade, nomeCurto, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useSessao } from '../auth/sessao';
-import { usePacientes } from './api';
+import { usePaciente, usePacientes } from './api';
 import { PacienteForm } from './PacienteForm';
+
+/** Lápis da lista: carrega a ficha completa antes do formulário (a lista não traz todos os campos; salvar com campos vazios os apagaria). */
+function EditarDaLista({ idPaciente, onFechar }) {
+  const consulta = usePaciente(idPaciente);
+  if (consulta.data) return <PacienteForm aberto paciente={consulta.data} onFechar={onFechar} />;
+  return (
+    <Modal aberto onFechar={onFechar} titulo="Editar paciente" tamanho="sm">
+      {consulta.isError ? <Alert tom="perigo">{consulta.error.message}</Alert> : <LoadingState />}
+    </Modal>
+  );
+}
 
 function Situacao({ valor }) {
   const info = SITUACAO_PACIENTE[valor];
@@ -45,6 +56,15 @@ export default function PacientesPage() {
   }
 
   const abrir = (p) => navegar(`/pacientes/${p.id_paciente}`);
+  const [editando, setEditando] = useState(null);
+  // Sem lixeira: paciente nunca é apagado (histórico clínico, LGPD); alta/arquivamento ficam na ficha (ADR-19).
+  const acoes = (p) => (
+    <AcoesLinha
+      nome={p.nome_completo}
+      onVer={() => abrir(p)}
+      onEditar={pode('PACIENTE_CADASTRAR') ? () => setEditando(p.id_paciente) : undefined}
+    />
+  );
   const temFiltro = Boolean(busca || situacao);
 
   const colunas = [
@@ -61,6 +81,7 @@ export default function PacientesPage() {
     { titulo: 'CPF', render: (p) => <span className="tabular-nums">{cpf(p.cpf)}</span>, className: 'hidden xl:table-cell' },
     { titulo: 'Aluno responsável', render: (p) => texto(p.aluno_responsavel && nomeCurto(p.aluno_responsavel)) },
     { titulo: 'Situação', render: (p) => <Situacao valor={p.situacao} /> },
+    { titulo: 'Ações', render: acoes, direita: true, className: 'w-28' },
   ];
 
   const cartao = (p) => (
@@ -82,7 +103,7 @@ export default function PacientesPage() {
       <PageHeader
         titulo="Pacientes"
         descricao="Busque por nome, prontuário, CPF ou cartão do SUS."
-        acoes={pode('PACIENTE_CADASTRAR') && <Button onClick={() => setNovoAberto(true)}>Novo paciente</Button>}
+        acoes={pode('PACIENTE_CADASTRAR') && <Button onClick={() => setNovoAberto(true)}><Icone nome="adicionar" /> Novo paciente</Button>}
       />
 
       <BarraFiltros
@@ -123,12 +144,13 @@ export default function PacientesPage() {
             <Tabela colunas={colunas} linhas={lista} chave="id_paciente" onLinha={abrir} />
           </div>
           <div className={visao === 'lista' ? 'lg:hidden' : ''}>
-            <Cartoes linhas={lista} chave="id_paciente" onLinha={abrir} render={cartao} />
+            <Cartoes linhas={lista} chave="id_paciente" onLinha={abrir} acoes={acoes} render={cartao} />
           </div>
           <Paginacao meta={meta} onPagina={(p) => mudar('pagina', String(p))} />
         </>
       )}
 
+      {editando && <EditarDaLista idPaciente={editando} onFechar={() => setEditando(null)} />}
       {novoAberto && (
         <PacienteForm aberto onFechar={() => setNovoAberto(false)} aoSalvar={(p) => navegar(`/pacientes/${p.id_paciente}`)} />
       )}

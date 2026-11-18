@@ -114,19 +114,36 @@ export function Tabela({ colunas, linhas, chave, onLinha }) {
   );
 }
 
-/** Cartões (celular, ou "Cartões" no computador). render(linha) devolve o conteúdo de cada cartão. */
-export function Cartoes({ linhas, chave, onLinha, render }) {
+/**
+ * Cartões (celular, ou "Cartões" no computador). render(linha) devolve o conteúdo de cada cartão.
+ * acoes(linha) (opcional): ícones Ver/Editar/Inativar no rodapé do cartão.
+ */
+export function Cartoes({ linhas, chave, onLinha, render, acoes }) {
+  const estilo = 'rounded-2xl border border-borda/80 bg-superficie shadow-cartao transition-all hover:-translate-y-0.5 hover:border-primaria/40 hover:shadow-elevado';
   return (
-    <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {linhas.map((linha) => (
         <li key={linha[chave]}>
-          <button
-            type="button"
-            onClick={() => onLinha?.(linha)}
-            className="w-full rounded-2xl border border-borda/80 bg-superficie p-4 text-left shadow-cartao transition-all hover:-translate-y-0.5 hover:border-primaria/40 hover:shadow-elevado focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria"
-          >
-            {render(linha)}
-          </button>
+          {acoes ? (
+            <div className={cn('flex h-full flex-col', estilo)}>
+              <button
+                type="button"
+                onClick={() => onLinha?.(linha)}
+                className="flex-1 rounded-t-2xl p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria"
+              >
+                {render(linha)}
+              </button>
+              <div className="flex justify-end border-t border-borda/70 px-2 py-1">{acoes(linha)}</div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onLinha?.(linha)}
+              className={cn('w-full p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria', estilo)}
+            >
+              {render(linha)}
+            </button>
+          )}
         </li>
       ))}
     </ul>

@@ -5,6 +5,7 @@ export { Field, Input, Textarea, Select, Checkbox } from './Field';
 export { Badge, BadgeSituacao } from './Badge';
 export { Modal } from './Modal';
 export { MenuSuspenso, ItemMenu } from './MenuSuspenso';
+export { AcoesLinha, Confirmar, Detalhes } from './AcoesRegistro';
 export { Page, PageHeader } from './Page';
 export { LoadingState, EmptyState, Alert } from './Estados';
 export { ToastProvider, useToast } from './Toast';

@@ -134,6 +134,8 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - **Padrão visual de listas:** barra de filtros no topo (busca + filtros que valem na hora + "Limpar filtros"), faixa de resumo da busca,
   tabela densa no computador (linhas alternadas, linha inteira clicável) e cartões no celular; alternância Lista/Cartões guardada no navegador;
   detalhe em `Modal` ou página controlada pela URL (`/pacientes?paciente=12`). Texto principal `text-[15px]`, nada abaixo de 12 px, sem cartão vazio.
+  **Cadastros (Fase 12, ADR-19):** botão "+ Novo" no topo, coluna **Ações** com `AcoesLinha` (Ver / Editar / lixeira = **inativar** com `Confirmar`,
+  seta circular = reativar), "Ver" em `Modal` com `Detalhes`, novo/editar em `Modal`. Paciente e documento clínico **nunca** têm lixeira.
 - **Status de documento clínico** sempre pelo mesmo componente (`BadgeSituacao`): RASCUNHO, AGUARDANDO_APROVACAO, APROVADO, CONCLUIDO.
 - **Copiar:** só onde a regra pede (botão **Copiar evolução** → texto puro para o Vivver). **Não** oferecer compartilhar por WhatsApp
   dados clínicos (LGPD).

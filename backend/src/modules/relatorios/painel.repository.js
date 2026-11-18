@@ -8,6 +8,32 @@ const LIMITE = 100;
 const painelRepository = {
   LIMITE,
 
+  /** Indicadores do dashboard (12.6): totais de cadastro. Pacientes já no escopo de quem pede. */
+  async totais(escopo) {
+    const [linha] = await db.query(
+      `SELECT
+         (SELECT COUNT(*) FROM ALUNOS al WHERE al.situacao = 'ATIVO') AS alunos,
+         (SELECT COUNT(*) FROM PROFESSORES pr WHERE pr.situacao = 'ATIVO') AS professores,
+         (SELECT COUNT(*) FROM MATRICULAS m WHERE m.situacao = 'ATIVA') AS matriculas,
+         (SELECT COUNT(*) FROM PACIENTES pc WHERE pc.situacao = 'ATIVO' AND ${escopo.sql}) AS pacientes`,
+      escopo.params,
+    );
+    return linha;
+  },
+
+  /** Atendimentos por mês e situação no período (para o gráfico), no escopo de quem pede. */
+  async atendimentosPorMes(inicio, fim, escopo) {
+    return db.query(
+      `SELECT DATE_FORMAT(a.data_hora_agendada, '%Y-%m') AS mes, a.situacao, COUNT(*) AS total
+         FROM ATENDIMENTOS a
+         JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente
+        WHERE a.data_hora_agendada BETWEEN ? AND ? AND ${escopo.sql}
+        GROUP BY mes, a.situacao
+        ORDER BY mes`,
+      [inicio, fim, ...escopo.params],
+    );
+  },
+
   /** C6: documentos numa situação (AGUARDANDO_APROVACAO ou RASCUNHO), dos quatro tipos. */
   async documentosNaSituacao(situacao, escopo) {
     return db.query(

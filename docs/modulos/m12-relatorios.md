@@ -6,6 +6,10 @@
 >
 > Etapas **8.8–8.11** do [roadmap](../roadmap.md). Índice geral: [../SPEC.md](../SPEC.md).
 
+## Dashboard (12.6)
+- `GET /api/painel/indicadores` (`RELATORIO_VER`, no escopo de quem pede): totais (pacientes ativos, alunos, professores, matrículas ativas) e atendimentos por mês e por situação nos últimos 6 meses.
+- Na página inicial de quem vê relatórios: números com ícone, gráfico de realizados por mês (SVG, uma série, detalhe ao passar o mouse) e situação dos atendimentos do mês (barras com nome e número).
+
 ## Para que serve
 O professor abre o sistema e vê o que está pendente; a coordenação acompanha faltas e a participação dos extensionistas.
 

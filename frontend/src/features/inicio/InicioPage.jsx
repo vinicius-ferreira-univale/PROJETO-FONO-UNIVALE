@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
-import { Alert, Badge, Card, CardHeader, EmptyState, LoadingState, Page, PageHeader } from '../../components/ui';
+import { Alert, Badge, Card, CardHeader, EmptyState, Icone, LoadingState, Page, PageHeader } from '../../components/ui';
+
+const ATALHO = 'inline-flex h-9 items-center gap-1.5 rounded-xl border border-borda bg-superficie px-3 text-sm font-medium shadow-cartao transition-colors hover:bg-superficie-2';
 import { cn } from '../../lib/cn';
 import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
 import { hojeISO, hora, nomeCurto } from '../../lib/format';
@@ -8,6 +10,7 @@ import { useSessao } from '../auth/sessao';
 import { usePendencias } from '../painel/api';
 import { GRUPOS, ordemDoPerfil, textoDoPerfil } from '../painel/grupos';
 import { useSaudeApi } from './api';
+import { Indicadores } from './Indicadores';
 
 /** Quatro números do painel; cada um leva à lista em /documentos. */
 function ResumoPendencias({ perfil }) {
@@ -22,7 +25,7 @@ function ResumoPendencias({ perfil }) {
           <Link
             key={grupo}
             to={`/documentos#${grupo}`}
-            className={cn('rounded-xl border bg-superficie p-4 hover:border-primaria/50', total ? 'border-alerta/50' : 'border-borda')}
+            className={cn('rounded-2xl border bg-superficie p-4 shadow-cartao transition-all hover:-translate-y-0.5 hover:shadow-elevado', total ? 'border-alerta/50' : 'border-borda/80')}
           >
             <span className="block text-3xl font-semibold tabular-nums">{total}</span>
             <span className="mt-1 block text-sm text-texto-suave">{textoDoPerfil(GRUPOS[grupo].titulo, perfil)}</span>
@@ -79,9 +82,19 @@ export default function InicioPage() {
   const { usuario, pode } = useSessao();
 
   return (
-    <Page>
-      <PageHeader titulo={`Olá, ${nomeCurto(usuario.nome)}`} descricao="Clínica-Escola de Fonoaudiologia · UNIVALE" />
+    <Page largura="larga">
+      <PageHeader
+        titulo={`Olá, ${nomeCurto(usuario.nome)}`}
+        descricao="Clínica-Escola de Fonoaudiologia · UNIVALE"
+        acoes={(
+          <>
+            {pode('PACIENTE_VER') && <Link to="/pacientes" className={ATALHO}><Icone nome="paciente" className="h-4 w-4" /> Pacientes</Link>}
+            {pode('ATENDIMENTO_AGENDAR') && <Link to="/agenda?visao=mes" className={cn(ATALHO, 'border-primaria bg-primaria text-primaria-texto hover:bg-primaria-forte')}><Icone nome="agenda" className="h-4 w-4" /> Agenda do mês</Link>}
+          </>
+        )}
+      />
       <div className="flex flex-col gap-4">
+        {pode('RELATORIO_VER') && <Indicadores />}
         {pode('DOCUMENTO_LER') && <ResumoPendencias perfil={usuario.perfil} />}
         {pode('PACIENTE_VER') && <AgendaDeHoje />}
         <SituacaoSistema />

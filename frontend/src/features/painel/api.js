@@ -10,3 +10,13 @@ export function usePendencias(habilitado = true) {
     staleTime: 60_000,
   });
 }
+
+/** Dashboard (12.6): { totais, meses: [{ mes, REALIZADO, AGENDADO, … }], mes_atual }. Coordenação/secretaria (RELATORIO_VER). */
+export function useIndicadores(habilitado = true) {
+  return useQuery({
+    queryKey: ['painel', 'indicadores'],
+    queryFn: async () => (await api.get('/painel/indicadores')).data,
+    enabled: habilitado,
+    staleTime: 5 * 60_000,
+  });
+}

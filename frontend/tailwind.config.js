@@ -23,6 +23,8 @@ export default {
         'menu-texto': cor('menu-texto'),
         'menu-suave': cor('menu-suave'),
         'menu-hover': cor('menu-hover'),
+        destaque: cor('destaque'),
+        'destaque-suave': cor('destaque-suave'),
         sucesso: cor('sucesso'),
         'sucesso-suave': cor('sucesso-suave'),
         alerta: cor('alerta'),
@@ -42,9 +44,9 @@ export default {
       },
       // Sombras suaves (Fase 12): cartões quase planos; menus e janelas flutuam.
       boxShadow: {
-        cartao: '0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.05)',
-        elevado: '0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.05)',
-        flutuante: '0 24px 48px -12px rgb(15 23 42 / 0.28)',
+        cartao: '0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08)',
+        elevado: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+        flutuante: '0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
       },
       minHeight: { tela: '100dvh', a4: '297mm', 'a4-paisagem': '210mm' },
       width: { a4: '210mm', 'a4-paisagem': '297mm' },

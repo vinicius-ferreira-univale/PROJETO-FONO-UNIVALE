@@ -37,7 +37,7 @@ export default function PacientesPage() {
   const situacao = params.get('situacao') || '';
   const pagina = Number(params.get('pagina')) || 1;
   const [visao, setVisao] = useVisaoLista('pacientes');
-  const [novoAberto, setNovoAberto] = useState(false);
+  const [novoAberto, setNovoAberto] = useState(() => Boolean(params.get('novo'))); // ?novo=1 vem do dashboard
 
   const consulta = usePacientes({ busca: buscaAtrasada || undefined, situacao: situacao || undefined, pagina, porPagina: 20 });
   const lista = consulta.data?.data || [];

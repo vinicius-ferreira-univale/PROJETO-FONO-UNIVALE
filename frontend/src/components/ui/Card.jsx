@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 /** Cartão: bloco de conteúdo com borda. Use CardHeader + CardBody, ou só children. */
 export function Card({ className, children, ...props }) {
   return (
-    <section className={cn('rounded-2xl border border-borda/80 bg-superficie shadow-cartao', className)} {...props}>
+    <section className={cn('rounded-xl border border-borda bg-superficie shadow-cartao', className)} {...props}>
       {children}
     </section>
   );

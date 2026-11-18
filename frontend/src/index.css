@@ -6,56 +6,59 @@
 @layer base {
   :root {
     color-scheme: light;
-    --cor-fundo: 244 246 249;
+    /* Paleta do protótipo aprovado (Fase 12.11): Tailwind padrão — slate (neutros), tons 600 (cores) */
+    --cor-fundo: 241 245 249;          /* slate-100 */
     --cor-superficie: 255 255 255;
-    --cor-superficie-2: 243 245 248;
-    --cor-borda: 228 232 239;
-    --cor-texto: 15 23 42;
-    --cor-texto-suave: 87 100 120;
-    /* Azul da marca da clínica (o mesmo das impressões oficiais) — Fase 12.3 */
-    --cor-primaria: 47 79 154;
-    --cor-primaria-forte: 35 60 122;
+    --cor-superficie-2: 248 250 252;   /* slate-50 */
+    --cor-borda: 226 232 240;          /* slate-200 */
+    --cor-texto: 15 23 42;             /* slate-900 */
+    --cor-texto-suave: 100 116 139;    /* slate-500 */
+    --cor-primaria: 37 99 235;         /* blue-600 */
+    --cor-primaria-forte: 29 78 216;   /* blue-700 */
     --cor-primaria-texto: 255 255 255;
-    --cor-primaria-suave: 232 238 250;
-    /* Menu lateral escuro */
-    --cor-menu: 17 27 46;
-    --cor-menu-texto: 203 213 225;
-    --cor-menu-suave: 120 136 160;
-    --cor-menu-hover: 30 43 68;
-    --cor-sucesso: 21 128 61;
-    --cor-sucesso-suave: 220 252 231;
-    --cor-alerta: 180 83 9;
-    --cor-alerta-suave: 254 243 199;
-    --cor-perigo: 190 18 60;
-    --cor-perigo-suave: 255 228 230;
-    --cor-info: 29 78 216;
-    --cor-info-suave: 219 234 254;
+    --cor-primaria-suave: 239 246 255; /* blue-50 */
+    --cor-menu: 30 41 59;              /* slate-800 */
+    --cor-menu-texto: 203 213 225;     /* slate-300 */
+    --cor-menu-suave: 148 163 184;     /* slate-400 */
+    --cor-menu-hover: 51 65 85;        /* slate-700 */
+    --cor-sucesso: 22 163 74;          /* green-600 */
+    --cor-sucesso-suave: 220 252 231;  /* green-100 */
+    --cor-alerta: 217 119 6;           /* amber-600 */
+    --cor-alerta-suave: 254 243 199;   /* amber-100 */
+    --cor-perigo: 220 38 38;           /* red-600 */
+    --cor-perigo-suave: 254 226 226;   /* red-100 */
+    --cor-info: 37 99 235;             /* blue-600 */
+    --cor-info-suave: 219 234 254;     /* blue-100 */
+    --cor-destaque: 124 58 237;        /* violet-600 */
+    --cor-destaque-suave: 237 233 254; /* violet-100 */
   }
 
   .dark {
     color-scheme: dark;
-    --cor-fundo: 10 14 21;
-    --cor-superficie: 17 23 33;
-    --cor-superficie-2: 25 33 46;
-    --cor-borda: 38 49 66;
-    --cor-texto: 226 232 240;
-    --cor-texto-suave: 148 163 184;
-    --cor-primaria: 122 156 235;
-    --cor-primaria-forte: 160 186 245;
-    --cor-primaria-texto: 10 20 45;
-    --cor-primaria-suave: 26 38 70;
-    --cor-menu: 8 12 20;
+    --cor-fundo: 2 6 23;               /* slate-950 */
+    --cor-superficie: 15 23 42;        /* slate-900 */
+    --cor-superficie-2: 30 41 59;      /* slate-800 */
+    --cor-borda: 51 65 85;             /* slate-700 */
+    --cor-texto: 226 232 240;          /* slate-200 */
+    --cor-texto-suave: 148 163 184;    /* slate-400 */
+    --cor-primaria: 96 165 250;        /* blue-400 */
+    --cor-primaria-forte: 147 197 253; /* blue-300 */
+    --cor-primaria-texto: 15 23 42;
+    --cor-primaria-suave: 23 37 84;    /* blue-950 */
+    --cor-menu: 15 23 42;              /* slate-900 */
     --cor-menu-texto: 203 213 225;
-    --cor-menu-suave: 110 125 150;
-    --cor-menu-hover: 22 31 48;
+    --cor-menu-suave: 100 116 139;
+    --cor-menu-hover: 30 41 59;
     --cor-sucesso: 74 222 128;
     --cor-sucesso-suave: 20 52 34;
     --cor-alerta: 251 191 36;
     --cor-alerta-suave: 60 44 12;
-    --cor-perigo: 251 113 133;
-    --cor-perigo-suave: 68 20 32;
+    --cor-perigo: 248 113 113;
+    --cor-perigo-suave: 69 10 10;
     --cor-info: 96 165 250;
-    --cor-info-suave: 20 38 72;
+    --cor-info-suave: 23 37 84;
+    --cor-destaque: 167 139 250;       /* violet-400 */
+    --cor-destaque-suave: 46 16 101;   /* violet-950 */
   }
 
   html {

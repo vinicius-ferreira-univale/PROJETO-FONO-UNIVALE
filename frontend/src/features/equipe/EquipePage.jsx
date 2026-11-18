@@ -157,7 +157,8 @@ export default function EquipePage() {
   const [visao, setVisao] = useVisaoLista('equipe');
   const { usuario, pode } = useSessao();
   const podeGerenciar = pode('USUARIO_GERENCIAR'); // professores só consultam (EQUIPE_VER, ADR-22)
-  const [janela, setJanela] = useState(null); // { tipo: 'ver' | 'editar' | 'acesso', membro } | { tipo: 'novo' }
+  // ?novo=1 (botão "Novo aluno" do dashboard) já abre o cadastro.
+  const [janela, setJanela] = useState(() => (params.get('novo') && pode('USUARIO_GERENCIAR') ? { tipo: 'novo' } : null)); // { tipo: 'ver' | 'editar' | 'acesso', membro } | { tipo: 'novo' }
   const fechar = () => setJanela(null);
   const abrir = (m) => setJanela({ tipo: 'ver', membro: m });
 

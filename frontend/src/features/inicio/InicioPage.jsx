@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Alert, Badge, Card, CardHeader, EmptyState, Icone, LoadingState, Page, PageHeader } from '../../components/ui';
 
-const ATALHO = 'inline-flex h-9 items-center gap-1.5 rounded-xl border border-borda bg-superficie px-3 text-sm font-medium shadow-cartao transition-colors hover:bg-superficie-2';
+const ATALHO = 'inline-flex h-9 items-center gap-1.5 rounded-lg border border-borda bg-superficie-2 px-3 text-sm font-medium transition-colors hover:bg-borda/60';
 import { cn } from '../../lib/cn';
 import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
 import { hojeISO, hora, nomeCurto } from '../../lib/format';
@@ -80,23 +80,25 @@ function SituacaoSistema() {
 /** Painel inicial por perfil: pendências (quem lê documentos) e a agenda do dia (quem vê pacientes). */
 export default function InicioPage() {
   const { usuario, pode } = useSessao();
+  const painel = pode('RELATORIO_VER'); // coordenação e secretaria: dashboard do protótipo
 
   return (
     <Page largura="larga">
       <PageHeader
-        titulo={`Olá, ${nomeCurto(usuario.nome)}`}
-        descricao="Clínica-Escola de Fonoaudiologia · UNIVALE"
+        titulo={painel ? 'Dashboard' : `Olá, ${nomeCurto(usuario.nome)}`}
+        descricao={painel ? `Visão geral do sistema · olá, ${nomeCurto(usuario.nome)}` : 'Clínica-Escola de Fonoaudiologia · UNIVALE'}
         acoes={(
           <>
-            {pode('PACIENTE_VER') && <Link to="/pacientes" className={ATALHO}><Icone nome="paciente" className="h-4 w-4" /> Pacientes</Link>}
-            {pode('ATENDIMENTO_AGENDAR') && <Link to="/agenda?visao=mes" className={cn(ATALHO, 'border-primaria bg-primaria text-primaria-texto hover:bg-primaria-forte')}><Icone nome="agenda" className="h-4 w-4" /> Agenda do mês</Link>}
+            {pode('USUARIO_GERENCIAR') && <Link to="/cadastros/equipe?tipo=ALUNO&novo=1" className={ATALHO}><Icone nome="aluno" className="h-4 w-4" /> Novo aluno</Link>}
+            {pode('PACIENTE_CADASTRAR') && <Link to="/pacientes?novo=1" className={ATALHO}><Icone nome="paciente" className="h-4 w-4" /> Novo paciente</Link>}
+            {pode('ATENDIMENTO_AGENDAR') && <Link to="/agenda?novo=1" className={cn(ATALHO, 'border-primaria bg-primaria text-primaria-texto hover:bg-primaria-forte')}><Icone nome="adicionar" className="h-4 w-4" /> Novo atendimento</Link>}
           </>
         )}
       />
-      <div className="flex flex-col gap-4">
-        {pode('RELATORIO_VER') && <Indicadores />}
+      <div className="flex flex-col gap-5">
+        {painel && <Indicadores />}
         {pode('DOCUMENTO_LER') && <ResumoPendencias perfil={usuario.perfil} />}
-        {pode('PACIENTE_VER') && <AgendaDeHoje />}
+        {pode('PACIENTE_VER') && !painel && <AgendaDeHoje />}
         <SituacaoSistema />
       </div>
     </Page>

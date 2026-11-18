@@ -171,3 +171,12 @@
   - **No cabeçalho:** fica **só sobre o conteúdo**, com a trilha à esquerda e avisos, tema e usuário à direita.
   - **No celular:** nada muda (cabeçalho com a marca e barra inferior).
 - **Por quê:** a marca sobre o menu escuro dentro de um cabeçalho de fora a fora ficou visualmente confusa. O protótipo separa melhor menu e conteúdo.
+
+## ADR-24 — Padrão visual do protótipo: paleta Tailwind, etiquetas e gráficos (12.11; substitui a cor da marca da ADR-21)
+- **Decisão (dono, 18/11, com print):**
+  - **Paleta:** a do protótipo, que é a paleta padrão do Tailwind: primária `blue-600`, menu `slate-800`, fundo `slate-100`, bordas `slate-200`. Situações nos tons 600: realizado verde, agendado azul, cancelado vermelho, faltou laranja, remarcado **roxo** (token novo `destaque`).
+  - **Componentes:** cartões `rounded-xl` com sombra leve; etiquetas em MAIÚSCULAS compactas.
+  - **Dashboard:** **barras agrupadas** por mês com faixa cinza e dica no mês, e **rosca** da situação com legenda e números.
+- **Análise do print:** Tailwind (paleta padrão) + ícones **lucide** + gráficos **Recharts** (a dica "Realizados : 22" com faixa cinza é a padrão do Recharts). **Não há sinais de shadcn/ui**.
+- **Como reproduzimos:** com tokens do tema, Tailwind e SVG, sem instalar Recharts, shadcn nem lucide. O HARNESS proíbe bibliotecas de UI, a instalação de pacotes está bloqueada neste ambiente, e o resultado visual é o mesmo.
+- **Gráfico de rosca:** a orientação de visualização prefere barras, mas o dono pediu os tipos do protótipo. A rosca leva a legenda com nome e número, então a cor nunca aparece sozinha.

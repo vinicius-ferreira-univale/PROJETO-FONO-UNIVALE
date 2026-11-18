@@ -11,9 +11,10 @@ export const SITUACAO_DOCUMENTO = {
 export const SITUACAO_ATENDIMENTO = {
   AGENDADO: { rotulo: 'Agendado', tom: 'info' },
   REALIZADO: { rotulo: 'Realizado', tom: 'sucesso' },
-  FALTOU: { rotulo: 'Faltou', tom: 'perigo' },
-  CANCELADO: { rotulo: 'Cancelado', tom: 'neutro' },
-  REMARCADO: { rotulo: 'Remarcado', tom: 'alerta' },
+  // Cores do protótipo (12.11): cancelado vermelho, faltou laranja, remarcado roxo.
+  FALTOU: { rotulo: 'Faltou', tom: 'alerta' },
+  CANCELADO: { rotulo: 'Cancelado', tom: 'perigo' },
+  REMARCADO: { rotulo: 'Remarcado', tom: 'destaque' },
 };
 
 export const TIPO_PARTICIPACAO = {

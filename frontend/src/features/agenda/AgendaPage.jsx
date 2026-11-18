@@ -24,6 +24,7 @@ const COR_SITUACAO = {
   perigo: 'border-perigo/30 bg-perigo-suave text-perigo',
   alerta: 'border-alerta/30 bg-alerta-suave text-alerta',
   neutro: 'border-borda bg-superficie-2 text-texto-suave',
+  destaque: 'border-destaque/30 bg-destaque-suave text-destaque',
 };
 
 function ItemAtendimento({ a, onAbrir }) {
@@ -138,7 +139,8 @@ export default function AgendaPage() {
   const visao = VISOES.some((v) => v.id === params.get('visao')) ? params.get('visao') : 'semana';
   const idClinica = params.get('clinica') || '';
   const situacao = params.get('situacao') || '';
-  const [agendandoEm, setAgendandoEm] = useState(null); // data inicial do formulário
+  // ?novo=1 (botão "Novo atendimento" do dashboard) já abre o formulário com a data de hoje.
+  const [agendandoEm, setAgendandoEm] = useState(() => (params.get('novo') ? (params.get('data') || hojeISO()) : null));
 
   // Período buscado: o mês ocupa uma grade de 6 semanas (dentro do limite de 62 dias da API).
   const mensal = visao === 'mes' || visao === 'lista';

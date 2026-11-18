@@ -108,7 +108,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-095](R-095_2026-11-18_modelo-texto-substitui.md) | 2026-11-18 | 7.x (ajuste) | Botão de modelo de texto substitui o texto da evolução (não concatena) | 35478a5 |
 | [R-096](R-096_2026-11-18_lista-atendimentos-secoes-retrateis.md) | 2026-11-18 | 12.16 | Menu Atendimentos (lista) e seções retráteis na ficha do atendimento | fc7a0ff |
 | [R-097](R-097_2026-11-18_relatorios-base-impressao.md) | 2026-11-18 | 13.1 | Relatórios: catálogo, impressão/PDF, Atendimentos do período; confirmação no modelo de texto; migração 006 executada | fdd7f72 |
-| [R-098](R-098_2026-11-18_scripts-instalacao-banco.md) | 2026-11-18 | 11.x (apoio) | Scripts de instalação do zero: banco completo + dados de apresentação (gerados) | ver git log |
+| [R-098](R-098_2026-11-18_scripts-instalacao-banco.md) | 2026-11-18 | 11.x (apoio) | Scripts de instalação do zero: banco completo + dados de apresentação (gerados) | 48fa0ed |
+| [R-099](R-099_2026-11-18_pdf-logins-apresentacao.md) | 2026-11-18 | apoio | PDF com os logins da apresentação | ver git log |
 
 ## Modelo
 

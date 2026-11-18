@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Alert, Badge, Button, Card, CardBody, CardHeader, LoadingState, Page, PageHeader } from '../../components/ui';
 import { SITUACAO_PACIENTE } from '../../lib/dominio';
-import { cpf, data, idade, telefone, texto } from '../../lib/format';
+import { cpf, data, idade, instagram, prontuario, telefone, texto } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { usePaciente } from './api';
 import { PacienteForm } from './PacienteForm';
@@ -46,7 +46,7 @@ export default function FichaPacientePage() {
     <Page>
       <PageHeader
         titulo={p.nome_completo}
-        descricao={`Prontuário ${p.cod_prontuario}${p.data_nascimento ? ` · ${idade(p.data_nascimento)}` : ''}`}
+        descricao={`Prontuário ${prontuario(p.cod_prontuario)}${p.data_nascimento ? ` · ${idade(p.data_nascimento)}` : ''}`}
         voltar="/pacientes"
         acoes={(
           <>
@@ -66,11 +66,12 @@ export default function FichaPacientePage() {
             <dl className="grid gap-4 sm:grid-cols-2">
               <Dado rotulo="Data de nascimento">{p.data_nascimento ? `${data(p.data_nascimento)} (${idade(p.data_nascimento)})` : '—'}</Dado>
               <Dado rotulo="CPF"><span className="tabular-nums">{cpf(p.cpf)}</span></Dado>
-              <Dado rotulo="Prontuário"><span className="tabular-nums">{p.cod_prontuario}</span></Dado>
+              <Dado rotulo="Prontuário"><span className="tabular-nums">{prontuario(p.cod_prontuario)}</span></Dado>
               <Dado rotulo="Local do prontuário">{texto(p.local_fisico_prontuario)}</Dado>
               <Dado rotulo="Cartão Nacional de Saúde"><span className="tabular-nums">{texto(p.cns)}</span></Dado>
               <Dado rotulo="WhatsApp">{telefone(p.whatsapp)}</Dado>
               <Dado rotulo="Telefone">{telefone(p.telefone)}</Dado>
+              <Dado rotulo="Instagram">{instagram(p.instagram)}</Dado>
               <Dado rotulo="E-mail">{texto(p.email)}</Dado>
             </dl>
           </CardBody>

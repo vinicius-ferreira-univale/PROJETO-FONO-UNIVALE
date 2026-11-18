@@ -1,7 +1,8 @@
 // Anamneses (docs/modulos/m09-anamneses.md): 4 formulários fixos, várias por paciente, resposta em JSON validada
 // contra o esquema da versão em que foi preenchida. Fluxo de aprovação comum (documentos.service).
 const { withTransaction } = require('../../config/db');
-const { badRequest, notFound } = require('../../shared/errors');
+const { badRequest, conflict, forbidden, notFound } = require('../../shared/errors');
+const { agora } = require('../../shared/utils/datas');
 const { exigirAcessoPaciente } = require('../../shared/escopo');
 const documentos = require('../documentos/documentos.service');
 const pacientesRepository = require('../pacientes/pacientes.repository');
@@ -74,6 +75,7 @@ const anamnesesService = {
         if (erro.status === 404 || erro.status === 403) throw notFound('Anamnese não encontrada.');
         throw erro;
       });
+      if (atual.situacao === 'INATIVO') throw conflict('Esta anamnese está inativada e não pode mais ser alterada.');
       const esquema = esquemas.obterEsquema(atual.tipo_formulario, atual.versao_formulario);
       if (!esquema) throw badRequest(`Versão ${atual.versao_formulario} do formulário não encontrada no sistema.`);
       const respostaFinal = resposta ?? atual.resposta;
@@ -89,6 +91,30 @@ const anamnesesService = {
       await documentos.registrar({
         ctx, tabela: 'ANAMNESES', id: idAnamnese, antes: atual, depois, evento: mudanca.evento, paciente: paciente.nome_completo,
       }, cx);
+      return depois;
+    });
+  },
+
+  /**
+   * Inativar (12.15): anamnese salva nunca é apagada (rastreabilidade). Aprovada só o professor inativa;
+   * rascunho ou aguardando aprovação, quem pode editar. Motivo obrigatório; auditoria com antes/depois.
+   */
+  async inativar(usuario, idAnamnese, { motivo }, ctx) {
+    return withTransaction(async (cx) => {
+      const atual = await anamnesesRepository.travar(idAnamnese, cx);
+      if (!atual) throw notFound('Anamnese não encontrada.');
+      await comAcesso(usuario, atual.id_paciente, 'DOCUMENTO_EDITAR', cx).catch((erro) => {
+        if (erro.status === 404 || erro.status === 403) throw notFound('Anamnese não encontrada.');
+        throw erro;
+      });
+      if (atual.situacao === 'INATIVO') throw conflict('Esta anamnese já está inativada.');
+      const ehProfessor = usuario.perfil === 'PROFESSOR' && Boolean(usuario.permissoes?.DOCUMENTO_APROVAR);
+      if (atual.situacao === 'APROVADO' && !ehProfessor) throw forbidden('Anamnese aprovada só pode ser inativada por professor.');
+      await anamnesesRepository.inativar(idAnamnese, {
+        motivo_inativacao: motivo, id_pessoa_inativacao: usuario.id_pessoa, data_hora_inativacao: agora(),
+      }, cx);
+      const depois = await anamnesesRepository.buscarPorId(idAnamnese, cx);
+      await documentos.registrar({ ctx, tabela: 'ANAMNESES', id: idAnamnese, antes: atual, depois, evento: null }, cx);
       return depois;
     });
   },

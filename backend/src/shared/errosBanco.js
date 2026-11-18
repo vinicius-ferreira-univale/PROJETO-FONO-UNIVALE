@@ -76,6 +76,7 @@ const REGRAS = {
   chk_anamneses_resposta: 'As respostas da anamnese não estão num formato válido.',
   chk_anamneses_situacao: 'Situação da anamnese inválida.',
   chk_anamneses_aprovacao: 'Anamnese aprovada precisa de professor e data de aprovação (e só ela pode tê-los).',
+  chk_anamneses_inativacao: 'Anamnese inativada precisa de motivo, de quem inativou e da data.',
   chk_perfis_permissoes_escopo: 'Escopo inválido (use TODOS ou VINCULADOS).',
 };
 
@@ -158,6 +159,7 @@ function traduzirErroBanco(err) {
     case 1366: // valor incorreto para o tipo
     case 3140: // JSON inválido
       return resposta(400, 'Algum valor informado está em formato inválido.', 'VALOR_INVALIDO');
+    case 1054: // Unknown column — coluna nova antes de o dono executar a migração
     case 1146: { // Table 'x.TABELA' doesn't exist — código novo antes de o dono executar a migração
       const tabela = (msg.match(/Table '(?:[^.']+\.)?([^']+)'/) || [])[1];
       return resposta(503, 'Esta função ainda não está disponível: falta executar uma atualização do banco de dados. Avise o responsável técnico.',

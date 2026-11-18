@@ -3,8 +3,8 @@
 -- Título:        Professores (e coordenação) e secretaria fazem o CRUD dos cadastros
 -- Etapa / ref.:  12.13 / R-090
 -- Proposta em:   2026-11-18
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-18 (dono) | produção: PENDENTE
 -- Motivo:        Decisão do dono (18/11, ADR-25): "professor, secretaria, coordenador e admin devem poder
 --                realizar o CRUD para cadastro no sistema". Não existe perfil admin: a coordenação faz esse papel
 --                e soma o perfil PROFESSOR (RN06), então recebe tudo o que vai para PROFESSOR.

@@ -20,7 +20,12 @@ const colunas = {};
 for (const m of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\)[^;]*;/g)) {
   colunas[m[1]] = new Set([...m[2].matchAll(/^\s+([a-z_]+)\s+(?:INT|VARCHAR|CHAR|DATE|DATETIME|TEXT|TINYINT|JSON)/gm)].map((c) => c[1]));
 }
-colunas.VW_LOGINS = new Set(['perfil', 'id_pessoa', 'id_categoria', 'email_login', 'senha_hash', 'situacao']);
+// Colunas novas das migrações: ALTER TABLE X ADD COLUMN c ..., ADD COLUMN d ...;
+for (const m of schema.matchAll(/ALTER TABLE (\w+)\s+([^;]*ADD COLUMN[^;]*);/g)) {
+  if (!colunas[m[1]]) continue;
+  for (const c of m[2].matchAll(/ADD COLUMN\s+([a-z_]+)/g)) colunas[m[1]].add(c[1]);
+}
+colunas.VW_LOGINS =new Set(['perfil', 'id_pessoa', 'id_categoria', 'email_login', 'senha_hash', 'situacao']);
 colunas.VW_ACESSO_ALUNO_PACIENTE = new Set(['id_aluno', 'id_paciente', 'origem_acesso']);
 colunas.VW_PERMISSOES_PESSOA = new Set(['id_pessoa', 'perfil', 'codigo_permissao', 'escopo']);
 

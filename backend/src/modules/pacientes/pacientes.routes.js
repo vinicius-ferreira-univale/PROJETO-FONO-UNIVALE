@@ -11,10 +11,13 @@ const evolucoesRoutes = require('../evolucoes/evolucoes.routes');
 const router = Router();
 
 const SITUACOES = ['ATIVO', 'INATIVO', 'ALTA', 'DESLIGADO', 'ARQUIVADO'];
+// Lista fechada (12.15): o mesmo texto que a tela mostra. Espelho em frontend/src/lib/dominio.js (GRAUS_PARENTESCO).
+const GRAUS_PARENTESCO = ['Mãe', 'Pai', 'Avó', 'Avô', 'Madrasta', 'Padrasto', 'Tia', 'Tio', 'Irmã', 'Irmão',
+  'Prima', 'Primo', 'Tutor(a) legal', 'Cônjuge', 'Filha', 'Filho', 'Outro'];
 
 const esquemaPaciente = z.object({
   ...camposPessoa,
-  cod_prontuario: campos.textoObrigatorio(20),
+  cod_prontuario: opcional(z.string().trim().max(20)), // opcional desde a migração 006
   local_fisico_prontuario: opcional(z.string().trim().max(200)),
   cns: opcional(campos.digitos(15, 15, 'O Cartão Nacional de Saúde tem 15 números.')),
 });
@@ -22,7 +25,7 @@ const esquemaPaciente = z.object({
 const esquemaVinculo = z.object({
   id_responsavel: campos.id.optional(),
   novo: esquemaPessoa.optional(),
-  grau_parentesco: opcional(z.string().trim().max(50)),
+  grau_parentesco: opcional(z.enum(GRAUS_PARENTESCO, { error: 'Escolha o grau de parentesco na lista.' })),
   observacao: opcional(z.string().trim().max(500)),
 });
 

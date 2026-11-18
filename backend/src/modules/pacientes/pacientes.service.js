@@ -168,7 +168,7 @@ const pacientesService = {
       }, cx);
       await notificacoes.notificar(ctx, {
         evento: notificacoes.EVENTOS.PACIENTE_ATRIBUIDO,
-        mensagem: `Paciente ${paciente.nome_completo} (pront. ${paciente.cod_prontuario}) agora com ${aluno.nome_completo}.`,
+        mensagem: `Paciente ${paciente.nome_completo} (pront. ${paciente.cod_prontuario || 'sem número'}) agora com ${aluno.nome_completo}.`,
         tabela: 'PACIENTES', idRegistro: idPaciente,
       }, cx);
       return pacientesAlunosRepository.historico(idPaciente, cx);

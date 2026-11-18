@@ -202,3 +202,15 @@
   - **filtros de período** ("De" / "Até") vão **dentro do mesmo cartão**, à direita, com as duas datas do mesmo tamanho (`FiltroPeriodo`);
   - **abas** de uma tela são **botões em destaque**, com ícone e a ativa em azul cheio (`Abas`): Relatórios (Pacientes / Extensionistas) e Acadêmico;
   - os Relatórios passam a usar o resumo e Lista/Cartões dentro do cartão.
+
+## ADR-27 — Prontuário opcional, parentesco em lista, escolha em janela e anamnese na própria ficha (12.15)
+- **Decisão (dono, 18/11):**
+  - **nº do prontuário é opcional**; se informado, continua único (migração 006);
+  - **Instagram** do paciente, guardado sem o @ em `PESSOAS.instagram` (serve para outras pessoas no futuro);
+  - **grau de parentesco** é **lista fechada** (select), validada também na API. Valor antigo fora da lista continua aparecendo até ser trocado;
+  - **escolher registro de outro cadastro** (responsável do paciente, aluno responsável) é por **botão que abre uma janela com a lista completa** e filtro por nome. Clicar escolhe e fecha a janela (`SeletorRegistros`). Responsáveis: pode escolher **vários** de uma vez, cada um com o seu parentesco;
+  - **anamnese é preenchida na própria ficha**, como seção que abre e fecha. O tipo é escolhido em **etiquetas** (nome completo) antes do botão "Começar";
+  - **anamnese nova, não salva:** "Descartar" (só some da tela);
+  - **anamnese salva:** **nunca é apagada**, só **inativada** (situação `INATIVO`, com motivo, quem e quando; a aprovação anterior fica gravada). Aprovada só professor inativa; rascunho ou aguardando, quem pode editar. Inativada fica só para consulta.
+- **Por quê:** menos erro de digitação (parentesco), escolha mais clara (lista inteira), rastreabilidade dos documentos clínicos (LGPD, ADR-19).
+- **Ainda falta (12.15b):** o mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno).

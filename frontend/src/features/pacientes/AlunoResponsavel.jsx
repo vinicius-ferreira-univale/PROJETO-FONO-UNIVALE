@@ -1,22 +1,49 @@
 import { useState } from 'react';
-import { Alert, Badge, Button, Card, CardBody, CardHeader, Field, Input, LoadingState, Modal, Textarea, useToast } from '../../components/ui';
-import { cn } from '../../lib/cn';
+import {
+  Alert, Badge, Button, Card, CardBody, CardHeader, Field, Icone, Modal, SeletorRegistros, Textarea, useToast,
+} from '../../components/ui';
 import { data, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useSessao } from '../auth/sessao';
 import { useAlunosOpcoes, useTrocarAlunoResponsavel } from './api';
 
-function TrocarAluno({ paciente, atual, onFechar }) {
+/** Janela de listagem dos alunos ativos (filtro por nome ou RA); clicar escolhe e fecha. */
+function EscolherAluno({ atual, onEscolher, onFechar }) {
   const [busca, setBusca] = useState('');
-  const buscaAtrasada = useAtrasado(busca.trim());
+  const termo = useAtrasado(busca.trim());
+  const alunos = useAlunosOpcoes(termo);
+  const itens = alunos.data || [];
+  return (
+    <SeletorRegistros
+      titulo="Escolher aluno"
+      descricao="Clique no aluno para escolhê-lo."
+      busca={busca}
+      onBusca={setBusca}
+      placeholder="Filtrar por nome ou RA…"
+      itens={itens}
+      carregando={alunos.isFetching}
+      erro={alunos.isError ? alunos.error.message : null}
+      chave="id_aluno"
+      principal={(a) => a.nome_completo}
+      detalhe={(a) => `RA ${a.ra}`}
+      jaEscolhido={(a) => a.id_aluno === atual?.id_aluno}
+      rotuloJaEscolhido="Atual"
+      vazio="Nenhum aluno ativo encontrado."
+      aviso={itens.length >= 20 ? 'Mostrando os 20 primeiros. Digite parte do nome ou o RA para achar os outros.' : undefined}
+      onEscolher={onEscolher}
+      onFechar={onFechar}
+    />
+  );
+}
+
+function TrocarAluno({ paciente, atual, onFechar }) {
+  const [escolhendo, setEscolhendo] = useState(true);
   const [escolhido, setEscolhido] = useState(null);
   const [motivo, setMotivo] = useState('');
   const [erro, setErro] = useState(null);
-  const alunos = useAlunosOpcoes(buscaAtrasada);
   const trocar = useTrocarAlunoResponsavel(paciente.id_paciente);
   const toast = useToast();
   const porCampo = erro?.porCampo || {};
-  const opcoes = (alunos.data || []).filter((a) => a.id_aluno !== atual?.id_aluno);
 
   async function salvar() {
     setErro(null);
@@ -30,48 +57,50 @@ function TrocarAluno({ paciente, atual, onFechar }) {
   }
 
   return (
-    <Modal
-      aberto
-      onFechar={onFechar}
-      titulo={atual ? 'Trocar aluno responsável' : 'Definir aluno responsável'}
-      descricao={paciente.nome_completo}
-      rodape={(
-        <>
-          <Button variante="secundaria" onClick={onFechar}>Cancelar</Button>
-          <Button onClick={salvar} disabled={!escolhido} carregando={trocar.isPending}>Confirmar</Button>
-        </>
+    <>
+      <Modal
+        aberto
+        onFechar={onFechar}
+        titulo={atual ? 'Trocar aluno responsável' : 'Definir aluno responsável'}
+        descricao={paciente.nome_completo}
+        rodape={(
+          <>
+            <Button variante="secundaria" onClick={onFechar}>Cancelar</Button>
+            <Button onClick={salvar} disabled={!escolhido} carregando={trocar.isPending}>Confirmar</Button>
+          </>
+        )}
+      >
+        <div className="flex flex-col gap-4">
+          {erro && !Object.keys(porCampo).length && <Alert tom="perigo">{erro.message}</Alert>}
+          {atual && <p className="text-sm text-texto-suave">Atual: <strong className="text-texto">{atual.aluno}</strong> desde {data(atual.data_inicio)}.</p>}
+          {escolhido ? (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-primaria bg-primaria-suave px-3 py-2.5">
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{escolhido.nome_completo}</span>
+                <span className="block text-sm text-texto-suave">RA {escolhido.ra}</span>
+              </span>
+              <Button variante="secundaria" tamanho="sm" onClick={() => setEscolhendo(true)}>Trocar</Button>
+            </div>
+          ) : (
+            <Button variante="secundaria" onClick={() => setEscolhendo(true)} className="self-start">
+              <Icone nome="aluno" /> Escolher aluno
+            </Button>
+          )}
+          {atual && (
+            <Field rotulo="Motivo da troca" obrigatorio erro={porCampo.motivo} ajuda="Ex.: aluno formou, redistribuição de pacientes.">
+              <Textarea rows={2} value={motivo} onChange={(e) => setMotivo(e.target.value)} />
+            </Field>
+          )}
+        </div>
+      </Modal>
+      {escolhendo && (
+        <EscolherAluno
+          atual={atual}
+          onEscolher={(a) => { setEscolhido(a); setEscolhendo(false); }}
+          onFechar={() => setEscolhendo(false)}
+        />
       )}
-    >
-      <div className="flex flex-col gap-4">
-        {erro && !Object.keys(porCampo).length && <Alert tom="perigo">{erro.message}</Alert>}
-        {atual && <p className="text-sm text-texto-suave">Atual: <strong className="text-texto">{atual.aluno}</strong> desde {data(atual.data_inicio)}.</p>}
-        <Field rotulo="Buscar aluno" ajuda="Nome ou RA.">
-          <Input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} />
-        </Field>
-        {alunos.isPending ? <LoadingState className="py-3" /> : (
-          <ul className="flex max-h-56 flex-col gap-1 overflow-y-auto">
-            {opcoes.length === 0 && <li className="py-2 text-sm text-texto-suave">Nenhum aluno ativo encontrado.</li>}
-            {opcoes.map((a) => (
-              <li key={a.id_aluno}>
-                <button
-                  type="button"
-                  onClick={() => setEscolhido(a)}
-                  className={cn('w-full rounded-lg border px-3 py-2 text-left', escolhido?.id_aluno === a.id_aluno ? 'border-primaria bg-primaria-suave' : 'border-borda hover:bg-superficie-2')}
-                >
-                  <span className="font-medium">{a.nome_completo}</span>
-                  <span className="ml-2 text-sm text-texto-suave">RA {a.ra}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {atual && (
-          <Field rotulo="Motivo da troca" obrigatorio erro={porCampo.motivo} ajuda="Ex.: aluno formou, redistribuição de pacientes.">
-            <Textarea rows={2} value={motivo} onChange={(e) => setMotivo(e.target.value)} />
-          </Field>
-        )}
-      </div>
-    </Modal>
+    </>
   );
 }
 

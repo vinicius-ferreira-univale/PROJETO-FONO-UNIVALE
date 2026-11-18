@@ -101,7 +101,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-088](R-088_2026-11-18_padrao-visual-prototipo.md) | 2026-11-18 | 12.11 | Paleta, cartões e gráficos no padrão do protótipo | `92c3f44` |
 | [R-089](R-089_2026-11-18_layout-detalhes-prototipo.md) | 2026-11-18 | 12.12 | Layout: cabeçalho fino, trilha no conteúdo, recolher no topo | `872902a` |
 | [R-090](R-090_2026-11-18_crud-perfis-padrao-listas.md) | 2026-11-18 | 12.13 | CRUD para professor/secretaria/coordenação; padrão de listas; conteúdo em 80% | 17e7524 |
-| [R-091](R-091_2026-11-18_relatorios-abas-periodo.md) | 2026-11-18 | 12.14 | Relatórios: abas em destaque, período no cartão de filtros, busca ocupando o espaço | ver git log |
+| [R-091](R-091_2026-11-18_relatorios-abas-periodo.md) | 2026-11-18 | 12.14 | Relatórios: abas em destaque, período no cartão de filtros, busca ocupando o espaço | 7822cd2 |
+| [R-092](R-092_2026-11-18_paciente-responsaveis-anamnese-na-ficha.md) | 2026-11-18 | 12.15 | Prontuário opcional, Instagram, parentesco em lista, escolha em janela, anamnese na ficha (migração 006) | ver git log |
 
 ## Modelo
 

@@ -5,7 +5,7 @@ import {
   LoadingState, Modal, Page, PageHeader, Paginacao, ResumoLista, Tabela, textoResumo, useToast, useVisaoLista,
 } from '../../components/ui';
 import { SITUACAO_CADASTRO } from '../../lib/dominio';
-import { cpf, data, plural, telefone, texto } from '../../lib/format';
+import { cpf, data, plural, prontuario, telefone, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useListaResponsaveis, useResponsavel, useSalvarResponsavel } from './api';
 
@@ -89,7 +89,7 @@ function VerResponsavel({ id, onEditar, onFechar }) {
                 {r.pacientes.map((p) => (
                   <li key={p.id_responsavel_paciente} className="flex items-center justify-between gap-3 px-4 py-2.5">
                     <Link to={`/pacientes/${p.id_paciente}`} className="font-medium text-primaria hover:underline">{p.nome_completo}</Link>
-                    <span className="text-sm text-texto-suave">{texto(p.grau_parentesco)} · Pront. {p.cod_prontuario}</span>
+                    <span className="text-sm text-texto-suave">{texto(p.grau_parentesco)} · Pront. {prontuario(p.cod_prontuario)}</span>
                   </li>
                 ))}
               </ul>

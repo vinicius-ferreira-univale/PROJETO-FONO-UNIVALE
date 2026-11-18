@@ -5,12 +5,15 @@ const SELECT_ANAMNESE = `
          n.queixa_principal, n.encaminhado_por, n.resposta, n.situacao,
          n.id_pessoa_criacao, n.data_hora_criacao, n.id_pessoa_ultima_alteracao, n.data_hora_ultima_alteracao,
          n.id_professor_aprovacao, n.data_hora_aprovacao,
-         pc.nome_completo AS criado_por, pu.nome_completo AS alterado_por, pa.nome_completo AS aprovado_por
+         n.motivo_inativacao, n.id_pessoa_inativacao, n.data_hora_inativacao,
+         pc.nome_completo AS criado_por, pu.nome_completo AS alterado_por, pa.nome_completo AS aprovado_por,
+         pi.nome_completo AS inativado_por
     FROM ANAMNESES n
     JOIN PESSOAS pc ON pc.id_pessoa = n.id_pessoa_criacao
     LEFT JOIN PESSOAS pu ON pu.id_pessoa = n.id_pessoa_ultima_alteracao
     LEFT JOIN PROFESSORES pr ON pr.id_professor = n.id_professor_aprovacao
-    LEFT JOIN PESSOAS pa ON pa.id_pessoa = pr.id_pessoa`;
+    LEFT JOIN PESSOAS pa ON pa.id_pessoa = pr.id_pessoa
+    LEFT JOIN PESSOAS pi ON pi.id_pessoa = n.id_pessoa_inativacao`;
 
 /** mysql2 devolve JSON já como objeto; garante objeto mesmo se vier texto. */
 function comResposta(linha) {
@@ -64,6 +67,17 @@ const anamnesesRepository = {
       conexao,
     );
     return resultado.insertId;
+  },
+
+  /** Inativação: só muda a situação e grava motivo, quem e quando (o conteúdo e a aprovação ficam como estavam). */
+  async inativar(idAnamnese, d, conexao) {
+    await db.query(
+      `UPDATE ANAMNESES
+          SET situacao = 'INATIVO', motivo_inativacao = ?, id_pessoa_inativacao = ?, data_hora_inativacao = ?
+        WHERE id_anamnese = ?`,
+      [d.motivo_inativacao, d.id_pessoa_inativacao, d.data_hora_inativacao, idAnamnese],
+      conexao,
+    );
   },
 
   async atualizar(idAnamnese, d, conexao) {

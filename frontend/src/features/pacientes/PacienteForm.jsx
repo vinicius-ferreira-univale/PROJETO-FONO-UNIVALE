@@ -4,7 +4,7 @@ import { useSalvarPaciente } from './api';
 
 const VAZIO = {
   nome_completo: '', data_nascimento: '', cpf: '', cod_prontuario: '', local_fisico_prontuario: '',
-  cns: '', telefone: '', whatsapp: '', email: '',
+  cns: '', telefone: '', whatsapp: '', instagram: '', email: '',
 };
 
 function inicial(paciente) {
@@ -62,7 +62,7 @@ export function PacienteForm({ aberto, onFechar, paciente, aoSalvar }) {
         <Field rotulo="CPF" erro={porCampo.cpf} ajuda="Opcional.">
           <Input inputMode="numeric" {...campo('cpf')} placeholder="000.000.000-00" />
         </Field>
-        <Field rotulo="Nº do prontuário" obrigatorio erro={porCampo.cod_prontuario}>
+        <Field rotulo="Nº do prontuário" erro={porCampo.cod_prontuario} ajuda="Opcional.">
           <Input {...campo('cod_prontuario')} />
         </Field>
         <Field rotulo="Local físico do prontuário" erro={porCampo.local_fisico_prontuario}>
@@ -77,7 +77,13 @@ export function PacienteForm({ aberto, onFechar, paciente, aoSalvar }) {
         <Field rotulo="Telefone" erro={porCampo.telefone}>
           <Input type="tel" inputMode="tel" {...campo('telefone')} />
         </Field>
-        <Field rotulo="E-mail" erro={porCampo.email}>
+        <Field rotulo="Instagram" erro={porCampo.instagram} ajuda="Só o nome de usuário.">
+          <div className="relative">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-texto-suave">@</span>
+            <Input {...campo('instagram')} placeholder="usuario" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={31} className="pl-7" />
+          </div>
+        </Field>
+        <Field rotulo="E-mail" erro={porCampo.email} className="sm:col-span-2">
           <Input type="email" inputMode="email" {...campo('email')} />
         </Field>
       </form>

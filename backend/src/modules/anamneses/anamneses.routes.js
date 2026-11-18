@@ -26,4 +26,10 @@ porId.put('/:id', ...protegido(editar), validate({
   body: z.object({ data_avaliacao: campos.data.optional(), resposta: resposta.optional(), acao }),
 }), controller.atualizar);
 
+// Inativar (12.15, migração 006): anamnese salva nunca é apagada; fica INATIVO com motivo, quem e quando.
+porId.post('/:id/inativar', ...protegido(editar), validate({
+  params: paramId,
+  body: z.object({ motivo: campos.textoObrigatorio(500) }),
+}), controller.inativar);
+
 module.exports = { doPaciente, porId };

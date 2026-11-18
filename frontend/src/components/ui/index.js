@@ -12,4 +12,5 @@ export { ToastProvider, useToast } from './Toast';
 export { Icone } from './Icone';
 export { BarraFiltros, ResumoLista, textoResumo, useVisaoLista, AlternarVisao, Tabela, Cartoes, VisaoRegistros, Paginacao } from './Lista';
 export { Abas, FiltroPeriodo } from './Abas';
+export { SeletorRegistros } from './SeletorRegistros';
 export { TextoNumerado } from './TextoNumerado';

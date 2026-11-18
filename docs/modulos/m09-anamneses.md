@@ -126,3 +126,10 @@ Botão **Imprimir** na anamnese → `/imprimir/anamneses/:id`. A folha é montad
 - [ ] Um JSON que não segue o esquema é recusado pela API.
 - [ ] Um paciente pode ter duas anamneses do mesmo tipo (reavaliação).
 - [ ] Uma anamnese antiga continua sendo exibida com o esquema da sua versão depois de publicada uma versão nova.
+
+## Preenchimento na ficha e inativação (12.15, ADR-27, migração 006)
+- A anamnese é preenchida na **seção Anamneses da ficha do paciente**: escolher o tipo nas etiquetas → "Começar" acrescenta o questionário ali mesmo. Cada anamnese abre e fecha como uma seção. A página `/anamneses/:id` continua para links de avisos e pendências.
+- **Nova, não salva:** "Descartar" tira da tela; nada é gravado.
+- **Salva:** nunca é apagada. **Inativar** (`POST /api/anamneses/:id/inativar`, motivo obrigatório) muda a situação para `INATIVO` e grava motivo, quem e quando (`motivo_inativacao`, `id_pessoa_inativacao`, `data_hora_inativacao`). A aprovação anterior continua gravada. Auditoria com antes/depois.
+- **Quem inativa:** aprovada, só professor; rascunho ou aguardando aprovação, quem pode editar. Inativada não pode mais ser alterada (409).
+- [ ] Anamnese inativada aparece na ficha com a etiqueta "Inativada" e o motivo, só para consulta.

@@ -5,7 +5,7 @@ import {
   PageHeader, Paginacao, ResumoLista, Select, Tabela, textoResumo, useVisaoLista,
 } from '../../components/ui';
 import { SITUACAO_PACIENTE, opcoes } from '../../lib/dominio';
-import { data, idade, nomeCurto, texto } from '../../lib/format';
+import { data, idade, nomeCurto, prontuario, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useSessao } from '../auth/sessao';
 import { usePaciente, usePacientes } from './api';
@@ -77,7 +77,7 @@ export default function PacientesPage() {
         </div>
       ),
     },
-    { titulo: 'Prontuário', render: (p) => <span className="tabular-nums">{p.cod_prontuario}</span> },
+    { titulo: 'Prontuário', render: (p) => <span className="tabular-nums">{prontuario(p.cod_prontuario)}</span> },
     { titulo: 'Local físico', render: (p) => <span className="text-sm text-texto-suave">{texto(p.local_fisico_prontuario)}</span>, className: 'hidden xl:table-cell' },
     { titulo: 'Aluno responsável', render: (p) => texto(p.aluno_responsavel && nomeCurto(p.aluno_responsavel)) },
     { titulo: 'Situação', render: (p) => <Situacao valor={p.situacao} /> },
@@ -91,7 +91,7 @@ export default function PacientesPage() {
         <Situacao valor={p.situacao} />
       </div>
       <p className="text-sm text-texto-suave">
-        Pront. <span className="tabular-nums">{p.cod_prontuario}</span>
+        Pront. <span className="tabular-nums">{prontuario(p.cod_prontuario)}</span>
         {p.data_nascimento && ` · ${idade(p.data_nascimento)}`}
       </p>
       {p.aluno_responsavel && <p className="text-sm text-texto-suave">Aluno: {nomeCurto(p.aluno_responsavel)}</p>}

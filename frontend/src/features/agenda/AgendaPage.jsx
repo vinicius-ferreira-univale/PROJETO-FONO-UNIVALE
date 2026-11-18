@@ -4,7 +4,7 @@ import { AcoesLinha, Alert, Badge, Button, Card, Icone, LoadingState, Page, Page
 import { cn } from '../../lib/cn';
 import { diasEntre, fimDeSemana, fimMes, inicioMes, inicioSemana, somarDias, somarMeses } from '../../lib/datas';
 import { SITUACAO_ATENDIMENTO, opcoes } from '../../lib/dominio';
-import { data, dataHora, diaSemana, hojeISO, hora, mesAno, nomeCurto } from '../../lib/format';
+import { data, dataHora, diaSemana, hojeISO, hora, mesAno, nomeCurto, prontuario } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useAgenda, useClinicasOpcoes } from './api';
 import { AgendarForm } from './AgendarForm';
@@ -175,7 +175,7 @@ export default function AgendaPage() {
 
   const colunasLista = [
     { titulo: 'Data/hora', render: (a) => <span className="tabular-nums">{dataHora(a.data_hora_agendada)}</span>, className: 'w-44' },
-    { titulo: 'Paciente', render: (a) => (<><span className="block font-medium">{a.paciente}</span><span className="text-xs text-texto-suave">Pront. {a.cod_prontuario}</span></>) },
+    { titulo: 'Paciente', render: (a) => (<><span className="block font-medium">{a.paciente}</span><span className="text-xs text-texto-suave">Pront. {prontuario(a.cod_prontuario)}</span></>) },
     { titulo: 'Professor', render: (a) => (a.professor_responsavel ? nomeCurto(a.professor_responsavel) : <span className="text-texto-suave">—</span>) },
     { titulo: 'Clínica', render: (a) => a.clinicas || <span className="text-texto-suave">—</span> },
     { titulo: 'Situação', render: (a) => <Badge tom={SITUACAO_ATENDIMENTO[a.situacao]?.tom}>{SITUACAO_ATENDIMENTO[a.situacao]?.rotulo}</Badge> },

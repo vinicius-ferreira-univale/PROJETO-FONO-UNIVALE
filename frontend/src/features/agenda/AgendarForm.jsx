@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, Button, Field, Input, LoadingState, Modal, useToast } from '../../components/ui';
 import { cn } from '../../lib/cn';
-import { data, diaSemana, idade } from '../../lib/format';
+import { data, diaSemana, idade, prontuario } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { usePacientes } from '../pacientes/api';
 import { useAcoesAtendimento, useClinicasOpcoes } from './api';
@@ -54,7 +54,7 @@ export function AgendarForm({ dataInicial, pacienteInicial, onFechar, aoAgendar 
           <div className="flex items-center justify-between gap-2 rounded-lg border border-borda bg-superficie-2 px-3 py-2">
             <div>
               <p className="font-medium">{paciente.nome_completo}</p>
-              <p className="text-sm text-texto-suave">Pront. {paciente.cod_prontuario}{paciente.data_nascimento && ` · ${idade(paciente.data_nascimento)}`}</p>
+              <p className="text-sm text-texto-suave">Pront. {prontuario(paciente.cod_prontuario)}{paciente.data_nascimento && ` · ${idade(paciente.data_nascimento)}`}</p>
             </div>
             {!pacienteInicial && <Button tamanho="sm" variante="fantasma" onClick={() => setPaciente(null)}>Trocar</Button>}
           </div>
@@ -69,7 +69,7 @@ export function AgendarForm({ dataInicial, pacienteInicial, onFechar, aoAgendar 
                 <li key={p.id_paciente}>
                   <button type="button" onClick={() => setPaciente(p)} className={cn('w-full rounded-lg border border-borda px-3 py-2 text-left hover:bg-superficie-2')}>
                     <span className="font-medium">{p.nome_completo}</span>
-                    <span className="ml-2 text-sm text-texto-suave">Pront. {p.cod_prontuario}</span>
+                    <span className="ml-2 text-sm text-texto-suave">Pront. {prontuario(p.cod_prontuario)}</span>
                   </button>
                 </li>
               ))}

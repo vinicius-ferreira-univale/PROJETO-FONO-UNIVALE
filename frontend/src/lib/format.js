@@ -79,6 +79,16 @@ export function nomeCurto(nome) {
 }
 
 /** Valor ou travessão. */
+/** Número do prontuário (opcional desde a 12.15): "sem número" quando vazio. */
+export function prontuario(valor) {
+  return valor || 'sem número';
+}
+
+/** Instagram: "@usuario" ou "—". */
+export function instagram(valor) {
+  return valor ? `@${valor}` : '—';
+}
+
 export function texto(valor) {
   return vazio(valor) ? '—' : String(valor);
 }

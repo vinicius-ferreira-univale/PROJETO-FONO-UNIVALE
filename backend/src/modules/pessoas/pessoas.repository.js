@@ -4,7 +4,7 @@ const db = require('../../config/db');
 const { escolher } = require('../../shared/utils/objetos');
 const { agora } = require('../../shared/utils/datas');
 
-const CAMPOS = ['nome_completo', 'cpf', 'data_nascimento', 'email', 'telefone', 'whatsapp'];
+const CAMPOS = ['nome_completo', 'cpf', 'data_nascimento', 'email', 'telefone', 'whatsapp', 'instagram'];
 
 const pessoasRepository = {
   CAMPOS,
@@ -12,10 +12,10 @@ const pessoasRepository = {
   async inserir(tipoPessoa, dados, conexao) {
     const linha = escolher(dados, CAMPOS);
     const resultado = await db.query(
-      `INSERT INTO PESSOAS (tipo_pessoa, nome_completo, cpf, data_nascimento, email, telefone, whatsapp, data_hora_cadastro)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO PESSOAS (tipo_pessoa, nome_completo, cpf, data_nascimento, email, telefone, whatsapp, instagram, data_hora_cadastro)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [tipoPessoa, linha.nome_completo, linha.cpf ?? null, linha.data_nascimento ?? null,
-        linha.email ?? null, linha.telefone ?? null, linha.whatsapp ?? null, agora()],
+        linha.email ?? null, linha.telefone ?? null, linha.whatsapp ?? null, linha.instagram || null, agora()],
       conexao,
     );
     return resultado.insertId;

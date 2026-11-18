@@ -25,3 +25,12 @@ export function useSalvarAnamnese() {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['anamneses'] }),
   });
 }
+
+/** Inativar (12.15): anamnese salva nunca é apagada; fica INATIVO com motivo. */
+export function useInativarAnamnese() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, motivo }) => api.post(`/anamneses/${id}/inativar`, { motivo }),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['anamneses'] }),
+  });
+}

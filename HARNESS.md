@@ -127,6 +127,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - **Layout (Fase 12, ADR-23/26):** menu lateral **azul-escuro de altura inteira** (marca + recolher no topo, grupos); cabeçalho fino só sobre o conteúdo (**trilha com a tela atual em destaque**; avisos, tema e usuário à direita); `Page` = **80% da largura, centralizada**, em todas as telas.
 - **Listas de cadastro (ADR-26):** `BarraFiltros` (cartão: busca + filtros à esquerda; `resumo` + Lista/Cartões à direita) → `VisaoRegistros` (tabela ou cartões, `useVisaoLista` por tela). Cadastro pequeno filtra na própria lista com `filtrarPorTexto` (`lib/busca`).
   A busca ocupa o espaço livre do cartão; período (De/Até) entra no mesmo cartão com `FiltroPeriodo`; abas de tela usam `Abas` (botões em destaque).
+- **Escolher registro de outro cadastro (ADR-27):** botão que abre `SeletorRegistros` (janela com a lista completa + filtro por nome; clicar escolhe e fecha). Nada de campo de busca solto com resultados embaixo.
   Janela modal sempre **no centro**, com fundo translúcido desfocado; sombras pelos tokens `shadow-cartao/elevado/flutuante`.
 - Código por feature: `src/features/<modulo>/` (páginas, componentes, `api.js` com os hooks).
 - Dados do servidor via **TanStack Query** nos `api.js`; telas não usam axios nem `useEffect` para buscar dados.

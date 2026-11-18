@@ -6,7 +6,12 @@ export const SITUACAO_DOCUMENTO = {
   AGUARDANDO_APROVACAO: { rotulo: 'Aguardando aprovação', tom: 'alerta' },
   APROVADO: { rotulo: 'Aprovado', tom: 'sucesso' },
   CONCLUIDO: { rotulo: 'Concluído', tom: 'primaria' },
+  INATIVO: { rotulo: 'Inativada', tom: 'neutro' }, // só anamnese (12.15, migração 006)
 };
+
+/** Grau de parentesco do responsável (lista fechada, 12.15). Espelho de GRAUS_PARENTESCO em backend pacientes.routes.js. */
+export const GRAUS_PARENTESCO = ['Mãe', 'Pai', 'Avó', 'Avô', 'Madrasta', 'Padrasto', 'Tia', 'Tio', 'Irmã', 'Irmão',
+  'Prima', 'Primo', 'Tutor(a) legal', 'Cônjuge', 'Filha', 'Filho', 'Outro'];
 
 export const SITUACAO_ATENDIMENTO = {
   AGENDADO: { rotulo: 'Agendado', tom: 'info' },

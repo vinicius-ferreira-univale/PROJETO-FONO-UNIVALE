@@ -22,6 +22,11 @@ const anamnesesController = {
     return created(res, anamnese, { message: MENSAGENS[anamnese.situacao] });
   },
 
+  async inativar(req, res) {
+    const anamnese = await anamnesesService.inativar(req.usuario, req.validado.params.id, req.validado.body, auditoria.contexto(req));
+    return ok(res, anamnese, { message: 'Anamnese inativada. Ela continua no histórico do paciente.' });
+  },
+
   async atualizar(req, res) {
     const anamnese = await anamnesesService.atualizar(req.usuario, req.validado.params.id, req.body, auditoria.contexto(req));
     return ok(res, anamnese, { message: MENSAGENS[anamnese.situacao] });

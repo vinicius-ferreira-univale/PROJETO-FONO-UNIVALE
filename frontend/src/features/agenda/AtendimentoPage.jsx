@@ -4,7 +4,7 @@ import {
   Alert, Badge, Button, Card, CardBody, CardHeader, Field, Input, LoadingState, Modal, Page, PageHeader, Textarea, useToast,
 } from '../../components/ui';
 import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
-import { data, dataHora, diaSemana, hora } from '../../lib/format';
+import { data, dataHora, diaSemana, hora, prontuario } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useAcoesAtendimento, useAtendimento } from './api';
 import { EscolherClinicas } from './EscolherClinicas';
@@ -137,7 +137,7 @@ export default function AtendimentoPage() {
     <Page>
       <PageHeader
         titulo={a.paciente}
-        descricao={`${diaSemana(a.data_hora_agendada)}, ${dataHora(a.data_hora_agendada)} · Pront. ${a.cod_prontuario}`}
+        descricao={`${diaSemana(a.data_hora_agendada)}, ${dataHora(a.data_hora_agendada)} · Pront. ${prontuario(a.cod_prontuario)}`}
         voltar={`/agenda?data=${a.data_hora_agendada.slice(0, 10)}`}
         acoes={(
           <>
@@ -179,7 +179,7 @@ export default function AtendimentoPage() {
           <CardHeader titulo="Paciente" />
           <CardBody>
             <Link to={`/pacientes/${a.id_paciente}`} className="font-medium text-primaria hover:underline">{a.paciente}</Link>
-            <p className="text-sm text-texto-suave">Prontuário {a.cod_prontuario}</p>
+            <p className="text-sm text-texto-suave">Prontuário {prontuario(a.cod_prontuario)}</p>
           </CardBody>
         </Card>
 

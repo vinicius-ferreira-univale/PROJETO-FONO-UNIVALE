@@ -80,3 +80,10 @@ Na ficha, o cartão **Situação** mostra a situação atual e o histórico (de 
 - [ ] O aluno anterior continua vendo o paciente (RN07).
 - [ ] Desligar um paciente exige motivo e registra quem fez.
 - [ ] Abrir a ficha grava `VIEW` na auditoria.
+
+## Ajustes da 12.15 (ADR-27, migração 006)
+- **Nº do prontuário opcional** (se informado, continua único). Telas mostram "sem número" quando vazio.
+- **Instagram** do paciente (usuário sem o @).
+- **Grau de parentesco** em lista fechada: Mãe, Pai, Avó, Avô, Madrasta, Padrasto, Tia, Tio, Irmã, Irmão, Prima, Primo, Tutor(a) legal, Cônjuge, Filha, Filho, Outro. A API recusa valor fora da lista.
+- **Adicionar responsável:** botão "Escolher responsável" abre a lista completa (filtro por nome); pode adicionar vários, cada um com seu parentesco. "Cadastrar novo" continua na mesma janela.
+- **Definir/Trocar aluno responsável:** a lista de alunos ativos abre numa janela; clicar escolhe.

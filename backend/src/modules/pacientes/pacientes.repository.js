@@ -6,7 +6,7 @@ const CAMPOS = ['cod_prontuario', 'local_fisico_prontuario', 'cns'];
 // Paciente + dados de pessoa + aluno responsável atual (para lista e ficha).
 const SELECT_PACIENTE = `
   SELECT pc.id_paciente, pc.id_pessoa, pc.cod_prontuario, pc.local_fisico_prontuario, pc.cns, pc.situacao,
-         pe.nome_completo, pe.cpf, pe.data_nascimento, pe.email, pe.telefone, pe.whatsapp, pe.data_hora_cadastro,
+         pe.nome_completo, pe.cpf, pe.data_nascimento, pe.email, pe.telefone, pe.whatsapp, pe.instagram, pe.data_hora_cadastro,
          al.id_aluno AS id_aluno_responsavel, pal.nome_completo AS aluno_responsavel
     FROM PACIENTES pc
     JOIN PESSOAS pe ON pe.id_pessoa = pc.id_pessoa
@@ -60,7 +60,7 @@ const pacientesRepository = {
     const linha = escolher(dados, CAMPOS);
     const resultado = await db.query(
       'INSERT INTO PACIENTES (id_pessoa, cod_prontuario, local_fisico_prontuario, cns) VALUES (?, ?, ?, ?)',
-      [idPessoa, linha.cod_prontuario, linha.local_fisico_prontuario ?? null, linha.cns ?? null],
+      [idPessoa, linha.cod_prontuario || null, linha.local_fisico_prontuario ?? null, linha.cns ?? null],
       conexao,
     );
     return resultado.insertId;

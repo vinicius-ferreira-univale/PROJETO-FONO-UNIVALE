@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import {
-  Alert, AlternarVisao, BarraFiltros, Card, CardHeader, Cartoes, EmptyState, LoadingState, ResumoLista, Tabela, useVisaoLista,
+  Alert, BarraFiltros, Card, CardHeader, Cartoes, EmptyState, LoadingState, Tabela, textoResumo, useVisaoLista,
 } from '../../components/ui';
 import { dataHora, plural } from '../../lib/format';
 import { useRelatorioExtensionistas } from './api';
@@ -36,8 +36,8 @@ function Substituicoes({ lista }) {
 }
 
 /** RF46: participação dos extensionistas no período (executou, acompanhou, total) + substituições. */
-export function ExtensionistasRelatorio({ periodo }) {
-  const consulta = useRelatorioExtensionistas(periodo);
+export function ExtensionistasRelatorio({ periodo, periodoValido, filtroPeriodo }) {
+  const consulta = useRelatorioExtensionistas(periodo, periodoValido);
   const [busca, setBusca] = useState('');
   const [visao, setVisao] = useVisaoLista('relatorio-extensionistas');
   const termo = busca.trim().toLowerCase();
@@ -66,17 +66,26 @@ export function ExtensionistasRelatorio({ periodo }) {
 
   return (
     <>
-      <BarraFiltros busca={busca} onBusca={setBusca} placeholder="Buscar aluno ou RA" temFiltro={Boolean(busca)} onLimpar={() => setBusca('')} />
-      <ResumoLista total={consulta.data ? lista.length : undefined} singular="extensionista" plural="extensionistas" carregando={consulta.isFetching}>
-        <AlternarVisao visao={visao} onMudar={setVisao} />
-      </ResumoLista>
+      <BarraFiltros
+        busca={busca}
+        onBusca={setBusca}
+        placeholder="Buscar aluno ou RA"
+        temFiltro={Boolean(busca)}
+        onLimpar={() => setBusca('')}
+        resumo={periodoValido ? textoResumo(consulta.data ? lista.length : undefined, 'extensionista', 'extensionistas', consulta.isFetching) : undefined}
+        visao={visao}
+        onVisao={setVisao}
+      >
+        {filtroPeriodo}
+      </BarraFiltros>
       <p className="mb-3 text-sm text-texto-suave">Conta só atendimentos realizados no período.</p>
-      {consulta.isPending && <LoadingState />}
+      {!periodoValido && <Card><EmptyState titulo="Período inválido" descricao="A data final precisa ser igual ou depois da inicial." /></Card>}
+      {periodoValido && consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
-      {consulta.isSuccess && lista.length === 0 && (
+      {periodoValido && consulta.isSuccess && lista.length === 0 && (
         <Card><EmptyState titulo={busca ? 'Nenhum aluno encontrado' : 'Nenhuma participação no período'} /></Card>
       )}
-      {lista.length > 0 && (
+      {periodoValido && lista.length > 0 && (
         <>
           <div className={visao === 'lista' ? 'hidden lg:block' : 'hidden'}>
             <Tabela colunas={colunas} linhas={lista} chave="id_aluno" />
@@ -86,7 +95,7 @@ export function ExtensionistasRelatorio({ periodo }) {
           </div>
         </>
       )}
-      {consulta.data && <Substituicoes lista={consulta.data.substituicoes} />}
+      {periodoValido && consulta.data && <Substituicoes lista={consulta.data.substituicoes} />}
     </>
   );
 }

@@ -11,4 +11,5 @@ export { LoadingState, EmptyState, Alert } from './Estados';
 export { ToastProvider, useToast } from './Toast';
 export { Icone } from './Icone';
 export { BarraFiltros, ResumoLista, textoResumo, useVisaoLista, AlternarVisao, Tabela, Cartoes, VisaoRegistros, Paginacao } from './Lista';
+export { Abas, FiltroPeriodo } from './Abas';
 export { TextoNumerado } from './TextoNumerado';

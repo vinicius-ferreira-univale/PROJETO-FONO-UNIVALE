@@ -197,3 +197,8 @@
   - **filtros:** num **cartão único** do tamanho do conteúdo (busca + filtros à esquerda; "N registros" + Lista/Cartões à direita);
   - **toda lista de cadastro** oferece Lista ou Cartões, e a escolha de cada tela fica guardada no navegador.
 - **Exceções, porque não são listas de cadastro:** Agenda (Dia/Semana/Mês/Lista próprios), Documentos pendentes, Avisos, Relatórios, Matrículas, Permissões e Configurações.
+- **Complemento (dono, 18/11, etapa 12.14):**
+  - a **busca ocupa todo o espaço livre** do cartão até o próximo filtro;
+  - **filtros de período** ("De" / "Até") vão **dentro do mesmo cartão**, à direita, com as duas datas do mesmo tamanho (`FiltroPeriodo`);
+  - **abas** de uma tela são **botões em destaque**, com ícone e a ativa em azul cheio (`Abas`): Relatórios (Pacientes / Extensionistas) e Acadêmico;
+  - os Relatórios passam a usar o resumo e Lista/Cartões dentro do cartão.

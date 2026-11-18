@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
-  AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input,
+  Abas, AcoesLinha, Alert, Badge, BarraFiltros, Button, Card, Cartoes, Checkbox, Confirmar, Detalhes, EmptyState, Field, Icone, Input,
   LoadingState, Modal, Page, PageHeader, Select, Tabela, textoResumo, useToast, useVisaoLista, VisaoRegistros,
 } from '../../components/ui';
 import { filtrarPorTexto } from '../../lib/busca';
@@ -435,9 +435,9 @@ function Matriculas() {
 // ---------------------------------------------------------------- Página
 
 const ABAS = [
-  { id: 'matriculas', rotulo: 'Matrículas', titulo: 'Matrículas', Componente: Matriculas },
-  { id: 'periodos', rotulo: 'Períodos', titulo: 'Períodos letivos', Componente: Periodos },
-  { id: 'grupos', rotulo: 'Grupos', titulo: 'Grupos', Componente: Grupos },
+  { id: 'matriculas', rotulo: 'Matrículas', icone: 'matriculas', titulo: 'Matrículas', Componente: Matriculas },
+  { id: 'periodos', rotulo: 'Períodos', icone: 'periodos', titulo: 'Períodos letivos', Componente: Periodos },
+  { id: 'grupos', rotulo: 'Grupos', icone: 'grupos', titulo: 'Grupos', Componente: Grupos },
 ];
 
 /** Acadêmico (M03): períodos letivos, grupos (GP) e matrículas dos alunos. A aba fica na URL (?aba=). */
@@ -447,20 +447,7 @@ export default function AcademicoPage() {
   return (
     <Page>
       <PageHeader titulo={aba.titulo} descricao="Um grupo ativo por aluno em cada período. Trocar de grupo encerra a matrícula anterior." />
-      <div role="tablist" className="mb-4 inline-flex rounded-lg bg-superficie-2 p-0.5">
-        {ABAS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            role="tab"
-            aria-selected={a.id === aba.id}
-            onClick={() => setParams({ aba: a.id }, { replace: true })}
-            className={cn('h-9 rounded-md px-4 text-sm', a.id === aba.id ? 'bg-superficie text-texto shadow-sm' : 'text-texto-suave hover:text-texto')}
-          >
-            {a.rotulo}
-          </button>
-        ))}
-      </div>
+      <Abas abas={ABAS} ativa={aba.id} onMudar={(id) => setParams({ aba: id }, { replace: true })} rotulo="Acadêmico" />
       <aba.Componente />
     </Page>
   );

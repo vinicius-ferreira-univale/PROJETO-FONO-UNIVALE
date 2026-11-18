@@ -1,13 +1,12 @@
 import { useSearchParams } from 'react-router';
-import { Card, EmptyState, Field, Input, Page, PageHeader } from '../../components/ui';
-import { cn } from '../../lib/cn';
+import { Abas, FiltroPeriodo, Page, PageHeader } from '../../components/ui';
 import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
 import { semestreAtual } from './periodo';
 
 const RELATORIOS = [
-  { id: 'faltas', rotulo: 'Faltas' },
-  { id: 'extensionistas', rotulo: 'Extensionistas' },
+  { id: 'faltas', rotulo: 'Pacientes', icone: 'paciente' },
+  { id: 'extensionistas', rotulo: 'Extensionistas', icone: 'aluno' },
 ];
 
 /** Relatórios da coordenação; relatório e período ficam na URL (/relatorios?relatorio=faltas&inicio=…&fim=…). */
@@ -25,32 +24,15 @@ export default function RelatoriosPage() {
     setParams(novos, { replace: true });
   }
 
+  // O período vai para dentro do cartão de filtros de cada relatório, à direita da busca.
+  const filtroPeriodo = <FiltroPeriodo inicio={periodo.inicio} fim={periodo.fim} onMudar={mudar} />;
+
   return (
     <Page>
       <PageHeader titulo="Relatórios" descricao="Acompanhamento da clínica no período escolhido." />
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-        <div role="tablist" className="inline-flex self-start rounded-lg bg-superficie-2 p-0.5">
-          {RELATORIOS.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              role="tab"
-              aria-selected={relatorio === r.id}
-              onClick={() => mudar('relatorio', r.id)}
-              className={cn('h-9 rounded-md px-4 text-sm', relatorio === r.id ? 'bg-superficie text-texto shadow-sm' : 'text-texto-suave hover:text-texto')}
-            >
-              {r.rotulo}
-            </button>
-          ))}
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:w-80">
-          <Field rotulo="De"><Input type="date" value={periodo.inicio} onChange={(e) => mudar('inicio', e.target.value)} /></Field>
-          <Field rotulo="Até"><Input type="date" value={periodo.fim} onChange={(e) => mudar('fim', e.target.value)} /></Field>
-        </div>
-      </div>
-      {!periodoValido && <Card><EmptyState titulo="Período inválido" descricao="A data final precisa ser igual ou depois da inicial." /></Card>}
-      {periodoValido && relatorio === 'faltas' && <FaltasRelatorio periodo={periodo} />}
-      {periodoValido && relatorio === 'extensionistas' && <ExtensionistasRelatorio periodo={periodo} />}
+      <Abas abas={RELATORIOS} ativa={relatorio} onMudar={(id) => mudar('relatorio', id)} rotulo="Relatório" />
+      {relatorio === 'faltas' && <FaltasRelatorio periodo={periodo} periodoValido={periodoValido} filtroPeriodo={filtroPeriodo} />}
+      {relatorio === 'extensionistas' && <ExtensionistasRelatorio periodo={periodo} periodoValido={periodoValido} filtroPeriodo={filtroPeriodo} />}
     </Page>
   );
 }

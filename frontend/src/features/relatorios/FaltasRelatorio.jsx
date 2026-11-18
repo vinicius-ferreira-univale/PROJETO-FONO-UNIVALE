@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import {
-  Alert, AlternarVisao, Badge, BarraFiltros, Card, Cartoes, EmptyState, LoadingState, Modal, ResumoLista, Tabela, useVisaoLista,
+  Alert, Badge, BarraFiltros, Card, Cartoes, EmptyState, LoadingState, Modal, Tabela, textoResumo, useVisaoLista,
 } from '../../components/ui';
 import { dataHora, plural } from '../../lib/format';
 import { useFaltasDoPaciente, useRelatorioFaltas } from './api';
@@ -16,7 +16,8 @@ function DetalhePaciente({ paciente, periodo, onFechar }) {
   const consulta = useFaltasDoPaciente(paciente.id_paciente, periodo);
   return (
     <Modal aberto onFechar={onFechar} titulo={`Faltas — ${paciente.paciente}`}>
-      {consulta.isPending && <LoadingState />}
+      {!periodoValido && <Card><EmptyState titulo="Período inválido" descricao="A data final precisa ser igual ou depois da inicial." /></Card>}
+      {periodoValido && consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
       {consulta.data && (
         <ul className="flex flex-col gap-2">
@@ -39,8 +40,8 @@ function DetalhePaciente({ paciente, periodo, onFechar }) {
 }
 
 /** RF45: faltas por paciente no período. Só exibe: desligar o paciente é decisão da clínica. */
-export function FaltasRelatorio({ periodo }) {
-  const consulta = useRelatorioFaltas(periodo);
+export function FaltasRelatorio({ periodo, periodoValido, filtroPeriodo }) {
+  const consulta = useRelatorioFaltas(periodo, periodoValido);
   const [busca, setBusca] = useState('');
   const [visao, setVisao] = useVisaoLista('relatorio-faltas');
   const [aberto, setAberto] = useState(null);
@@ -70,19 +71,27 @@ export function FaltasRelatorio({ periodo }) {
 
   return (
     <>
-      <BarraFiltros busca={busca} onBusca={setBusca} placeholder="Buscar paciente ou prontuário" temFiltro={Boolean(busca)} onLimpar={() => setBusca('')} />
-      <ResumoLista total={consulta.data ? lista.length : undefined} singular="paciente com falta" plural="pacientes com falta" carregando={consulta.isFetching}>
-        <AlternarVisao visao={visao} onMudar={setVisao} />
-      </ResumoLista>
+      <BarraFiltros
+        busca={busca}
+        onBusca={setBusca}
+        placeholder="Buscar paciente ou prontuário"
+        temFiltro={Boolean(busca)}
+        onLimpar={() => setBusca('')}
+        resumo={periodoValido ? textoResumo(consulta.data ? lista.length : undefined, 'paciente com falta', 'pacientes com falta', consulta.isFetching) : undefined}
+        visao={visao}
+        onVisao={setVisao}
+      >
+        {filtroPeriodo}
+      </BarraFiltros>
       <p className="mb-3 text-sm text-texto-suave">
         Limite interno: {limite} faltas não justificadas por semestre (exceções decididas pela clínica).
       </p>
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}
-      {consulta.isSuccess && lista.length === 0 && (
+      {periodoValido && consulta.isSuccess && lista.length === 0 && (
         <Card><EmptyState titulo={busca ? 'Nenhum paciente encontrado' : 'Nenhuma falta no período'} /></Card>
       )}
-      {lista.length > 0 && (
+      {periodoValido && lista.length > 0 && (
         <>
           <div className={visao === 'lista' ? 'hidden lg:block' : 'hidden'}>
             <Tabela colunas={colunas} linhas={lista} chave="id_paciente" onLinha={setAberto} />

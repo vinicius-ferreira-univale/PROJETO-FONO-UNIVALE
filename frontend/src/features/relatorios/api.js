@@ -2,11 +2,12 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 
 /** Faltas por paciente no período: { limite_faltas, pacientes: [...] }. */
-export function useRelatorioFaltas(periodo) {
+export function useRelatorioFaltas(periodo, ativo = true) {
   return useQuery({
     queryKey: ['relatorios', 'faltas', periodo],
     queryFn: async () => (await api.get('/relatorios/faltas', periodo)).data,
     placeholderData: keepPreviousData,
+    enabled: ativo,
   });
 }
 
@@ -20,10 +21,11 @@ export function useFaltasDoPaciente(idPaciente, periodo) {
 }
 
 /** Extensionistas no período: { alunos: [...], substituicoes: [...] }. */
-export function useRelatorioExtensionistas(periodo) {
+export function useRelatorioExtensionistas(periodo, ativo = true) {
   return useQuery({
     queryKey: ['relatorios', 'extensionistas', periodo],
     queryFn: async () => (await api.get('/relatorios/extensionistas', periodo)).data,
     placeholderData: keepPreviousData,
+    enabled: ativo,
   });
 }

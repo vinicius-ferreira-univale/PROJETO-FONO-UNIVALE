@@ -5,7 +5,7 @@
 | Data | 2026-11-17 |
 | Fase / etapa | — (apoio à apresentação; não é a carga real 11.3) |
 | Branch / commit | desenvolvimento / commit `chore(demo)` (ver git log) |
-| Status | Definido — aguardando o dono executar |
+| Status | Executado pelo dono (2026-11-17) |
 
 ## Pedido
 "Esse modelo seria SQL pra eu inserir? Se sim, podemos fazer pra acelerar a mostra do projeto."
@@ -37,8 +37,8 @@ Foi feito um SQL de **demonstração**, todo fictício, para apresentar o sistem
 - **Tudo numa transação.** Se algo falhar, nada fica pela metade.
 
 ## Ação necessária do dono
-- [ ] Na véspera ou no dia da apresentação: `mysql -u root -p < database/05_seed_demo.sql`. No fim, aparece a contagem de atendimentos por situação.
-- [ ] Se aparecer erro, me mandar a mensagem exata. O arquivo **não foi executado** por mim (regra 1).
+- [x] Executado pelo dono em 2026-11-17. Conferência final: REALIZADO 10 · FALTOU 4 · CANCELADO 1 · REMARCADO 1 · AGENDADO 12 (28, como esperado).
+- [x] Sem erros na execução.
 - [ ] Antes da carga real, rodar o bloco de remoção do fim do arquivo.
 
 ## Verificação realizada

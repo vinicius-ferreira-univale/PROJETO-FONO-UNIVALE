@@ -17,6 +17,7 @@ router.get('/atendimentos', ...protegido('RELATORIO_VER'), validate({
     situacao: z.enum(['AGENDADO', 'REALIZADO', 'CANCELADO', 'FALTOU', 'REMARCADO']).optional(),
   }),
 }), controller.atendimentos);
+router.get('/cancelamentos', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.cancelamentos);
 router.get('/extensionistas', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.extensionistas);
 
 module.exports = router;

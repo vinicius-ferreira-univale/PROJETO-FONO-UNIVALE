@@ -48,16 +48,30 @@ const relatoriosService = {
     return { alunos, substituicoes };
   },
 
-  /** Atendimentos do período (13.1): a mesma lista da agenda, com período longo (até 400 dias) e filtros. */
+  /**
+   * Atendimentos do período (13.1): a mesma lista da agenda, com período longo (até 400 dias) e filtros.
+   * Sem o motivo da falta/cancelamento (pode ter dado de saúde): ele só aparece em `cancelamentos`, com VIEW.
+   */
   async atendimentos(usuario, filtros) {
     const { inicio, fim } = intervalo(filtros);
-    return atendimentosRepository.listar({
+    const lista = await atendimentosRepository.listar({
       escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'a.id_paciente'),
       inicio,
       fim,
       idClinica: filtros.id_clinica,
       situacao: filtros.situacao,
     });
+    return lista.map(({ justificativa_situacao: _motivo, ...a }) => a);
+  },
+
+  /** Cancelamentos e remarcações com motivo (13.2): mostra a justificativa, então cada um grava VIEW (LGPD). */
+  async cancelamentos(usuario, filtros, ctx) {
+    const lista = await relatoriosRepository.cancelamentos({
+      ...intervalo(filtros),
+      escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente'),
+    });
+    for (const c of lista) await auditoria.registrarAcesso(ctx, 'ATENDIMENTOS', c.id_atendimento);
+    return lista;
   },
 };
 

@@ -1,8 +1,9 @@
 // Catálogo dos relatórios (13.1): nome, aba e o que vai para a impressão/PDF de cada um.
 // Relatório novo = uma entrada aqui + a tela dele (RelatoriosPage) + a rota da API. A impressão é a mesma para todos.
 import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
-import { dataHora, nomeCurto, prontuario } from '../../lib/format';
-import { useRelatorioAtendimentos, useRelatorioExtensionistas, useRelatorioFaltas } from './api';
+import { dataHora, nomeCurto, prontuario, texto } from '../../lib/format';
+import { AGRUPAMENTOS, agruparPor, presenca } from './agrupar';
+import { useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioExtensionistas, useRelatorioFaltas } from './api';
 
 const situacaoTexto = (s) => SITUACAO_ATENDIMENTO[s]?.rotulo || s;
 
@@ -11,10 +12,48 @@ export function contarPorSituacao(lista) {
   return Object.keys(SITUACAO_ATENDIMENTO).map((s) => ({ situacao: s, rotulo: situacaoTexto(s), total: lista.filter((a) => a.situacao === s).length }));
 }
 
+/** Grupos (abas) da tela de Relatórios, na ordem. */
+export const GRUPOS = [
+  { id: 'atendimentos', rotulo: 'Atendimentos', icone: 'atendimentos' },
+  { id: 'pacientes', rotulo: 'Pacientes', icone: 'paciente' },
+  { id: 'academico', rotulo: 'Acadêmico', icone: 'aluno' },
+];
+
+const pct = (v) => (v === null ? '—' : `${v}%`);
+
+/** Seção da folha para um agrupamento (clínica, professor, dia, horário). */
+const secaoAgrupada = (dados, tipo, titulo) => ({
+  titulo,
+  colunas: [
+    { titulo: AGRUPAMENTOS[tipo].rotuloGrupo, valor: (l) => l.grupo },
+    { titulo: 'Total', valor: (l) => l.total, direita: true },
+    { titulo: 'Realizados', valor: (l) => l.REALIZADO, direita: true },
+    { titulo: 'Faltas', valor: (l) => l.FALTOU, direita: true },
+    { titulo: 'Cancelados', valor: (l) => l.CANCELADO, direita: true },
+    { titulo: 'Remarcados', valor: (l) => l.REMARCADO, direita: true },
+    { titulo: 'Agendados', valor: (l) => l.AGENDADO, direita: true },
+    { titulo: 'Presença', valor: (l) => pct(l.presenca), direita: true },
+  ],
+  linhas: agruparPor(dados, tipo),
+});
+
+/** Números gerais de uma lista de atendimentos (resumo das folhas agrupadas). */
+const resumoGeral = (dados) => {
+  const r = { REALIZADO: 0, FALTOU: 0 };
+  for (const a of dados) if (a.situacao in r) r[a.situacao] += 1;
+  return [
+    { rotulo: 'Atendimentos', valor: dados.length },
+    { rotulo: 'Realizados', valor: r.REALIZADO },
+    { rotulo: 'Faltas', valor: r.FALTOU },
+    { rotulo: 'Presença', valor: pct(presenca(r)) },
+  ];
+};
+
 export const RELATORIOS = [
   {
     id: 'atendimentos',
-    rotulo: 'Atendimentos',
+    grupo: 'atendimentos',
+    rotulo: 'Lista do período',
     icone: 'atendimentos',
     titulo: 'Atendimentos do período',
     orientacao: 'paisagem',
@@ -36,8 +75,62 @@ export const RELATORIOS = [
     }],
   },
   {
+    id: 'por-clinica',
+    grupo: 'atendimentos',
+    rotulo: 'Por clínica',
+    titulo: 'Atendimentos por clínica',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioAtendimentos(periodo, true),
+    resumo: resumoGeral,
+    secoes: (dados) => [secaoAgrupada(dados, 'clinica')],
+  },
+  {
+    id: 'por-professor',
+    grupo: 'atendimentos',
+    rotulo: 'Por professor',
+    titulo: 'Atendimentos por professor responsável',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioAtendimentos(periodo, true),
+    resumo: resumoGeral,
+    secoes: (dados) => [secaoAgrupada(dados, 'professor')],
+  },
+  {
+    id: 'dia-horario',
+    grupo: 'atendimentos',
+    rotulo: 'Dia e horário',
+    titulo: 'Atendimentos por dia da semana e horário',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioAtendimentos(periodo, true),
+    resumo: resumoGeral,
+    secoes: (dados) => [secaoAgrupada(dados, 'dia', 'Por dia da semana'), secaoAgrupada(dados, 'horario', 'Por horário')],
+  },
+  {
+    id: 'cancelamentos',
+    grupo: 'atendimentos',
+    rotulo: 'Cancelamentos e remarcações',
+    titulo: 'Cancelamentos e remarcações',
+    orientacao: 'paisagem',
+    useDados: (periodo) => useRelatorioCancelamentos(periodo, true),
+    resumo: (dados) => [
+      { rotulo: 'Cancelados', valor: dados.filter((c) => c.situacao === 'CANCELADO').length },
+      { rotulo: 'Remarcados', valor: dados.filter((c) => c.situacao === 'REMARCADO').length },
+    ],
+    secoes: (dados) => [{
+      colunas: [
+        { titulo: 'Data/hora', valor: (c) => dataHora(c.data_hora_agendada) },
+        { titulo: 'Paciente', valor: (c) => c.paciente },
+        { titulo: 'Prontuário', valor: (c) => prontuario(c.cod_prontuario) },
+        { titulo: 'Situação', valor: (c) => situacaoTexto(c.situacao) },
+        { titulo: 'Motivo', valor: (c) => texto(c.justificativa_situacao) },
+        { titulo: 'Registrado por', valor: (c) => (c.registrado_por ? nomeCurto(c.registrado_por) : '—') },
+      ],
+      linhas: dados,
+    }],
+  },
+  {
     id: 'faltas',
-    rotulo: 'Pacientes',
+    grupo: 'pacientes',
+    rotulo: 'Faltas',
     icone: 'paciente',
     titulo: 'Faltas por paciente',
     orientacao: 'retrato',
@@ -61,6 +154,7 @@ export const RELATORIOS = [
   },
   {
     id: 'extensionistas',
+    grupo: 'academico',
     rotulo: 'Extensionistas',
     icone: 'aluno',
     titulo: 'Participação dos extensionistas',

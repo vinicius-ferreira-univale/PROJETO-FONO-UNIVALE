@@ -21,6 +21,23 @@ const relatoriosRepository = {
     );
   },
 
+  /** Cancelamentos e remarcações do período (13.2), com o motivo e quem registrou. */
+  async cancelamentos({ inicio, fim, escopo }) {
+    return db.query(
+      `SELECT a.id_atendimento, a.data_hora_agendada, a.situacao, a.justificativa_situacao, a.data_hora_situacao,
+              pe.nome_completo AS paciente, pc.cod_prontuario, pr.nome_completo AS registrado_por
+         FROM ATENDIMENTOS a
+         JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente
+         JOIN PESSOAS   pe ON pe.id_pessoa   = pc.id_pessoa
+         LEFT JOIN PESSOAS pr ON pr.id_pessoa = a.id_pessoa_situacao
+        WHERE a.situacao IN ('CANCELADO', 'REMARCADO')
+          AND a.data_hora_agendada BETWEEN ? AND ?
+          AND ${escopo.sql}
+        ORDER BY a.data_hora_agendada DESC`,
+      [inicio, fim, ...escopo.params],
+    );
+  },
+
   /** As faltas de um paciente no período, com quem registrou. */
   async faltasDoPaciente({ idPaciente, inicio, fim, escopo }) {
     return db.query(

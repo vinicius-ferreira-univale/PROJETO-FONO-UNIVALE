@@ -15,6 +15,10 @@ const relatoriosController = {
     return ok(res, await relatoriosService.atendimentos(req.usuario, req.validado.query));
   },
 
+  async cancelamentos(req, res) {
+    return ok(res, await relatoriosService.cancelamentos(req.usuario, req.validado.query, auditoria.contexto(req)));
+  },
+
   async extensionistas(req, res) {
     return ok(res, await relatoriosService.extensionistas(req.usuario, req.validado.query));
   },

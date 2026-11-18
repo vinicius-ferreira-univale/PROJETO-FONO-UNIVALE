@@ -40,3 +40,13 @@ export function useRelatorioAtendimentos(periodo, ativo = true, situacao) {
     enabled: ativo,
   });
 }
+
+/** Cancelamentos e remarcações com motivo (13.2). Abrir grava VIEW de cada atendimento (LGPD). */
+export function useRelatorioCancelamentos(periodo, ativo = true) {
+  return useQuery({
+    queryKey: ['relatorios', 'cancelamentos', periodo],
+    queryFn: async () => (await api.get('/relatorios/cancelamentos', periodo)).data,
+    placeholderData: keepPreviousData,
+    enabled: ativo,
+  });
+}

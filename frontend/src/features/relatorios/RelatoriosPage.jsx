@@ -1,20 +1,28 @@
 import { useNavigate, useSearchParams } from 'react-router';
 import { Abas, Button, FiltroPeriodo, Icone, Page, PageHeader } from '../../components/ui';
+import { cn } from '../../lib/cn';
+import { AgrupadoRelatorio } from './AgrupadoRelatorio';
 import { AtendimentosRelatorio } from './AtendimentosRelatorio';
-import { RELATORIOS } from './catalogo';
+import { CancelamentosRelatorio } from './CancelamentosRelatorio';
+import { GRUPOS, RELATORIOS, relatorioPorId } from './catalogo';
 import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
 import { semestreAtual } from './periodo';
 
-/** Relatórios da coordenação; relatório, período e situação ficam na URL (/relatorios?relatorio=faltas&inicio=…&fim=…). */
+/**
+ * Relatórios (Fase 13): abas por grupo (Atendimentos, Pacientes, Acadêmico) e, dentro de cada uma, etiquetas com os
+ * relatórios. Relatório, período e situação ficam na URL (/relatorios?relatorio=por-clinica&inicio=…&fim=…).
+ */
 export default function RelatoriosPage() {
   const [params, setParams] = useSearchParams();
   const navegar = useNavigate();
   const padrao = semestreAtual();
-  const relatorio = params.get('relatorio') || 'atendimentos';
+  const atual = relatorioPorId(params.get('relatorio'));
+  const relatorio = atual.id;
   const periodo = { inicio: params.get('inicio') || padrao.inicio, fim: params.get('fim') || padrao.fim };
   const periodoValido = Boolean(periodo.inicio && periodo.fim && periodo.inicio <= periodo.fim);
   const situacao = params.get('situacao') || '';
+  const doGrupo = RELATORIOS.filter((r) => r.grupo === atual.grupo);
 
   function mudar(chave, valor) {
     const novos = new URLSearchParams(params);
@@ -38,11 +46,41 @@ export default function RelatoriosPage() {
     <Page>
       <PageHeader
         titulo="Relatórios"
-        descricao="Acompanhamento da clínica no período escolhido."
+        descricao={atual.titulo}
         acoes={<Button variante="secundaria" onClick={imprimir} disabled={!periodoValido}><Icone nome="documentos" /> Imprimir / PDF</Button>}
       />
-      <Abas abas={RELATORIOS} ativa={relatorio} onMudar={(id) => mudar('relatorio', id)} rotulo="Relatório" />
+      <Abas
+        abas={GRUPOS}
+        ativa={atual.grupo}
+        onMudar={(g) => mudar('relatorio', RELATORIOS.find((r) => r.grupo === g).id)}
+        rotulo="Grupo de relatórios"
+      />
+      {doGrupo.length > 1 && (
+        <div className="mb-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Relatório">
+          {doGrupo.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              role="radio"
+              aria-checked={r.id === relatorio}
+              onClick={() => mudar('relatorio', r.id)}
+              className={cn(
+                'rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                r.id === relatorio ? 'border-primaria bg-primaria-suave text-primaria' : 'border-borda bg-superficie text-texto-suave hover:border-primaria hover:text-primaria',
+              )}
+            >
+              {r.rotulo}
+            </button>
+          ))}
+        </div>
+      )}
       {relatorio === 'atendimentos' && <AtendimentosRelatorio {...comum} situacao={situacao} onSituacao={(v) => mudar('situacao', v)} />}
+      {relatorio === 'por-clinica' && <AgrupadoRelatorio {...comum} tipos={['clinica']} chaveVisao="relatorio-por-clinica" />}
+      {relatorio === 'por-professor' && <AgrupadoRelatorio {...comum} tipos={['professor']} chaveVisao="relatorio-por-professor" />}
+      {relatorio === 'dia-horario' && (
+        <AgrupadoRelatorio {...comum} tipos={['dia', 'horario']} chaveVisao="relatorio-dia-horario" titulos={{ dia: 'Por dia da semana', horario: 'Por horário' }} />
+      )}
+      {relatorio === 'cancelamentos' && <CancelamentosRelatorio {...comum} />}
       {relatorio === 'faltas' && <FaltasRelatorio {...comum} />}
       {relatorio === 'extensionistas' && <ExtensionistasRelatorio {...comum} />}
     </Page>

@@ -111,7 +111,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-098](R-098_2026-11-18_scripts-instalacao-banco.md) | 2026-11-18 | 11.x (apoio) | Scripts de instalação do zero: banco completo + dados de apresentação (gerados) | 48fa0ed |
 | [R-099](R-099_2026-11-18_pdf-logins-apresentacao.md) | 2026-11-18 | apoio | PDF com os logins da apresentação | c3cf747 |
 | [R-100](R-100_2026-11-18_documentacao-banco-atualizada.md) | 2026-11-18 | manutenção | Dicionário, DER, matriz de permissões e README do banco atualizados (schema + migrações) | 8b87b3b |
-| [R-101](R-101_2026-11-18_seletor-janela-agenda-equipe-matricula.md) | 2026-11-18 | 12.15b | Escolha por janela em Novo atendimento, Equipe e Matrícula; Esc fecha só a janela de cima | ver git log |
+| [R-101](R-101_2026-11-18_seletor-janela-agenda-equipe-matricula.md) | 2026-11-18 | 12.15b | Escolha por janela em Novo atendimento, Equipe e Matrícula; Esc fecha só a janela de cima | 9bd3ff5 |
+| [R-102](R-102_2026-11-18_relatorios-atendimentos-agrupados.md) | 2026-11-18 | 13.2 | Relatórios de atendimentos: por clínica, professor, dia/horário, cancelamentos com motivo | ver git log |
 
 ## Modelo
 

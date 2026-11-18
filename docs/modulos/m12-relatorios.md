@@ -79,10 +79,24 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 | Grupo | Relatório | Etapa |
 |---|---|---|
 | Atendimentos | Atendimentos do período (números por situação + lista) | ☑️ 13.1 |
-| Atendimentos | Por clínica · por professor · por dia da semana e horário (ocupação) · remarcações e cancelamentos com motivo | 13.2 |
+| Atendimentos | Por clínica · por professor · por dia da semana e horário (ocupação) · remarcações e cancelamentos com motivo | ☑️ 13.2 |
 | Pacientes | Faltas por paciente | ☑️ 8.10 (impressão 13.1) |
 | Pacientes | Por situação (ativo, alta, desligado…) com aluno responsável · novos no período · sem atendimento há X dias · faixa etária | 13.3 |
 | Acadêmico | Participação dos extensionistas + substituições | ☑️ 8.11 (impressão 13.1) |
 | Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | 13.4 |
 | Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | 13.5 |
 | BI | Painel do período com gráficos (imprimível) · comparação entre períodos · exportação CSV/Excel (a decidir) | 13.6 |
+
+## Relatórios de atendimentos (13.2)
+- **Tela:**
+  - abas por **grupo**: Atendimentos, Pacientes, Acadêmico;
+  - dentro de cada grupo, **etiquetas** com os relatórios: Lista do período, Por clínica, Por professor, Dia e horário, Cancelamentos e remarcações.
+- **Por clínica, por professor, dia e horário:**
+  - são calculados na tela a partir de `GET /api/relatorios/atendimentos`, sem consulta nova;
+  - colunas: total (com barra), realizados, faltas, cancelados, remarcados, agendados e **presença** (realizados ÷ (realizados + faltas));
+  - atendimento em duas clínicas conta nas duas.
+- **`GET /api/relatorios/cancelamentos?inicio&fim`** (`RELATORIO_VER`, escopo):
+  - CANCELADO e REMARCADO com o **motivo** e quem registrou;
+  - o motivo pode ter dado de saúde, então **cada linha grava VIEW** na auditoria (LGPD).
+- **`/relatorios/atendimentos` deixou de devolver o motivo** (`justificativa_situacao`): ele só aparece no relatório de cancelamentos e nas faltas do paciente, ambos auditados.
+- Todos saem na folha de **Imprimir / PDF** (catálogo em `features/relatorios/catalogo.js`).

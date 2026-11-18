@@ -10,6 +10,9 @@ const FOCAVEIS = 'a[href], button:not([disabled]), input:not([disabled]), select
  * <Modal aberto={…} onFechar={…} titulo="…" rodape={<Button>Salvar</Button>}>…</Modal>
  * Esc, clique fora e o X fecham. O foco fica dentro enquanto aberto e volta ao lugar ao fechar.
  */
+// Janelas abertas, da mais antiga para a de cima: Esc e Tab valem só para a de cima (janela de escolha sobre formulário).
+const pilha = [];
+
 export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rodape, children }) {
   const caixa = useRef(null);
   const idTitulo = useId();
@@ -19,6 +22,8 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
 
   useEffect(() => {
     if (!aberto) return undefined;
+    const minha = {};
+    pilha.push(minha);
     const anterior = document.activeElement;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -27,6 +32,7 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
     (primeiro || caixa.current)?.focus();
 
     function teclado(e) {
+      if (pilha[pilha.length - 1] !== minha) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
         fechar.current?.();
@@ -42,6 +48,7 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
     document.addEventListener('keydown', teclado);
     return () => {
       document.removeEventListener('keydown', teclado);
+      pilha.splice(pilha.indexOf(minha), 1);
       document.body.style.overflow = overflow;
       anterior?.focus?.();
     };

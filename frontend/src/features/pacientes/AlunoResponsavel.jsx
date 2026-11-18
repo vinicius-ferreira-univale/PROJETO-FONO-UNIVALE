@@ -1,40 +1,11 @@
 import { useState } from 'react';
 import {
-  Alert, Badge, Button, Card, CardBody, CardHeader, Field, Icone, Modal, SeletorRegistros, Textarea, useToast,
+  Alert, Badge, Button, Card, CardBody, CardHeader, Field, Icone, Modal, Textarea, useToast,
 } from '../../components/ui';
 import { data, texto } from '../../lib/format';
-import { useAtrasado } from '../../lib/useAtrasado';
 import { useSessao } from '../auth/sessao';
-import { useAlunosOpcoes, useTrocarAlunoResponsavel } from './api';
-
-/** Janela de listagem dos alunos ativos (filtro por nome ou RA); clicar escolhe e fecha. */
-function EscolherAluno({ atual, onEscolher, onFechar }) {
-  const [busca, setBusca] = useState('');
-  const termo = useAtrasado(busca.trim());
-  const alunos = useAlunosOpcoes(termo);
-  const itens = alunos.data || [];
-  return (
-    <SeletorRegistros
-      titulo="Escolher aluno"
-      descricao="Clique no aluno para escolhê-lo."
-      busca={busca}
-      onBusca={setBusca}
-      placeholder="Filtrar por nome ou RA…"
-      itens={itens}
-      carregando={alunos.isFetching}
-      erro={alunos.isError ? alunos.error.message : null}
-      chave="id_aluno"
-      principal={(a) => a.nome_completo}
-      detalhe={(a) => `RA ${a.ra}`}
-      jaEscolhido={(a) => a.id_aluno === atual?.id_aluno}
-      rotuloJaEscolhido="Atual"
-      vazio="Nenhum aluno ativo encontrado."
-      aviso={itens.length >= 20 ? 'Mostrando os 20 primeiros. Digite parte do nome ou o RA para achar os outros.' : undefined}
-      onEscolher={onEscolher}
-      onFechar={onFechar}
-    />
-  );
-}
+import { useTrocarAlunoResponsavel } from './api';
+import { EscolherAluno } from './Seletores';
 
 function TrocarAluno({ paciente, atual, onFechar }) {
   const [escolhendo, setEscolhendo] = useState(true);
@@ -95,7 +66,8 @@ function TrocarAluno({ paciente, atual, onFechar }) {
       </Modal>
       {escolhendo && (
         <EscolherAluno
-          atual={atual}
+          bloqueado={(a) => a.id_aluno === atual?.id_aluno}
+          rotuloBloqueado="Atual"
           onEscolher={(a) => { setEscolhido(a); setEscolhendo(false); }}
           onFechar={() => setEscolhendo(false)}
         />

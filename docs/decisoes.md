@@ -213,7 +213,7 @@
   - **anamnese nova, não salva:** "Descartar" (só some da tela);
   - **anamnese salva:** **nunca é apagada**, só **inativada** (situação `INATIVO`, com motivo, quem e quando; a aprovação anterior fica gravada). Aprovada só professor inativa; rascunho ou aguardando, quem pode editar. Inativada fica só para consulta.
 - **Por quê:** menos erro de digitação (parentesco), escolha mais clara (lista inteira), rastreabilidade dos documentos clínicos (LGPD, ADR-19).
-- **Ainda falta (12.15b):** o mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno).
+- **12.15b (feito):** o mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno). Janelas prontas em `features/pacientes/Seletores.jsx` (`EscolherPaciente`, `EscolherAluno`, `EscolherProfessor`).
 
 ## ADR-28 — Relatórios: catálogo único, impressão/PDF pelo navegador (13.1)
 - **Decisão (dono, 18/11):** os Relatórios devem cobrir **toda listagem, estatística e BI** do sistema e permitir **PDF e impressão**.

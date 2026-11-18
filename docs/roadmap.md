@@ -192,7 +192,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 12.15 | Prontuário opcional e Instagram (migração 006); parentesco em lista fechada; responsáveis (vários) e aluno responsável escolhidos em janela com a lista; anamnese preenchida na própria ficha (seções que abrem/fecham, etiquetas de tipo, descartar a não salva, inativar a salva com motivo) | Banco + Back + Front | ADR-27 | ☑️ (migração 006 executada em 18/11) | R-092 |
 | 12.16 | Menu "Atendimentos" (abaixo de Agenda): lista das consultas com busca, situação, período, Lista/Cartões e acesso à ficha; seções Equipe, Mídias, Evolução e PTD do atendimento abrem e fecham (`Card retratil`) | Front | ADR-26 | ☑️ | R-096 |
 | 12.16b | Confirmação antes de o botão de modelo de texto apagar texto escrito à mão (pedido do dono em 18/11) | Front | — | ☑️ | R-097 |
-| 12.15b | Mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno) | Front | ADR-27 | ⏳ | — |
+| 12.15b | Mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno) | Front | ADR-27 | ☑️ | R-101 |
 | 12.12 | Detalhes do protótipo: setinha de recolher ao lado da marca, cabeçalho fino só sobre o conteúdo com o nome da tela, trilha no começo do conteúdo, conteúdo alinhado à esquerda e na largura | Front | ADR-23 | ☑️ | R-089 |
 | 12.11 | Paleta, cartões, sombras, etiquetas e gráficos no padrão do protótipo (barras agrupadas + rosca); dashboard com próximos atendimentos e botões Novo aluno/paciente/atendimento | Front | ADR-24 | ☑️ | R-088 |
 | 12.10 | Menu escuro de altura inteira (marca no topo, recolher no rodapé), cabeçalho só sobre o conteúdo — como no protótipo | Front | ADR-23 | ☑️ | R-087 |

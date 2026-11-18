@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import {
-  Alert, Badge, Button, Card, CardHeader, EmptyState, Field, Input, LoadingState, Modal, Select, Textarea, useToast,
+  Alert, Badge, Button, Card, CardHeader, EmptyState, Field, Icone, Modal, Select, Textarea, useToast,
 } from '../../components/ui';
 import { cn } from '../../lib/cn';
 import { TIPO_PARTICIPACAO } from '../../lib/dominio';
 import { texto } from '../../lib/format';
-import { useAtrasado } from '../../lib/useAtrasado';
-import { useAlunosOpcoes } from '../pacientes/api';
-import { useAcoesEquipe, useProfessoresOpcoes } from './api';
+import { EscolherAluno, EscolherProfessor } from '../pacientes/Seletores';
+import { useAcoesEquipe } from './api';
 
 // RF16: aluno executa ou acompanha; professor supervisiona (responsável, só um) ou acompanha.
 const PARTICIPACOES = {
@@ -19,22 +18,17 @@ const opcoesParticipacao = (tipo) => PARTICIPACOES[tipo].map((v) => ({ valor: v,
 function IncluirParticipante({ atendimento, onFechar }) {
   const temResponsavel = atendimento.equipe.some((p) => p.tipo_participacao === 'SUPERVISIONOU');
   const [tipo, setTipo] = useState(temResponsavel ? 'aluno' : 'professor');
-  const [busca, setBusca] = useState('');
-  const buscaAtrasada = useAtrasado(busca.trim());
   const [escolhido, setEscolhido] = useState(null);
+  const [escolhendo, setEscolhendo] = useState(false);
   const [participacao, setParticipacao] = useState(temResponsavel ? 'EXECUTOU' : 'SUPERVISIONOU');
   const [observacao, setObservacao] = useState('');
   const [erro, setErro] = useState(null);
-  const alunos = useAlunosOpcoes(buscaAtrasada, tipo === 'aluno');
-  const professores = useProfessoresOpcoes(buscaAtrasada, tipo === 'professor');
   const { incluir } = useAcoesEquipe(atendimento.id_atendimento);
   const toast = useToast();
   const porCampo = erro?.porCampo || {};
 
   const chave = tipo === 'aluno' ? 'id_aluno' : 'id_professor';
   const naEquipe = new Set(atendimento.equipe.map((p) => p[chave]).filter(Boolean));
-  const consulta = tipo === 'aluno' ? alunos : professores;
-  const opcoes = (consulta.data || []).filter((o) => !naEquipe.has(o[chave]));
 
   function trocarTipo(novo) {
     setTipo(novo);
@@ -82,26 +76,21 @@ function IncluirParticipante({ atendimento, onFechar }) {
             </button>
           ))}
         </div>
-        <Field rotulo={`Buscar ${tipo}`} ajuda={tipo === 'aluno' ? 'Nome ou RA.' : 'Nome ou registro no CRFa.'}>
-          <Input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <Field rotulo={tipo === 'aluno' ? 'Aluno' : 'Professor'} obrigatorio>
+          {escolhido ? (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-primaria bg-primaria-suave px-3 py-2.5">
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{escolhido.nome_completo}</span>
+                <span className="block text-sm text-texto-suave">{tipo === 'aluno' ? `RA ${escolhido.ra}` : texto(escolhido.registro_crfa)}</span>
+              </span>
+              <Button variante="secundaria" tamanho="sm" onClick={() => setEscolhendo(true)}>Trocar</Button>
+            </div>
+          ) : (
+            <Button variante="secundaria" onClick={() => setEscolhendo(true)} className="self-start">
+              <Icone nome={tipo === 'aluno' ? 'aluno' : 'professor'} /> {tipo === 'aluno' ? 'Escolher aluno' : 'Escolher professor'}
+            </Button>
+          )}
         </Field>
-        {consulta.isPending ? <LoadingState className="py-3" /> : (
-          <ul className="flex max-h-56 flex-col gap-1 overflow-y-auto">
-            {opcoes.length === 0 && <li className="py-2 text-sm text-texto-suave">Ninguém ativo encontrado fora da equipe.</li>}
-            {opcoes.map((o) => (
-              <li key={o[chave]}>
-                <button
-                  type="button"
-                  onClick={() => setEscolhido(o)}
-                  className={cn('w-full rounded-lg border px-3 py-2 text-left', escolhido?.[chave] === o[chave] ? 'border-primaria bg-primaria-suave' : 'border-borda hover:bg-superficie-2')}
-                >
-                  <span className="font-medium">{o.nome_completo}</span>
-                  <span className="ml-2 text-sm text-texto-suave">{tipo === 'aluno' ? `RA ${o.ra}` : texto(o.registro_crfa)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
         <Field rotulo="Participação" obrigatorio erro={porCampo.tipo_participacao}>
           <Select value={participacao} onChange={(e) => setParticipacao(e.target.value)} opcoes={opcoesParticipacao(tipo)} />
         </Field>
@@ -112,6 +101,12 @@ function IncluirParticipante({ atendimento, onFechar }) {
           <Textarea rows={2} value={observacao} onChange={(e) => setObservacao(e.target.value)} />
         </Field>
       </div>
+      {escolhendo && tipo === 'aluno' && (
+        <EscolherAluno bloqueado={(a) => naEquipe.has(a.id_aluno)} rotuloBloqueado="Na equipe" onEscolher={(a) => { setEscolhido(a); setEscolhendo(false); }} onFechar={() => setEscolhendo(false)} />
+      )}
+      {escolhendo && tipo === 'professor' && (
+        <EscolherProfessor bloqueado={(p) => naEquipe.has(p.id_professor)} rotuloBloqueado="Na equipe" onEscolher={(p) => { setEscolhido(p); setEscolhendo(false); }} onFechar={() => setEscolhendo(false)} />
+      )}
     </Modal>
   );
 }

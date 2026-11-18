@@ -8,8 +8,7 @@ import { filtrarPorTexto } from '../../lib/busca';
 import { cn } from '../../lib/cn';
 import { SITUACAO_CADASTRO, SITUACAO_MATRICULA, SITUACAO_PERIODO, opcoes, rotulo } from '../../lib/dominio';
 import { data, plural } from '../../lib/format';
-import { useAtrasado } from '../../lib/useAtrasado';
-import { useAlunosOpcoes } from '../pacientes/api';
+import { EscolherAluno } from '../pacientes/Seletores';
 import {
   useFinalizarMatricula, useGrupos, useMatricular, useMatriculas, usePeriodos, useSalvarGrupo, useSalvarPeriodo,
 } from './api';
@@ -326,16 +325,16 @@ function Grupos() {
 
 /** Matricular (aluno novo no período) ou trocar de grupo (aluno já matriculado). */
 function FormMatricula({ idPeriodo, aluno, grupos, onFechar }) {
-  const [busca, setBusca] = useState('');
-  const buscaAtrasada = useAtrasado(busca.trim());
-  const alunos = useAlunosOpcoes(buscaAtrasada, !aluno);
-  const [idAluno, setIdAluno] = useState(aluno?.id_aluno || '');
+  const [escolhido, setEscolhido] = useState(null);
+  const [escolhendo, setEscolhendo] = useState(false);
+  const idAluno = aluno?.id_aluno || escolhido?.id_aluno || '';
   const [idGrupo, setIdGrupo] = useState('');
   const matricular = useMatricular();
   const { erro, porCampo, enviar } = useEnvio(matricular, onFechar);
   const ativos = grupos.filter((g) => g.situacao === 'ATIVO' && g.id_grupo !== aluno?.id_grupo);
 
   return (
+    <>
     <Janela
       titulo={aluno ? 'Trocar de grupo' : 'Matricular aluno'}
       descricao={aluno ? `${aluno.aluno} · hoje no ${aluno.grupo}. A matrícula atual será encerrada hoje.` : undefined}
@@ -346,20 +345,27 @@ function FormMatricula({ idPeriodo, aluno, grupos, onFechar }) {
     >
       <form id="form-matricula" onSubmit={(e) => enviar(e, { idPeriodo, dados: { id_aluno: Number(idAluno), id_grupo: Number(idGrupo) } })} className="flex flex-col gap-4">
         {!aluno && (
-          <>
-            <Field rotulo="Buscar aluno" ajuda="Nome ou RA">
-              <Input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Digite para buscar" />
-            </Field>
-            <Field rotulo="Aluno" obrigatorio erro={porCampo.id_aluno}>
-              <Select vazio="Escolha o aluno" opcoes={(alunos.data || []).map((a) => ({ valor: a.id_aluno, rotulo: `${a.nome_completo} · RA ${a.ra}` }))} value={idAluno} onChange={(e) => setIdAluno(e.target.value)} />
-            </Field>
-          </>
+          <Field rotulo="Aluno" obrigatorio erro={porCampo.id_aluno}>
+            {escolhido ? (
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-primaria bg-primaria-suave px-3 py-2.5">
+                <span className="min-w-0">
+                  <span className="block truncate font-medium">{escolhido.nome_completo}</span>
+                  <span className="block text-sm text-texto-suave">RA {escolhido.ra}</span>
+                </span>
+                <Button variante="secundaria" tamanho="sm" onClick={() => setEscolhendo(true)}>Trocar</Button>
+              </div>
+            ) : (
+              <Button variante="secundaria" onClick={() => setEscolhendo(true)} className="self-start"><Icone nome="aluno" /> Escolher aluno</Button>
+            )}
+          </Field>
         )}
         <Field rotulo={aluno ? 'Novo grupo' : 'Grupo'} obrigatorio erro={porCampo.id_grupo}>
           <Select vazio="Escolha o grupo" opcoes={ativos.map((g) => ({ valor: g.id_grupo, rotulo: g.grupo }))} value={idGrupo} onChange={(e) => setIdGrupo(e.target.value)} />
         </Field>
       </form>
     </Janela>
+    {escolhendo && <EscolherAluno onEscolher={(a) => { setEscolhido(a); setEscolhendo(false); }} onFechar={() => setEscolhendo(false)} />}
+    </>
   );
 }
 

@@ -110,7 +110,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-097](R-097_2026-11-18_relatorios-base-impressao.md) | 2026-11-18 | 13.1 | Relatórios: catálogo, impressão/PDF, Atendimentos do período; confirmação no modelo de texto; migração 006 executada | fdd7f72 |
 | [R-098](R-098_2026-11-18_scripts-instalacao-banco.md) | 2026-11-18 | 11.x (apoio) | Scripts de instalação do zero: banco completo + dados de apresentação (gerados) | 48fa0ed |
 | [R-099](R-099_2026-11-18_pdf-logins-apresentacao.md) | 2026-11-18 | apoio | PDF com os logins da apresentação | c3cf747 |
-| [R-100](R-100_2026-11-18_documentacao-banco-atualizada.md) | 2026-11-18 | manutenção | Dicionário, DER, matriz de permissões e README do banco atualizados (schema + migrações) | ver git log |
+| [R-100](R-100_2026-11-18_documentacao-banco-atualizada.md) | 2026-11-18 | manutenção | Dicionário, DER, matriz de permissões e README do banco atualizados (schema + migrações) | 8b87b3b |
+| [R-101](R-101_2026-11-18_seletor-janela-agenda-equipe-matricula.md) | 2026-11-18 | 12.15b | Escolha por janela em Novo atendimento, Equipe e Matrícula; Esc fecha só a janela de cima | ver git log |
 
 ## Modelo
 

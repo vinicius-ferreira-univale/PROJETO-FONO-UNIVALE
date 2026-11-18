@@ -112,3 +112,11 @@
   Abrir um atendimento e a ficha do responsável também gravam VIEW.
 - **Por quê:** quem vê a queixa principal ou a justificativa de uma falta viu um dado de saúde. Sem o registro, a auditoria não provaria esse acesso (LGPD).
   A alternativa, tirar esses campos das listas, pioraria o dia a dia sem ganho real.
+
+## ADR-17 — Cliente do Drive sem biblioteca, com os dois jeitos de acesso (8.2)
+- **Decisão:** o cliente fala com a API REST do Drive v3 usando `fetch`, sem o pacote `googleapis`.
+  O acesso funciona por **conta de serviço** (Drive compartilhado) ou por **OAuth** (conta da clínica), escolhido por `GOOGLE_AUTH_MODO`, porque a P8 ainda está aberta.
+  O nome da pasta segue a recomendação do M10: `001_20261112_maria-da-silva`. O hífen no lugar do espaço deixa o nome legível sem confundir com o `_`, que separa as partes. Fica sujeito à P5.
+  A pasta é criada para atendimento **agendado, realizado ou faltou** (atestado, P7).
+- **Por quê:** são só duas chamadas (token e criar pasta/sessão de upload); a biblioteca oficial é grande e não acrescenta segurança aqui.
+  Deixar os dois modos prontos evita esperar a resposta da TI para seguir.

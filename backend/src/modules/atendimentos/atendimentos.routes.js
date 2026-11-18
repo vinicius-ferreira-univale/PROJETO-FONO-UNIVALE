@@ -4,6 +4,7 @@ const { protegido } = require('../../middlewares/exigirPermissao');
 const controller = require('./atendimentos.controller');
 const evolucoesRoutes = require('../evolucoes/evolucoes.routes');
 const ptdsRoutes = require('../ptds/ptds.routes');
+const midiasRoutes = require('../midias/midias.routes');
 
 const router = Router();
 
@@ -75,5 +76,6 @@ router.put('/:id/falta', ...protegido('FALTA_REGISTRAR'), validate({
 // Documentos do atendimento
 router.use('/:id/evolucao', evolucoesRoutes.porAtendimento);
 router.use('/:id/ptd', ptdsRoutes);
+router.use('/:id/midias', midiasRoutes);
 
 module.exports = router;

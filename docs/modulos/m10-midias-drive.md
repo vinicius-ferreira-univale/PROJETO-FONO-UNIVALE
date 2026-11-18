@@ -57,6 +57,19 @@ sequenceDiagram
 - **OAuth com uma conta da clínica** (refresh token guardado com segurança): funciona com o "Meu Drive" da clínica.
 - Em qualquer caso, credenciais em variáveis de ambiente ou cofre, **nunca** no banco ou no repositório (RNF04).
 
+## Implementado (8.2)
+| Rota | Permissão | Faz |
+|---|---|---|
+| `GET /api/atendimentos/:id/midias/pasta` | `MIDIA_ENVIAR` ou `DOCUMENTO_LER` (com escopo) | `{ pasta \| null, escrita_habilitada }`; `pasta.simulada` = criada com a trava desligada |
+| `POST /api/atendimentos/:id/midias/pasta` | `MIDIA_ENVIAR` (com escopo) | Devolve a pasta ou cria no primeiro envio: atendimento e paciente travados → C7 → Drive → INSERT + auditoria, tudo numa transação |
+
+- **Nome da pasta:** `001_20261112_maria-da-silva`. A data é a do agendamento; o nome fica sem acentos, minúsculo, com hífen no lugar de espaço. A regra está numa função só (`midias.service.nomePasta`) e pode mudar se a P5 pedir.
+- **Situações que recebem mídia:** agendado, realizado e faltou (este para o atestado, P7). Cancelado e remarcado não recebem.
+- **Pasta raiz não configurada:** a API recusa, com o pedido para configurar em Sistema → Configurações.
+- **Cliente** (`integrations/google-drive/cliente.js`): REST do Drive v3 com `supportsAllDrives=true`, sem biblioteca do Google.
+  O token vem de `autenticacao.js`, por conta de serviço ou OAuth, conforme `GOOGLE_AUTH_MODO` (P8). As variáveis estão no `backend/.env.example`.
+- **Trava desligada:** a pasta recebe o id `simulado-<uuid>`, com mensagem no log do servidor. É gravada normalmente no banco, então o fluxo inteiro pode ser testado.
+
 ## Requisitos
 
 | ID | Requisito | Prior. |

@@ -46,6 +46,11 @@ const pacientesRepository = {
     return { itens, total };
   },
 
+  /** Trava a linha do paciente até o fim da transação (ex.: sequência da pasta do Drive, RN42). */
+  async travar(idPaciente, conexao) {
+    await db.query('SELECT pc.id_paciente FROM PACIENTES pc WHERE pc.id_paciente = ? FOR UPDATE', [idPaciente], conexao);
+  },
+
   async buscarPorId(idPaciente, conexao) {
     const [linha] = await db.query(`${SELECT_PACIENTE} WHERE pc.id_paciente = ?`, [idPaciente], conexao);
     return linha || null;

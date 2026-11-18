@@ -30,6 +30,17 @@ const env = {
   },
   // Trava de escrita no Google Drive (HARNESS, regra 6): só "true" liga.
   driveEscritaHabilitada: process.env.DRIVE_ESCRITA_HABILITADA === 'true',
+  // Acesso ao Google (P8): conta de serviço (Drive compartilhado) ou OAuth de uma conta da clínica.
+  // Credenciais só no .env / cofre do servidor, nunca no banco nem no git (RNF04).
+  google: {
+    modo: process.env.GOOGLE_AUTH_MODO || 'conta_servico',
+    contaServicoEmail: process.env.GOOGLE_SA_EMAIL || '',
+    // No .env a chave vem numa linha só, com "\n" escrito no lugar das quebras.
+    contaServicoChave: (process.env.GOOGLE_SA_CHAVE_PRIVADA || '').replace(/\\n/g, '\n'),
+    oauthClientId: process.env.GOOGLE_OAUTH_CLIENT_ID || '',
+    oauthClientSecret: process.env.GOOGLE_OAUTH_CLIENT_SECRET || '',
+    oauthRefreshToken: process.env.GOOGLE_OAUTH_REFRESH_TOKEN || '',
+  },
 };
 
 // Em produção, nada de padrão silencioso para o banco nem para os segredos da sessão.

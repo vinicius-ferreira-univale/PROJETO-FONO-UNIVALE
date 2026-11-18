@@ -2,6 +2,7 @@
 const { badRequest } = require('../../shared/errors');
 const { filtroEscopoPaciente } = require('../../shared/escopo');
 const { periodo } = require('../../shared/utils/datas');
+const auditoria = require('../auditoria/auditoria.service');
 const relatoriosRepository = require('./relatorios.repository');
 
 const MAX_DIAS = 400; // um ano letivo com folga
@@ -25,12 +26,15 @@ const relatoriosService = {
     return { limite_faltas: LIMITE_FALTAS, pacientes }; // SUM já vem como número (decimalNumbers no pool)
   },
 
-  async faltasDoPaciente(usuario, idPaciente, filtros) {
-    return relatoriosRepository.faltasDoPaciente({
+  /** Mostra a justificativa de cada falta: cada atendimento listado grava VIEW (LGPD). */
+  async faltasDoPaciente(usuario, idPaciente, filtros, ctx) {
+    const faltas = await relatoriosRepository.faltasDoPaciente({
       idPaciente,
       ...intervalo(filtros),
       escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'pc.id_paciente'),
     });
+    for (const f of faltas) await auditoria.registrarAcesso(ctx, 'ATENDIMENTOS', f.id_atendimento);
+    return faltas;
   },
 
   /** RF46: participação dos extensionistas (C5) e substituições deduzidas (C5b) no período. */

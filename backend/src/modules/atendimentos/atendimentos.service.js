@@ -71,7 +71,8 @@ const atendimentosService = {
     });
   },
 
-  async obter(usuario, idAtendimento) {
+  /** Abrir o atendimento grava VIEW (a justificativa de falta/cancelamento pode ter dado de saúde — LGPD). */
+  async obter(usuario, idAtendimento, ctx) {
     const atendimento = await atendimentosRepository.buscarPorId(idAtendimento);
     if (!atendimento) throw notFound('Atendimento não encontrado.');
     // Fora do escopo: responde como se não existisse (não revela o atendimento).
@@ -83,6 +84,7 @@ const atendimentosService = {
       atendimentosClinicasRepository.listar(idAtendimento),
       atendimentosParticipantesRepository.listar(idAtendimento),
     ]);
+    await auditoria.registrarAcesso(ctx, 'ATENDIMENTOS', idAtendimento);
     return { ...atendimento, lista_clinicas: clinicas, equipe };
   },
 

@@ -170,7 +170,8 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
 | 11.1 | Segurança: checklist de [seguranca.md](seguranca.md) (rate limit, headers, CORS, segredos, índices P16) | Back | seguranca.md | ☑️ (índices: P16, com dados reais) | R-056 |
-| 11.2 | Revisão LGPD: `VIEW` em todas as aberturas, política de retenção | Back | [auditoria](modulos/transversal-auditoria-lgpd.md), P12 | 🔒 P12 | |
+| 11.2a | Revisão LGPD: `VIEW` em todas as aberturas de dado clínico (atendimento, responsável, listas com conteúdo clínico) | Back | [auditoria](modulos/transversal-auditoria-lgpd.md) | ☑️ | R-071 |
+| 11.2b | Política de retenção e exclusão (por quanto tempo guardar, quem autoriza apagar) | Back + Banco | P12 | 🔒 P12 | |
 | 11.3 | Carga inicial real: usuários, clínicas, modelos de texto (SQL proposto para o dono) | Banco | — | ⏳ | |
 | 11.4 | Deploy (servidor a definir com a UNIVALE), HTTPS, backup | Dono + Back | — | ⏳ | |
 

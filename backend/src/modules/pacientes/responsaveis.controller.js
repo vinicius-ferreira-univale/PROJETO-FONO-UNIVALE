@@ -9,7 +9,7 @@ const responsaveisController = {
   },
 
   async obter(req, res) {
-    return ok(res, await responsaveisService.obter(req.validado.params.id));
+    return ok(res, await responsaveisService.obter(req.validado.params.id, auditoria.contexto(req)));
   },
 
   async criar(req, res) {

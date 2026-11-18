@@ -10,7 +10,7 @@ const MENSAGENS = {
 
 const anamnesesController = {
   async listar(req, res) {
-    return ok(res, await anamnesesService.listar(req.usuario, req.validado.params.id));
+    return ok(res, await anamnesesService.listar(req.usuario, req.validado.params.id, auditoria.contexto(req)));
   },
 
   async obter(req, res) {

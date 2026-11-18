@@ -1,4 +1,5 @@
 const { ok } = require('../../shared/http');
+const auditoria = require('../auditoria/auditoria.service');
 const relatoriosService = require('./relatorios.service');
 
 const relatoriosController = {
@@ -7,7 +8,7 @@ const relatoriosController = {
   },
 
   async faltasDoPaciente(req, res) {
-    return ok(res, await relatoriosService.faltasDoPaciente(req.usuario, req.validado.params.idPaciente, req.validado.query));
+    return ok(res, await relatoriosService.faltasDoPaciente(req.usuario, req.validado.params.idPaciente, req.validado.query, auditoria.contexto(req)));
   },
 
   async extensionistas(req, res) {

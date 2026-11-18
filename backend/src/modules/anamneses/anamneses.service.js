@@ -22,9 +22,12 @@ async function comAcesso(usuario, idPaciente, codigo, conexao) {
 }
 
 const anamnesesService = {
-  async listar(usuario, idPaciente) {
+  /** A lista mostra a queixa principal: cada anamnese listada grava VIEW (LGPD), como a folha de evolução. */
+  async listar(usuario, idPaciente, ctx) {
     await comAcesso(usuario, idPaciente, 'DOCUMENTO_LER');
-    return anamnesesRepository.listarDoPaciente(idPaciente);
+    const anamneses = await anamnesesRepository.listarDoPaciente(idPaciente);
+    for (const a of anamneses) await documentos.registrarLeitura(ctx, 'ANAMNESES', a.id_anamnese);
+    return anamneses;
   },
 
   async obter(usuario, idAnamnese, ctx) {

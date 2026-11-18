@@ -19,8 +19,10 @@ const responsaveisService = {
     return { itens, meta: meta(filtros, total) };
   },
 
-  async obter(idResponsavel) {
+  /** Ficha do responsável (CPF, contato, pacientes vinculados): abrir grava VIEW (LGPD). */
+  async obter(idResponsavel, ctx) {
     const responsavel = await obterOuFalhar(idResponsavel);
+    await auditoria.registrarAcesso(ctx, 'RESPONSAVEIS', idResponsavel);
     return { ...responsavel, pacientes: await responsaveisPacientesRepository.listarDoResponsavel(idResponsavel) };
   },
 

@@ -80,7 +80,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-067](R-067_2026-11-16_equipe.md) | 2026-11-16 | 4.4, 4.5, 4.8b | Cadastro da equipe, bloqueio e senha | `1d06b24` |
 | [R-068](R-068_2026-11-16_equipe-realizar-falta-api.md) | 2026-11-16 | 6.3 | Equipe do atendimento, realizar e falta (API) | `b62e135` |
 | [R-069](R-069_2026-11-17_tela-equipe-realizar-falta.md) | 2026-11-17 | 6.5b | Tela: equipe, realizar, falta e alerta de faltas | `69e87db` |
-| [R-070](R-070_2026-11-17_tela-permissoes.md) | 2026-11-17 | 8.12 | Tela de permissões por perfil | ver git log |
+| [R-070](R-070_2026-11-17_tela-permissoes.md) | 2026-11-17 | 8.12 | Tela de permissões por perfil | `c80a2dc` |
+| [R-071](R-071_2026-11-17_auditoria-view-lgpd.md) | 2026-11-17 | 11.2a | VIEW em todas as aberturas de dado clínico | ver git log |
 
 ## Modelo
 

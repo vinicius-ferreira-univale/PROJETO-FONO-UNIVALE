@@ -104,3 +104,11 @@
   ou (b) nenhuma pessoa ativa ficaria com essa permissão. A conferência é feita na mesma transação, depois da mudança: se recusar, nada é gravado.
   Quem administra continua provisório (coordenação) até a resposta da [P4](pendencias.md); mudar isso é dar a permissão a outro perfil pela própria tela.
 - **Por quê:** sem essa trava, um clique errado deixaria a clínica sem ninguém capaz de corrigir as permissões, e só um SQL do dono resolveria.
+
+## ADR-16 — Listagem que mostra conteúdo clínico também grava VIEW (11.2a)
+- **Decisão:** a regra "listagem não grava VIEW" passa a valer só para listas que **identificam** (nome, data, situação).
+  Lista que **mostra conteúdo clínico** grava VIEW de cada item mostrado, como a folha de evolução já fazia.
+  Isso inclui a queixa principal nas anamneses da ficha e a justificativa no relatório de faltas de um paciente.
+  Abrir um atendimento e a ficha do responsável também gravam VIEW.
+- **Por quê:** quem vê a queixa principal ou a justificativa de uma falta viu um dado de saúde. Sem o registro, a auditoria não provaria esse acesso (LGPD).
+  A alternativa, tirar esses campos das listas, pioraria o dia a dia sem ganho real.

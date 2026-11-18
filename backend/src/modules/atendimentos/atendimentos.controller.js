@@ -8,7 +8,7 @@ const atendimentosController = {
   },
 
   async obter(req, res) {
-    return ok(res, await atendimentosService.obter(req.usuario, req.validado.params.id));
+    return ok(res, await atendimentosService.obter(req.usuario, req.validado.params.id, auditoria.contexto(req)));
   },
 
   async agendar(req, res) {

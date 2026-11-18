@@ -7,8 +7,8 @@ import { Modal } from '../ui/Modal';
 import { MENU, itensPlanos } from './menu';
 
 // Estrutura de todas as telas internas (Fase 12):
-//  • cabeçalho de fora a fora: marca (sobre fundo escuro, alinhada ao menu) + trilha; avisos, tema e usuário à direita;
-//  • computador (lg+): menu lateral escuro, por grupos, recolhível · celular: barra inferior com 4 atalhos e "Mais".
+//  • computador (lg+): menu lateral escuro de altura inteira (marca no topo, grupos, recolhível); cabeçalho só sobre o conteúdo;
+//  • celular: cabeçalho com a marca + barra inferior com 4 atalhos e "Mais". Avisos, tema e usuário sempre à direita.
 
 const CHAVE_RECOLHIDO = 'app-fono:menu-recolhido';
 
@@ -114,15 +114,15 @@ function MenuCompleto({ menu, ativo, variante = 'lateral', recolhido = false, ao
   );
 }
 
-function Marca({ recolhido }) {
+function Marca({ recolhido = false, escura = false }) {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria">
-      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primaria to-primaria-forte text-sm font-bold text-primaria-texto shadow-elevado ring-1 ring-white/10">
+      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primaria to-primaria-forte text-sm font-bold text-primaria-texto shadow-elevado ring-1 ring-white/15">
         F
       </span>
-      <span className={cn('min-w-0 leading-tight', recolhido && 'lg:sr-only')}>
-        <span className="block truncate text-[15px] font-semibold tracking-tight">APP FONO</span>
-        <span className="hidden truncate text-[11px] opacity-70 sm:block">Clínica-Escola · UNIVALE</span>
+      <span className={cn('min-w-0 leading-tight', recolhido && 'sr-only')}>
+        <span className={cn('block truncate text-[15px] font-semibold tracking-tight', escura && 'text-white')}>APP FONO</span>
+        <span className={cn('block truncate text-[11px]', escura ? 'text-menu-suave' : 'hidden text-texto-suave sm:block')}>Clínica-Escola · UNIVALE</span>
       </span>
     </Link>
   );
@@ -160,78 +160,77 @@ export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) 
   const largura = recolhido ? 'lg:w-[76px]' : 'lg:w-64';
 
   return (
-    <div className="flex min-h-tela flex-col">
-      {/* Cabeçalho de fora a fora */}
-      <header className="sticky top-0 z-30 border-b border-borda/80 bg-superficie/90 pt-seguro-topo backdrop-blur-md">
-        <div className="flex h-16 items-center justify-between gap-3 pr-4 lg:pr-6">
-          <div className="flex h-full min-w-0 items-center">
-            {/* Marca: no computador, sobre o mesmo fundo escuro do menu */}
-            <div className={cn('flex h-full shrink-0 items-center gap-2 pl-4 transition-[width] lg:bg-menu lg:pl-4 lg:pr-3 lg:text-white', largura)}>
-              <Marca recolhido={recolhido} />
+    <div className="min-h-tela lg:flex">
+      {/* Menu lateral escuro de altura inteira (computador): marca no topo, navegação, recolher no rodapé */}
+      <aside
+        className={cn(
+          'hidden lg:sticky lg:top-0 lg:flex lg:h-tela lg:shrink-0 lg:flex-col lg:bg-menu lg:transition-[width]',
+          largura,
+        )}
+      >
+        <div className={cn('flex h-16 shrink-0 items-center border-b border-white/10', recolhido ? 'justify-center px-2' : 'px-4')}>
+          <Marca recolhido={recolhido} escura />
+        </div>
+        <div className={cn('flex-1 overflow-y-auto py-5', recolhido ? 'px-2.5' : 'px-3')}>
+          <MenuCompleto menu={menu} ativo={ativo} recolhido={recolhido} contadores={contadores} />
+        </div>
+        <div className="shrink-0 border-t border-white/10 p-2">
+          <button
+            type="button"
+            onClick={alternarMenu}
+            className={cn('flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-sm text-menu-suave transition-colors hover:bg-menu-hover hover:text-white', recolhido && 'justify-center px-0')}
+            aria-label={recolhido ? 'Expandir o menu' : 'Recolher o menu'}
+            title={recolhido ? 'Expandir o menu' : 'Recolher o menu'}
+          >
+            <Icone nome={recolhido ? 'expandir' : 'recolher'} className="h-4 w-4" />
+            {!recolhido && 'Recolher menu'}
+          </button>
+        </div>
+      </aside>
+
+      <div className="flex min-h-tela min-w-0 flex-1 flex-col">
+        {/* Cabeçalho do conteúdo: trilha à esquerda; avisos, tema e usuário à direita */}
+        <header className="sticky top-0 z-30 border-b border-borda/80 bg-superficie/90 pt-seguro-topo backdrop-blur-md">
+          <div className="flex h-16 items-center justify-between gap-3 px-4 lg:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="lg:hidden"><Marca /></span>
+              {ativo && (
+                <nav aria-label="Você está em" className="hidden min-w-0 items-center gap-2 text-sm md:flex">
+                  <span className="mx-1 h-5 w-px bg-borda lg:hidden" aria-hidden="true" />
+                  <Icone nome="inicio" className="h-4 w-4 text-texto-suave" />
+                  {grupoAtivo && grupoAtivo !== 'Principal' && (
+                    <>
+                      <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
+                      <span className="text-texto-suave">{grupoAtivo}</span>
+                    </>
+                  )}
+                  <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
+                  <span className="truncate font-medium text-texto">{ativo.rotulo}</span>
+                </nav>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 sm:gap-1.5">
+              {temAvisos && (
+                <Link to="/notificacoes" className={BOTAO_ICONE} aria-label="Avisos" title="Avisos">
+                  <Icone nome="notificacoes" />
+                  <Contador valor={contadores['/notificacoes']} className="absolute -right-1 -top-1 ring-2 ring-superficie" />
+                </Link>
+              )}
               <button
                 type="button"
-                onClick={alternarMenu}
-                className={cn('ml-auto hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-menu-texto transition-colors hover:bg-menu-hover hover:text-white lg:inline-flex', recolhido && 'lg:hidden')}
-                aria-label="Recolher o menu"
-                title="Recolher o menu"
+                onClick={alternar}
+                className={BOTAO_ICONE}
+                aria-label={tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'}
+                title={tema === 'escuro' ? 'Tema claro' : 'Tema escuro'}
               >
-                <Icone nome="recolher" className="h-4 w-4" />
+                <Icone nome={tema === 'escuro' ? 'sol' : 'tema'} />
               </button>
+              {areaUsuario && <span className="mx-1 hidden h-6 w-px bg-borda sm:block" aria-hidden="true" />}
+              {areaUsuario}
             </div>
-            {recolhido && (
-              <button type="button" onClick={alternarMenu} className={cn(BOTAO_ICONE, 'ml-2 hidden lg:inline-flex')} aria-label="Expandir o menu" title="Expandir o menu">
-                <Icone nome="expandir" className="h-4 w-4" />
-              </button>
-            )}
-            {/* Trilha: Grupo › Tela */}
-            {ativo && (
-              <nav aria-label="Você está em" className="ml-4 hidden min-w-0 items-center gap-2 text-sm md:flex lg:ml-6">
-                <Icone nome="inicio" className="h-4 w-4 text-texto-suave" />
-                {grupoAtivo && grupoAtivo !== 'Principal' && (
-                  <>
-                    <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
-                    <span className="text-texto-suave">{grupoAtivo}</span>
-                  </>
-                )}
-                <Icone nome="expandir" className="h-3.5 w-3.5 text-texto-suave/60" />
-                <span className="truncate font-medium text-texto">{ativo.rotulo}</span>
-              </nav>
-            )}
           </div>
-
-          <div className="flex items-center gap-1 sm:gap-1.5">
-            {temAvisos && (
-              <Link to="/notificacoes" className={BOTAO_ICONE} aria-label="Avisos" title="Avisos">
-                <Icone nome="notificacoes" />
-                <Contador valor={contadores['/notificacoes']} className="absolute -right-1 -top-1 ring-2 ring-superficie" />
-              </Link>
-            )}
-            <button
-              type="button"
-              onClick={alternar}
-              className={BOTAO_ICONE}
-              aria-label={tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'}
-              title={tema === 'escuro' ? 'Tema claro' : 'Tema escuro'}
-            >
-              <Icone nome={tema === 'escuro' ? 'sol' : 'tema'} />
-            </button>
-            {areaUsuario && <span className="mx-1 hidden h-6 w-px bg-borda sm:block" aria-hidden="true" />}
-            {areaUsuario}
-          </div>
-        </div>
-      </header>
-
-      <div className="flex flex-1">
-        {/* Menu lateral escuro (computador) */}
-        <aside
-          className={cn(
-            'hidden lg:sticky lg:top-16 lg:block lg:h-[calc(100dvh-4rem)] lg:shrink-0 lg:overflow-y-auto lg:bg-menu lg:py-5 lg:transition-[width]',
-            largura,
-            recolhido ? 'lg:px-2.5' : 'lg:px-3',
-          )}
-        >
-          <MenuCompleto menu={menu} ativo={ativo} recolhido={recolhido} contadores={contadores} />
-        </aside>
+        </header>
 
         {/* Conteúdo: espaço embaixo para a barra do celular */}
         <main className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">

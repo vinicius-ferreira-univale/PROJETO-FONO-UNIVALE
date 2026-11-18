@@ -164,3 +164,10 @@
   - Cadastrar, editar, inativar, bloquear e redefinir senha continuam com `USUARIO_GERENCIAR` (coordenação e, com a 002, secretaria). A tela esconde os botões, e a API recusa.
   - O ajuste fino fica na tela de **Permissões**.
 - **Por quê:** o professor precisa achar alunos e colegas (RA, grupo, contato) no dia a dia. Dar a ele o poder de alterar cadastros e senhas de outras pessoas seria arriscado.
+
+## ADR-23 — Menu lateral escuro de altura inteira (12.10; substitui o "cabeçalho de fora a fora" da ADR-18/21)
+- **Decisão (dono, 18/11, com print do protótipo):** no computador, o **menu escuro ocupa a lateral inteira**, de cima a baixo, e delimita visualmente o seu espaço.
+  - **No menu:** a marca no topo, os grupos e "Recolher menu" no rodapé.
+  - **No cabeçalho:** fica **só sobre o conteúdo**, com a trilha à esquerda e avisos, tema e usuário à direita.
+  - **No celular:** nada muda (cabeçalho com a marca e barra inferior).
+- **Por quê:** a marca sobre o menu escuro dentro de um cabeçalho de fora a fora ficou visualmente confusa. O protótipo separa melhor menu e conteúdo.

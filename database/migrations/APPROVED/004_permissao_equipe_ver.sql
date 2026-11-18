@@ -3,8 +3,8 @@
 -- Título:        Consultar a equipe (alunos, professores, secretaria) sem poder alterar
 -- Etapa / ref.:  12.9 / R-086
 -- Proposta em:   2026-11-18
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-18 (dono) | produção: PENDENTE
 -- Motivo:        Decisão do dono (18/11, ADR-22): os itens Alunos, Professores e Secretaria aparecem para
 --                todos, exceto alunos. Professores (e secretaria) só CONSULTAM: listas e dados.
 --                Cadastrar, editar, inativar e redefinir senha continuam com USUARIO_GERENCIAR

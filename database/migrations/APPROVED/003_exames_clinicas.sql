@@ -3,8 +3,8 @@
 -- Título:        Exames cadastrados e vinculados às clínicas (catálogo + vínculo clínica × exame)
 -- Etapa / ref.:  12.8 / R-080
 -- Proposta em:   2026-11-17
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-18 (dono) | produção: PENDENTE
 -- Motivo:        Decisão do dono (17/11, ADR-20): "colocar exames dentro das clínicas; precisarão ser
 --                cadastrados e vinculados". Um exame (ex.: Audiometria Tonal) pode servir a mais de uma
 --                clínica, então o vínculo é N:N, numa tabela associativa com PK própria + UNIQUE do par.

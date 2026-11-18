@@ -96,7 +96,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-083](R-083_2026-11-17_agenda-mes-lista.md) | 2026-11-17 | 12.5 | Agenda com visões Mês e Lista e resumo do agendamento | `6c9b596` |
 | [R-084](R-084_2026-11-17_dashboard.md) | 2026-11-17 | 12.6 | Dashboard com indicadores e gráficos | `1bfd969` |
 | [R-085](R-085_2026-11-17_grupos-pacientes.md) | 2026-11-17 | 12.7 | Grupos com membros e local físico dos pacientes | `29fa778` |
-| [R-086](R-086_2026-11-18_equipe-consulta.md) | 2026-11-18 | 12.9 | Equipe visível para todos menos alunos (professor só consulta) | ver git log |
+| [R-086](R-086_2026-11-18_equipe-consulta.md) | 2026-11-18 | 12.9 | Equipe visível para todos menos alunos (professor só consulta) | `f1743bb` |
+| [R-087](R-087_2026-11-18_menu-altura-inteira-migracoes.md) | 2026-11-18 | 12.10 · 1.3 | Menu de altura inteira; migrações 002–004 executadas | ver git log |
 
 ## Modelo
 

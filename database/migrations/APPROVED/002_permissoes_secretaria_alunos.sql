@@ -3,8 +3,8 @@
 -- Título:        Secretária cadastra equipe e clínicas; alunos publicam aviso (resposta da P19)
 -- Etapa / ref.:  1.3 (P19) / R-065
 -- Proposta em:   2026-11-16
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-18 (dono) | produção: PENDENTE
 -- Motivo:        Resposta do dono à P19 ("sim, podem"): a secretaria também cadastra professores, alunos e
 --                funcionários (bloqueio e senha inclusos) e clínicas; os alunos também publicam avisos no quadro.
 --                Acadêmico (períodos, grupos, matrículas) e situação do paciente não mudam.

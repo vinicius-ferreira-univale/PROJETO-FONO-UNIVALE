@@ -50,7 +50,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 0 | Ponto de restauração (git init, branch `desenvolvimento`, commit do estado recebido) | Docs | — | ✅ | R-001 |
 | 1.1 | Harness, reestruturação da documentação por assunto, roadmap | Docs | — | ✅ | R-000, R-001 |
 | 1.2 | Banco no padrão de nomes do dono: schema, consultas, seed, dicionário e DER gerados, módulos atualizados | Banco + Docs | HARNESS | ✅ | R-003, R-004 |
-| 1.3 | Catálogo de permissões: códigos que faltam (equipe, acadêmico, situação do paciente, clínicas, aviso manual) e quem recebe | Banco | B-01 | ☑️ migração 001 executada; 002 proposta (P19) | R-060, R-065 |
+| 1.3 | Catálogo de permissões: códigos que faltam (equipe, acadêmico, situação do paciente, clínicas, aviso manual) e quem recebe | Banco | B-01 | ☑️ migrações 001 e 002 executadas | R-060, R-065 |
 | 1.4 | Executar schema + seed + consultas num MySQL 8 local vazio e informar o resultado | Dono | B-06 | ✅ | R-005, R-006 |
 | 1.5 | Levar à clínica as perguntas abertas (documento da reunião de 17/11) | Dono | [pendências](pendencias.md) | ⏳ documento pronto | R-076 |
 
@@ -187,8 +187,9 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 12.5 | Agenda: visão Lista e Mês (com "+" no dia), janela de novo atendimento com resumo | Front | análise do protótipo | ☑️ (equipe continua na tela do atendimento) | R-083 |
 | 12.6 | Dashboard da coordenação/secretaria: cartões e gráficos (atendimentos por mês e por situação) | Back + Front | análise do protótipo | ☑️ | R-084 |
 | 12.7 | Grupos em cartões com membros; pacientes com local físico (CPF sai da lista) | Back + Front | análise do protótipo | ☑️ | R-085 |
-| 12.9 | Alunos, Professores, Secretaria e Toda a equipe visíveis para todos, exceto alunos: professores **só consultam** (permissão `EQUIPE_VER`) | Banco + Back + Front | ADR-22 | ☑️ (vale após a migração 004) | R-086 |
-| 12.8 | **Exames dentro das clínicas:** catálogo de exames (CRUD) e vínculo clínica × exame no cadastro da clínica | Banco + Back + Front | ADR-20 | ☑️ (vale após a migração 003) | R-080 |
+| 12.10 | Menu escuro de altura inteira (marca no topo, recolher no rodapé), cabeçalho só sobre o conteúdo — como no protótipo | Front | ADR-23 | ☑️ | R-087 |
+| 12.9 | Alunos, Professores, Secretaria e Toda a equipe visíveis para todos, exceto alunos: professores **só consultam** (permissão `EQUIPE_VER`) | Banco + Back + Front | ADR-22 | ☑️ (migração 004 executada) | R-086 |
+| 12.8 | **Exames dentro das clínicas:** catálogo de exames (CRUD) e vínculo clínica × exame no cadastro da clínica | Banco + Back + Front | ADR-20 | ☑️ (migração 003 executada) | R-080 |
 | 12.2 | Padrão de listas: lista ao entrar + "Novo", ícones Ver/Editar/Excluir(=inativar), cadastro e edição em janela modal em todas as telas de cadastro | Front | ADR-19 | ☑️ | R-079 |
 
 ## Futuro 💭

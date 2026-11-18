@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
 import { cn } from '../../lib/cn';
 
-/** Área de conteúdo de uma tela (largura máxima e margens padrão). */
+/** Área de conteúdo de uma tela: alinhada à esquerda, com as mesmas margens da trilha (Fase 12.12). */
 export function Page({ largura = 'normal', className, children }) {
   return (
-    <div className={cn('mx-auto w-full px-4 py-4 sm:px-6 sm:py-6', largura === 'larga' ? 'max-w-7xl' : 'max-w-5xl', className)}>
+    <div className={cn('w-full px-4 pb-8 pt-4 sm:px-6 lg:px-8', largura === 'larga' ? 'max-w-[1600px]' : 'max-w-6xl', className)}>
       {children}
     </div>
   );

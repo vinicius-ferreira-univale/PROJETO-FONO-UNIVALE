@@ -98,7 +98,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-085](R-085_2026-11-17_grupos-pacientes.md) | 2026-11-17 | 12.7 | Grupos com membros e local físico dos pacientes | `29fa778` |
 | [R-086](R-086_2026-11-18_equipe-consulta.md) | 2026-11-18 | 12.9 | Equipe visível para todos menos alunos (professor só consulta) | `f1743bb` |
 | [R-087](R-087_2026-11-18_menu-altura-inteira-migracoes.md) | 2026-11-18 | 12.10 · 1.3 | Menu de altura inteira; migrações 002–004 executadas | `1dd1093` |
-| [R-088](R-088_2026-11-18_padrao-visual-prototipo.md) | 2026-11-18 | 12.11 | Paleta, cartões e gráficos no padrão do protótipo | ver git log |
+| [R-088](R-088_2026-11-18_padrao-visual-prototipo.md) | 2026-11-18 | 12.11 | Paleta, cartões e gráficos no padrão do protótipo | `92c3f44` |
+| [R-089](R-089_2026-11-18_layout-detalhes-prototipo.md) | 2026-11-18 | 12.12 | Layout: cabeçalho fino, trilha no conteúdo, recolher no topo | ver git log |
 
 ## Modelo
 

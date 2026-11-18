@@ -124,7 +124,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - Tema claro/escuro por variáveis no `tailwind.config.js` (classe `dark` troca as variáveis); telas não usam `dark:` nem cores fixas no JSX.
 - Componentes base em `src/components/ui/` (Button, Card, Field/Input/Select/Textarea, Badge, Modal, MenuSuspenso, Page/PageHeader,
   LoadingState/EmptyState/Alert, Toast) — reutilizar antes de criar markup novo.
-- **Layout (Fase 12, ADR-23):** menu lateral **escuro de altura inteira** (marca no topo, grupos, recolhível); cabeçalho só sobre o conteúdo (trilha; avisos, tema e usuário à direita).
+- **Layout (Fase 12, ADR-23):** menu lateral **azul-escuro de altura inteira** (marca + recolher no topo, grupos); cabeçalho fino só sobre o conteúdo (nome da tela; avisos, tema e usuário à direita); trilha no começo do conteúdo; `Page` alinhada à esquerda.
   Janela modal sempre **no centro**, com fundo translúcido desfocado; sombras pelos tokens `shadow-cartao/elevado/flutuante`.
 - Código por feature: `src/features/<modulo>/` (páginas, componentes, `api.js` com os hooks).
 - Dados do servidor via **TanStack Query** nos `api.js`; telas não usam axios nem `useEffect` para buscar dados.

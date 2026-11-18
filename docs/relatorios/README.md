@@ -82,7 +82,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-069](R-069_2026-11-17_tela-equipe-realizar-falta.md) | 2026-11-17 | 6.5b | Tela: equipe, realizar, falta e alerta de faltas | `69e87db` |
 | [R-070](R-070_2026-11-17_tela-permissoes.md) | 2026-11-17 | 8.12 | Tela de permissões por perfil | `c80a2dc` |
 | [R-071](R-071_2026-11-17_auditoria-view-lgpd.md) | 2026-11-17 | 11.2a | VIEW em todas as aberturas de dado clínico | `0254169` |
-| [R-072](R-072_2026-11-17_drive-pasta-atendimento.md) | 2026-11-17 | 8.2 | Cliente do Drive com trava e pasta do atendimento | ver git log |
+| [R-072](R-072_2026-11-17_drive-pasta-atendimento.md) | 2026-11-17 | 8.2 | Cliente do Drive com trava e pasta do atendimento | `3a1b70a` |
+| [R-073](R-073_2026-11-17_drive-envio-resumivel.md) | 2026-11-17 | 8.3 | Sessão de envio resumível e confirmação (MIDIA_ENVIADA) | ver git log |
 
 ## Modelo
 

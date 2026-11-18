@@ -92,6 +92,41 @@ const midiasService = {
       return { pasta: formatar(await atendimentosPastasDriveRepository.buscarPorAtendimento(idAtendimento, cx)), criada: true };
     });
   },
+
+  /**
+   * RF38: abre a sessão de upload resumível na pasta do atendimento (criando a pasta, se for o 1º envio).
+   * O navegador envia o arquivo direto para o Drive; o servidor nunca recebe o arquivo (RNF05).
+   */
+  async abrirEnvio(usuario, idAtendimento, { nome_arquivo, tipo_mime, tamanho }, origem, ctx) {
+    const { pasta } = await midiasService.garantirPasta(usuario, idAtendimento, ctx);
+    const sessao = await drive.abrirSessaoUpload({
+      nome: nome_arquivo, tipoMime: tipo_mime, tamanho, idPasta: pasta.drive_folder_id, origem,
+    });
+    return { pasta, url_upload: sessao.urlUpload, simulada: sessao.simulada };
+  },
+
+  /** Depois que o navegador termina o envio: confere o arquivo na pasta (trava ligada) e grava MIDIA_ENVIADA na auditoria. */
+  async confirmarEnvio(usuario, idAtendimento, { drive_file_id, nome_arquivo, tipo_mime, tamanho }, ctx) {
+    const atendimento = await atendimentosRepository.buscarPorId(idAtendimento);
+    if (!atendimento) throw notFound('Atendimento não encontrado.');
+    await exigirAcesso(usuario, 'MIDIA_ENVIAR', atendimento.id_paciente);
+    const pasta = await atendimentosPastasDriveRepository.buscarPorAtendimento(idAtendimento);
+    if (!pasta) throw conflict('Este atendimento ainda não tem pasta no Drive: inicie o envio de novo.');
+
+    const simulada = drive.ehSimulada(pasta.drive_folder_id);
+    if (!simulada) {
+      if (!drive_file_id) throw badRequest('Informe o arquivo enviado.', [{ campo: 'drive_file_id', mensagem: 'Obrigatório.' }]);
+      const arquivo = await drive.obterArquivo(drive_file_id);
+      if (!arquivo.parents?.includes(pasta.drive_folder_id)) throw conflict('O arquivo não está na pasta deste atendimento.');
+    }
+    await auditoria.registrar(ctx, {
+      acao: auditoria.ACOES.MIDIA_ENVIADA,
+      tabela: 'ATENDIMENTOS_PASTAS_DRIVE',
+      idRegistro: pasta.id_atendimento_pasta_drive,
+      depois: { id_atendimento: idAtendimento, drive_file_id: drive_file_id ?? null, nome_arquivo, tipo_mime, tamanho, simulada },
+    });
+    return { pasta: formatar(pasta), simulada };
+  },
 };
 
 module.exports = midiasService;

@@ -68,6 +68,11 @@ sequenceDiagram
 - **Pasta raiz não configurada:** a API recusa, com o pedido para configurar em Sistema → Configurações.
 - **Cliente** (`integrations/google-drive/cliente.js`): REST do Drive v3 com `supportsAllDrives=true`, sem biblioteca do Google.
   O token vem de `autenticacao.js`, por conta de serviço ou OAuth, conforme `GOOGLE_AUTH_MODO` (P8). As variáveis estão no `backend/.env.example`.
+- **Envio (8.3):**
+  - `POST …/midias/envios` com `{ nome_arquivo, tipo_mime, tamanho }`: aceita só `image/*`, `audio/*` e `video/*`, até 2 GB. Garante a pasta e abre a sessão resumível no Drive, com o `Origin` do site para o Google liberar o envio pelo navegador. Devolve `{ pasta, url_upload, simulada }`.
+  - O navegador envia o arquivo **direto** para `url_upload`; o servidor nunca recebe o arquivo.
+  - `POST …/midias/envios/confirmar` com `{ …mesmos campos, drive_file_id }`: com a trava ligada, confere no Drive que o arquivo está na pasta do atendimento. Grava `MIDIA_ENVIADA` na auditoria (tabela `ATENDIMENTOS_PASTAS_DRIVE`).
+  - Simulado: `url_upload = null`; a tela pula o envio e só confirma.
 - **Trava desligada:** a pasta recebe o id `simulado-<uuid>`, com mensagem no log do servidor. É gravada normalmente no banco, então o fluxo inteiro pode ser testado.
 
 ## Requisitos

@@ -4,6 +4,7 @@ const { filtroEscopoPaciente } = require('../../shared/escopo');
 const { periodo } = require('../../shared/utils/datas');
 const auditoria = require('../auditoria/auditoria.service');
 const relatoriosRepository = require('./relatorios.repository');
+const atendimentosRepository = require('../atendimentos/atendimentos.repository');
 
 const MAX_DIAS = 400; // um ano letivo com folga
 const LIMITE_FALTAS = 3; // RN24: limite interno de faltas não justificadas por semestre
@@ -45,6 +46,18 @@ const relatoriosService = {
       relatoriosRepository.substituicoes(consulta),
     ]);
     return { alunos, substituicoes };
+  },
+
+  /** Atendimentos do período (13.1): a mesma lista da agenda, com período longo (até 400 dias) e filtros. */
+  async atendimentos(usuario, filtros) {
+    const { inicio, fim } = intervalo(filtros);
+    return atendimentosRepository.listar({
+      escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'a.id_paciente'),
+      inicio,
+      fim,
+      idClinica: filtros.id_clinica,
+      situacao: filtros.situacao,
+    });
   },
 };
 

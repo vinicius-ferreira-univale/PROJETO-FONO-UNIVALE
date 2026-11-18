@@ -214,3 +214,13 @@
   - **anamnese salva:** **nunca é apagada**, só **inativada** (situação `INATIVO`, com motivo, quem e quando; a aprovação anterior fica gravada). Aprovada só professor inativa; rascunho ou aguardando, quem pode editar. Inativada fica só para consulta.
 - **Por quê:** menos erro de digitação (parentesco), escolha mais clara (lista inteira), rastreabilidade dos documentos clínicos (LGPD, ADR-19).
 - **Ainda falta (12.15b):** o mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno).
+
+## ADR-28 — Relatórios: catálogo único, impressão/PDF pelo navegador (13.1)
+- **Decisão (dono, 18/11):** os Relatórios devem cobrir **toda listagem, estatística e BI** do sistema e permitir **PDF e impressão**.
+- **Como:**
+  - cada relatório é uma entrada em `features/relatorios/catalogo.js`: nome, aba, dados, resumo e colunas da folha;
+  - a impressão é **uma folha só para todos** (`/imprimir/relatorios`), com o cabeçalho oficial, o período e os filtros, quem gerou e quando, os números do resumo e as tabelas;
+  - o cabeçalho das tabelas repete em cada página;
+  - o **PDF** sai do próprio navegador ("Salvar como PDF" na janela de impressão), **sem biblioteca nova**, como as outras impressões (RNF09);
+  - período dos relatórios: até 400 dias; a Agenda continua com até 62.
+- **A decidir com o dono:** prioridade das etapas 13.2–13.6 e se haverá exportação CSV/Excel (para BI externo, ex.: Power BI).

@@ -29,3 +29,14 @@ export function useRelatorioExtensionistas(periodo, ativo = true) {
     enabled: ativo,
   });
 }
+
+/** Atendimentos do período (13.1), até 400 dias: lista da agenda com filtro de situação. */
+export function useRelatorioAtendimentos(periodo, ativo = true, situacao) {
+  const filtros = { ...periodo, situacao: situacao || undefined };
+  return useQuery({
+    queryKey: ['relatorios', 'atendimentos', filtros],
+    queryFn: async () => (await api.get('/relatorios/atendimentos', filtros)).data,
+    placeholderData: keepPreviousData,
+    enabled: ativo,
+  });
+}

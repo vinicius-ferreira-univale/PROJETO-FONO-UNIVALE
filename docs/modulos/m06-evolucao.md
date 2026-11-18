@@ -78,3 +78,5 @@ Rascunhos e evoluções aguardando aprovação ficam fora da folha, com aviso na
 
 ## Perguntas em aberto
 - [ ] [P6](../pendencias.md) — REMARCADO exige evolução?
+
+- Botão de modelo com **texto escrito à mão** na evolução: pede confirmação antes de trocar (dono, 18/11). Com o campo vazio, ou só com o texto de outro modelo, troca direto.

@@ -189,8 +189,9 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 12.7 | Grupos em cartões com membros; pacientes com local físico (CPF sai da lista) | Back + Front | análise do protótipo | ☑️ | R-085 |
 | 12.13 | CRUD dos cadastros para professor/coordenação e secretaria (migração 005); conteúdo em 80% centralizado; trilha no cabeçalho com destaque; barra de filtros única (cartão) com resumo e Lista/Cartões em todas as listas de cadastro | Banco + Front | ADR-25, ADR-26 | ☑️ (migração 005 executada em 18/11) | R-090 |
 | 12.14 | Relatórios: abas em destaque ("Pacientes" e "Extensionistas"), período De/Até dentro do cartão de filtros, busca ocupando o espaço livre; mesmo padrão nas abas do Acadêmico e em todas as barras de filtro | Front | ADR-26 | ☑️ | R-091 |
-| 12.15 | Prontuário opcional e Instagram (migração 006); parentesco em lista fechada; responsáveis (vários) e aluno responsável escolhidos em janela com a lista; anamnese preenchida na própria ficha (seções que abrem/fecham, etiquetas de tipo, descartar a não salva, inativar a salva com motivo) | Banco + Back + Front | ADR-27 | ☑️ (vale após a migração 006) | R-092 |
+| 12.15 | Prontuário opcional e Instagram (migração 006); parentesco em lista fechada; responsáveis (vários) e aluno responsável escolhidos em janela com a lista; anamnese preenchida na própria ficha (seções que abrem/fecham, etiquetas de tipo, descartar a não salva, inativar a salva com motivo) | Banco + Back + Front | ADR-27 | ☑️ (migração 006 executada em 18/11) | R-092 |
 | 12.16 | Menu "Atendimentos" (abaixo de Agenda): lista das consultas com busca, situação, período, Lista/Cartões e acesso à ficha; seções Equipe, Mídias, Evolução e PTD do atendimento abrem e fecham (`Card retratil`) | Front | ADR-26 | ☑️ | R-096 |
+| 12.16b | Confirmação antes de o botão de modelo de texto apagar texto escrito à mão (pedido do dono em 18/11) | Front | — | ☑️ | R-097 |
 | 12.15b | Mesmo seletor em janela em Novo atendimento (paciente), Equipe do atendimento (professor/aluno) e Matrícula (aluno) | Front | ADR-27 | ⏳ | — |
 | 12.12 | Detalhes do protótipo: setinha de recolher ao lado da marca, cabeçalho fino só sobre o conteúdo com o nome da tela, trilha no começo do conteúdo, conteúdo alinhado à esquerda e na largura | Front | ADR-23 | ☑️ | R-089 |
 | 12.11 | Paleta, cartões, sombras, etiquetas e gráficos no padrão do protótipo (barras agrupadas + rosca); dashboard com próximos atendimentos e botões Novo aluno/paciente/atendimento | Front | ADR-24 | ☑️ | R-088 |
@@ -198,6 +199,18 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | 12.9 | Alunos, Professores, Secretaria e Toda a equipe visíveis para todos, exceto alunos: professores **só consultam** (permissão `EQUIPE_VER`) | Banco + Back + Front | ADR-22 | ☑️ (migração 004 executada) | R-086 |
 | 12.8 | **Exames dentro das clínicas:** catálogo de exames (CRUD) e vínculo clínica × exame no cadastro da clínica | Banco + Back + Front | ADR-20 | ☑️ (migração 003 executada) | R-080 |
 | 12.2 | Padrão de listas: lista ao entrar + "Novo", ícones Ver/Editar/Excluir(=inativar), cadastro e edição em janela modal em todas as telas de cadastro | Front | ADR-19 | ☑️ | R-079 |
+
+## Fase 13 — Relatórios completos e BI (pedido do dono em 18/11)
+Catálogo proposto em [m12-relatorios.md](modulos/m12-relatorios.md#catálogo-proposto-fase-13). Todo relatório: filtros na tela, Lista/Cartões, **Imprimir / PDF** na mesma folha oficial.
+
+| Etapa | Entrega | Camada | Ref. | Status | Relatório |
+|---|---|---|---|---|---|
+| 13.1 | Base: catálogo de relatórios, impressão/PDF única (`/imprimir/relatorios`), relatório **Atendimentos do período** (números por situação + lista, até 400 dias); Faltas e Extensionistas imprimíveis | Back + Front | ADR-28 | ☑️ | R-097 |
+| 13.2 | Atendimentos: por clínica, por professor, por dia da semana/horário; remarcações e cancelamentos com motivo | Back + Front | ADR-28 | ⏳ aguarda validar o catálogo | — |
+| 13.3 | Pacientes: por situação (com aluno responsável), novos no período, sem atendimento há X dias, faixa etária | Back + Front | ADR-28 | ⏳ | — |
+| 13.4 | Acadêmico: pacientes por aluno (carga), matrículas por grupo/período, alunos sem paciente | Back + Front | ADR-28 | ⏳ | — |
+| 13.5 | Documentos clínicos: pendências por aluno/professor, tempo até aprovação, anamneses por tipo e inativadas, evoluções atrasadas | Back + Front | ADR-28 | ⏳ | — |
+| 13.6 | BI: painel do período com gráficos (imprimível), comparação entre períodos; exportação **CSV/Excel** (a decidir) | Back + Front | ADR-28 | ⏳ | — |
 
 ## Futuro 💭
 - Subpasta do Drive por paciente (P5).

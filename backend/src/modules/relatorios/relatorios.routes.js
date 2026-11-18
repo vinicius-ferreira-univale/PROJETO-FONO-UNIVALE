@@ -11,6 +11,12 @@ router.get('/faltas/:idPaciente', ...protegido('RELATORIO_VER'), validate({
   params: z.object({ idPaciente: campos.id }),
   query: periodo,
 }), controller.faltasDoPaciente);
+router.get('/atendimentos', ...protegido('RELATORIO_VER'), validate({
+  query: periodo.extend({
+    id_clinica: campos.id.optional(),
+    situacao: z.enum(['AGENDADO', 'REALIZADO', 'CANCELADO', 'FALTOU', 'REMARCADO']).optional(),
+  }),
+}), controller.atendimentos);
 router.get('/extensionistas', ...protegido('RELATORIO_VER'), validate({ query: periodo }), controller.extensionistas);
 
 module.exports = router;

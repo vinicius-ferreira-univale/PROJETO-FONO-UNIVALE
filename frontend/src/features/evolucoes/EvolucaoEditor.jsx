@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Alert, BadgeSituacao, Button, Card, CardBody, CardHeader, Checkbox, LoadingState, Textarea, useToast,
+  Alert, BadgeSituacao, Button, Card, CardBody, CardHeader, Checkbox, Confirmar, LoadingState, Textarea, useToast,
 } from '../../components/ui';
 import { copiarTexto } from '../../lib/copiar';
 import { TIPO_PARTICIPACAO, rotulo } from '../../lib/dominio';
@@ -23,6 +23,7 @@ export function EvolucaoEditor({ idAtendimento }) {
   const [texto, setTexto] = useState('');
   const [autores, setAutores] = useState([]);
   const [erro, setErro] = useState(null);
+  const [trocarPor, setTrocarPor] = useState(null); // modelo aguardando confirmação (há texto digitado)
 
   const evolucao = consulta.data?.evolucao;
   const equipe = consulta.data?.equipe || [];
@@ -56,13 +57,21 @@ export function EvolucaoEditor({ idAtendimento }) {
   const alterado = texto !== (evolucao?.texto || '');
 
   /** Troca todo o texto pelo do modelo (dono, 18/11: não concatenar); cursor no fim para completar. */
-  function inserirModelo(modelo) {
+  function aplicarModelo(modelo) {
     const el = campo.current;
     setTexto(modelo.texto);
     requestAnimationFrame(() => {
       el?.focus();
       el?.setSelectionRange(modelo.texto.length, modelo.texto.length);
     });
+  }
+
+  /** Com texto escrito à mão, pergunta antes de apagar (dono, 18/11); vazio ou só texto de modelo, troca direto. */
+  function inserirModelo(modelo) {
+    const atual = texto.trim();
+    const soModelo = (modelos.data || []).some((m) => m.texto.trim() === atual);
+    if (!atual || soModelo) aplicarModelo(modelo);
+    else setTrocarPor(modelo);
   }
 
   async function executar(acao) {
@@ -187,6 +196,16 @@ export function EvolucaoEditor({ idAtendimento }) {
           </details>
         )}
       </CardBody>
+      {trocarPor && (
+        <Confirmar
+          titulo={`Trocar o texto por "${trocarPor.nome_botao}"?`}
+          mensagem="O texto que está escrito na evolução será apagado e substituído pelo texto do modelo. O que já foi salvo só muda quando você salvar."
+          rotuloConfirmar="Trocar o texto"
+          perigo
+          onConfirmar={() => { aplicarModelo(trocarPor); setTrocarPor(null); }}
+          onFechar={() => setTrocarPor(null)}
+        />
+      )}
     </Card>
   );
 }

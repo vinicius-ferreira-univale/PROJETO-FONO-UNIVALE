@@ -62,3 +62,27 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 - [x] O painel do professor lista evoluções, PTDs, PTGs e anamneses aguardando aprovação (C6).
 - [ ] O relatório de extensionistas do período bate com o seed de desenvolvimento (contagens de executou/acompanhou por aluno).
 - [ ] Uma substituição (responsável na data não executou, outro aluno executou) aparece no relatório (C5b).
+
+## Relatórios gerais e impressão (13.1, ADR-28)
+- `GET /api/relatorios/atendimentos?inicio&fim&situacao?&id_clinica?` (`RELATORIO_VER`, escopo; até 400 dias): a mesma lista da agenda.
+- Tela **Relatórios → Atendimentos** (primeira aba):
+  - números do período por situação; clicar num número filtra a lista;
+  - busca, situação, período, Lista/Cartões;
+  - clicar abre o atendimento.
+- **Imprimir / PDF** (botão no topo de Relatórios) → `/imprimir/relatorios?relatorio=…&inicio=…&fim=…&situacao=…`:
+  - cabeçalho oficial, período e filtros, "gerado por … em …", resumo em números e tabelas numeradas;
+  - aviso LGPD no rodapé;
+  - Atendimentos sai em paisagem; Faltas e Extensionistas em retrato.
+  - A busca digitada na tela não vai para a folha: a folha mostra o período inteiro, com a situação escolhida.
+
+## Catálogo proposto (Fase 13)
+| Grupo | Relatório | Etapa |
+|---|---|---|
+| Atendimentos | Atendimentos do período (números por situação + lista) | ☑️ 13.1 |
+| Atendimentos | Por clínica · por professor · por dia da semana e horário (ocupação) · remarcações e cancelamentos com motivo | 13.2 |
+| Pacientes | Faltas por paciente | ☑️ 8.10 (impressão 13.1) |
+| Pacientes | Por situação (ativo, alta, desligado…) com aluno responsável · novos no período · sem atendimento há X dias · faixa etária | 13.3 |
+| Acadêmico | Participação dos extensionistas + substituições | ☑️ 8.11 (impressão 13.1) |
+| Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | 13.4 |
+| Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | 13.5 |
+| BI | Painel do período com gráficos (imprimível) · comparação entre períodos · exportação CSV/Excel (a decidir) | 13.6 |

@@ -3,8 +3,8 @@
 -- Título:        Prontuário opcional, Instagram da pessoa e anamnese inativada (com motivo)
 -- Etapa / ref.:  12.15 / R-092
 -- Proposta em:   2026-11-18
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-18 (dono; a FK final rodou à parte, ver R-093) | produção: PENDENTE
 -- Motivo:        Pedidos do dono (18/11):
 --                1) "Prontuário não pode ser campo obrigatório": PACIENTES.cod_prontuario passa a aceitar NULL.
 --                   O UNIQUE continua (no MySQL, vários NULL não conflitam); número repetido continua barrado.

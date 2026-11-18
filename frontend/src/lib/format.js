@@ -36,6 +36,11 @@ export function hojeISO() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 }
 
+/** Agora em Brasília como 'AAAA-MM-DD HH:MM:SS' (ex.: "gerado em" das impressões). */
+export function agoraISO() {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'medium' }).format(new Date());
+}
+
 /**
  * Idade a partir da data de nascimento. Abaixo de 3 anos mostra meses (útil na clínica infantil).
  * idade('2020-07-02', '2026-11-12') → '6 anos' · idade('2025-01-10') → '1 ano e 10 meses'

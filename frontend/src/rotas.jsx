@@ -7,6 +7,7 @@ import PacientesPage from './features/pacientes/PacientesPage';
 import FichaPacientePage from './features/pacientes/FichaPacientePage';
 import AgendaPage from './features/agenda/AgendaPage';
 import AtendimentoPage from './features/agenda/AtendimentoPage';
+import RelatorioImpressao from './features/relatorios/RelatorioImpressao';
 import AtendimentosPage from './features/agenda/AtendimentosPage';
 import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
@@ -43,6 +44,7 @@ export const roteador = createBrowserRouter([
       { path: 'atendimentos/:id/ptd', element: <PtdImpressao /> },
       { path: 'pacientes/:id/ptg', element: <PtgImpressao /> },
       { path: 'anamneses/:id', element: <AnamneseImpressao /> },
+      { path: 'relatorios', element: <RelatorioImpressao /> },
     ],
   },
   {

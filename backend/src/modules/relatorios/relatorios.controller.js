@@ -11,6 +11,10 @@ const relatoriosController = {
     return ok(res, await relatoriosService.faltasDoPaciente(req.usuario, req.validado.params.idPaciente, req.validado.query, auditoria.contexto(req)));
   },
 
+  async atendimentos(req, res) {
+    return ok(res, await relatoriosService.atendimentos(req.usuario, req.validado.query));
+  },
+
   async extensionistas(req, res) {
     return ok(res, await relatoriosService.extensionistas(req.usuario, req.validado.query));
   },

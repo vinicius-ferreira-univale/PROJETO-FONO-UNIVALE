@@ -182,6 +182,7 @@ aluno → professor → Vivver funciona (núcleo do sistema). As Fases 2 e 3 pod
 | # | Etapa | Camada | Ref. | Status | Relatório |
 |---|---|---|---|---|---|
 | 12.1 | Cabeçalho de fora a fora (marca; avisos, tema e menu do usuário à direita), menu lateral limpo, sombras e cantos novos, janela modal no centro com fundo translúcido desfocado | Front | ADR-18 | ☑️ | R-078 |
+| 12.8 | **Exames dentro das clínicas:** catálogo de exames (CRUD) e vínculo clínica × exame no cadastro da clínica | Banco + Back + Front | ADR-20 | ☑️ (vale após a migração 003) | R-080 |
 | 12.2 | Padrão de listas: lista ao entrar + "Novo", ícones Ver/Editar/Excluir(=inativar), cadastro e edição em janela modal em todas as telas de cadastro | Front | ADR-19 | ☑️ | R-079 |
 
 ## Futuro 💭

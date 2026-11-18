@@ -138,3 +138,13 @@
   - **Paciente e períodos não têm lixeira:** o paciente sai pela situação na ficha (alta, desligamento, arquivamento) e o período, pela situação na edição (encerrado, cancelado).
   - **Documento clínico nunca é apagado** (regra do HARNESS).
 - **Por quê:** apagar quebraria o histórico clínico e a auditoria exigida pela LGPD, e o banco recusaria na maioria dos casos (chaves estrangeiras). Não precisou de mudança no banco nem na API.
+
+## ADR-20 — Exames dentro das clínicas (12.8, migração 003)
+- **Decisão (dono, 17/11):**
+  - os exames passam a ser cadastrados (tabela `EXAMES`) e **vinculados às clínicas** (`CLINICAS_EXAMES`, N:N: um exame pode servir a mais de uma clínica);
+  - **onde fica cada coisa:** o vínculo é feito no cadastro da clínica (marcar os exames oferecidos); o catálogo fica em **Cadastros → Exames**;
+  - **exame não é apagado:** a lixeira inativa (ADR-19). O vínculo pode ser desfeito, porque é configuração;
+  - **permissão:** a mesma `CLINICA_GERENCIAR`, sem código novo;
+  - **ainda não liga** exame ao atendimento nem guarda laudo: depende da clínica (P20). Arquivo de laudo, se vier, vai para a pasta do Drive do atendimento (M10).
+- **Por quê:** o protótipo apresentado separa clínica e exame, e a clínica oferece mais de um exame por área. Isso substitui a leitura antiga de "clínica = exame" (ADR-05).
+- **Antes da migração:** a tela de Clínicas continua funcionando, e a de Exames mostra o aviso "falta executar uma atualização do banco" (erro 1146 traduzido no `errosBanco`).

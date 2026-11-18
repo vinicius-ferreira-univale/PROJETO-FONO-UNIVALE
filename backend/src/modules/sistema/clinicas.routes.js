@@ -3,6 +3,7 @@ const { Router } = require('express');
 const { validate, campos, z } = require('../../shared/validate');
 const { protegido } = require('../../middlewares/exigirPermissao');
 const controller = require('./clinicas.controller');
+const examesController = require('./exames.controller');
 
 const router = Router();
 const nome = { clinica: campos.textoObrigatorio(50) };
@@ -16,5 +17,10 @@ router.put('/:id', ...protegido('CLINICA_GERENCIAR'), validate({
   params: z.object({ id: campos.id }),
   body: z.object(nome).partial().extend({ situacao: z.enum(['ATIVO', 'INATIVO']).optional() }),
 }), controller.atualizar);
+// Exames que a clínica oferece (ADR-20, migração 003): substitui a lista.
+router.put('/:id/exames', ...protegido('CLINICA_GERENCIAR'), validate({
+  params: z.object({ id: campos.id }),
+  body: z.object({ exames: z.array(campos.id, { error: 'Informe os exames.' }).max(100) }),
+}), examesController.definirDaClinica);
 
 module.exports = router;

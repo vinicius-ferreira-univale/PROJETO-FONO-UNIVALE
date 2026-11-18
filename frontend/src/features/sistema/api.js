@@ -78,3 +78,30 @@ export function useDefinirPermissao() {
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['permissoes-perfis'] }),
   });
 }
+
+/** Exames (ADR-20, migração 003): { exames: [{ …, clinicas }], vinculos }. retry curto: sem a migração, a API responde 503. */
+export function useExames(habilitado = true) {
+  return useQuery({
+    queryKey: ['exames'],
+    queryFn: async () => (await api.get('/exames')).data,
+    enabled: habilitado,
+    retry: false,
+  });
+}
+
+export function useSalvarExame() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, dados }) => (id ? api.put(`/exames/${id}`, dados) : api.post('/exames', dados)),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['exames'] }),
+  });
+}
+
+/** Quais exames a clínica oferece (substitui a lista). */
+export function useDefinirExamesClinica() {
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ idClinica, exames }) => api.put(`/clinicas/${idClinica}/exames`, { exames }),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['exames'] }),
+  });
+}

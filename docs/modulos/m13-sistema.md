@@ -7,7 +7,7 @@
 > Etapas **6.1** (clínicas), **7.2** (modelos de texto) e **8.1** (configurações) do [roadmap](../roadmap.md) — antecipadas porque agenda e evolução dependem delas. Índice geral: [../SPEC.md](../SPEC.md).
 
 ## Para que serve
-Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão que viram botões na evolução e as chaves de configuração (pasta raiz do Drive, link do Vivver).
+Cadastros de apoio que mudam pouco: as clínicas e os exames de cada uma (ADR-20), os textos-padrão que viram botões na evolução e as chaves de configuração (pasta raiz do Drive, link do Vivver).
 
 ## Requisitos
 
@@ -18,7 +18,8 @@ Cadastros de apoio que mudam pouco: as clínicas ("exames"), os textos-padrão q
 | RF49 | Cadastro de clínicas. | A |
 
 ## Regras
-- Clínica = "exame" (ADR-05): Voz, Linguagem Infantil, Motricidade Orofacial… Inativar em vez de apagar.
+- Clínica (Voz, Linguagem Infantil, Motricidade Orofacial…) oferece **exames** (ADR-20, migração 003). O catálogo fica em `EXAMES`, e o vínculo N:N em `CLINICAS_EXAMES`, marcado no cadastro da clínica. Inativar em vez de apagar. Registrar exame no atendimento: [P20](../pendencias.md).
+  API: `GET/POST/PUT /api/exames`, `GET /api/exames/opcoes`, `PUT /api/clinicas/:id/exames { exames: [ids] }` (`CLINICA_GERENCIAR`).
 - Modelo de texto inativo some da tela da evolução; a ordem cadastrada é a ordem dos botões.
 - Alterar configuração grava quem alterou e quando (+ auditoria).
 

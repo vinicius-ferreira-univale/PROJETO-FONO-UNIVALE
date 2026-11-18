@@ -4,11 +4,20 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Schema + migrações (PENDING e APPROVED): tabela nova proposta já vale para a conferência antes de entrar no 01_schema.sql.
+function lerSchema(raizBanco) {
+  const pasta = (sub) => path.join(raizBanco, 'migrations', sub);
+  const migracoes = ['APPROVED', 'PENDING'].flatMap((sub) => (fs.existsSync(pasta(sub))
+    ? fs.readdirSync(pasta(sub)).filter((f) => f.endsWith('.sql')).sort().map((f) => fs.readFileSync(path.join(pasta(sub), f), 'utf8'))
+    : []));
+  return [fs.readFileSync(path.join(raizBanco, '01_schema.sql'), 'utf8'), ...migracoes].join('\n');
+}
+
 const raiz = path.join(__dirname, '..');
-const schema = fs.readFileSync(path.join(raiz, '..', 'database', '01_schema.sql'), 'utf8');
+const schema = lerSchema(path.join(raiz, '..', 'database'));
 
 const colunas = {};
-for (const m of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
+for (const m of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\)[^;]*;/g)) {
   colunas[m[1]] = new Set([...m[2].matchAll(/^\s+([a-z_]+)\s+(?:INT|VARCHAR|CHAR|DATE|DATETIME|TEXT|TINYINT|JSON)/gm)].map((c) => c[1]));
 }
 colunas.VW_LOGINS = new Set(['perfil', 'id_pessoa', 'id_categoria', 'email_login', 'senha_hash', 'situacao']);

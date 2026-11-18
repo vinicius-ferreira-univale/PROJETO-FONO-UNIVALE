@@ -13,6 +13,7 @@ export const MENU = [
       { rota: '/cadastros/equipe', rotulo: 'Equipe', icone: 'cadastros', permissao: 'USUARIO_GERENCIAR' },
       { rota: '/cadastros/academico', rotulo: 'Períodos e grupos', icone: 'cadastros', permissao: 'ACADEMICO_GERENCIAR' },
       { rota: '/cadastros/clinicas', rotulo: 'Clínicas', icone: 'cadastros', permissao: 'CLINICA_GERENCIAR' },
+      { rota: '/cadastros/exames', rotulo: 'Exames', icone: 'cadastros', permissao: 'CLINICA_GERENCIAR' },
     ],
   },
   {

@@ -20,6 +20,8 @@ const UNICIDADE = {
   uk_grupos_grupo: 'Já existe um grupo com este nome.',
   uk_matriculas_um_grupo_ativo: 'O aluno já tem uma matrícula ativa neste período. Encerre a atual para trocar de grupo.',
   uk_clinicas_clinica: 'Já existe uma clínica com este nome.',
+  uk_exames_exame: 'Já existe um exame com este nome.',
+  uk_clinicas_exames_clinica_exame: 'Este exame já está vinculado a esta clínica.',
   uk_pacientes_alunos_um_atual: 'Este paciente já tem um aluno responsável atual.',
   uk_atendimentos_clinicas_atendimento_clinica: 'Esta clínica já está no atendimento.',
   uk_atendimentos_participantes_um_responsavel: 'O atendimento já tem um professor responsável (SUPERVISIONOU).',
@@ -40,6 +42,7 @@ const UNICIDADE = {
 };
 
 const REGRAS = {
+  chk_exames_situacao: 'Situação do exame inválida (use ATIVO ou INATIVO).',
   chk_pessoas_cpf: 'CPF deve ter 11 dígitos.',
   chk_pessoas_tipo_pessoa: 'Categoria de pessoa inválida.',
   chk_professores_situacao: 'Situação do professor inválida.',
@@ -89,6 +92,8 @@ const TABELAS = {
   GRUPOS: ['o grupo', 'grupos'],
   MATRICULAS: ['a matrícula', 'matrículas'],
   CLINICAS: ['a clínica', 'clínicas'],
+  EXAMES: ['o exame', 'exames'],
+  CLINICAS_EXAMES: ['o vínculo clínica × exame', 'vínculos de exames com clínicas'],
   PACIENTES_ALUNOS: ['o vínculo com aluno', 'vínculos com alunos responsáveis'],
   PACIENTES_SITUACOES_HISTORICOS: ['o histórico de situação', 'históricos de situação'],
   ATENDIMENTOS: ['o atendimento', 'atendimentos'],
@@ -153,6 +158,11 @@ function traduzirErroBanco(err) {
     case 1366: // valor incorreto para o tipo
     case 3140: // JSON inválido
       return resposta(400, 'Algum valor informado está em formato inválido.', 'VALOR_INVALIDO');
+    case 1146: { // Table 'x.TABELA' doesn't exist — código novo antes de o dono executar a migração
+      const tabela = (msg.match(/Table '(?:[^.']+\.)?([^']+)'/) || [])[1];
+      return resposta(503, 'Esta função ainda não está disponível: falta executar uma atualização do banco de dados. Avise o responsável técnico.',
+        'MIGRACAO_PENDENTE', tabela ? { tabela } : undefined);
+    }
     default:
       break;
   }

@@ -4,7 +4,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { UNICIDADE, REGRAS, TABELAS } = require('../src/shared/errosBanco');
 
-const sql = fs.readFileSync(path.join(__dirname, '..', '..', 'database', '01_schema.sql'), 'utf8');
+// Schema + migrações (PENDING e APPROVED): tabela nova proposta já vale para a conferência antes de entrar no 01_schema.sql.
+function lerSchema(raizBanco) {
+  const pasta = (sub) => path.join(raizBanco, 'migrations', sub);
+  const migracoes = ['APPROVED', 'PENDING'].flatMap((sub) => (fs.existsSync(pasta(sub))
+    ? fs.readdirSync(pasta(sub)).filter((f) => f.endsWith('.sql')).sort().map((f) => fs.readFileSync(path.join(pasta(sub), f), 'utf8'))
+    : []));
+  return [fs.readFileSync(path.join(raizBanco, '01_schema.sql'), 'utf8'), ...migracoes].join('\n');
+}
+
+const sql = lerSchema(path.join(__dirname, '..', '..', 'database'));
 const nomes = [...sql.matchAll(/CONSTRAINT ((?:uk|chk)_\w+)/g)].map((m) => m[1]);
 const tabelas = [...sql.matchAll(/CREATE TABLE (\w+)/g)].map((m) => m[1]);
 

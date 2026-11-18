@@ -60,7 +60,9 @@ ALTER TABLE ANAMNESES
        (situacao =  'INATIVO' AND motivo_inativacao IS NOT NULL AND id_pessoa_inativacao IS NOT NULL AND data_hora_inativacao IS NOT NULL)
     OR (situacao <> 'INATIVO' AND motivo_inativacao IS NULL     AND id_pessoa_inativacao IS NULL     AND data_hora_inativacao IS NULL));
 
-ALTER TABLE ANAMNESES ADD CONSTRAINT fk_anamneses_pessoas_inativacao FOREIGN KEY (id_pessoa_inativacao) REFERENCES PESSOAS (id_pessoa) ON DELETE RESTRICT ON UPDATE CASCADE;
+-- ON UPDATE RESTRICT (não CASCADE): o MySQL não aceita coluna usada num CHECK com ação em cascata na FK
+-- (erro 3823). Mesmo padrão de fk_anamneses_professores_aprovacao, cuja coluna está em chk_anamneses_aprovacao.
+ALTER TABLE ANAMNESES ADD CONSTRAINT fk_anamneses_pessoas_inativacao FOREIGN KEY (id_pessoa_inativacao) REFERENCES PESSOAS (id_pessoa) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 -- Conferência:
 -- SHOW COLUMNS FROM PACIENTES LIKE 'cod_prontuario';          -- Null = YES

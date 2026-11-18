@@ -32,7 +32,7 @@ const MES_CURTO = (mes) => {
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
-function Numero({ icone, tom = 'info', rotulo, valor, para, detalhe }) {
+export function Numero({ icone, tom = 'info', rotulo, valor, para, detalhe }) {
   const conteudo = (
     <>
       <span className={cn('inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl', ICONE_COR[tom])}>
@@ -52,7 +52,7 @@ function Numero({ icone, tom = 'info', rotulo, valor, para, detalhe }) {
 }
 
 /** Barras agrupadas por mês (Realizados, Agendados, Cancelados). Passar o mouse: faixa cinza + dica do mês. */
-function AtendimentosPorMes({ meses }) {
+export function AtendimentosPorMes({ meses }) {
   const [foco, setFoco] = useState(null);
   const L = 640;
   const A = 260;

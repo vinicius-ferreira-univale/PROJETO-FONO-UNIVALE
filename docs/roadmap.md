@@ -210,7 +210,8 @@ Catálogo proposto em [m12-relatorios.md](modulos/m12-relatorios.md#catálogo-pr
 | 13.3 | Pacientes: por situação (com aluno responsável), novos no período, sem atendimento há X dias, faixa etária | Back + Front | ADR-28 | ☑️ | R-103 |
 | 13.4 | Acadêmico: pacientes por aluno (carga), matrículas por grupo/período, alunos sem paciente | Back + Front | ADR-28 | ☑️ | R-104 |
 | 13.5 | Documentos clínicos: pendências por aluno/professor, tempo até aprovação, anamneses por tipo e inativadas, evoluções atrasadas | Back + Front | ADR-28 | ☑️ | R-105 |
-| 13.6 | BI: painel do período com gráficos (imprimível), comparação entre períodos; exportação **CSV/Excel** (a decidir) | Back + Front | ADR-28 | ⏳ | — |
+| 13.6 | BI: painel do período com gráficos (imprimível) e comparação com o período anterior; aba "Visão geral" | Front | ADR-28 | ☑️ | R-106 |
+| 13.6b | Exportação **CSV/Excel** dos relatórios (para BI externo, ex.: Power BI) — aguarda decisão do dono (LGPD: dados de pacientes saem do sistema) | Front | ADR-28 | ⏳ decisão | — |
 
 ## Futuro 💭
 - Subpasta do Drive por paciente (P5).

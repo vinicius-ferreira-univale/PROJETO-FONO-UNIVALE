@@ -85,7 +85,8 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 | Acadêmico | Participação dos extensionistas + substituições | ☑️ 8.11 (impressão 13.1) |
 | Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | ☑️ 13.4 |
 | Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | ☑️ 13.5 |
-| BI | Painel do período com gráficos (imprimível) · comparação entre períodos · exportação CSV/Excel (a decidir) | 13.6 |
+| BI | Painel do período com gráficos (imprimível) · comparação entre períodos | ☑️ 13.6 |
+| BI | Exportação CSV/Excel (a decidir — LGPD) | 13.6b |
 
 ## Relatórios de atendimentos (13.2)
 - **Tela:**
@@ -133,3 +134,15 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
   - **Anamneses:** por tipo e situação, mais a lista das inativadas (o motivo fica na anamnese);
   - **Evoluções atrasadas:** os mais antigos primeiro.
 - Clicar abre o atendimento, a ficha ou a anamnese.
+
+## Visão geral / BI (13.6)
+- Aba **Visão geral → Painel do período**, que é a tela que abre primeiro em Relatórios.
+- **Comparação:** os indicadores do período (atendimentos, realizados, faltas, presença, cancelados, remarcados, pacientes) são comparados ao **período anterior de mesmo tamanho**, que termina na véspera do início.
+  - A variação aparece em % e, na presença, em pontos percentuais.
+  - A cor indica se a mudança é boa ou ruim: em faltas, cancelados e remarcados, subir é ruim.
+- **Gráficos:**
+  - **por mês**, com o mesmo gráfico do dashboard;
+  - **rankings** de clínicas e de professores (total e presença).
+- Usa duas vezes `GET /api/relatorios/atendimentos` (período e anterior), numa consulta só no frontend. Não tem rota nova.
+- A folha de impressão traz a tabela de comparação, a de meses e as de clínicas e professores.
+- **Exportação CSV/Excel (13.6b):** aguarda o dono, porque a planilha leva dados de pacientes para fora do sistema (LGPD).

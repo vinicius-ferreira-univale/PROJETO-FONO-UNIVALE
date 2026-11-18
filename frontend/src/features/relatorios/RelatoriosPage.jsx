@@ -9,6 +9,7 @@ import { GRUPOS, RELATORIOS, relatorioPorId } from './catalogo';
 import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
 import { PacientesRelatorio } from './PacientesRelatorio';
+import { PainelPeriodoRelatorio } from './PainelPeriodoRelatorio';
 import { semestreAtual } from './periodo';
 
 /**
@@ -78,6 +79,7 @@ export default function RelatoriosPage() {
           ))}
         </div>
       )}
+      {relatorio === 'visao-painel' && <PainelPeriodoRelatorio {...comum} />}
       {relatorio === 'atendimentos' && <AtendimentosRelatorio {...comum} situacao={situacao} onSituacao={(v) => mudar('situacao', v)} />}
       {relatorio === 'por-clinica' && <AgrupadoRelatorio {...comum} tipos={['clinica']} chaveVisao="relatorio-por-clinica" />}
       {relatorio === 'por-professor' && <AgrupadoRelatorio {...comum} tipos={['professor']} chaveVisao="relatorio-por-professor" />}

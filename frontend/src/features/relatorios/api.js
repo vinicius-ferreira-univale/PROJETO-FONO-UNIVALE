@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import { somarDias } from '../../lib/datas';
 
 /** Faltas por paciente no período: { limite_faltas, pacientes: [...] }. */
 export function useRelatorioFaltas(periodo, ativo = true) {
@@ -76,6 +77,28 @@ export function useRelatorioDocumentos(periodo, ativo = true) {
   return useQuery({
     queryKey: ['relatorios', 'documentos', periodo],
     queryFn: async () => (await api.get('/relatorios/documentos', periodo)).data,
+    placeholderData: keepPreviousData,
+    enabled: ativo,
+  });
+}
+
+/**
+ * Painel do período (13.6): atendimentos do período e do período anterior de mesmo tamanho, numa consulta só
+ * (a tela e a folha de impressão usam o mesmo resultado). → { atual, anterior, periodoAnterior }
+ */
+export function useRelatorioComparativo(periodo, ativo = true) {
+  return useQuery({
+    queryKey: ['relatorios', 'comparativo', periodo],
+    queryFn: async () => {
+      const dias = Math.round((Date.parse(periodo.fim) - Date.parse(periodo.inicio)) / 86_400_000);
+      const fimAnterior = somarDias(periodo.inicio, -1);
+      const periodoAnterior = { inicio: somarDias(fimAnterior, -dias), fim: fimAnterior };
+      const [atual, anterior] = await Promise.all([
+        api.get('/relatorios/atendimentos', periodo),
+        api.get('/relatorios/atendimentos', periodoAnterior),
+      ]);
+      return { atual: atual.data, anterior: anterior.data, periodoAnterior };
+    },
     placeholderData: keepPreviousData,
     enabled: ativo,
   });

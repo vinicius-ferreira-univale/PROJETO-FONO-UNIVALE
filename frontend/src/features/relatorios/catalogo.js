@@ -3,9 +3,10 @@
 import { SITUACAO_ATENDIMENTO, SITUACAO_DOCUMENTO, SITUACAO_PACIENTE, TIPO_FORMULARIO, rotulo } from '../../lib/dominio';
 import { data, dataHora, idade, nomeCurto, prontuario, texto } from '../../lib/format';
 import { AGRUPAMENTOS, agruparPor, presenca } from './agrupar';
-import { useRelatorioAcademico, useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioDocumentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
+import { useRelatorioAcademico, useRelatorioAtendimentos, useRelatorioComparativo, useRelatorioCancelamentos, useRelatorioDocumentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
 import { novosNoPeriodo, porFaixa, porSituacao, semAtendimento } from './pacientes';
 import { alunosSemPaciente, cargaDeAlunos } from './AcademicoRelatorio';
+import { comparacao, porMes, textoVariacao } from './bi';
 import {
   NOME_DOCUMENTO, anamnesesPorTipo, duracao, horasAteAprovar, pendenciasPorAutor, pendentes, porAprovador, porTipoDocumento, tempoAteAprovar,
 } from './documentos';
@@ -19,6 +20,7 @@ export function contarPorSituacao(lista) {
 
 /** Grupos (abas) da tela de Relatórios, na ordem. */
 export const GRUPOS = [
+  { id: 'visao', rotulo: 'Visão geral', icone: 'relatorios' },
   { id: 'atendimentos', rotulo: 'Atendimentos', icone: 'atendimentos' },
   { id: 'pacientes', rotulo: 'Pacientes', icone: 'paciente' },
   { id: 'academico', rotulo: 'Acadêmico', icone: 'aluno' },
@@ -91,6 +93,45 @@ const secaoTempo = (dados, chave, titulo, rotuloGrupo) => ({
 });
 
 export const RELATORIOS = [
+  {
+    id: 'visao-painel',
+    grupo: 'visao',
+    rotulo: 'Painel do período',
+    titulo: 'Painel do período (comparado ao período anterior)',
+    orientacao: 'retrato',
+    useDados: (periodo) => useRelatorioComparativo(periodo, true),
+    resumo: (dados) => comparacao(dados.atual, dados.anterior).map((l) => ({
+      rotulo: l.rotulo,
+      valor: `${l.pontos ? (l.atual === null ? '—' : `${l.atual}%`) : l.atual} (${textoVariacao(l.variacao, l.pontos)})`,
+    })),
+    secoes: (dados, ctx) => [
+      {
+        titulo: `Comparação com o período anterior (${data(dados.periodoAnterior.inicio)} a ${data(dados.periodoAnterior.fim)})`,
+        colunas: [
+          { titulo: 'Indicador', valor: (l) => l.rotulo },
+          { titulo: 'Período', valor: (l) => (l.pontos ? (l.atual === null ? '—' : `${l.atual}%`) : l.atual), direita: true },
+          { titulo: 'Anterior', valor: (l) => (l.pontos ? (l.anterior === null ? '—' : `${l.anterior}%`) : l.anterior), direita: true },
+          { titulo: 'Variação', valor: (l) => textoVariacao(l.variacao, l.pontos), direita: true },
+        ],
+        linhas: comparacao(dados.atual, dados.anterior),
+      },
+      {
+        titulo: 'Por mês',
+        colunas: [
+          { titulo: 'Mês', valor: (m) => `${m.mes.slice(5, 7)}/${m.mes.slice(0, 4)}` },
+          { titulo: 'Total', valor: (m) => m.total, direita: true },
+          { titulo: 'Realizados', valor: (m) => m.REALIZADO, direita: true },
+          { titulo: 'Faltas', valor: (m) => m.FALTOU, direita: true },
+          { titulo: 'Cancelados', valor: (m) => m.CANCELADO, direita: true },
+          { titulo: 'Remarcados', valor: (m) => m.REMARCADO, direita: true },
+          { titulo: 'Agendados', valor: (m) => m.AGENDADO, direita: true },
+        ],
+        linhas: porMes(dados.atual, ctx.periodo),
+      },
+      secaoAgrupada(dados.atual, 'clinica', 'Por clínica'),
+      secaoAgrupada(dados.atual, 'professor', 'Por professor responsável'),
+    ],
+  },
   {
     id: 'atendimentos',
     grupo: 'atendimentos',

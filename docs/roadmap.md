@@ -18,6 +18,8 @@ O agente lê o [HARNESS](../HARNESS.md), a linha da etapa e o documento do módu
 verifica o mínimo, escreve o relatório, faz o commit e **para**. Se precisar de ajuste: `Corrija na etapa 4.1: <o que está errado>`
 (gera um relatório novo, sem avançar). Se uma etapa crescer demais, ela é dividida em `X.Ya` / `X.Yb`.
 
+> Para validar as etapas ☑️ usando o sistema: [roteiro-validacao.md](roteiro-validacao.md).
+
 ## Visão geral
 
 ```mermaid

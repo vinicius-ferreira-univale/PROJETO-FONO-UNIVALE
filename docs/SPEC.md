@@ -10,6 +10,7 @@
 |---|---|
 | [../HARNESS.md](../HARNESS.md) | **Como trabalhar:** regras, convenções, fluxo de etapa e automações (hooks e skills em `.claude/`) |
 | [roadmap.md](roadmap.md) | **Fases e etapas** (uma etapa = um prompt), com status e relatório |
+| [roteiro-validacao.md](roteiro-validacao.md) | Passo a passo para validar as etapas ☑️ usando o sistema (5 rodadas, por perfil) |
 | [decisoes.md](decisoes.md) | Decisões registradas (tabela + ADR-01 a ADR-11 detalhados) |
 | [pendencias.md](pendencias.md) | Perguntas que dependem da clínica (P-NN) e o que muda quando forem respondidas |
 | [backlog.md](backlog.md) | Problemas e divergências conhecidos (B-NN) |

@@ -84,7 +84,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-071](R-071_2026-11-17_auditoria-view-lgpd.md) | 2026-11-17 | 11.2a | VIEW em todas as aberturas de dado clínico | `0254169` |
 | [R-072](R-072_2026-11-17_drive-pasta-atendimento.md) | 2026-11-17 | 8.2 | Cliente do Drive com trava e pasta do atendimento | `3a1b70a` |
 | [R-073](R-073_2026-11-17_drive-envio-resumivel.md) | 2026-11-17 | 8.3 | Sessão de envio resumível e confirmação (MIDIA_ENVIADA) | `20f08a7` |
-| [R-074](R-074_2026-11-17_tela-midias.md) | 2026-11-17 | 8.4 | Tela de envio de mídias no atendimento | ver git log |
+| [R-074](R-074_2026-11-17_tela-midias.md) | 2026-11-17 | 8.4 | Tela de envio de mídias no atendimento | `58d6f49` |
+| [R-075](R-075_2026-11-17_roteiro-validacao.md) | 2026-11-17 | — | Roteiro de validação por perfil | ver git log |
 
 ## Modelo
 

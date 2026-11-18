@@ -7,6 +7,7 @@ import PacientesPage from './features/pacientes/PacientesPage';
 import FichaPacientePage from './features/pacientes/FichaPacientePage';
 import AgendaPage from './features/agenda/AgendaPage';
 import AtendimentoPage from './features/agenda/AtendimentoPage';
+import AtendimentosPage from './features/agenda/AtendimentosPage';
 import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
 import PermissoesPage from './features/sistema/PermissoesPage';
@@ -51,6 +52,7 @@ export const roteador = createBrowserRouter([
       { index: true, element: <InicioPage /> },
       { path: 'minha-conta', element: <MinhaContaPage /> },
       { path: 'agenda', element: <AgendaPage /> },
+      { path: 'atendimentos', element: <AtendimentosPage /> },
       { path: 'atendimentos/:id', element: <AtendimentoPage /> },
       { path: 'pacientes/:idPaciente/anamneses/nova', element: <AnamnesePage /> },
       { path: 'anamneses/:id', element: <AnamnesePage /> },

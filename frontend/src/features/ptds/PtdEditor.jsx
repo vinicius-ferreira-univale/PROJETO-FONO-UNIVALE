@@ -60,7 +60,7 @@ export function PtdEditor({ idAtendimento }) {
   const rotuloAprovar = dados.resultado?.trim() ? 'Concluir (aprovar resultado)' : 'Aprovar planejamento';
 
   return (
-    <Card>
+    <Card retratil chave="atendimento-ptd">
       <CardHeader
         titulo="PTD — Planejamento Terapêutico Diário"
         descricao={ptd

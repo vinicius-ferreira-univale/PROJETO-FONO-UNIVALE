@@ -122,7 +122,7 @@ export function MidiasAtendimento({ atendimento, podeEnviar }) {
   const simuladoGeral = consulta.data && !consulta.data.escrita_habilitada;
 
   return (
-    <Card className="lg:col-span-2">
+    <Card retratil chave="atendimento-midias" className="lg:col-span-2">
       <CardHeader
         titulo="Mídias"
         descricao="Fotos, áudios e vídeos vão direto para a pasta do atendimento no Drive da clínica."

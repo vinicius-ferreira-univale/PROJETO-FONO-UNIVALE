@@ -105,7 +105,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-092](R-092_2026-11-18_paciente-responsaveis-anamnese-na-ficha.md) | 2026-11-18 | 12.15 | Prontuário opcional, Instagram, parentesco em lista, escolha em janela, anamnese na ficha (migração 006) | 79d58de |
 | [R-093](R-093_2026-11-18_correcao-migracao-006.md) | 2026-11-18 | 12.15 | Correção da migração 006 (erro 3823: FK com cascata em coluna de CHECK) | 0d57e10 |
 | [R-094](R-094_2026-11-18_ordem-abas-academico.md) | 2026-11-18 | 12.14 | Abas do Acadêmico na ordem do menu (Grupos, Matrículas, Períodos letivos) | 88c564c |
-| [R-095](R-095_2026-11-18_modelo-texto-substitui.md) | 2026-11-18 | 7.x (ajuste) | Botão de modelo de texto substitui o texto da evolução (não concatena) | ver git log |
+| [R-095](R-095_2026-11-18_modelo-texto-substitui.md) | 2026-11-18 | 7.x (ajuste) | Botão de modelo de texto substitui o texto da evolução (não concatena) | 35478a5 |
+| [R-096](R-096_2026-11-18_lista-atendimentos-secoes-retrateis.md) | 2026-11-18 | 12.16 | Menu Atendimentos (lista) e seções retráteis na ficha do atendimento | ver git log |
 
 ## Modelo
 

@@ -96,3 +96,11 @@ Quem monta a equipe (P2): hoje `EQUIPE_GERENCIAR` é dos professores; ampliar é
 
 ## Perguntas em aberto
 - [ ] [P1](../pendencias.md), [P2](../pendencias.md), [P6](../pendencias.md), [P7](../pendencias.md).
+
+## Lista de atendimentos e seções retráteis (12.16)
+- **Menu "Atendimentos"** (abaixo de Agenda, mesma permissão `PACIENTE_VER`):
+  - os mesmos atendimentos da Agenda, em lista, os mais recentes primeiro;
+  - busca por paciente, prontuário, professor ou clínica; filtros de situação e de período (padrão: mês atual);
+  - Lista/Cartões; clicar abre a ficha do atendimento.
+  - Usa a mesma consulta da Agenda (`GET /api/atendimentos?inicio&fim&situacao`), com o mesmo escopo do aluno.
+- Na ficha do atendimento, **Equipe, Mídias, Evolução e PTD** abrem e fecham pelo título. Cada seção lembra no navegador se ficou aberta ou fechada.

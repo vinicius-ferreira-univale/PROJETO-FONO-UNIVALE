@@ -173,7 +173,7 @@ export function EquipeAtendimento({ atendimento, podeGerenciar }) {
   const fechar = () => setJanela(null);
 
   return (
-    <Card className="lg:col-span-2">
+    <Card retratil chave="atendimento-equipe" className="lg:col-span-2">
       <CardHeader
         titulo="Equipe"
         descricao={editavel ? 'Toque em uma pessoa para mudar a participação ou remover.' : undefined}

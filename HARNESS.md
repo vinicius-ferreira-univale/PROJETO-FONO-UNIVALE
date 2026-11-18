@@ -128,6 +128,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - **Listas de cadastro (ADR-26):** `BarraFiltros` (cartão: busca + filtros à esquerda; `resumo` + Lista/Cartões à direita) → `VisaoRegistros` (tabela ou cartões, `useVisaoLista` por tela). Cadastro pequeno filtra na própria lista com `filtrarPorTexto` (`lib/busca`).
   A busca ocupa o espaço livre do cartão; período (De/Até) entra no mesmo cartão com `FiltroPeriodo`; abas de tela usam `Abas` (botões em destaque).
 - **Escolher registro de outro cadastro (ADR-27):** botão que abre `SeletorRegistros` (janela com a lista completa + filtro por nome; clicar escolhe e fecha). Nada de campo de busca solto com resultados embaixo.
+- **Seções que abrem e fecham:** `<Card retratil chave="…">` (o `CardHeader` vira o botão; a escolha fica no navegador por `chave`).
   Janela modal sempre **no centro**, com fundo translúcido desfocado; sombras pelos tokens `shadow-cartao/elevado/flutuante`.
 - Código por feature: `src/features/<modulo>/` (páginas, componentes, `api.js` com os hooks).
 - Dados do servidor via **TanStack Query** nos `api.js`; telas não usam axios nem `useEffect` para buscar dados.

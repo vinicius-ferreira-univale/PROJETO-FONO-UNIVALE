@@ -10,6 +10,7 @@ export const MENU = [
     itens: [
       { rota: '/', rotulo: 'Início', icone: 'inicio', permissao: null, principal: true },
       { rota: '/agenda', rotulo: 'Agenda', icone: 'agenda', permissao: 'PACIENTE_VER', principal: true },
+      { rota: '/atendimentos', rotulo: 'Atendimentos', icone: 'atendimentos', permissao: 'PACIENTE_VER' },
       { rota: '/documentos', rotulo: 'Documentos', icone: 'documentos', permissao: 'DOCUMENTO_LER', principal: true },
       { rota: '/notificacoes', rotulo: 'Avisos', icone: 'notificacoes', permissao: null },
       { rota: '/relatorios', rotulo: 'Relatórios', icone: 'relatorios', permissao: 'RELATORIO_VER' },

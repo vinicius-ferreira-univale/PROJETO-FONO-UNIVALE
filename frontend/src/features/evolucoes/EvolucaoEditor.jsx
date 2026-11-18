@@ -82,7 +82,7 @@ export function EvolucaoEditor({ idAtendimento }) {
   }
 
   return (
-    <Card>
+    <Card retratil chave="atendimento-evolucao">
       <CardHeader
         titulo="Evolução"
         descricao={evolucao

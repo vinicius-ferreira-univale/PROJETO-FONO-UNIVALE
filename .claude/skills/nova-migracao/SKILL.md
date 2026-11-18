@@ -39,5 +39,5 @@ cliente MySQL, script de carga ou migration.
 ## Quando o dono informar que executou
 Mova o arquivo para `database/migrations/APPROVED/` com `git mv` (o histórico acompanha), atualize no arquivo `Status: Executada` e
 `Execução: local AAAA-MM-DD HH:MM (quem) | produção: PENDENTE`, e a linha do índice (link para `migrations/APPROVED/...`).
-Com o `01_schema.sql` atualizado pelo dono, gere de novo o dicionário e o DER: `python database/gerar_documentacao.py`.
+Depois, gere de novo o dicionário, o DER e os scripts de instalação: `python database/gerar_documentacao.py` e `python database/gerar_instalacao.py` (os dois já aplicam as migrações de `APPROVED/`; não é preciso esperar o `01_schema.sql` ser atualizado).
 Não altere o SQL de uma migração já executada — correção vira nova migração.

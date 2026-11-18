@@ -110,6 +110,35 @@ Mensagens: credencial errada e e-mail inexistente dão a mesma resposta ("E-mail
 ¹ A confirmar com a clínica ([P1–P3](../pendencias.md)); não carregado (negado). Liberar = migração com `INSERT INTO PERFIS_PERMISSOES`.
 ² Decisão provisória ([P4](../pendencias.md)): alguém precisa administrar as permissões.
 
+## Matriz atual (carga inicial + migrações 001, 002, 004 e 005 — 18/11/2026)
+É o que vale num banco montado com `database/instalacao/01_banco_completo.sql`. Ajustes feitos depois na tela **Permissões** (`/sistema/permissoes`) não aparecem aqui.
+
+| Permissão | Secretária | Professor | + Coordenador | Aluno |
+|---|---|---|---|---|
+| PACIENTE_VER | TODOS | TODOS | | VINCULADOS |
+| PACIENTE_CADASTRAR | ✅ | ✅ (005) | | — |
+| RESPONSAVEL_CADASTRAR | ✅ | ✅ (005) | | — |
+| PACIENTE_SITUACAO_ALTERAR | — | ✅ (001) | | — |
+| ATENDIMENTO_AGENDAR | ✅ | — ([P1](../pendencias.md)) | | — |
+| FALTA_REGISTRAR | ✅ | — ([P1](../pendencias.md)) | | — |
+| EQUIPE_GERENCIAR | — | TODOS | | — |
+| ALUNO_RESPONSAVEL_TROCAR | — | ✅ | | — |
+| DOCUMENTO_LER | TODOS (só lê) | TODOS | | VINCULADOS |
+| DOCUMENTO_EDITAR | — | TODOS | | VINCULADOS |
+| DOCUMENTO_APROVAR | — | TODOS | | — |
+| MIDIA_ENVIAR | — | TODOS | | VINCULADOS |
+| MODELO_TEXTO_GERENCIAR | — | ✅ | | ✅ |
+| CONFIGURACAO_GERENCIAR | — | ✅ | | — |
+| RELATORIO_VER | — | ✅ | | — |
+| USUARIO_GERENCIAR | ✅ (002) | ✅ (005) | ✅ (001) | — |
+| EQUIPE_VER | ✅ (004) | ✅ (004) | | — |
+| ACADEMICO_GERENCIAR | ✅ (005) | ✅ (005) | ✅ (001) | — |
+| CLINICA_GERENCIAR (clínicas e exames) | ✅ (002) | ✅ (005) | ✅ (001) | — |
+| AVISO_PUBLICAR | — | ✅ (001) | | ✅ (002) |
+| PERMISSAO_GERENCIAR | — | — | ✅ | — |
+
+O coordenador soma as permissões de PROFESSOR com as da coluna "+ Coordenador".
+
 ## Telas
 - Login (sem cadastro público); troca de senha; menu montado pelas permissões da sessão.
 - Gestão de usuários (bloquear/inativar/redefinir senha) — junto com os cadastros de [M02](m02-cadastros.md).

@@ -1,4 +1,4 @@
-%% Gerado a partir de 01_schema.sql — não editar à mão.
+%% Gerado a partir de 01_schema.sql + migrações executadas (migrations/APPROVED/) — não editar à mão.
 erDiagram
     PESSOAS ||--o| PROFESSORES : "pessoa"
     PESSOAS ||--o| ALUNOS : "pessoa"
@@ -37,6 +37,8 @@ erDiagram
     PESSOAS |o--o{ LOGS_AUDITORIA : "pessoa"
     PERFIS ||--o{ PERFIS_PERMISSOES : "perfil"
     PERMISSOES ||--o{ PERFIS_PERMISSOES : "permissao"
+    CLINICAS ||--o{ CLINICAS_EXAMES : "clinica"
+    EXAMES ||--o{ CLINICAS_EXAMES : "exame"
 
     PESSOAS {
         int id_pessoa PK
@@ -47,6 +49,7 @@ erDiagram
         varchar email
         varchar telefone
         varchar whatsapp
+        varchar instagram
         datetime data_hora_cadastro
     }
     PROFESSORES {
@@ -250,6 +253,9 @@ erDiagram
         datetime data_hora_ultima_alteracao
         int id_professor_aprovacao FK
         datetime data_hora_aprovacao
+        varchar motivo_inativacao
+        int id_pessoa_inativacao FK
+        datetime data_hora_inativacao
     }
     CONFIGURACOES {
         int id_configuracao PK
@@ -316,4 +322,15 @@ erDiagram
         varchar escopo
         int id_pessoa_alteracao FK
         datetime data_hora_alteracao
+    }
+    EXAMES {
+        int id_exame PK
+        varchar exame UK
+        varchar descricao
+        varchar situacao
+    }
+    CLINICAS_EXAMES {
+        int id_clinica_exame PK
+        int id_clinica FK
+        int id_exame FK
     }

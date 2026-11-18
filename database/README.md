@@ -8,14 +8,16 @@
 
 | Arquivo | O que é |
 |---|---|
-| [01_schema.sql](01_schema.sql) | Cria o banco inteiro + catálogo de perfis e permissões. **Fonte da verdade.** Só em banco novo/vazio. |
+| [01_schema.sql](01_schema.sql) | Banco **original** (antes das migrações) + catálogo de perfis e permissões. O banco atual = este arquivo + `migrations/APPROVED/`, já juntos em `instalacao/01_banco_completo.sql`. |
 | [02_seed_dev.sql](02_seed_dev.sql) | Dados **fictícios** para desenvolvimento (senhas `TROCAR_HASH`). |
 | [04_senhas_dev.sql](04_senhas_dev.sql) | Senha de desenvolvimento **`123456`** para os 6 usuários do seed. Gerado por `npm run senha -w backend -- seed "<senha>"`. Só desenvolvimento. |
 | [05_seed_demo.sql](05_seed_demo.sql) | Dados de **demonstração** (fictícios) para apresentar o sistema: 8 pacientes, ~28 atendimentos com datas **relativas ao dia da execução**, evoluções em todos os status, PTD/PTG, avisos. Novos logins com senha `123456`. Tem bloco para remover. Só desenvolvimento/apresentação. |
 | [03_consultas_apoio.sql](03_consultas_apoio.sql) | Consultas de referência C1–C8 (permissões, faltas, folha de evolução, extensionistas, pendências, Drive, notificações) usadas pela API. |
-| [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas, chaves, regras e índices. **Gerado** a partir do schema. |
-| [der.mmd](der.mmd) | Diagrama entidade-relacionamento (Mermaid). **Gerado** a partir do schema. |
-| [gerar_documentacao.py](gerar_documentacao.py) | Gera o dicionário e o DER: `python database/gerar_documentacao.py` (só lê o schema). |
+| [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas, chaves, regras e índices. **Gerado** do schema + migrações executadas. |
+| [der.mmd](der.mmd) | Diagrama entidade-relacionamento (Mermaid). **Gerado** do schema + migrações executadas. |
+| [gerar_documentacao.py](gerar_documentacao.py) | Gera o dicionário e o DER: `python database/gerar_documentacao.py` (lê o schema e as migrações de `APPROVED/`; não acessa o banco). |
+| [gerar_instalacao.py](gerar_instalacao.py) | Gera `instalacao/01_banco_completo.sql` e `instalacao/02_dados_apresentacao.sql`. |
+| `instalacao/` | Instalação do zero em outro computador (ver a seção abaixo). **Gerados**, não editar. |
 | `migrations/PENDING/` | **O que falta rodar.** Execute os arquivos em ordem de número e avise para mover. |
 | `migrations/APPROVED/` | Migrações já executadas no banco de desenvolvimento (a coluna Produção do índice diz se já foram para produção). |
 

@@ -1,6 +1,6 @@
 # Dicionário de dados
 
-> **Gerado a partir de [01_schema.sql](01_schema.sql)**, que é a fonte da verdade. Ao mudar o schema (migração), gere de novo.
+> **Gerado a partir de [01_schema.sql](01_schema.sql) + migrações executadas** (`migrations/APPROVED/`: 001, 002, 003, 004, 005, 006). Não editar à mão: depois de cada migração executada, rode `python database/gerar_documentacao.py`.
 > Diagrama: [der.mmd](der.mmd). Regras de negócio de cada tabela: [docs/modulos/](../docs/modulos/). Índice geral: [docs/SPEC.md](../docs/SPEC.md).
 
 ## Visão por grupos
@@ -31,7 +31,9 @@
 |---|---|
 | [`PACIENTES_ALUNOS`](#pacientes_alunos) | Aluno responsável pelo paciente, com histórico; um atual por paciente. |
 | [`PACIENTES_SITUACOES_HISTORICOS`](#pacientes_situacoes_historicos) | Mudanças de situação do paciente, com motivo e quem fez. |
-| [`CLINICAS`](#clinicas) | Áreas de atendimento ("exames"). |
+| [`CLINICAS`](#clinicas) | Áreas de atendimento (Voz, Linguagem Infantil…). |
+| [`EXAMES`](#exames) | Catálogo de exames/avaliações (migração 003); nunca apagado, só inativado. |
+| [`CLINICAS_EXAMES`](#clinicas_exames) | Exames que cada clínica oferece (N:N, migração 003). |
 | [`ATENDIMENTOS`](#atendimentos) | A consulta: paciente, data/hora agendada e real, situação, falta. |
 | [`ATENDIMENTOS_CLINICAS`](#atendimentos_clinicas) | Clínicas envolvidas no atendimento (N:N). |
 | [`ATENDIMENTOS_PARTICIPANTES`](#atendimentos_participantes) | Equipe do atendimento (aluno ou professor); um SUPERVISIONOU por atendimento. |
@@ -120,13 +122,16 @@ As 4 anamneses/triagens; resposta em JSON + versão do formulário.
 | `queixa_principal` | TEXT | sim |  | Queixa principal (comum aos 4 formulários). |
 | `encaminhado_por` | VARCHAR(255) | sim |  | Quem encaminhou o paciente. |
 | `resposta` | JSON | não |  | Respostas do formulário em JSON, com as chaves do esquema da versão usada. |
-| `situacao` | VARCHAR(25) | não | 'RASCUNHO' | Valores: RASCUNHO, AGUARDANDO_APROVACAO, APROVADO. |
+| `situacao` | VARCHAR(25) | não | 'RASCUNHO' | Valores: RASCUNHO, AGUARDANDO_APROVACAO, APROVADO, INATIVO. |
 | `id_pessoa_criacao` **FK** | INT | não |  | `PESSOAS` — quem criou. |
 | `data_hora_criacao` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi criado. |
 | `id_pessoa_ultima_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem fez a última alteração. |
 | `data_hora_ultima_alteracao` | DATETIME | sim |  | Quando foi a última alteração. |
 | `id_professor_aprovacao` **FK** | INT | sim |  | `PROFESSORES` — professor que aprovou. |
 | `data_hora_aprovacao` | DATETIME | sim |  | Quando foi aprovado. |
+| `motivo_inativacao` | VARCHAR(500) | sim |  | Por que a anamnese foi inativada (obrigatório quando INATIVO; migração 006). |
+| `id_pessoa_inativacao` **FK** | INT | sim |  | `PESSOAS` — quem inativou. |
+| `data_hora_inativacao` | DATETIME | sim |  | Quando a anamnese foi inativada (migração 006). |
 
 **Chaves estrangeiras**
 
@@ -135,13 +140,15 @@ As 4 anamneses/triagens; resposta em JSON + versão do formulário.
 - `id_pessoa_criacao` → `PESSOAS.id_pessoa` (ON DELETE RESTRICT, ON UPDATE CASCADE) — `fk_anamneses_pessoas_criacao`
 - `id_pessoa_ultima_alteracao` → `PESSOAS.id_pessoa` (ON DELETE RESTRICT, ON UPDATE CASCADE) — `fk_anamneses_pessoas_ultima_alteracao`
 - `id_professor_aprovacao` → `PROFESSORES.id_professor` (ON DELETE RESTRICT, ON UPDATE RESTRICT) — `fk_anamneses_professores_aprovacao`
+- `id_pessoa_inativacao` → `PESSOAS.id_pessoa` (ON DELETE RESTRICT, ON UPDATE RESTRICT) — `fk_anamneses_pessoas_inativacao`
 
 **Regras (CHECK)**
 
 - `chk_anamneses_tipo_formulario`: `tipo_formulario IN ( 'TRIAGEM_INFANTIL_MO', 'TRIAGEM_ADULTO', 'ANAMNESE_VOCAL', 'ANAMNESE_LINGUAGEM_INFANTIL' )`
 - `chk_anamneses_resposta`: `JSON_VALID(resposta)`
-- `chk_anamneses_situacao`: `situacao IN ('RASCUNHO', 'AGUARDANDO_APROVACAO', 'APROVADO')`
-- `chk_anamneses_aprovacao`: ` (situacao = 'APROVADO' AND id_professor_aprovacao IS NOT NULL AND data_hora_aprovacao IS NOT NULL) OR (situacao <> 'APROVADO' AND id_professor_aprovacao IS NULL AND data_hora_aprovacao IS NULL)`
+- `chk_anamneses_situacao`: `situacao IN ('RASCUNHO', 'AGUARDANDO_APROVACAO', 'APROVADO', 'INATIVO')`
+- `chk_anamneses_aprovacao`: ` (situacao = 'APROVADO' AND id_professor_aprovacao IS NOT NULL AND data_hora_aprovacao IS NOT NULL) OR (situacao IN ('RASCUNHO', 'AGUARDANDO_APROVACAO') AND id_professor_aprovacao IS NULL AND data_hora_aprovacao IS NULL) OR (situacao = 'INATIVO')`
+- `chk_anamneses_inativacao`: ` (situacao = 'INATIVO' AND motivo_inativacao IS NOT NULL AND id_pessoa_inativacao IS NOT NULL AND data_hora_inativacao IS NOT NULL) OR (situacao <> 'INATIVO' AND motivo_inativacao IS NULL AND id_pessoa_inativacao IS NULL AND data_hora_inativacao IS NULL)`
 
 **Índices**
 
@@ -273,7 +280,7 @@ Pasta do Drive de cada atendimento, com sequência por paciente.
 
 ### CLINICAS
 
-Áreas de atendimento ("exames").
+Áreas de atendimento (Voz, Linguagem Infantil…).
 
 | Coluna | Tipo | Nulo | Padrão / extra | Observação |
 |---|---|---|---|---|
@@ -288,6 +295,29 @@ Pasta do Drive de cada atendimento, com sequência por paciente.
 **Regras (CHECK)**
 
 - `chk_clinicas_situacao`: `situacao IN ('ATIVO', 'INATIVO')`
+
+### CLINICAS_EXAMES
+
+Exames que cada clínica oferece (N:N, migração 003).
+
+| Coluna | Tipo | Nulo | Padrão / extra | Observação |
+|---|---|---|---|---|
+| `id_clinica_exame` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_clinica` **FK** | INT | não |  | `CLINICAS`. |
+| `id_exame` **FK** | INT | não |  | `EXAMES`. |
+
+**Chaves estrangeiras**
+
+- `id_clinica` → `CLINICAS.id_clinica` (ON DELETE RESTRICT, ON UPDATE CASCADE) — `fk_clinicas_exames_clinicas`
+- `id_exame` → `EXAMES.id_exame` (ON DELETE RESTRICT, ON UPDATE CASCADE) — `fk_clinicas_exames_exames`
+
+**Unicidade**
+
+- `uk_clinicas_exames_clinica_exame`: (id_clinica, id_exame)
+
+**Índices**
+
+- `idx_clinicas_exames_exame`: (id_exame)
 
 ### CONFIGURACOES
 
@@ -367,6 +397,25 @@ Textos anteriores da evolução.
 **Índices**
 
 - `idx_evolucoes_historicos_evolucao`: (id_evolucao)
+
+### EXAMES
+
+Catálogo de exames/avaliações (migração 003); nunca apagado, só inativado.
+
+| Coluna | Tipo | Nulo | Padrão / extra | Observação |
+|---|---|---|---|---|
+| `id_exame` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `exame` | VARCHAR(100) | não |  | Nome do exame (único). |
+| `descricao` | VARCHAR(500) | sim |  | Descrição para as telas. |
+| `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO. |
+
+**Unicidade**
+
+- `uk_exames_exame`: (exame)
+
+**Regras (CHECK)**
+
+- `chk_exames_situacao`: `situacao IN ('ATIVO', 'INATIVO')`
 
 ### FUNCIONARIOS
 
@@ -556,7 +605,7 @@ Prontuário, local físico, CNS e situação clínica.
 |---|---|---|---|---|
 | `id_paciente` **PK** | INT | não | auto_increment | Identificador do registro. |
 | `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
-| `cod_prontuario` | VARCHAR(20) | não |  | Código do prontuário do paciente. |
+| `cod_prontuario` | VARCHAR(20) | sim |  | Código do prontuário do paciente. |
 | `local_fisico_prontuario` | VARCHAR(200) | sim |  | Onde fica o prontuário em papel. |
 | `cns` | CHAR(15) | sim |  | Cartão Nacional de Saúde (opcional). |
 | `situacao` | VARCHAR(20) | não | 'ATIVO' | Valores: ATIVO, INATIVO, ALTA, DESLIGADO, ARQUIVADO. |
@@ -732,6 +781,7 @@ Dados comuns de todas as pessoas; `tipo_pessoa` define a única categoria.
 | `email` | VARCHAR(100) | sim |  | E-mail de contato (não é o login). |
 | `telefone` | VARCHAR(20) | sim |  | Telefone de contato. |
 | `whatsapp` | VARCHAR(20) | sim |  | WhatsApp de contato. |
+| `instagram` | VARCHAR(30) | sim |  | Usuário do Instagram, sem o @ (migração 006). |
 | `data_hora_cadastro` | DATETIME | não | CURRENT_TIMESTAMP | Quando foi cadastrado. |
 
 **Unicidade**

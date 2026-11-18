@@ -1,17 +1,60 @@
-"""Gera database/dicionario-de-dados.md e database/der.mmd a partir de database/01_schema.sql.
+"""Gera database/dicionario-de-dados.md e database/der.mmd a partir de database/01_schema.sql
+MAIS as migrações já executadas (database/migrations/APPROVED/, na ordem do número).
 
 Uso (na raiz do projeto):  python database/gerar_documentacao.py
-Só lê o schema e escreve os dois arquivos; não acessa o banco.
+Só lê os arquivos SQL e escreve os dois documentos; não acessa o banco.
+As migrações podem ter: CREATE TABLE, ALTER TABLE … ADD COLUMN / MODIFY / DROP CHECK / ADD CONSTRAINT (CHECK, UNIQUE, FK).
 """
 import io, re, sys, os
 
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sql = io.open(os.path.join(raiz, 'database', '01_schema.sql'), encoding='utf-8').read()
+pasta_migracoes = os.path.join(raiz, 'database', 'migrations', 'APPROVED')
+migracoes = sorted(f for f in os.listdir(pasta_migracoes) if re.match(r'^\d{3}_.*\.sql$', f))
+for _m in migracoes:
+    sql += '\n' + io.open(os.path.join(pasta_migracoes, _m), encoding='utf-8').read()
+# Versão sem comentários (as migrações trazem SQL de reversão comentado, que não pode ser aplicado).
+sql_sem_comentarios = re.sub(r'--[^\n]*', '', sql)
 
 # ---------------------------------------------------------------- parse
 tabelas = {}  # nome -> dict
 ordem = []
-for m in re.finditer(r'((?:--[^\n]*\n)*)CREATE TABLE (\w+) \((.*?)\n\);', sql, re.S):
+def coluna(txt, comentario=''):
+    mm = re.match(r'(\w+)\s+(.*)$', txt)
+    col, resto = mm.group(1), mm.group(2)
+    pk = 'PRIMARY KEY' in resto
+    gerada = 'GENERATED' in resto
+    mt = re.match(r'([A-Z]+(?:\(\d+(?:,\d+)?\))?)', resto)
+    if not mt:
+        raise SystemExit('Coluna não reconhecida: ' + repr(txt))
+    nulo = 'não' if ('NOT NULL' in resto or pk) else 'sim'
+    padrao = ''
+    md = re.search(r"DEFAULT ('[^']*'|\w+(?: ON UPDATE \w+)?)", resto)
+    if md:
+        padrao = md.group(1)
+    if 'AUTO_INCREMENT' in resto:
+        padrao = 'auto_increment'
+    if gerada:
+        padrao = f"gerada: `{re.search(r'AS \((.*)\) STORED', resto).group(1)}`"
+    return dict(nome=col, tipo=mt.group(1), nulo=nulo, pk=pk, padrao=padrao, coment=comentario)
+
+
+def itens_nivel0(texto):
+    itens, nivel, atual = [], 0, ''
+    for ch in texto:
+        if ch == '(':
+            nivel += 1
+        elif ch == ')':
+            nivel -= 1
+        if ch == ',' and nivel == 0:
+            itens.append(atual); atual = ''
+        else:
+            atual += ch
+    itens.append(atual)
+    return [' '.join(x.strip() for x in it.strip().splitlines() if x.strip()) for it in itens]
+
+
+for m in re.finditer(r'((?:--[^\n]*\n)*)CREATE TABLE (\w+) \((.*?)\n\)[^;]*;', sql, re.S):
     coment, nome, corpo = m.group(1), m.group(2), m.group(3)
     t = {'cols': [], 'uk': [], 'chk': [], 'idx': [], 'fk': [], 'coment': []}
     for l in coment.splitlines():
@@ -76,7 +119,38 @@ for m in re.finditer(r'((?:--[^\n]*\n)*)CREATE TABLE (\w+) \((.*?)\n\);', sql, r
     tabelas[nome] = t
     ordem.append(nome)
 
-for m in re.finditer(r'ALTER TABLE (\w+)\s+ADD CONSTRAINT (\w+)\s+FOREIGN KEY \((\w+)\)\s+REFERENCES (\w+)\s*\((\w+)\)\s+ON DELETE (SET NULL|\w+)\s+ON UPDATE (\w+)', sql):
+# Alterações das migrações, na ordem em que aparecem (colunas novas/alteradas, CHECKs trocados, UNIQUE).
+for m in re.finditer(r'ALTER TABLE (\w+)\s+(.*?);', sql_sem_comentarios, re.S):
+    tab, corpo = m.group(1), m.group(2)
+    t = tabelas.get(tab)
+    if not t:
+        continue
+    for it in itens_nivel0(corpo):
+        if not it:
+            continue
+        ma = re.match(r'ADD COLUMN (.*?)(?: AFTER (\w+))?$', it)
+        if ma:
+            nova = coluna(ma.group(1))
+            pos = next((i + 1 for i, c in enumerate(t['cols']) if c['nome'] == ma.group(2)), len(t['cols']))
+            t['cols'].insert(pos, nova)
+            continue
+        mm = re.match(r'MODIFY (?:COLUMN )?(\w+) (.*)$', it)
+        if mm:
+            nova = coluna(f'{mm.group(1)} {mm.group(2)}')
+            for i, c in enumerate(t['cols']):
+                if c['nome'] == nova['nome']:
+                    nova['coment'] = c['coment']
+                    t['cols'][i] = nova
+            continue
+        md = re.match(r'DROP CHECK (\w+)$', it)
+        if md:
+            t['chk'] = [c for c in t['chk'] if c[0] != md.group(1)]
+            continue
+        mc = re.match(r'ADD CONSTRAINT (\w+)\s+(CHECK|UNIQUE)\s*\((.*)\)$', it)
+        if mc:
+            (t['chk'] if mc.group(2) == 'CHECK' else t['uk']).append((mc.group(1), re.sub(r'\s+', ' ', mc.group(3))))
+
+for m in re.finditer(r'ALTER TABLE (\w+)\s+ADD CONSTRAINT (\w+)\s+FOREIGN KEY \((\w+)\)\s+REFERENCES (\w+)\s*\((\w+)\)\s+ON DELETE (SET NULL|\w+)\s+ON UPDATE (\w+)', sql_sem_comentarios):
     tab, nome, col, rt, rc, od, ou = m.groups()
     tabelas[tab]['fk'].append(dict(nome=nome, col=col, rt=rt, rc=rc, od=od, ou=ou))
 
@@ -89,7 +163,7 @@ for m in re.finditer(r'((?:--[^\n]*\n)*)CREATE VIEW (\w+) AS', sql):
 grupos = [
     ('Pessoas e acesso', ['PESSOAS', 'PROFESSORES', 'ALUNOS', 'FUNCIONARIOS', 'PACIENTES', 'RESPONSAVEIS', 'RESPONSAVEIS_PACIENTES', 'PERFIS', 'PERMISSOES', 'PERFIS_PERMISSOES']),
     ('Acadêmico', ['PERIODOS_LETIVOS', 'GRUPOS', 'MATRICULAS']),
-    ('Pacientes e atendimentos', ['PACIENTES_ALUNOS', 'PACIENTES_SITUACOES_HISTORICOS', 'CLINICAS', 'ATENDIMENTOS', 'ATENDIMENTOS_CLINICAS', 'ATENDIMENTOS_PARTICIPANTES']),
+    ('Pacientes e atendimentos', ['PACIENTES_ALUNOS', 'PACIENTES_SITUACOES_HISTORICOS', 'CLINICAS', 'EXAMES', 'CLINICAS_EXAMES', 'ATENDIMENTOS', 'ATENDIMENTOS_CLINICAS', 'ATENDIMENTOS_PARTICIPANTES']),
     ('Documentos clínicos', ['EVOLUCOES', 'EVOLUCOES_HISTORICOS', 'MODELOS_TEXTO', 'PTDS', 'PTGS', 'ANAMNESES']),
     ('Sistema', ['CONFIGURACOES', 'ATENDIMENTOS_PASTAS_DRIVE', 'NOTIFICACOES', 'NOTIFICACOES_LEITURAS', 'LOGS_AUDITORIA']),
 ]
@@ -109,7 +183,9 @@ descr = {
     'MATRICULAS': 'Aluno em um grupo num período; um grupo ATIVO por aluno por período.',
     'PACIENTES_ALUNOS': 'Aluno responsável pelo paciente, com histórico; um atual por paciente.',
     'PACIENTES_SITUACOES_HISTORICOS': 'Mudanças de situação do paciente, com motivo e quem fez.',
-    'CLINICAS': 'Áreas de atendimento ("exames").',
+    'CLINICAS': 'Áreas de atendimento (Voz, Linguagem Infantil…).',
+    'EXAMES': 'Catálogo de exames/avaliações (migração 003); nunca apagado, só inativado.',
+    'CLINICAS_EXAMES': 'Exames que cada clínica oferece (N:N, migração 003).',
     'ATENDIMENTOS': 'A consulta: paciente, data/hora agendada e real, situação, falta.',
     'ATENDIMENTOS_CLINICAS': 'Clínicas envolvidas no atendimento (N:N).',
     'ATENDIMENTOS_PARTICIPANTES': 'Equipe do atendimento (aluno ou professor); um SUPERVISIONOU por atendimento.',
@@ -131,7 +207,7 @@ o = io.StringIO()
 w = lambda s='': o.write(s + '\n')
 w('# Dicionário de dados')
 w()
-w('> **Gerado a partir de [01_schema.sql](01_schema.sql)**, que é a fonte da verdade. Ao mudar o schema (migração), gere de novo.')
+w('> **Gerado a partir de [01_schema.sql](01_schema.sql) + migrações executadas** (`migrations/APPROVED/`: ' + ', '.join(m[:3] for m in migracoes) + '). Não editar à mão: depois de cada migração executada, rode `python database/gerar_documentacao.py`.')
 w('> Diagrama: [der.mmd](der.mmd). Regras de negócio de cada tabela: [docs/modulos/](../docs/modulos/). Índice geral: [docs/SPEC.md](../docs/SPEC.md).')
 w()
 w('## Visão por grupos')
@@ -161,10 +237,15 @@ w()
 # Ordem: comentário no SQL > PK > FK (com papel) > valores do CHECK > glossário abaixo.
 papel = {
     'criacao': 'quem criou', 'ultima_alteracao': 'quem fez a última alteração', 'alteracao': 'quem alterou',
-    'aprovacao': 'professor que aprovou', 'registro': 'usuário que registrou', 'situacao': 'quem registrou a falta ou o cancelamento',
+    'aprovacao': 'professor que aprovou', 'inativacao': 'quem inativou', 'registro': 'usuário que registrou', 'situacao': 'quem registrou a falta ou o cancelamento',
     'autor': 'autor do aviso', 'destino': 'perfil que recebe o aviso; NULL = todos',
 }
 glossario = {
+    'instagram': 'Usuário do Instagram, sem o @ (migração 006).',
+    'motivo_inativacao': 'Por que a anamnese foi inativada (obrigatório quando INATIVO; migração 006).',
+    'data_hora_inativacao': 'Quando a anamnese foi inativada (migração 006).',
+    'exame': 'Nome do exame (único).',
+    'descricao': 'Descrição ou protocolo, para orientar os alunos.',
     'acao': 'Ação auditada: INSERT, UPDATE, DELETE, LOGIN, VIEW, MIDIA_ENVIADA.',
     'alteracao': 'Alterações encontradas, em lista numerada (coluna "Alteração" do formulário).',
     'objetivo_especifico': 'Objetivos específicos, em lista numerada (coluna do formulário).',
@@ -300,7 +381,7 @@ io.open(os.path.join(raiz, 'database', 'dicionario-de-dados.md'), 'w', encoding=
 
 # ---------------------------------------------------------------- DER (Mermaid)
 o = io.StringIO()
-w('%% Gerado a partir de 01_schema.sql — não editar à mão.')
+w('%% Gerado a partir de 01_schema.sql + migrações executadas (migrations/APPROVED/) — não editar à mão.')
 w('erDiagram')
 for t in ordem:
     for f in tabelas[t]['fk']:

@@ -1,8 +1,8 @@
 import { cn } from '../../lib/cn';
 
 const VARIANTES = {
-  primaria: 'bg-primaria text-primaria-texto hover:bg-primaria-forte',
-  secundaria: 'border border-borda bg-superficie text-texto hover:bg-superficie-2',
+  primaria: 'bg-primaria text-primaria-texto shadow-cartao hover:bg-primaria-forte',
+  secundaria: 'border border-borda bg-superficie text-texto shadow-cartao hover:bg-superficie-2',
   fantasma: 'text-texto hover:bg-superficie-2',
   perigo: 'bg-perigo text-white hover:bg-perigo/90',
 };
@@ -35,7 +35,7 @@ export function Button({
       disabled={disabled || carregando}
       aria-busy={carregando || undefined}
       className={cn(
-        'inline-flex select-none items-center justify-center rounded-lg font-medium transition-colors',
+        'inline-flex select-none items-center justify-center rounded-xl font-medium transition-all active:scale-[0.98]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria focus-visible:ring-offset-2 focus-visible:ring-offset-fundo',
         'disabled:cursor-not-allowed disabled:opacity-60',
         VARIANTES[variante],

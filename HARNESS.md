@@ -122,8 +122,10 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - **Somente Tailwind.** Sem CSS-in-JS, sem classes CSS customizadas, sem outra lib de UI. Classes com `cn()` de `lib/cn`.
   Animações/tokens novos vão no `tailwind.config.js`. Exceção: folha de estilo de **impressão** (`@media print`) das impressões oficiais.
 - Tema claro/escuro por variáveis no `tailwind.config.js` (classe `dark` troca as variáveis); telas não usam `dark:` nem cores fixas no JSX.
-- Componentes base em `src/components/ui/` (Button, Card, Field/Input/Select/Textarea, Badge, Modal, Page/PageHeader,
+- Componentes base em `src/components/ui/` (Button, Card, Field/Input/Select/Textarea, Badge, Modal, MenuSuspenso, Page/PageHeader,
   LoadingState/EmptyState/Alert, Toast) — reutilizar antes de criar markup novo.
+- **Layout (Fase 12):** cabeçalho de fora a fora (marca; avisos, tema e usuário à direita), menu lateral só com a navegação.
+  Janela modal sempre **no centro**, com fundo translúcido desfocado; sombras pelos tokens `shadow-cartao/elevado/flutuante`.
 - Código por feature: `src/features/<modulo>/` (páginas, componentes, `api.js` com os hooks).
 - Dados do servidor via **TanStack Query** nos `api.js`; telas não usam axios nem `useEffect` para buscar dados.
 - Formatação só via `lib/format.js` (datas dd/mm/aaaa, idade); valores de ENUM (situações, tipos de participação, perfis) só via `lib/dominio.js`.

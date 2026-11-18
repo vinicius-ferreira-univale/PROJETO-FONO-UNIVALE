@@ -6,10 +6,10 @@
 @layer base {
   :root {
     color-scheme: light;
-    --cor-fundo: 246 248 250;
+    --cor-fundo: 244 246 249;
     --cor-superficie: 255 255 255;
-    --cor-superficie-2: 241 245 249;
-    --cor-borda: 226 232 240;
+    --cor-superficie-2: 243 245 248;
+    --cor-borda: 228 232 239;
     --cor-texto: 15 23 42;
     --cor-texto-suave: 87 100 120;
     --cor-primaria: 13 118 128;
@@ -28,10 +28,10 @@
 
   .dark {
     color-scheme: dark;
-    --cor-fundo: 11 17 26;
-    --cor-superficie: 19 27 38;
-    --cor-superficie-2: 28 38 52;
-    --cor-borda: 45 58 76;
+    --cor-fundo: 10 14 21;
+    --cor-superficie: 17 23 33;
+    --cor-superficie-2: 25 33 46;
+    --cor-borda: 38 49 66;
     --cor-texto: 226 232 240;
     --cor-texto-suave: 148 163 184;
     --cor-primaria: 45 180 190;
@@ -54,6 +54,7 @@
 
   body {
     @apply bg-fundo text-texto antialiased text-[15px];
+    font-feature-settings: 'cv11', 'ss01';
   }
 }
 

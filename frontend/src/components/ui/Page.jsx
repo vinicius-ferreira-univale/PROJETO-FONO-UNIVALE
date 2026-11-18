@@ -23,7 +23,7 @@ export function PageHeader({ titulo, descricao, acoes, voltar, className }) {
             <span aria-hidden="true">←</span> Voltar
           </Link>
         )}
-        <h1 className="text-2xl font-semibold leading-tight">{titulo}</h1>
+        <h1 className="text-2xl font-semibold leading-tight tracking-tight">{titulo}</h1>
         {descricao && <p className="mt-1 text-texto-suave">{descricao}</p>}
       </div>
       {acoes && <div className="flex flex-wrap items-center gap-2">{acoes}</div>}

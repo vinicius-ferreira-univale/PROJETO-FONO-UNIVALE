@@ -1,19 +1,20 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { cn } from '../../lib/cn';
 import { useTema } from '../../lib/tema';
 import { Icone } from '../ui/Icone';
 import { Modal } from '../ui/Modal';
 import { MENU, itensPlanos } from './menu';
 
-// Estrutura de todas as telas internas:
-// computador (lg+): menu lateral fixo · celular: barra superior + barra inferior com 4 atalhos e "Mais".
+// Estrutura de todas as telas internas (Fase 12):
+//  • cabeçalho de fora a fora: marca à esquerda; avisos, tema e usuário à direita;
+//  • computador (lg+): menu lateral abaixo do cabeçalho · celular: barra inferior com 4 atalhos e "Mais".
 
 /** Bolinha com número (ex.: avisos novos). Some quando é zero. */
 function Contador({ valor, className }) {
   if (!valor) return null;
   return (
-    <span className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-perigo px-1.5 text-xs font-semibold leading-none text-white', className)}>
+    <span className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-perigo px-1.5 text-[11px] font-semibold leading-none text-white ring-2 ring-superficie', className)}>
       {valor > 99 ? '99+' : valor}
       <span className="sr-only"> novos</span>
     </span>
@@ -27,11 +28,12 @@ function LinkMenu({ item, compacto = false, aoClicar, contador = 0 }) {
       end={item.rota === '/'}
       onClick={aoClicar}
       className={({ isActive }) => cn(
+        'transition-colors',
         compacto
-          ? 'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs'
-          : 'flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px]',
+          ? 'flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs'
+          : 'group flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px]',
         isActive
-          ? (compacto ? 'font-semibold text-primaria' : 'bg-primaria-suave font-medium text-primaria')
+          ? (compacto ? 'font-semibold text-primaria' : 'bg-primaria-suave font-semibold text-primaria')
           : 'text-texto-suave hover:text-texto',
         !compacto && !isActive && 'hover:bg-superficie-2',
       )}
@@ -48,11 +50,13 @@ function LinkMenu({ item, compacto = false, aoClicar, contador = 0 }) {
 
 function MenuCompleto({ menu, aoClicar, contadores }) {
   return (
-    <nav aria-label="Menu principal" className="flex flex-col gap-1">
+    <nav aria-label="Menu principal" className="flex flex-col gap-0.5">
       {menu.map((item) => (item.grupo ? (
-        <div key={item.grupo} className="mt-4">
-          <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-texto-suave">{item.grupo}</p>
-          {item.itens.map((sub) => <LinkMenu key={sub.rota} item={sub} aoClicar={aoClicar} contador={contadores[sub.rota]} />)}
+        <div key={item.grupo} className="mt-5">
+          <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-texto-suave/80">{item.grupo}</p>
+          <div className="flex flex-col gap-0.5">
+            {item.itens.map((sub) => <LinkMenu key={sub.rota} item={sub} aoClicar={aoClicar} contador={contadores[sub.rota]} />)}
+          </div>
         </div>
       ) : (
         <LinkMenu key={item.rota} item={item} aoClicar={aoClicar} contador={contadores[item.rota]} />
@@ -61,20 +65,28 @@ function MenuCompleto({ menu, aoClicar, contadores }) {
   );
 }
 
-function Marca() {
+function Marca({ subtitulo }) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primaria text-sm font-bold text-primaria-texto">F</span>
-      <div className="leading-tight">
-        <p className="font-semibold">APP FONO</p>
-        <p className="text-xs text-texto-suave">Clínica-Escola UNIVALE</p>
-      </div>
-    </div>
+    <Link to="/" className="flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primaria to-primaria-forte text-sm font-bold text-primaria-texto shadow-elevado">
+        F
+      </span>
+      <span className="leading-tight">
+        <span className="block font-semibold tracking-tight">APP FONO</span>
+        <span className="hidden text-xs text-texto-suave sm:block">{subtitulo}</span>
+      </span>
+    </Link>
   );
 }
 
-/** contadores: { rota: número } — bolinha no item do menu (ex.: { '/notificacoes': 3 }). */
-export function AppLayout({ menu = MENU, rodapeMenu = null, contadores = {} }) {
+/** Botão redondo só com ícone, para o cabeçalho. */
+const BOTAO_ICONE = 'relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-texto-suave transition-colors hover:bg-superficie-2 hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria';
+
+/**
+ * contadores: { rota: número } — bolinha no item do menu (ex.: { '/notificacoes': 3 }).
+ * areaUsuario: menu do usuário, no canto superior direito (nome, perfil, Minha conta, Sair).
+ */
+export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) {
   const [maisAberto, setMaisAberto] = useState(false);
   const { tema, alternar } = useTema();
   const local = useLocation();
@@ -83,38 +95,53 @@ export function AppLayout({ menu = MENU, rodapeMenu = null, contadores = {} }) {
   // O que não está na barra do celular soma no botão "Mais".
   const contadorMais = planos.filter((i) => !principais.includes(i)).reduce((soma, i) => soma + (contadores[i.rota] || 0), 0);
   const atual = planos.find((i) => (i.rota === '/' ? local.pathname === '/' : local.pathname.startsWith(i.rota)));
-
-  const botaoTema = (
-    <button
-      type="button"
-      onClick={alternar}
-      className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-[15px] text-texto-suave hover:bg-superficie-2 hover:text-texto"
-    >
-      <Icone nome="tema" /> Tema {tema === 'escuro' ? 'claro' : 'escuro'}
-    </button>
-  );
+  const temAvisos = planos.some((i) => i.rota === '/notificacoes');
 
   return (
-    <div className="min-h-tela lg:flex">
-      {/* Menu lateral (computador) */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-tela lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-borda lg:bg-superficie">
-        <div className="px-5 py-5"><Marca /></div>
-        <div className="flex-1 overflow-y-auto px-3"><MenuCompleto menu={menu} contadores={contadores} /></div>
-        <div className="border-t border-borda p-3">
-          {botaoTema}
-          {rodapeMenu}
-        </div>
-      </aside>
+    <div className="flex min-h-tela flex-col">
+      {/* Cabeçalho de fora a fora */}
+      <header className="sticky top-0 z-30 border-b border-borda/80 bg-superficie/85 pt-seguro-topo backdrop-blur-md">
+        <div className="flex h-16 items-center justify-between gap-3 px-4 lg:px-6">
+          <div className="flex min-w-0 items-center gap-4">
+            <Marca subtitulo="Clínica-Escola UNIVALE" />
+            {atual && (
+              <span className="hidden min-w-0 items-center gap-3 text-texto-suave md:flex lg:hidden">
+                <span className="h-5 w-px bg-borda" aria-hidden="true" />
+                <span className="truncate font-medium text-texto">{atual.rotulo}</span>
+              </span>
+            )}
+          </div>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Barra superior (celular) */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-borda bg-superficie/95 px-4 pt-seguro-topo backdrop-blur lg:hidden">
-          <p className="font-semibold">{atual?.rotulo || 'APP FONO'}</p>
-          <span className="text-xs text-texto-suave">APP FONO</span>
-        </header>
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            {temAvisos && (
+              <Link to="/notificacoes" className={BOTAO_ICONE} aria-label="Avisos" title="Avisos">
+                <Icone nome="notificacoes" />
+                <Contador valor={contadores['/notificacoes']} className="absolute -right-1 -top-1" />
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={alternar}
+              className={BOTAO_ICONE}
+              aria-label={tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'}
+              title={tema === 'escuro' ? 'Tema claro' : 'Tema escuro'}
+            >
+              <Icone nome={tema === 'escuro' ? 'sol' : 'tema'} />
+            </button>
+            {areaUsuario && <span className="mx-1 hidden h-6 w-px bg-borda sm:block" aria-hidden="true" />}
+            {areaUsuario}
+          </div>
+        </div>
+      </header>
+
+      <div className="flex flex-1">
+        {/* Menu lateral (computador), abaixo do cabeçalho */}
+        <aside className="hidden lg:sticky lg:top-16 lg:block lg:h-[calc(100dvh-4rem)] lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-borda/80 lg:bg-superficie/60 lg:px-3 lg:py-5">
+          <MenuCompleto menu={menu} contadores={contadores} />
+        </aside>
 
         {/* Conteúdo: espaço embaixo para a barra do celular */}
-        <main className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <main className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
           <Outlet />
         </main>
       </div>
@@ -122,16 +149,16 @@ export function AppLayout({ menu = MENU, rodapeMenu = null, contadores = {} }) {
       {/* Barra inferior (celular) */}
       <nav
         aria-label="Atalhos"
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-borda bg-superficie pb-seguro-baixo lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-borda/80 bg-superficie/90 pb-seguro-baixo backdrop-blur-md lg:hidden"
       >
         {principais.map((item) => <LinkMenu key={item.rota} item={item} compacto contador={contadores[item.rota]} />)}
         <button
           type="button"
           onClick={() => setMaisAberto(true)}
-          className="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs text-texto-suave"
+          className="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs text-texto-suave"
         >
           <span className="relative">
-            <Icone nome="mais" className="h-6 w-6" />
+            <Icone nome="menu" className="h-6 w-6" />
             <Contador valor={contadorMais} className="absolute -right-3 -top-2" />
           </span>
           <span className="leading-none">Mais</span>
@@ -140,10 +167,6 @@ export function AppLayout({ menu = MENU, rodapeMenu = null, contadores = {} }) {
 
       <Modal aberto={maisAberto} onFechar={() => setMaisAberto(false)} titulo="Menu" tamanho="sm">
         <MenuCompleto menu={menu} aoClicar={() => setMaisAberto(false)} contadores={contadores} />
-        <div className="mt-4 border-t border-borda pt-3">
-          {botaoTema}
-          {rodapeMenu}
-        </div>
       </Modal>
     </div>
   );

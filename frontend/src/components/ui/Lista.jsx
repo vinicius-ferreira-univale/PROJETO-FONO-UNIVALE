@@ -85,12 +85,12 @@ export function AlternarVisao({ visao, onMudar }) {
  */
 export function Tabela({ colunas, linhas, chave, onLinha }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-borda bg-superficie">
+    <div className="overflow-x-auto rounded-2xl border border-borda/80 bg-superficie shadow-cartao">
       <table className="w-full text-left text-[15px]">
-        <thead className="border-b border-borda bg-superficie-2 text-xs uppercase tracking-wide text-texto-suave">
+        <thead className="border-b border-borda bg-superficie-2/70 text-xs uppercase tracking-wide text-texto-suave">
           <tr>
             {colunas.map((c) => (
-              <th key={c.titulo} scope="col" className={cn('px-4 py-2.5 font-semibold', c.direita && 'text-right', c.className)}>{c.titulo}</th>
+              <th key={c.titulo} scope="col" className={cn('px-4 py-3 font-semibold', c.direita && 'text-right', c.className)}>{c.titulo}</th>
             ))}
           </tr>
         </thead>
@@ -101,10 +101,10 @@ export function Tabela({ colunas, linhas, chave, onLinha }) {
               onClick={onLinha ? () => onLinha(linha) : undefined}
               onKeyDown={onLinha ? (e) => { if (e.key === 'Enter') onLinha(linha); } : undefined}
               tabIndex={onLinha ? 0 : undefined}
-              className={cn('border-b border-borda last:border-0 even:bg-superficie-2/50', onLinha && 'cursor-pointer hover:bg-primaria-suave/60 focus:bg-primaria-suave/60 focus:outline-none')}
+              className={cn('border-b border-borda/70 transition-colors last:border-0 even:bg-superficie-2/40', onLinha && 'cursor-pointer hover:bg-primaria-suave/50 focus:bg-primaria-suave/50 focus:outline-none')}
             >
               {colunas.map((c) => (
-                <td key={c.titulo} className={cn('px-4 py-2.5 align-middle', c.direita && 'text-right tabular-nums', c.className)}>{c.render(linha)}</td>
+                <td key={c.titulo} className={cn('px-4 py-3 align-middle', c.direita && 'text-right tabular-nums', c.className)}>{c.render(linha)}</td>
               ))}
             </tr>
           ))}
@@ -123,7 +123,7 @@ export function Cartoes({ linhas, chave, onLinha, render }) {
           <button
             type="button"
             onClick={() => onLinha?.(linha)}
-            className="w-full rounded-xl border border-borda bg-superficie p-4 text-left hover:border-primaria/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria"
+            className="w-full rounded-2xl border border-borda/80 bg-superficie p-4 text-left shadow-cartao transition-all hover:-translate-y-0.5 hover:border-primaria/40 hover:shadow-elevado focus:outline-none focus-visible:ring-2 focus-visible:ring-primaria"
           >
             {render(linha)}
           </button>

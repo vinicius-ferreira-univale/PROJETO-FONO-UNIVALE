@@ -87,7 +87,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-074](R-074_2026-11-17_tela-midias.md) | 2026-11-17 | 8.4 | Tela de envio de mídias no atendimento | `58d6f49` |
 | [R-075](R-075_2026-11-17_roteiro-validacao.md) | 2026-11-17 | — | Roteiro de validação por perfil | `d475800` |
 | [R-076](R-076_2026-11-17_documento-reuniao.md) | 2026-11-17 | 1.5 | Documento da reunião: perguntas e validação | `af25ac5` |
-| [R-077](R-077_2026-11-17_dados-demonstracao.md) | 2026-11-17 | — | Dados de demonstração (05_seed_demo.sql) | ver git log |
+| [R-077](R-077_2026-11-17_dados-demonstracao.md) | 2026-11-17 | — | Dados de demonstração (05_seed_demo.sql) | `75363f2` |
+| [R-078](R-078_2026-11-17_visual-cabecalho-modal.md) | 2026-11-17 | 12.1 | Visual moderno: cabeçalho, menu do usuário e janela modal | ver git log |
 
 ## Modelo
 

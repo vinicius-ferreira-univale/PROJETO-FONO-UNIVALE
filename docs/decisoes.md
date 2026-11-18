@@ -120,3 +120,12 @@
   A pasta é criada para atendimento **agendado, realizado ou faltou** (atestado, P7).
 - **Por quê:** são só duas chamadas (token e criar pasta/sessão de upload); a biblioteca oficial é grande e não acrescenta segurança aqui.
   Deixar os dois modos prontos evita esperar a resposta da TI para seguir.
+
+## ADR-18 — Visual moderno: cabeçalho de fora a fora e janela modal no centro (Fase 12)
+- **Decisão (pedido do dono):**
+  - cabeçalho fixo de fora a fora: marca à esquerda; avisos (com contador), tema e menu do usuário (avatar com iniciais, nome, perfil, Minha conta, Sair) à direita;
+  - o menu lateral fica só com a navegação;
+  - a janela modal abre **no centro também no celular** (antes subia de baixo), com fundo escurecido e desfocado (efeito lightbox);
+  - cartões, tabelas, botões e campos com cantos mais arredondados e sombras suaves (tokens `shadow-cartao`, `shadow-elevado`, `shadow-flutuante` no `tailwind.config.js`).
+- **Por quê:** visual mais atual e elegante, e os controles da conta onde as pessoas costumam procurar. Continua só com Tailwind e tema por variáveis.
+- **Fonte:** a pilha usa a Inter, se estiver instalada; senão, a fonte do sistema (Segoe UI, San Francisco, Roboto). A instalação local da Inter (`@fontsource-variable/inter`) ficou para o dono decidir.

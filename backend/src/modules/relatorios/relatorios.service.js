@@ -73,6 +73,16 @@ const relatoriosService = {
     });
   },
 
+  /** Acadêmico (13.4): alunos (carga de pacientes, atendimentos no período) e matrículas por grupo e período. */
+  async academico(usuario, filtros) {
+    const { inicio, fim } = intervalo(filtros);
+    const [alunos, matriculas] = await Promise.all([
+      relatoriosRepository.alunos({ inicio, fim }),
+      relatoriosRepository.matriculasPorGrupo(),
+    ]);
+    return { alunos, matriculas };
+  },
+
   /** Cancelamentos e remarcações com motivo (13.2): mostra a justificativa, então cada um grava VIEW (LGPD). */
   async cancelamentos(usuario, filtros, ctx) {
     const lista = await relatoriosRepository.cancelamentos({

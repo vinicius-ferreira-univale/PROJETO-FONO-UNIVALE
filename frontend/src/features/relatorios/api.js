@@ -60,3 +60,13 @@ export function useRelatorioPacientes(periodo, ativo = true) {
     enabled: ativo,
   });
 }
+
+/** Acadêmico (13.4): { alunos, matriculas }. */
+export function useRelatorioAcademico(periodo, ativo = true) {
+  return useQuery({
+    queryKey: ['relatorios', 'academico', periodo],
+    queryFn: async () => (await api.get('/relatorios/academico', periodo)).data,
+    placeholderData: keepPreviousData,
+    enabled: ativo,
+  });
+}

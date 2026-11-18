@@ -113,7 +113,8 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-100](R-100_2026-11-18_documentacao-banco-atualizada.md) | 2026-11-18 | manutenção | Dicionário, DER, matriz de permissões e README do banco atualizados (schema + migrações) | 8b87b3b |
 | [R-101](R-101_2026-11-18_seletor-janela-agenda-equipe-matricula.md) | 2026-11-18 | 12.15b | Escolha por janela em Novo atendimento, Equipe e Matrícula; Esc fecha só a janela de cima | 9bd3ff5 |
 | [R-102](R-102_2026-11-18_relatorios-atendimentos-agrupados.md) | 2026-11-18 | 13.2 | Relatórios de atendimentos: por clínica, professor, dia/horário, cancelamentos com motivo | d83ba72 |
-| [R-103](R-103_2026-11-18_relatorios-pacientes.md) | 2026-11-18 | 13.3 | Relatórios de pacientes: situação, novos, sem atendimento, faixa etária | ver git log |
+| [R-103](R-103_2026-11-18_relatorios-pacientes.md) | 2026-11-18 | 13.3 | Relatórios de pacientes: situação, novos, sem atendimento, faixa etária | 06a3bde |
+| [R-104](R-104_2026-11-18_relatorios-academicos.md) | 2026-11-18 | 13.4 | Relatórios acadêmicos: pacientes por aluno, alunos sem paciente, matrículas por grupo | ver git log |
 
 ## Modelo
 

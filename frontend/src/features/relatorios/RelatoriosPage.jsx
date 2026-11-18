@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router';
 import { Abas, Button, FiltroPeriodo, Icone, Page, PageHeader } from '../../components/ui';
 import { cn } from '../../lib/cn';
+import { AcademicoRelatorio } from './AcademicoRelatorio';
 import { AgrupadoRelatorio } from './AgrupadoRelatorio';
 import { AtendimentosRelatorio } from './AtendimentosRelatorio';
 import { CancelamentosRelatorio } from './CancelamentosRelatorio';
@@ -89,6 +90,7 @@ export default function RelatoriosPage() {
       )}
       {relatorio === 'faltas' && <FaltasRelatorio {...comum} />}
       {relatorio === 'extensionistas' && <ExtensionistasRelatorio {...comum} />}
+      {relatorio.startsWith('academico-') && <AcademicoRelatorio key={relatorio} modo={relatorio.replace('academico-', '')} {...comum} />}
     </Page>
   );
 }

@@ -39,7 +39,7 @@ function Conteudo({ relatorio, periodo, situacao, dias }) {
   if (consulta.isError) return <Alert tom="perigo" titulo="Não foi possível gerar o relatório">{consulta.error.message}</Alert>;
   const dados = consulta.data;
   const ctx = { periodo, situacao, dias };
-  const filtros = [`Período: ${data(periodo.inicio)} a ${data(periodo.fim)}`];
+  const filtros = relatorio.semPeriodo ? ['Todos os períodos letivos'] : [`Período: ${data(periodo.inicio)} a ${data(periodo.fim)}`];
   if (situacao) filtros.push(`Situação: ${SITUACAO_ATENDIMENTO[situacao]?.rotulo || situacao}`);
   if (relatorio.filtroTexto) filtros.push(relatorio.filtroTexto(ctx));
 

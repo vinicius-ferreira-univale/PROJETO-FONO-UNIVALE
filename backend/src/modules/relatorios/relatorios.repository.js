@@ -47,6 +47,45 @@ const relatoriosRepository = {
     );
   },
 
+  /**
+   * Alunos (13.4): grupo(s) com matrícula ativa, pacientes ATIVOS sob responsabilidade (carga) e atendimentos
+   * realizados no período em que participou. Relatório da coordenação (RELATORIO_VER com escopo TODOS).
+   */
+  async alunos({ inicio, fim }) {
+    return db.query(
+      `SELECT al.id_aluno, pe.nome_completo AS aluno, al.ra, al.situacao,
+              (SELECT GROUP_CONCAT(CONCAT(g.grupo, ' (', pl.periodo, ')') ORDER BY pl.data_inicio DESC SEPARATOR ', ')
+                 FROM MATRICULAS m
+                 JOIN GRUPOS g ON g.id_grupo = m.id_grupo
+                 JOIN PERIODOS_LETIVOS pl ON pl.id_periodo_letivo = m.id_periodo_letivo
+                WHERE m.id_aluno = al.id_aluno AND m.situacao = 'ATIVA') AS grupos,
+              (SELECT COUNT(*) FROM PACIENTES_ALUNOS pa
+                 JOIN PACIENTES pc ON pc.id_paciente = pa.id_paciente
+                WHERE pa.id_aluno = al.id_aluno AND pa.responsavel_atual = 1 AND pc.situacao = 'ATIVO') AS pacientes_atuais,
+              (SELECT COUNT(DISTINCT ap.id_atendimento) FROM ATENDIMENTOS_PARTICIPANTES ap
+                 JOIN ATENDIMENTOS a ON a.id_atendimento = ap.id_atendimento
+                WHERE ap.id_aluno = al.id_aluno AND a.situacao = 'REALIZADO'
+                  AND a.data_hora_agendada BETWEEN ? AND ?) AS atendimentos_periodo
+         FROM ALUNOS al
+         JOIN PESSOAS pe ON pe.id_pessoa = al.id_pessoa
+        ORDER BY pe.nome_completo`,
+      [inicio, fim],
+    );
+  },
+
+  /** Matrículas por período letivo e grupo (13.4): ativas e encerradas/canceladas. */
+  async matriculasPorGrupo() {
+    return db.query(
+      `SELECT pl.id_periodo_letivo, pl.periodo, pl.situacao AS situacao_periodo, g.id_grupo, g.grupo,
+              SUM(m.situacao = 'ATIVA') AS ativas, SUM(m.situacao <> 'ATIVA') AS outras
+         FROM MATRICULAS m
+         JOIN GRUPOS g ON g.id_grupo = m.id_grupo
+         JOIN PERIODOS_LETIVOS pl ON pl.id_periodo_letivo = m.id_periodo_letivo
+        GROUP BY pl.id_periodo_letivo, pl.periodo, pl.situacao, pl.data_inicio, g.id_grupo, g.grupo
+        ORDER BY pl.data_inicio DESC, g.grupo`,
+    );
+  },
+
   /** Cancelamentos e remarcações do período (13.2), com o motivo e quem registrou. */
   async cancelamentos({ inicio, fim, escopo }) {
     return db.query(

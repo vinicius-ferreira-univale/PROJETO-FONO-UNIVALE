@@ -83,7 +83,7 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 | Pacientes | Faltas por paciente | ☑️ 8.10 (impressão 13.1) |
 | Pacientes | Por situação (ativo, alta, desligado…) com aluno responsável · novos no período · sem atendimento há X dias · faixa etária | ☑️ 13.3 |
 | Acadêmico | Participação dos extensionistas + substituições | ☑️ 8.11 (impressão 13.1) |
-| Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | 13.4 |
+| Acadêmico | Pacientes por aluno (carga) · matrículas por grupo e período · alunos sem paciente | ☑️ 13.4 |
 | Documentos | Pendências por aluno/professor · tempo até aprovação · anamneses por tipo e inativadas · evoluções atrasadas | 13.5 |
 | BI | Painel do período com gráficos (imprimível) · comparação entre períodos · exportação CSV/Excel (a decidir) | 13.6 |
 
@@ -111,3 +111,14 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
   - **Faltas** (já existia).
 - Clicar no paciente abre a ficha. Todos saem em Imprimir / PDF.
 - As faixas etárias e os prazos de "sem atendimento" são propostas: a clínica pode pedir outros.
+
+## Relatórios acadêmicos (13.4)
+- `GET /api/relatorios/academico?inicio&fim` (`RELATORIO_VER`) → `{ alunos, matriculas }`:
+  - `alunos`: RA, situação, grupos com matrícula ATIVA (com o período), **pacientes ATIVOS sob responsabilidade** e **atendimentos realizados no período** em que participou;
+  - `matriculas`: por período letivo e grupo, quantas ativas e quantas encerradas ou trocadas.
+- Na aba **Acadêmico**:
+  - **Extensionistas** (já existia);
+  - **Pacientes por aluno**: carga, com barras, os mais carregados primeiro;
+  - **Alunos sem paciente**: ativos sem nenhum paciente ativo;
+  - **Matrículas por grupo**: todos os períodos.
+- É relatório da coordenação: conta todos os pacientes, sem o filtro do aluno, porque alunos não têm `RELATORIO_VER`.

@@ -3,8 +3,9 @@
 import { SITUACAO_ATENDIMENTO, SITUACAO_PACIENTE } from '../../lib/dominio';
 import { data, dataHora, idade, nomeCurto, prontuario, texto } from '../../lib/format';
 import { AGRUPAMENTOS, agruparPor, presenca } from './agrupar';
-import { useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
+import { useRelatorioAcademico, useRelatorioAtendimentos, useRelatorioCancelamentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
 import { novosNoPeriodo, porFaixa, porSituacao, semAtendimento } from './pacientes';
+import { alunosSemPaciente, cargaDeAlunos } from './AcademicoRelatorio';
 
 const situacaoTexto = (s) => SITUACAO_ATENDIMENTO[s]?.rotulo || s;
 
@@ -62,6 +63,14 @@ const colunasPacientes = (ultima = 'ultimo') => [
     : { titulo: 'Último atend.', valor: (p) => (p.ultimo_atendimento ? data(p.ultimo_atendimento) : 'nunca') },
   { titulo: 'Próximo', valor: (p) => (p.proximo_atendimento ? data(p.proximo_atendimento) : '—') },
   { titulo: 'Realizados no período', valor: (p) => p.realizados_periodo, direita: true },
+];
+
+const colunasAlunos = [
+  { titulo: 'Aluno', valor: (a) => a.aluno },
+  { titulo: 'RA', valor: (a) => a.ra },
+  { titulo: 'Grupo (período)', valor: (a) => a.grupos || 'sem matrícula ativa' },
+  { titulo: 'Pacientes atuais', valor: (a) => a.pacientes_atuais, direita: true },
+  { titulo: 'Atendimentos no período', valor: (a) => a.atendimentos_periodo, direita: true },
 ];
 
 export const RELATORIOS = [
@@ -254,6 +263,52 @@ export const RELATORIOS = [
         linhas: dados.substituicoes,
       },
     ],
+  },
+  {
+    id: 'academico-carga',
+    grupo: 'academico',
+    rotulo: 'Pacientes por aluno',
+    titulo: 'Pacientes por aluno (carga)',
+    orientacao: 'retrato',
+    useDados: (periodo) => useRelatorioAcademico(periodo, true),
+    resumo: (dados) => [
+      { rotulo: 'Alunos ativos', valor: cargaDeAlunos(dados).length },
+      { rotulo: 'Pacientes sob responsabilidade', valor: cargaDeAlunos(dados).reduce((t, a) => t + a.pacientes_atuais, 0) },
+      { rotulo: 'Alunos sem paciente', valor: alunosSemPaciente(dados).length },
+    ],
+    secoes: (dados) => [{ colunas: colunasAlunos, linhas: cargaDeAlunos(dados) }],
+  },
+  {
+    id: 'academico-sem-paciente',
+    grupo: 'academico',
+    rotulo: 'Alunos sem paciente',
+    titulo: 'Alunos ativos sem paciente',
+    orientacao: 'retrato',
+    useDados: (periodo) => useRelatorioAcademico(periodo, true),
+    resumo: (dados) => [{ rotulo: 'Alunos sem paciente', valor: alunosSemPaciente(dados).length }],
+    secoes: (dados) => [{ colunas: colunasAlunos, linhas: alunosSemPaciente(dados) }],
+  },
+  {
+    id: 'academico-matriculas',
+    grupo: 'academico',
+    rotulo: 'Matrículas por grupo',
+    titulo: 'Matrículas por período letivo e grupo',
+    orientacao: 'retrato',
+    semPeriodo: true,
+    useDados: (periodo) => useRelatorioAcademico(periodo, true),
+    resumo: (dados) => [
+      { rotulo: 'Matrículas ativas', valor: dados.matriculas.reduce((t, m) => t + m.ativas, 0) },
+      { rotulo: 'Encerradas/trocadas', valor: dados.matriculas.reduce((t, m) => t + m.outras, 0) },
+    ],
+    secoes: (dados) => [{
+      colunas: [
+        { titulo: 'Período', valor: (m) => m.periodo },
+        { titulo: 'Grupo', valor: (m) => m.grupo },
+        { titulo: 'Ativas', valor: (m) => m.ativas, direita: true },
+        { titulo: 'Encerradas/trocadas', valor: (m) => m.outras, direita: true },
+      ],
+      linhas: dados.matriculas,
+    }],
   },
 ];
 

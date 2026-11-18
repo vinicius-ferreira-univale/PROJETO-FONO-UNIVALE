@@ -87,3 +87,16 @@ export function texto(valor) {
 export function plural(n, singular, pluralTexto = `${singular}s`) {
   return `${n} ${n === 1 ? singular : pluralTexto}`;
 }
+
+/** 1536 → '1,5 KB' · 734003200 → '700 MB' */
+export function tamanhoArquivo(bytes) {
+  const n = Number(bytes) || 0;
+  const unidades = ['bytes', 'KB', 'MB', 'GB'];
+  let i = 0;
+  let v = n;
+  while (v >= 1024 && i < unidades.length - 1) {
+    v /= 1024;
+    i += 1;
+  }
+  return `${v.toLocaleString('pt-BR', { maximumFractionDigits: i ? 1 : 0 })} ${unidades[i]}`;
+}

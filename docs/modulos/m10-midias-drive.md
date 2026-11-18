@@ -75,6 +75,17 @@ sequenceDiagram
   - Simulado: `url_upload = null`; a tela pula o envio e só confirma.
 - **Trava desligada:** a pasta recebe o id `simulado-<uuid>`, com mensagem no log do servidor. É gravada normalmente no banco, então o fluxo inteiro pode ser testado.
 
+## Tela (8.4)
+- **Onde:** cartão **Mídias** na tela do atendimento, para quem tem `MIDIA_ENVIAR` ou `DOCUMENTO_LER`. Quem só lê vê a pasta e o botão "Abrir pasta no Drive", sem os botões de envio.
+- **Botões:** Tirar foto, Gravar vídeo e Gravar áudio (abrem a câmera ou o gravador do celular) e Escolher arquivos (vários de uma vez).
+- **Envio** (`lib/envioResumivel.js`):
+  - um arquivo por vez, em partes de 8 MB, com barra de progresso;
+  - se a internet cair, aparece **Retomar**, que pergunta ao Google até onde chegou e continua dali;
+  - sessão expirada: pede para enviar de novo.
+- **Conferido antes de enviar:** tipo (só foto, áudio ou vídeo; deduz pela extensão quando o celular não informa) e tamanho (até 2 GB).
+- **Modo de teste:** aviso amarelo quando a trava está desligada. A pasta aparece como "simulada" e nenhum arquivo sai do aparelho.
+- **Limite:** o "Retomar" funciona enquanto a tela estiver aberta. Se fechar o app no meio, é preciso escolher o arquivo de novo, porque o navegador não guarda o arquivo.
+
 ## Requisitos
 
 | ID | Requisito | Prior. |

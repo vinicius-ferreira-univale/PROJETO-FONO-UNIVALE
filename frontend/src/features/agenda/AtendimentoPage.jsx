@@ -10,6 +10,7 @@ import { useAcoesAtendimento, useAtendimento } from './api';
 import { EscolherClinicas } from './EscolherClinicas';
 import { EquipeAtendimento } from './EquipeAtendimento';
 import { AlertaFaltas, Realizar, RegistrarFalta } from './SessaoAtendimento';
+import { MidiasAtendimento } from '../midias/MidiasAtendimento';
 import { EvolucaoEditor } from '../evolucoes/EvolucaoEditor';
 import { PtdEditor } from '../ptds/PtdEditor';
 
@@ -183,6 +184,7 @@ export default function AtendimentoPage() {
         </Card>
 
         <EquipeAtendimento atendimento={a} podeGerenciar={pode('EQUIPE_GERENCIAR')} />
+        {(pode('MIDIA_ENVIAR') || pode('DOCUMENTO_LER')) && <MidiasAtendimento atendimento={a} podeEnviar={pode('MIDIA_ENVIAR')} />}
       </div>
 
       {pode('DOCUMENTO_LER') && (

@@ -11,6 +11,7 @@
 | [01_schema.sql](01_schema.sql) | Cria o banco inteiro + catálogo de perfis e permissões. **Fonte da verdade.** Só em banco novo/vazio. |
 | [02_seed_dev.sql](02_seed_dev.sql) | Dados **fictícios** para desenvolvimento (senhas `TROCAR_HASH`). |
 | [04_senhas_dev.sql](04_senhas_dev.sql) | Senha de desenvolvimento **`123456`** para os 6 usuários do seed. Gerado por `npm run senha -w backend -- seed "<senha>"`. Só desenvolvimento. |
+| [05_seed_demo.sql](05_seed_demo.sql) | Dados de **demonstração** (fictícios) para apresentar o sistema: 8 pacientes, ~28 atendimentos com datas **relativas ao dia da execução**, evoluções em todos os status, PTD/PTG, avisos. Novos logins com senha `123456`. Tem bloco para remover. Só desenvolvimento/apresentação. |
 | [03_consultas_apoio.sql](03_consultas_apoio.sql) | Consultas de referência C1–C8 (permissões, faltas, folha de evolução, extensionistas, pendências, Drive, notificações) usadas pela API. |
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Todas as tabelas, colunas, chaves, regras e índices. **Gerado** a partir do schema. |
 | [der.mmd](der.mmd) | Diagrama entidade-relacionamento (Mermaid). **Gerado** a partir do schema. |
@@ -30,6 +31,7 @@ mysql -u root -p < database/01_schema.sql        # banco vazio
 mysql -u root -p < database/02_seed_dev.sql      # só em desenvolvimento
 mysql -u root -p < database/04_senhas_dev.sql    # só em desenvolvimento: senha 123456 para todos
 mysql -u root -p < database/03_consultas_apoio.sql   # opcional: confere as consultas
+mysql -u root -p < database/05_seed_demo.sql      # opcional: dados de demonstração (rodar perto da apresentação)
 ```
 
 ### Recriar o banco de desenvolvimento

@@ -7,6 +7,7 @@
 ## Antes de começar
 - Banco local com `01_schema.sql`, `02_seed_dev.sql`, `03_consultas_apoio.sql`, `04_senhas_dev.sql` e as migrações de `database/migrations/APPROVED/`.
   **Execute também a 002** (em `PENDING/`), para a rodada da secretária.
+- Opcional, para ter agenda e documentos com cara de dia a dia: `database/05_seed_demo.sql` (datas relativas ao dia em que for executado).
 - `npm run dev:back` e `npm run dev:front`; abrir o endereço que o Vite mostrar.
 - **Dados fictícios** (nunca usar paciente real — LGPD). Senha de todos: `123456`.
 

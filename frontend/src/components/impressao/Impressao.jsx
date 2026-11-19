@@ -38,6 +38,7 @@ export function Folha({ orientacao = 'retrato', className, children }) {
   const paisagem = orientacao === 'paisagem';
   return (
     <section
+      data-folha={orientacao}
       className={cn(
         'mx-auto mb-4 bg-papel p-[10mm] text-[12px] leading-snug text-tinta shadow-lg',
         paisagem ? 'w-a4-paisagem min-h-a4-paisagem [page:paisagem]' : 'w-a4 min-h-a4',

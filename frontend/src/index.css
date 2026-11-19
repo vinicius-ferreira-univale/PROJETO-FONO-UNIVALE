@@ -78,5 +78,8 @@
   @page paisagem { size: A4 landscape; margin: 10mm; }
 
   html, body { background: #fff !important; }
+  /* Com folha deitada, o documento todo fica na página "paisagem": sem isso, o fim da moldura volta para a
+     página padrão (em pé) e o navegador abre uma folha em branco no final. */
+  body:has([data-folha="paisagem"]) { page: paisagem; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

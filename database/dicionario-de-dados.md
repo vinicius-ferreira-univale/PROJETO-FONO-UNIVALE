@@ -1,6 +1,6 @@
 # Dicionário de dados
 
-> **Gerado a partir de [01_schema.sql](01_schema.sql) + migrações executadas** (`migrations/APPROVED/`: 001, 002, 003, 004, 005, 006, 007, 008). Não editar à mão: depois de cada migração executada, rode `python database/gerar_documentacao.py`.
+> **Gerado a partir de [01_schema.sql](01_schema.sql) + migrações executadas** (`migrations/APPROVED/`: 001, 002, 003, 004, 005, 006, 007, 008, 009). Não editar à mão: depois de cada migração executada, rode `python database/gerar_documentacao.py`.
 > Diagrama: [der.mmd](der.mmd). Regras de negócio de cada tabela: [docs/modulos/](../docs/modulos/). Índice geral: [docs/SPEC.md](../docs/SPEC.md).
 
 ## Visão por grupos
@@ -18,6 +18,7 @@
 | [`PERFIS`](#perfis) | Perfis de acesso: PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO. |
 | [`PERMISSOES`](#permissoes) | Catálogo de ações com código fixo. |
 | [`PERFIS_PERMISSOES`](#perfis_permissoes) | Permissões de cada perfil, com escopo TODOS/VINCULADOS. Sem linha = negado. |
+| [`PESSOAS_PERFIS`](#pessoas_perfis) | Perfis extras dados a uma pessoa (ex.: TECNICO), somados ao perfil da categoria. Só por SQL (migração 009). |
 
 ### Acadêmico
 | Tabela | Para que serve |
@@ -327,7 +328,7 @@ Chave/valor (ex.: `drive_pasta_raiz_id`, `vivver_url`).
 |---|---|---|---|---|
 | `id_configuracao` **PK** | INT | não | auto_increment | Identificador do registro. |
 | `chave` | VARCHAR(100) | não |  | Nome da configuração. |
-| `valor` | VARCHAR(1000) | não |  | Valor da configuração. |
+| `valor` | TEXT | não |  | Valor da configuração. |
 | `descricao` | VARCHAR(255) | sim |  | Descrição para as telas. |
 | `id_pessoa_alteracao` **FK** | INT | sim |  | `PESSOAS` — quem alterou. |
 | `data_hora_alteracao` | DATETIME | não | CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | Quando foi alterado. |
@@ -792,6 +793,32 @@ Dados comuns de todas as pessoas; `tipo_pessoa` define a única categoria.
 
 - `chk_pessoas_cpf`: `cpf IS NULL OR CHAR_LENGTH(cpf) = 11`
 - `chk_pessoas_tipo_pessoa`: `tipo_pessoa IN ('PROFESSOR', 'ALUNO', 'FUNCIONARIO', 'PACIENTE', 'RESPONSAVEL')`
+
+### PESSOAS_PERFIS
+
+Perfis extras dados a uma pessoa (ex.: TECNICO), somados ao perfil da categoria. Só por SQL (migração 009).
+
+| Coluna | Tipo | Nulo | Padrão / extra | Observação |
+|---|---|---|---|---|
+| `id_pessoa_perfil` **PK** | INT | não | auto_increment | Identificador do registro. |
+| `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
+| `id_perfil` **FK** | INT | não |  | `PERFIS`. |
+| `id_pessoa_concessao` **FK** | INT | sim |  | quem concedeu (NULL = carga por SQL) |
+| `data_hora_concessao` | DATETIME | não | CURRENT_TIMESTAMP | Quando o perfil foi concedido. |
+
+**Chaves estrangeiras**
+
+- `id_pessoa` → `PESSOAS.id_pessoa` (ON DELETE CASCADE, ON UPDATE RESTRICT) — `fk_pessoas_perfis_pessoas`
+- `id_perfil` → `PERFIS.id_perfil` (ON DELETE CASCADE, ON UPDATE RESTRICT) — `fk_pessoas_perfis_perfis`
+- `id_pessoa_concessao` → `PESSOAS.id_pessoa` (ON DELETE SET NULL, ON UPDATE RESTRICT) — `fk_pessoas_perfis_pessoas_concessao`
+
+**Unicidade**
+
+- `uk_pessoas_perfis_pessoa_perfil`: (id_pessoa, id_perfil)
+
+**Índices**
+
+- `idx_pessoas_perfis_perfil`: (id_perfil)
 
 ### PROFESSORES
 

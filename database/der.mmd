@@ -39,6 +39,8 @@ erDiagram
     PERMISSOES ||--o{ PERFIS_PERMISSOES : "permissao"
     CLINICAS ||--o{ CLINICAS_EXAMES : "clinica"
     EXAMES ||--o{ CLINICAS_EXAMES : "exame"
+    PESSOAS ||--o{ PESSOAS_PERFIS : "pessoa"
+    PERFIS ||--o{ PESSOAS_PERFIS : "perfil"
 
     PESSOAS {
         int id_pessoa PK
@@ -260,7 +262,7 @@ erDiagram
     CONFIGURACOES {
         int id_configuracao PK
         varchar chave UK
-        varchar valor
+        text valor
         varchar descricao
         int id_pessoa_alteracao FK
         datetime data_hora_alteracao
@@ -333,4 +335,11 @@ erDiagram
         int id_clinica_exame PK
         int id_clinica FK
         int id_exame FK
+    }
+    PESSOAS_PERFIS {
+        int id_pessoa_perfil PK
+        int id_pessoa FK
+        int id_perfil FK
+        int id_pessoa_concessao FK
+        datetime data_hora_concessao
     }

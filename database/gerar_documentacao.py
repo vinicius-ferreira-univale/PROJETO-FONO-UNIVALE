@@ -150,9 +150,12 @@ for m in re.finditer(r'ALTER TABLE (\w+)\s+(.*?);', sql_sem_comentarios, re.S):
         if mc:
             (t['chk'] if mc.group(2) == 'CHECK' else t['uk']).append((mc.group(1), re.sub(r'\s+', ' ', mc.group(3))))
 
-for m in re.finditer(r'ALTER TABLE (\w+)\s+ADD CONSTRAINT (\w+)\s+FOREIGN KEY \((\w+)\)\s+REFERENCES (\w+)\s*\((\w+)\)\s+ON DELETE (SET NULL|\w+)\s+ON UPDATE (\w+)', sql_sem_comentarios):
-    tab, nome, col, rt, rc, od, ou = m.groups()
-    tabelas[tab]['fk'].append(dict(nome=nome, col=col, rt=rt, rc=rc, od=od, ou=ou))
+# Um ALTER TABLE pode trazer várias FKs separadas por vírgula (ex.: migração 009): lê todas do comando.
+for m in re.finditer(r'ALTER TABLE (\w+)\s+(ADD CONSTRAINT \w+\s+FOREIGN KEY[^;]*);', sql_sem_comentarios):
+    tab = m.group(1)
+    for f in re.finditer(r'ADD CONSTRAINT (\w+)\s+FOREIGN KEY \((\w+)\)\s+REFERENCES (\w+)\s*\((\w+)\)\s+ON DELETE (SET NULL|\w+)\s+ON UPDATE (\w+)', m.group(2)):
+        nome, col, rt, rc, od, ou = f.groups()
+        tabelas[tab]['fk'].append(dict(nome=nome, col=col, rt=rt, rc=rc, od=od, ou=ou))
 
 views = []
 for m in re.finditer(r'((?:--[^\n]*\n)*)CREATE VIEW (\w+) AS', sql):
@@ -161,7 +164,7 @@ for m in re.finditer(r'((?:--[^\n]*\n)*)CREATE VIEW (\w+) AS', sql):
 
 # ---------------------------------------------------------------- dicionário
 grupos = [
-    ('Pessoas e acesso', ['PESSOAS', 'PROFESSORES', 'ALUNOS', 'FUNCIONARIOS', 'PACIENTES', 'RESPONSAVEIS', 'RESPONSAVEIS_PACIENTES', 'PERFIS', 'PERMISSOES', 'PERFIS_PERMISSOES']),
+    ('Pessoas e acesso', ['PESSOAS', 'PROFESSORES', 'ALUNOS', 'FUNCIONARIOS', 'PACIENTES', 'RESPONSAVEIS', 'RESPONSAVEIS_PACIENTES', 'PERFIS', 'PERMISSOES', 'PERFIS_PERMISSOES', 'PESSOAS_PERFIS']),
     ('Acadêmico', ['PERIODOS_LETIVOS', 'GRUPOS', 'MATRICULAS']),
     ('Pacientes e atendimentos', ['PACIENTES_ALUNOS', 'PACIENTES_SITUACOES_HISTORICOS', 'CLINICAS', 'EXAMES', 'CLINICAS_EXAMES', 'ATENDIMENTOS', 'ATENDIMENTOS_CLINICAS', 'ATENDIMENTOS_PARTICIPANTES']),
     ('Documentos clínicos', ['EVOLUCOES', 'EVOLUCOES_HISTORICOS', 'MODELOS_TEXTO', 'PTDS', 'PTGS', 'ANAMNESES']),
@@ -178,6 +181,7 @@ descr = {
     'PERFIS': 'Perfis de acesso: PROFESSOR, COORDENADOR, ALUNO, FUNCIONARIO.',
     'PERMISSOES': 'Catálogo de ações com código fixo.',
     'PERFIS_PERMISSOES': 'Permissões de cada perfil, com escopo TODOS/VINCULADOS. Sem linha = negado.',
+    'PESSOAS_PERFIS': 'Perfis extras dados a uma pessoa (ex.: TECNICO), somados ao perfil da categoria. Só por SQL (migração 009).',
     'PERIODOS_LETIVOS': 'Semestres (ex.: 2026/2).',
     'GRUPOS': 'Grupos de alunos (só organização).',
     'MATRICULAS': 'Aluno em um grupo num período; um grupo ATIVO por aluno por período.',
@@ -272,6 +276,8 @@ glossario = {
     'data_hora_agendada': 'Data e hora marcadas para o atendimento.',
     'data_hora_atendimento': 'Data e hora em que o atendimento de fato ocorreu.',
     'data_hora_alteracao': 'Quando foi alterado.',
+    'data_hora_concessao': 'Quando o perfil foi concedido.',
+    'id_perfil': 'Perfil (`PERFIS`).',
     'data_hora_aprovacao': 'Quando foi aprovado.',
     'data_hora_cadastro': 'Quando foi cadastrado.',
     'data_hora_criacao': 'Quando foi criado.',

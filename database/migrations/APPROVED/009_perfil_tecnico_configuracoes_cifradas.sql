@@ -3,8 +3,8 @@
 -- Título:        Perfil TECNICO (por pessoa) e configurações longas/cifradas (credenciais do Google)
 -- Etapa / ref.:  13.14 / R-117
 -- Proposta em:   2026-11-19
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-19 (dono; o passo 5 foi refeito à parte com o e-mail de login do dono) | produção: PENDENTE
 -- Motivo:        Decisão do dono (19/11, ADR-32): o responsável técnico configura o Google Drive (credenciais e trava
 --                de envio real) DENTRO do sistema, sem editar o .env. Credenciais ficam no banco CIFRADAS (AES-256,
 --                chave CONFIG_CHAVE só no .env). Só quem tem o perfil TECNICO vê e altera.

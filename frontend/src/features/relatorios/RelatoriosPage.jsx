@@ -5,12 +5,14 @@ import { AcademicoRelatorio } from './AcademicoRelatorio';
 import { AgrupadoRelatorio } from './AgrupadoRelatorio';
 import { AtendimentosRelatorio } from './AtendimentosRelatorio';
 import { CancelamentosRelatorio } from './CancelamentosRelatorio';
+import { DocumentosRelatorio } from './DocumentosRelatorio';
 import { GRUPOS, RELATORIOS, relatorioPorId } from './catalogo';
 import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
 import { PacientesRelatorio } from './PacientesRelatorio';
 import { PainelPeriodoRelatorio } from './PainelPeriodoRelatorio';
 import { semestreAtual } from './periodo';
+import { RelatorioTabela } from './RelatorioTabela';
 
 /**
  * Relatórios (Fase 13): abas por grupo (Atendimentos, Pacientes, Acadêmico) e, dentro de cada uma, etiquetas com os
@@ -27,6 +29,8 @@ export default function RelatoriosPage() {
   const situacao = params.get('situacao') || '';
   const dias = Number(params.get('dias')) || 90;
   const doGrupo = RELATORIOS.filter((r) => r.grupo === atual.grupo);
+  // Tabela (o mesmo que sai na impressão) é o padrão; "Gráficos e detalhes" mostra as telas com gráficos e links.
+  const verGraficos = params.get('ver') === 'graficos';
 
   function mudar(chave, valor) {
     const novos = new URLSearchParams(params);
@@ -43,6 +47,21 @@ export default function RelatoriosPage() {
     if (relatorio === 'pacientes-sem-atendimento') p.set('dias', String(dias));
     navegar(`/imprimir/relatorios?${p}`);
   }
+
+  const botaoVisao = (graficos, texto) => (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={verGraficos === graficos}
+      onClick={() => mudar('ver', graficos ? 'graficos' : '')}
+      className={cn(
+        'rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors',
+        verGraficos === graficos ? 'bg-primaria text-primaria-texto shadow-cartao' : 'text-texto-suave hover:text-primaria',
+      )}
+    >
+      {texto}
+    </button>
+  );
 
   const filtroPeriodo = <FiltroPeriodo inicio={periodo.inicio} fim={periodo.fim} onMudar={mudar} />;
   const comum = { periodo, periodoValido, filtroPeriodo };
@@ -79,21 +98,35 @@ export default function RelatoriosPage() {
           ))}
         </div>
       )}
-      {relatorio === 'visao-painel' && <PainelPeriodoRelatorio {...comum} />}
-      {relatorio === 'atendimentos' && <AtendimentosRelatorio {...comum} situacao={situacao} onSituacao={(v) => mudar('situacao', v)} />}
-      {relatorio === 'por-clinica' && <AgrupadoRelatorio {...comum} tipos={['clinica']} chaveVisao="relatorio-por-clinica" />}
-      {relatorio === 'por-professor' && <AgrupadoRelatorio {...comum} tipos={['professor']} chaveVisao="relatorio-por-professor" />}
-      {relatorio === 'dia-horario' && (
+      <div className="mb-4 inline-flex gap-1 rounded-xl border border-borda bg-superficie p-1" role="radiogroup" aria-label="Como ver o relatório">
+        {botaoVisao(false, 'Tabela (como sai na impressão)')}
+        {botaoVisao(true, 'Gráficos e detalhes')}
+      </div>
+      {!verGraficos && (
+        <RelatorioTabela
+          relatorio={atual}
+          {...comum}
+          situacao={situacao}
+          onSituacao={(v) => mudar('situacao', v)}
+          dias={dias}
+          onDias={(d) => mudar('dias', String(d))}
+        />
+      )}
+      {verGraficos && relatorio === 'visao-painel' && <PainelPeriodoRelatorio {...comum} />}
+      {verGraficos && relatorio === 'atendimentos' && <AtendimentosRelatorio {...comum} situacao={situacao} onSituacao={(v) => mudar('situacao', v)} />}
+      {verGraficos && relatorio === 'por-clinica' && <AgrupadoRelatorio {...comum} tipos={['clinica']} chaveVisao="relatorio-por-clinica" />}
+      {verGraficos && relatorio === 'por-professor' && <AgrupadoRelatorio {...comum} tipos={['professor']} chaveVisao="relatorio-por-professor" />}
+      {verGraficos && relatorio === 'dia-horario' && (
         <AgrupadoRelatorio {...comum} tipos={['dia', 'horario']} chaveVisao="relatorio-dia-horario" titulos={{ dia: 'Por dia da semana', horario: 'Por horário' }} />
       )}
-      {relatorio === 'cancelamentos' && <CancelamentosRelatorio {...comum} />}
-      {relatorio.startsWith('pacientes-') && (
+      {verGraficos && relatorio === 'cancelamentos' && <CancelamentosRelatorio {...comum} />}
+      {verGraficos && relatorio.startsWith('pacientes-') && (
         <PacientesRelatorio key={relatorio} modo={relatorio.replace('pacientes-', '')} {...comum} dias={dias} onDias={(d) => mudar('dias', String(d))} />
       )}
-      {relatorio === 'faltas' && <FaltasRelatorio {...comum} />}
-      {relatorio === 'extensionistas' && <ExtensionistasRelatorio {...comum} />}
-      {relatorio.startsWith('documentos-') && <DocumentosRelatorio key={relatorio} modo={relatorio.slice(11)} {...comum} />}
-      {relatorio.startsWith('academico-') && <AcademicoRelatorio key={relatorio} modo={relatorio.replace('academico-', '')} {...comum} />}
+      {verGraficos && relatorio === 'faltas' && <FaltasRelatorio {...comum} />}
+      {verGraficos && relatorio === 'extensionistas' && <ExtensionistasRelatorio {...comum} />}
+      {verGraficos && relatorio.startsWith('documentos-') && <DocumentosRelatorio key={relatorio} modo={relatorio.slice(11)} {...comum} />}
+      {verGraficos && relatorio.startsWith('academico-') && <AcademicoRelatorio key={relatorio} modo={relatorio.replace('academico-', '')} {...comum} />}
     </Page>
   );
 }

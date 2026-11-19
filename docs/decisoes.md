@@ -224,3 +224,6 @@
   - o **PDF** sai do próprio navegador ("Salvar como PDF" na janela de impressão), **sem biblioteca nova**, como as outras impressões (RNF09);
   - período dos relatórios: até 400 dias; a Agenda continua com até 62.
 - **A decidir com o dono:** prioridade das etapas 13.2–13.6 e se haverá exportação CSV/Excel (para BI externo, ex.: Power BI).
+- **Complemento (dono, 19/11 — 13.7):**
+  - a tela mostra primeiro a **tabela igual à folha** (montada pelo mesmo catálogo); gráficos e cartões ficam em "Gráficos e detalhes";
+  - na folha, quem imprime escolhe **em pé (retrato) ou deitada (paisagem)**; o catálogo só sugere a orientação inicial.

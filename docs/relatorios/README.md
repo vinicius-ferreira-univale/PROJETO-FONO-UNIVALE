@@ -118,6 +118,7 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-105](R-105_2026-11-18_relatorios-documentos.md) | 2026-11-18 | 13.5 | Relatórios de documentos: pendências, tempo até aprovação, anamneses, evoluções atrasadas | 8f77418 |
 | [R-106](R-106_2026-11-18_bi-painel-periodo.md) | 2026-11-18 | 13.6 | BI: painel do período comparado ao anterior, gráfico mensal e rankings | a044b7a |
 | [R-107](R-107_2026-11-18_roteiro-validacao-rodada-6.md) | 2026-11-18 | apoio | Roteiro de validação: rodada 6 com as entregas de 18/11 | ver git log |
+| [R-108](R-108_2026-11-19_relatorios-tabela-na-tela-e-orientacao.md) | 2026-11-19 | 13.7 | Relatórios: tabela na tela igual à impressão, folha em pé/deitada, sem folha em branco | ver git log |
 
 ## Modelo
 

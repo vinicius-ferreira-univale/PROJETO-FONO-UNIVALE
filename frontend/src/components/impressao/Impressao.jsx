@@ -12,7 +12,7 @@ export function LayoutImpressao() {
   const navegar = useNavigate();
   return (
     <RotaProtegida>
-      <div className="min-h-tela bg-superficie-2 print:bg-papel">
+      <div className="min-h-tela bg-superficie-2 print:min-h-0 print:bg-papel">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-borda bg-superficie px-4 py-2 pt-seguro-topo print:hidden">
           <Button variante="fantasma" onClick={() => navegar(-1)}>Voltar</Button>
           <p className="hidden text-sm text-texto-suave sm:block">Confira a folha e use "Imprimir" (ou salve como PDF).</p>

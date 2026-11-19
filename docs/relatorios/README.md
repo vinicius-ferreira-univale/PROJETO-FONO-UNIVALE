@@ -121,6 +121,7 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-108](R-108_2026-11-19_relatorios-tabela-na-tela-e-orientacao.md) | 2026-11-19 | 13.7 | Relatórios: tabela na tela igual à impressão, folha em pé/deitada, sem folha em branco | ver git log |
 | [R-109](R-109_2026-11-19_impressao-sem-folha-em-branco.md) | 2026-11-19 | 13.7 | Impressão: fim da folha em branco nas folhas deitadas | ver git log |
 | [R-110](R-110_2026-11-19_relatorios-escolher-colunas.md) | 2026-11-19 | 13.8 | Relatórios: escolher colunas por caixinhas; responsáveis, contatos e equipe nos dados | ver git log |
+| [R-111](R-111_2026-11-19_agendar-ra-opcional-orientacao-impressao.md) | 2026-11-19 | 13.9 | Agendar pela ficha, RA opcional (migração 007), professor agenda (008, opcional), orientação em todas as impressões | ver git log |
 
 ## Modelo
 

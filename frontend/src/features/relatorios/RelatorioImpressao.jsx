@@ -1,5 +1,4 @@
 import { useSearchParams } from 'react-router';
-import { cn } from '../../lib/cn';
 import { CabecalhoClinica, Folha } from '../../components/impressao/Impressao';
 import { Alert, LoadingState } from '../../components/ui';
 import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
@@ -73,47 +72,15 @@ function Conteudo({ relatorio, periodo, situacao, dias, orientacao, colunas }) {
 }
 
 /** /imprimir/relatorios?relatorio=…&inicio=…&fim=…&situacao=… — impressão e PDF ("Salvar como PDF" na janela de impressão). */
-/** Escolha de retrato/paisagem antes de imprimir (a janela de impressão segue a folha escolhida). */
-function EscolherOrientacao({ orientacao, onMudar }) {
-  const botao = (valor, texto) => (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={orientacao === valor}
-      onClick={() => onMudar(valor)}
-      className={cn(
-        'rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors',
-        orientacao === valor ? 'bg-primaria text-primaria-texto shadow-cartao' : 'text-texto-suave hover:text-primaria',
-      )}
-    >
-      {texto}
-    </button>
-  );
-  return (
-    <div className="mx-auto mb-4 flex w-fit flex-wrap items-center gap-2 print:hidden">
-      <span className="text-sm text-texto-suave">Folha:</span>
-      <div className="inline-flex gap-1 rounded-xl border border-borda bg-superficie p-1" role="radiogroup" aria-label="Orientação da folha">
-        {botao('retrato', 'Em pé (retrato)')}
-        {botao('paisagem', 'Deitada (paisagem)')}
-      </div>
-    </div>
-  );
-}
-
 export default function RelatorioImpressao() {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const padrao = semestreAtual();
   const relatorio = relatorioPorId(params.get('relatorio'));
   const periodo = { inicio: params.get('inicio') || padrao.inicio, fim: params.get('fim') || padrao.fim };
-  const orientacao = params.get('orientacao') === 'retrato' || params.get('orientacao') === 'paisagem' ? params.get('orientacao') : relatorio.orientacao;
-  function mudarOrientacao(valor) {
-    const novos = new URLSearchParams(params);
-    novos.set('orientacao', valor);
-    setParams(novos, { replace: true });
-  }
+  // A orientação sugerida pelo catálogo; quem imprime troca na barra de cima (LayoutImpressao).
+  const orientacao = relatorio.orientacao;
   return (
     <>
-      <EscolherOrientacao orientacao={orientacao} onMudar={mudarOrientacao} />
       <Conteudo key={relatorio.id} relatorio={relatorio} periodo={periodo} situacao={params.get('situacao') || ''} dias={Number(params.get('dias')) || 90} orientacao={orientacao} colunas={params.get('colunas') || ''} />
     </>
   );

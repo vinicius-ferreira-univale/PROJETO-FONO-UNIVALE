@@ -55,7 +55,7 @@ export function MembroForm({ membro, tipoInicial, onFechar }) {
           </Field>
         )}
         <Field rotulo="Nome completo" obrigatorio erro={porCampo.nome_completo}><Input {...campo('nome_completo')} maxLength={100} /></Field>
-        {tipo === 'ALUNO' && <Field rotulo="RA" obrigatorio erro={porCampo.ra}><Input {...campo('ra')} maxLength={30} inputMode="numeric" /></Field>}
+        {tipo === 'ALUNO' && <Field rotulo="RA" erro={porCampo.ra} ajuda="Opcional. Pode ser preenchido depois."><Input {...campo('ra')} maxLength={30} inputMode="numeric" /></Field>}
         {tipo === 'PROFESSOR' && <Field rotulo="Registro CRFa" erro={porCampo.registro_crfa} ajuda="Ex.: CRFa 6-00001"><Input {...campo('registro_crfa')} maxLength={20} /></Field>}
         {tipo === 'FUNCIONARIO' && <Field rotulo="Cargo" obrigatorio erro={porCampo.cargo} ajuda="Ex.: Secretária"><Input {...campo('cargo')} maxLength={50} /></Field>}
         <div className="grid gap-3 sm:grid-cols-2">

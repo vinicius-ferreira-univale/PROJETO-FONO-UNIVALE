@@ -214,6 +214,7 @@ Catálogo proposto em [m12-relatorios.md](modulos/m12-relatorios.md#catálogo-pr
 | 13.6b | Exportação **CSV/Excel** dos relatórios (para BI externo, ex.: Power BI) — aguarda decisão do dono (LGPD: dados de pacientes saem do sistema) | Front | ADR-28 | ⏳ decisão | — |
 | 13.7 | Relatórios: tabela na tela igual à folha (padrão) + "Gráficos e detalhes"; folha em pé ou deitada; sem folha em branco | Front | ADR-28 | ☑️ | R-108 |
 | 13.8 | Relatórios: escolher colunas (caixinhas; tela e impressão iguais) + dados completos (responsáveis, contatos, equipe do atendimento) | Front + Back | ADR-28 | ☑️ | R-110 |
+| 13.9 | Botão Agendar na ficha; RA do aluno opcional (migração 007); professor agenda/registra falta (migração 008, opcional — P1); em pé/deitada em todas as impressões | Front + Back | ADR-25, ADR-28 | ☑️ (007 e 008 aguardam o dono) | R-111 |
 
 ## Futuro 💭
 - Subpasta do Drive por paciente (P5).

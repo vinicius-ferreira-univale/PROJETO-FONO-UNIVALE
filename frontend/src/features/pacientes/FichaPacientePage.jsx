@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Alert, Badge, Button, Card, CardBody, CardHeader, LoadingState, Page, PageHeader } from '../../components/ui';
 import { SITUACAO_PACIENTE } from '../../lib/dominio';
-import { cpf, data, idade, instagram, prontuario, telefone, texto } from '../../lib/format';
+import { cpf, data, hojeISO, idade, instagram, prontuario, telefone, texto } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { usePaciente } from './api';
 import { PacienteForm } from './PacienteForm';
@@ -11,6 +11,7 @@ import { AlunoResponsavel } from './AlunoResponsavel';
 import { SituacaoPaciente } from './SituacaoPaciente';
 import { PtgEditor } from '../ptgs/PtgEditor';
 import { AnamnesesDoPaciente } from '../anamneses/AnamnesesDoPaciente';
+import { AgendarForm } from '../agenda/AgendarForm';
 
 function Dado({ rotulo, children }) {
   return (
@@ -28,6 +29,7 @@ export default function FichaPacientePage() {
   const { pode } = useSessao();
   const consulta = usePaciente(id);
   const [editando, setEditando] = useState(false);
+  const [agendando, setAgendando] = useState(false);
   const p = consulta.data;
 
   if (consulta.isPending) return <Page><LoadingState /></Page>;
@@ -54,6 +56,7 @@ export default function FichaPacientePage() {
             {pode('DOCUMENTO_LER') && (
               <Button variante="secundaria" onClick={() => navegar(`/imprimir/pacientes/${id}/evolucoes`)}>Folha de evolução</Button>
             )}
+            {pode('ATENDIMENTO_AGENDAR') && p.situacao === 'ATIVO' && <Button onClick={() => setAgendando(true)}>Agendar atendimento</Button>}
             {pode('PACIENTE_CADASTRAR') && <Button variante="secundaria" onClick={() => setEditando(true)}>Editar</Button>}
           </>
         )}
@@ -89,6 +92,14 @@ export default function FichaPacientePage() {
       </div>
 
       {editando && <PacienteForm aberto paciente={p} onFechar={() => setEditando(false)} />}
+      {agendando && (
+        <AgendarForm
+          dataInicial={hojeISO()}
+          pacienteInicial={p}
+          onFechar={() => setAgendando(false)}
+          aoAgendar={(a) => a?.id_atendimento && navegar(`/atendimentos/${a.id_atendimento}`)}
+        />
+      )}
     </Page>
   );
 }

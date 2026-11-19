@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { Outlet, useNavigate, useSearchParams } from 'react-router';
 import { RotaProtegida } from '../../features/auth/RotaProtegida';
 import { cn } from '../../lib/cn';
 import { Button } from '../ui/Button';
@@ -7,21 +7,59 @@ import { Button } from '../ui/Button';
 // Impressões no layout dos modelos oficiais (RNF09, docs/legado/formularios/).
 // Na tela: folha A4 branca sobre fundo cinza, com barra "Voltar / Imprimir". No papel: só a folha.
 
+// Orientação escolhida na barra (?orientacao=retrato|paisagem). Sem escolha, cada folha usa a do seu modelo.
+const Orientacao = createContext(null);
+const ORIENTACOES = ['retrato', 'paisagem'];
+
+/** Em pé / deitada: vale para todas as folhas da página; a janela de impressão segue a folha. */
+function EscolherOrientacao({ atual, onMudar }) {
+  const botao = (valor, texto, curto) => (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={atual === valor}
+      onClick={() => onMudar(valor)}
+      className={cn(
+        'rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors',
+        atual === valor ? 'bg-primaria text-primaria-texto shadow-cartao' : 'text-texto-suave hover:text-primaria',
+      )}
+    >
+      <span className="hidden sm:inline">{texto}</span><span className="sm:hidden">{curto}</span>
+    </button>
+  );
+  return (
+    <div className="inline-flex gap-1 rounded-xl border border-borda bg-superficie p-1" role="radiogroup" aria-label="Orientação da folha">
+      {botao('retrato', 'Em pé (retrato)', 'Em pé')}
+      {botao('paisagem', 'Deitada (paisagem)', 'Deitada')}
+    </div>
+  );
+}
+
 /** Rotas /imprimir/*: exigem login, sem o menu do sistema. */
 export function LayoutImpressao() {
   const navegar = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const escolhida = ORIENTACOES.includes(params.get('orientacao')) ? params.get('orientacao') : null;
+  const [padrao, setPadrao] = useState(null); // a do modelo, informada pela primeira <Folha>
+  function mudar(valor) {
+    const novos = new URLSearchParams(params);
+    novos.set('orientacao', valor);
+    setParams(novos, { replace: true });
+  }
   return (
     <RotaProtegida>
-      <div className="min-h-tela bg-superficie-2 print:min-h-0 print:bg-papel">
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-borda bg-superficie px-4 py-2 pt-seguro-topo print:hidden">
-          <Button variante="fantasma" onClick={() => navegar(-1)}>Voltar</Button>
-          <p className="hidden text-sm text-texto-suave sm:block">Confira a folha e use "Imprimir" (ou salve como PDF).</p>
-          <BotaoImprimir />
+      <Orientacao.Provider value={{ escolhida, registrarPadrao: setPadrao }}>
+        <div className="min-h-tela bg-superficie-2 print:min-h-0 print:bg-papel">
+          <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-borda bg-superficie px-4 py-2 pt-seguro-topo print:hidden">
+            <Button variante="fantasma" onClick={() => navegar(-1)}>Voltar</Button>
+            {padrao && <EscolherOrientacao atual={escolhida || padrao} onMudar={mudar} />}
+            <BotaoImprimir />
+          </div>
+          <div className="overflow-x-auto p-4 print:overflow-visible print:p-0">
+            <Outlet />
+          </div>
         </div>
-        <div className="overflow-x-auto p-4 print:overflow-visible print:p-0">
-          <Outlet />
-        </div>
-      </div>
+      </Orientacao.Provider>
     </RotaProtegida>
   );
 }
@@ -31,10 +69,14 @@ export function BotaoImprimir({ className }) {
 }
 
 /**
- * Folha A4. orientacao="paisagem" para PTD e PTG.
+ * Folha A4. `orientacao` é a do modelo (PTD e PTG: "paisagem"); quem imprime pode trocar na barra (?orientacao=).
  * Várias <Folha> seguidas quebram página entre si.
  */
-export function Folha({ orientacao = 'retrato', className, children }) {
+export function Folha({ orientacao: doModelo = 'retrato', className, children }) {
+  const contexto = useContext(Orientacao);
+  const registrar = contexto?.registrarPadrao;
+  useEffect(() => { registrar?.((atual) => atual || doModelo); }, [registrar, doModelo]);
+  const orientacao = contexto?.escolhida || doModelo;
   const paisagem = orientacao === 'paisagem';
   return (
     <section

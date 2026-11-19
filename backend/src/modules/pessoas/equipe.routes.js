@@ -22,7 +22,7 @@ const senha = z.string().min(8, 'Use pelo menos 8 caracteres.').max(200);
 
 // Campos de cada categoria. Sem .default() (Zod 4 aplica default também no .partial() do PUT).
 const proprios = {
-  ra: campos.textoObrigatorio(30),
+  ra: opcional(z.string().trim().max(30)), // opcional (migração 007): aluno pode ser cadastrado antes de ter RA
   registro_crfa: opcional(z.string().trim().max(20)),
   coordenador: z.boolean(),
   cargo: campos.textoObrigatorio(50),

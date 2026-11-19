@@ -231,3 +231,4 @@
   - quem usa **escolhe as colunas** por caixinhas; a tabela da tela e a folha saem iguais;
   - colunas de dados pessoais (CPF, CNS, contatos) começam desmarcadas;
   - fica a decidir se a lista com esses dados grava registro de acesso por paciente.
+- **Complemento (dono, 19/11 — 13.9):** a escolha **em pé / deitada** vale para **todas** as impressões (evolução, PTD, PTG, anamneses, relatórios). Ela fica na barra de cima; o modelo oficial só define a orientação inicial.

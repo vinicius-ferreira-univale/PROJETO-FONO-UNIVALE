@@ -112,3 +112,10 @@ O modelo guarda a justificativa em texto. Se a clínica quiser guardar o arquivo
 - [ ] Um vídeo grande enviado pelo celular continua depois de uma queda de conexão.
 - [ ] O arquivo não fica gravado no servidor do portal.
 - [ ] Com a trava desligada, nada é criado no Drive.
+
+## Tela Técnico (13.14, ADR-32)
+- Menu Administração → **Técnico** (só o perfil TECNICO).
+- Ali ficam a forma de acesso (conta de serviço ou OAuth), as credenciais (segredos cifrados no banco) e o **Envio real** (trava). O botão **Testar conexão** lê a pasta raiz sem gravar nada.
+- Vale o que foi salvo na tela; o resto vem do `.env`. Mudança vale na hora, sem reiniciar.
+- Conta de serviço exige pasta num **Drive compartilhado**. Com OAuth, serve o "Meu Drive" da conta que autorizou.
+

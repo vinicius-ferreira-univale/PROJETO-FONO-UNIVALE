@@ -158,3 +158,9 @@ A tela **esconde** o que o usuário não pode fazer, mas a garantia é sempre da
 - [ ] [P1–P4](../pendencias.md) — quem agenda/cadastra, quem monta a equipe, se a secretária troca o aluno responsável, quem administra permissões.
 - [ ] [P11](../pendencias.md) — e-mail de login único entre categorias.
 - [ ] [P15](../pendencias.md) — TODOS prevalece sobre VINCULADOS.
+
+## Perfil TECNICO (13.14, migração 009, ADR-32)
+- Perfil **extra por pessoa** (`PESSOAS_PERFIS`), somado ao perfil da categoria (como a coordenação soma ao professor).
+- Tem só `SISTEMA_TECNICO`: configurar a integração com o Google Drive (credenciais e envio real).
+- **Reservado:** não é concedido pela tela Permissões. Para dar ou tirar, usar SQL em `PESSOAS_PERFIS` (ver a migração 009).
+

@@ -33,8 +33,9 @@ com aprovação do professor (evolução, PTD, PTG, anamneses) e mídias no Goog
 5. **Segurança e deploy ficam para a fase pré-deploy** (ver `docs/roadmap.md` e `docs/seguranca.md`). Não bloquear trabalho por isso,
    mas nunca versionar `.env`, credenciais do Google nem arquivos de `docs/infra/`. **Nunca usar dados reais de pacientes em desenvolvimento** (LGPD).
 6. **Google Drive institucional da clínica.** É um sistema externo real. Toda escrita nele (criar pasta, abrir sessão de upload) passa pela
-   trava do cliente da integração (`backend/src/integrations/google-drive/cliente.js`), ligada por `DRIVE_ESCRITA_HABILITADA=true` no `.env`,
-   que **só o dono** liga ou desliga. Desligada, a função simula (registra no banco/log e devolve uma pasta fictícia). O agente nunca contorna a trava.
+   trava do cliente da integração (`backend/src/integrations/google-drive/cliente.js`). Quem liga é **só o dono**, como responsável técnico:
+   na tela **Técnico** (perfil TECNICO, ADR-32) ou por `DRIVE_ESCRITA_HABILITADA=true` no `.env`. Credenciais salvas na tela ficam
+   cifradas com `CONFIG_CHAVE` (só no `.env`). Desligada, a função simula (registra no banco/log e devolve uma pasta fictícia). O agente nunca contorna a trava.
    O Vivver (SUS) **não** tem integração: é só copiar e colar.
 7. Commits: um commit por etapa concluída na branch `desenvolvimento`, sem push. Mensagem `tipo(etapa-x.y): resumo`.
 

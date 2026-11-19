@@ -2,7 +2,7 @@
 // desligada (padrão), nada chega ao Google — a função simula, registra no log e devolve uma pasta fictícia.
 // Nomes de campos iguais aos da API do Google (id, webViewLink, parents, supportsAllDrives).
 const crypto = require('node:crypto');
-const env = require('../../config/env');
+const { configuracaoGoogle } = require('./configuracao');
 const { AppError } = require('../../shared/errors');
 const { tokenDeAcesso } = require('./autenticacao');
 
@@ -34,9 +34,16 @@ const driveCliente = {
   PREFIXO_SIMULADO,
   ehSimulada,
 
-  /** A trava está ligada? (só o dono liga, no .env do servidor) */
-  escritaHabilitada() {
-    return env.driveEscritaHabilitada;
+  /** A trava está ligada? (o técnico liga na tela Técnico; sem isso, vale DRIVE_ESCRITA_HABILITADA do .env) */
+  async escritaHabilitada() {
+    return (await configuracaoGoogle()).escritaHabilitada;
+  },
+
+  /** Teste da tela Técnico (só leitura): obtém o token e lê a pasta raiz. Não grava nada no Drive. */
+  async testarPasta(idPasta) {
+    return chamar(`/files/${encodeURIComponent(idPasta)}?supportsAllDrives=true&fields=id,name,mimeType,driveId,capabilities(canAddChildren)`, {
+      mensagem404: 'A pasta não foi encontrada ou a conta configurada não tem acesso a ela. Compartilhe a pasta com a conta (ou o e-mail da conta de serviço).',
+    });
   },
 
   /**
@@ -44,7 +51,7 @@ const driveCliente = {
    * @returns {Promise<{ id: string, webViewLink: string, simulada: boolean }>}
    */
   async criarPasta({ nome, idPastaPai }) {
-    if (!env.driveEscritaHabilitada) {
+    if (!(await driveCliente.escritaHabilitada())) {
       const id = `${PREFIXO_SIMULADO}${crypto.randomUUID()}`;
       console.info(`[drive] SIMULADO (trava desligada): criar pasta "${nome}" em ${idPastaPai} → ${id}`);
       return { id, webViewLink: `https://drive.google.com/drive/folders/${id}`, simulada: true };
@@ -63,7 +70,7 @@ const driveCliente = {
    * @returns {Promise<{ urlUpload: string|null, simulada: boolean }>}
    */
   async abrirSessaoUpload({ nome, tipoMime, tamanho, idPasta, origem }) {
-    if (!env.driveEscritaHabilitada || ehSimulada(idPasta)) {
+    if (!(await driveCliente.escritaHabilitada()) || ehSimulada(idPasta)) {
       console.info(`[drive] SIMULADO (trava desligada): sessão de upload "${nome}" (${tipoMime}, ${tamanho} bytes) em ${idPasta}`);
       return { urlUpload: null, simulada: true };
     }

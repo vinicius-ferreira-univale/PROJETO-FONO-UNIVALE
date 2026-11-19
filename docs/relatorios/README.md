@@ -127,6 +127,7 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-114](R-114_2026-11-19_mensagem-whatsapp.md) | 2026-11-19 | 13.12 | Mensagem pelo WhatsApp: motivo, consulta e texto pronto em todo número visível; textos configuráveis | ver git log |
 | [R-115](R-115_2026-11-19_suporte-so-apos-login.md) | 2026-11-19 | 13.12b | Contato do suporte e créditos só depois do login (fora da tela de entrada e da rota aberta) | ver git log |
 | [R-116](R-116_2026-11-19_folha-relatorio-cabe-na-largura.md) | 2026-11-19 | 13.13 | Folha do relatório: tabela diminui a letra até caber na largura (em pé ou deitada) | ver git log |
+| [R-117](R-117_2026-11-19_tela-tecnico-google-drive.md) | 2026-11-19 | 13.14 | Tela Técnico: credenciais do Google cifradas no banco, envio real e Testar conexão; perfil TECNICO (migração 009) | ver git log |
 
 ## Modelo
 

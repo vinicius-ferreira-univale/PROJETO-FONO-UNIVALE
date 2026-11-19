@@ -73,6 +73,7 @@ export const TIPO_PESSOA = {
 export const PERFIL = {
   PROFESSOR: { rotulo: 'Professor(a)', tom: 'primaria' },
   COORDENADOR: { rotulo: 'Coordenação', tom: 'primaria' },
+  TECNICO: { rotulo: 'Responsável técnico', tom: 'destaque' },
   ALUNO: { rotulo: 'Aluno(a)', tom: 'info' },
   FUNCIONARIO: { rotulo: 'Secretaria', tom: 'neutro' },
 };

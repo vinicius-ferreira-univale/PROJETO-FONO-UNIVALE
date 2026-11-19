@@ -22,6 +22,8 @@ export const PERMISSOES = Object.freeze({
   PACIENTE_SITUACAO_ALTERAR: 'PACIENTE_SITUACAO_ALTERAR',
   CLINICA_GERENCIAR: 'CLINICA_GERENCIAR',
   AVISO_PUBLICAR: 'AVISO_PUBLICAR',
+  // Migração 009 (ADR-32): reservada ao perfil TECNICO.
+  SISTEMA_TECNICO: 'SISTEMA_TECNICO',
   // Migração 004 (12.9): consultar a equipe sem alterar (professores e secretaria).
   EQUIPE_VER: 'EQUIPE_VER',
 });

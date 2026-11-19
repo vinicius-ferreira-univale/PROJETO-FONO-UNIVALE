@@ -6,6 +6,8 @@ const auditoria = require('../auditoria/auditoria.service');
 const perfisPermissoesRepository = require('./perfisPermissoes.repository');
 
 const ADMINISTRAR = 'PERMISSAO_GERENCIAR';
+// Reservada (ADR-32): só o perfil TECNICO tem, e só por migração/SQL. Ninguém concede nem retira pela tela.
+const RESERVADA = 'SISTEMA_TECNICO';
 
 const perfisPermissoesService = {
   /** Perfis, catálogo de permissões e a grade atual. */
@@ -28,6 +30,9 @@ const perfisPermissoesService = {
       if (!perfil) throw notFound('Perfil não encontrado.');
       const permissao = await perfisPermissoesRepository.buscarPermissao(idPermissao, cx);
       if (!permissao) throw notFound('Permissão não encontrada.');
+      if (permissao.codigo === RESERVADA || perfil.codigo === 'TECNICO') {
+        throw badRequest('Esta permissão é reservada ao responsável técnico e não pode ser alterada por esta tela.');
+      }
       if (escopoInformado === 'VINCULADOS' && !permissao.usa_escopo) {
         throw badRequest('Esta permissão não depende de paciente: use "todos".', [{ campo: 'escopo', mensagem: 'Escopo inválido para esta permissão.' }]);
       }

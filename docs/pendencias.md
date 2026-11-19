@@ -16,7 +16,7 @@
 | P5 | Nome da pasta no Drive: aceitar `001_20261112_nome` (3 dígitos, data aaaammdd)? Criar uma subpasta por paciente? | Só código; subpasta por paciente exige coluna `drive_folder_id` em `PACIENTES` | 8.2 | [M10](modulos/m10-midias-drive.md) |
 | P6 | Atendimento **REMARCADO** também exige evolução? | Regra da API (RN32) e consulta C6c | 7.3 | [M05](modulos/m05-agenda-e-atendimentos.md), [M06](modulos/m06-evolucao.md) |
 | P7 | O atestado de falta justificada deve ser guardado como arquivo? (Sugestão: na pasta do Drive do atendimento.) | Só código | 8.4 | [M10](modulos/m10-midias-drive.md) |
-| P8 | Autenticação no Google: a UNIVALE permite Drive compartilhado com conta de serviço, ou será OAuth com uma conta da clínica? | Só configuração | 8.2 | [M10](modulos/m10-midias-drive.md) |
+| P8 | Autenticação no Google: a UNIVALE permite Drive compartilhado com conta de serviço, ou será OAuth com uma conta da clínica? **(19/11: as duas formas são configuráveis na tela Técnico — ADR-32; falta a escolha definitiva.)** | Só configuração | 8.2 | [M10](modulos/m10-midias-drive.md) |
 | P9 | Lista final de eventos que geram notificação automática. | Só código | 8.5 | [M11](modulos/m11-notificacoes.md) |
 | P10 | Fazer compressão de vídeo e áudio antes do envio (citado na reunião)? | Só código (cliente) | 10.3 | [M10](modulos/m10-midias-drive.md) |
 | P12 | Exclusão física de registros clínicos e política de retenção LGPD (por quanto tempo guardar, quem pode pedir exclusão). | Regra + possivelmente migração | 11.2 | [Auditoria](modulos/transversal-auditoria-lgpd.md) |

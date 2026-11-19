@@ -30,8 +30,10 @@ const env = {
   },
   // Trava de escrita no Google Drive (HARNESS, regra 6): só "true" liga.
   driveEscritaHabilitada: process.env.DRIVE_ESCRITA_HABILITADA === 'true',
+  // Chave que cifra os segredos guardados no banco (credenciais do Google salvas na tela Técnico — ADR-32).
+  chaveConfiguracao: process.env.CONFIG_CHAVE || '',
   // Acesso ao Google (P8): conta de serviço (Drive compartilhado) ou OAuth de uma conta da clínica.
-  // Credenciais só no .env / cofre do servidor, nunca no banco nem no git (RNF04).
+  // Desde a ADR-32 o técnico pode salvar tudo na tela Técnico (cifrado no banco); o .env vale para o que não foi salvo.
   google: {
     modo: process.env.GOOGLE_AUTH_MODO || 'conta_servico',
     contaServicoEmail: process.env.GOOGLE_SA_EMAIL || '',

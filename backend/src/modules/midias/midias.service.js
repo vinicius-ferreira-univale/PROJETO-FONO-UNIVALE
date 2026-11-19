@@ -47,7 +47,7 @@ const midiasService = {
     if (!atendimento) throw notFound('Atendimento não encontrado.');
     await exigirAcesso(usuario, usuario.permissoes?.MIDIA_ENVIAR ? 'MIDIA_ENVIAR' : 'DOCUMENTO_LER', atendimento.id_paciente);
     const pasta = await atendimentosPastasDriveRepository.buscarPorAtendimento(idAtendimento);
-    return { pasta: formatar(pasta), escrita_habilitada: drive.escritaHabilitada() };
+    return { pasta: formatar(pasta), escrita_habilitada: await drive.escritaHabilitada() };
   },
 
   /**

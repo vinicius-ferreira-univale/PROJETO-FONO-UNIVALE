@@ -42,6 +42,11 @@
 - `database/04_senhas_dev.sql` — senha conhecida (`123456`) para os usuários fictícios: **nunca** executar fora do ambiente de desenvolvimento.
 - `docs/legado/reuniao/notas_reuniao_28-10-2026.docx` — conferir se contém dados pessoais antes de tornar o repositório público.
 
+## Credenciais do Google no banco (13.14, ADR-32)
+- Salvas na tela **Técnico** e cifradas com AES-256-GCM; a chave `CONFIG_CHAVE` fica **só no `.env`** do servidor (nunca no Git nem no backup do banco).
+- Segredo nunca volta para a tela nem para a auditoria (valor mascarado). Só quem tem `SISTEMA_TECNICO` (perfil TECNICO, concedido por SQL) vê e altera.
+- Pré-deploy: definir `CONFIG_CHAVE` forte em produção; guardar em cofre. Trocar a chave = colar as credenciais de novo.
+
 ## Identidade visual e suporte (13.10)
 - `GET /api/configuracoes/identidade` é **pública** de propósito (tela de entrada). Só devolve chaves `aberta` do catálogo: nomes, logos e o visual da tela de entrada (suporte e créditos exigem login desde a 13.12b). Não incluir nenhuma chave sensível como `aberta`.
 - Logomarcas vêm de links externos. Se o deploy usar CSP, liberar `img-src` para esses domínios.

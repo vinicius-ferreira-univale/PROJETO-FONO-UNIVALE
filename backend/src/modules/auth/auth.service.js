@@ -29,6 +29,8 @@ function gerarTokens(conta) {
 async function montarUsuario(conta) {
   const perfis = [conta.perfil];
   if (conta.perfil === 'PROFESSOR' && (await loginsRepository.ehCoordenador(conta.id_pessoa))) perfis.push('COORDENADOR');
+  const permissoes = await permissoesRepository.efetivas(conta.id_pessoa);
+  if (permissoes.SISTEMA_TECNICO) perfis.push('TECNICO'); // perfil extra da pessoa (PESSOAS_PERFIS, migração 009)
   return {
     id_pessoa: conta.id_pessoa,
     nome: conta.nome_completo,
@@ -36,7 +38,7 @@ async function montarUsuario(conta) {
     perfil: conta.perfil,
     perfis,
     id_categoria: conta.id_categoria, // id_professor, id_aluno ou id_funcionario
-    permissoes: await permissoesRepository.efetivas(conta.id_pessoa),
+    permissoes,
   };
 }
 

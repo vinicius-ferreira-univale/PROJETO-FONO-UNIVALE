@@ -59,16 +59,22 @@ function PreviaLogin({ itens }) {
 
 const PADROES = { nome_aplicacao: NOME_APLICACAO_PADRAO, nome_clinica: NOME_CLINICA_PADRAO };
 
-function ItemConfiguracao({ item }) {
-  const inicial = item.tipo === 'telefone' && item.valor ? telefone(item.valor) : (item.valor || '');
+export function ItemConfiguracao({ item }) {
+  // Segredo (ADR-32): a API nunca devolve o valor; o campo começa vazio e só é enviado se for preenchido de novo.
+  const inicial = item.secreta ? '' : (item.tipo === 'telefone' && item.valor ? telefone(item.valor) : (item.valor || ''));
   const [valor, setValor] = useState(inicial);
   const [erro, setErro] = useState(null);
   const salvar = useSalvarConfiguracao();
   const toast = useToast();
   const alterado = valor.trim() !== inicial;
   const multilinha = item.tipo === 'multilinha';
+  const dicaSegredo = item.configurado ? 'Configurado ✓ — cole de novo só para trocar' : 'Ainda não configurado';
   let campo;
-  if (item.tipo === 'opcoes') {
+  if (item.secreta) {
+    campo = multilinha
+      ? <Textarea {...props} rows={5} maxLength={6000} placeholder={dicaSegredo} spellCheck={false} className="font-mono text-xs" />
+      : <Input {...props} type="password" placeholder={dicaSegredo} spellCheck={false} />;
+  } else if (item.tipo === 'opcoes') {
     campo = <Select value={valor} onChange={(e) => setValor(e.target.value)} opcoes={item.opcoes} vazio="Escolha…" />;
   } else if (item.tipo === 'cor') {
     campo = (
@@ -84,7 +90,7 @@ function ItemConfiguracao({ item }) {
     setErro(null);
     try {
       const r = await salvar.mutateAsync({ chave: item.chave, valor });
-      setValor(item.tipo === 'telefone' ? telefone(r.data.valor) : r.data.valor);
+      setValor(item.secreta ? '' : (item.tipo === 'telefone' ? telefone(r.data.valor) : r.data.valor));
       toast.sucesso(r.message);
     } catch (e) {
       setErro(e.porCampo?.valor || e.message);
@@ -111,7 +117,7 @@ function ItemConfiguracao({ item }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-texto-suave">
           {item.data_hora_alteracao
-            ? `Alterado por ${item.alterado_por || '—'} em ${dataHora(item.data_hora_alteracao)}`
+            ? `${item.secreta ? 'Guardado (cifrado)' : 'Alterado'} por ${item.alterado_por || '—'} em ${dataHora(item.data_hora_alteracao)}`
             : 'Ainda não configurado.'}
         </p>
         <Button type="submit" tamanho="sm" carregando={salvar.isPending} disabled={!alterado || !valor.trim()}>Salvar</Button>
@@ -122,7 +128,8 @@ function ItemConfiguracao({ item }) {
 
 export default function ConfiguracoesPage() {
   const consulta = useConfiguracoes();
-  const lista = consulta.data || [];
+  // Chaves técnicas (Google Drive) ficam na tela Técnico.
+  const lista = (consulta.data || []).filter((i) => !i.tecnico);
   const grupos = [...new Set([...ORDEM_GRUPOS, ...lista.map((i) => i.grupo || 'Outras')])]
     .map((g) => ({ grupo: g, itens: lista.filter((i) => (i.grupo || 'Outras') === g) }))
     .filter((g) => g.itens.length);

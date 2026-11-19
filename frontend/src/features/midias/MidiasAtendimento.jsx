@@ -136,7 +136,7 @@ export function MidiasAtendimento({ atendimento, podeEnviar }) {
         {consulta.isPending && <LoadingState className="py-2" />}
         {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
         {simuladoGeral && podeEnviar && (
-          <Alert tom="alerta" titulo="Modo de teste">O envio ao Drive real está desligado: os envios são só registrados, nenhum arquivo sai do aparelho.</Alert>
+          <Alert tom="alerta" titulo="Modo de teste">O envio ao Drive real está desligado: os envios são só registrados, nenhum arquivo sai do aparelho. Quem liga é o responsável técnico (menu Técnico).</Alert>
         )}
         {pasta ? (
           <p className="text-sm text-texto-suave">

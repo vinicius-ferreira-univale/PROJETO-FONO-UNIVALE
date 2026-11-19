@@ -265,3 +265,17 @@
 - **LGPD:** os modelos são só administrativos (agenda e contato). A janela avisa para não escrever dado clínico. A regra "não compartilhar dados clínicos por WhatsApp" do HARNESS continua.
 - **Em aberto:** registrar no sistema quem mandou mensagem e quando (etapa nova, se a clínica quiser).
 
+## ADR-32 — Responsável técnico configura o Google Drive no sistema (13.14)
+- **Decisão (dono, 19/11):** as credenciais do Google e a trava de envio real ao Drive são configuradas **dentro do sistema**, por um **perfil TECNICO** (só o dono), sem editar o servidor.
+- **Escolhas do dono:**
+  - credenciais **no banco, cifradas** (em vez de só no `.env`);
+  - técnico como **perfil no banco** (`PESSOAS_PERFIS`, concedido só por SQL).
+- **Como:**
+  - AES-256-GCM com `CONFIG_CHAVE` (só no `.env`);
+  - segredo nunca volta para a tela nem para a auditoria;
+  - `SISTEMA_TECNICO` é reservada: a tela Permissões não concede;
+  - o `.env` vale para o que não foi salvo;
+  - "Testar conexão" só lê a pasta.
+- **Muda:** a RNF04 ("credenciais só no `.env`") e a regra 6 do HARNESS (trava só no `.env`). Agora o técnico também pode, pela tela. O agente continua sem ligar a trava.
+- **Risco aceito:** quem tiver o banco **e** a `CONFIG_CHAVE` lê as credenciais. Por isso a chave fica só no servidor, fora do Git e fora de backups do banco.
+

@@ -16,6 +16,7 @@ const UNICIDADE = {
   uk_pacientes_cns: 'Já existe um paciente com este Cartão Nacional de Saúde.',
   uk_responsaveis_pessoa: 'Esta pessoa já está cadastrada como responsável.',
   uk_responsaveis_pacientes_responsavel_paciente: 'Este responsável já está ligado a este paciente.',
+  uk_pessoas_perfis_pessoa_perfil: 'Esta pessoa já tem este perfil.',
   uk_periodos_letivos_periodo: 'Já existe um período letivo com este nome.',
   uk_grupos_grupo: 'Já existe um grupo com este nome.',
   uk_matriculas_um_grupo_ativo: 'O aluno já tem uma matrícula ativa neste período. Encerre a atual para trocar de grupo.',
@@ -114,6 +115,7 @@ const TABELAS = {
   PERFIS: ['o perfil', 'perfis'],
   PERMISSOES: ['a permissão', 'permissões'],
   PERFIS_PERMISSOES: ['a permissão do perfil', 'permissões de perfis'],
+  PESSOAS_PERFIS: ['o perfil extra da pessoa', 'perfis extras de pessoas'],
 };
 
 const singular = (t) => (TABELAS[t] ? TABELAS[t][0] : `o registro de ${t}`);

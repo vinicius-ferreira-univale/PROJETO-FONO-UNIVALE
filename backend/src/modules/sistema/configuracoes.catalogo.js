@@ -19,6 +19,14 @@ const opcoes = (mapa) => ({
   esquema: z.enum(Object.keys(mapa), { error: 'Escolha uma das opções.' }),
 });
 
+/** Chave privada da conta de serviço: aceita o PEM ou o arquivo JSON inteiro (pega o private_key). */
+const chavePrivada = z.string().trim()
+  .transform((v) => {
+    try { const json = JSON.parse(v); if (json.private_key) return json.private_key; } catch { /* não é JSON */ }
+    return v.replace(/\\n/g, '\n');
+  })
+  .pipe(z.string().regex(/-----BEGIN PRIVATE KEY-----[\s\S]+-----END PRIVATE KEY-----/, 'Cole a chave privada (o campo private_key do JSON) ou o arquivo JSON inteiro.').max(6000));
+
 const textoCurto = (max) => z.string().trim().min(1, 'Informe o valor.').max(max, `Use no máximo ${max} caracteres.`);
 
 const CATALOGO = Object.freeze({
@@ -166,6 +174,73 @@ const CATALOGO = Object.freeze({
     rotulo: 'Contato geral',
     descricao: 'Marcadores: {nome} (quem recebe), {paciente}, {dia}, {data}, {hora}, {clinica}, {nome_clinica}. Enquanto não for salvo, o sistema usa o texto padrão.',
     publica: true,
+    esquema: textoCurto(1000),
+  },
+
+  // --- Google Drive — técnico (13.14, ADR-32): só quem tem SISTEMA_TECNICO vê e altera. `secreta`: cifrada no banco
+  // e nunca devolvida para a tela (só "configurado"). O que não for salvo aqui vem do .env.
+  drive_escrita_habilitada: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    rotulo: 'Envio real ao Google Drive',
+    descricao: 'Desligado = modo de teste (os envios só são registrados). Ligue só depois de "Testar conexão" dar certo.',
+    publica: false,
+    ...opcoes({ nao: 'Desligado (modo de teste)', sim: 'Ligado (envia ao Drive de verdade)' }),
+  },
+  google_auth_modo: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    rotulo: 'Forma de acesso ao Google',
+    descricao: 'Conta de serviço = pasta num Drive compartilhado. OAuth = pasta no "Meu Drive" da conta que autorizou.',
+    publica: false,
+    ...opcoes({ conta_servico: 'Conta de serviço (Drive compartilhado)', oauth: 'OAuth (conta institucional)' }),
+  },
+  google_sa_email: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    tipo: 'email',
+    rotulo: 'Conta de serviço — e-mail',
+    descricao: 'O client_email do JSON (…@….iam.gserviceaccount.com). A pasta precisa estar compartilhada com ele.',
+    publica: false,
+    esquema: z.string().trim().toLowerCase().email('Informe o e-mail da conta de serviço.').max(200),
+  },
+  google_sa_chave_privada: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    secreta: true,
+    tipo: 'multilinha',
+    rotulo: 'Conta de serviço — chave privada',
+    descricao: 'Cole o arquivo JSON inteiro ou só o private_key. Fica cifrada; a tela nunca mostra de volta.',
+    publica: false,
+    esquema: chavePrivada,
+  },
+  google_oauth_client_id: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    tipo: 'texto',
+    rotulo: 'OAuth — ID do cliente',
+    descricao: 'Termina em .apps.googleusercontent.com.',
+    publica: false,
+    esquema: textoCurto(300),
+  },
+  google_oauth_client_secret: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    secreta: true,
+    tipo: 'texto',
+    rotulo: 'OAuth — chave secreta do cliente',
+    descricao: 'Fica cifrada; a tela nunca mostra de volta.',
+    publica: false,
+    esquema: textoCurto(300),
+  },
+  google_oauth_refresh_token: {
+    grupo: 'Google Drive (técnico)',
+    tecnico: true,
+    secreta: true,
+    tipo: 'texto',
+    rotulo: 'OAuth — refresh token',
+    descricao: 'Gerado uma vez no OAuth Playground com a conta institucional. Fica cifrado.',
+    publica: false,
     esquema: textoCurto(1000),
   },
 

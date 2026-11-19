@@ -37,6 +37,11 @@ export function useConfiguracoesPublicas(habilitado = true) {
   });
 }
 
+/** Tela Técnico: testa as credenciais do Google lendo a pasta raiz (não grava nada no Drive). */
+export function useTestarDrive() {
+  return useMutation({ mutationFn: () => api.post('/configuracoes/drive/testar') });
+}
+
 export function useSalvarConfiguracao() {
   const cliente = useQueryClient();
   return useMutation({

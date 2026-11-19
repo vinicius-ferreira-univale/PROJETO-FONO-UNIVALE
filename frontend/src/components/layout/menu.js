@@ -43,6 +43,7 @@ export const MENU = [
       { rota: '/sistema/modelos-texto', rotulo: 'Modelos de texto', icone: 'texto', permissao: 'MODELO_TEXTO_GERENCIAR' },
       { rota: '/sistema/permissoes', rotulo: 'Permissões', icone: 'escudo', permissao: 'PERMISSAO_GERENCIAR' },
       { rota: '/sistema/configuracoes', rotulo: 'Configurações', icone: 'sistema', permissao: 'CONFIGURACAO_GERENCIAR' },
+      { rota: '/sistema/tecnico', rotulo: 'Técnico', icone: 'escudo', permissao: 'SISTEMA_TECNICO' },
     ],
   },
   {

@@ -43,6 +43,6 @@
 - `docs/legado/reuniao/notas_reuniao_28-10-2026.docx` — conferir se contém dados pessoais antes de tornar o repositório público.
 
 ## Identidade visual e suporte (13.10)
-- `GET /api/configuracoes/identidade` é **pública** de propósito (tela de entrada). Só devolve chaves `aberta` do catálogo: logos, suporte e créditos. Não incluir nenhuma chave sensível como `aberta`.
+- `GET /api/configuracoes/identidade` é **pública** de propósito (tela de entrada). Só devolve chaves `aberta` do catálogo: nomes, logos e o visual da tela de entrada (suporte e créditos exigem login desde a 13.12b). Não incluir nenhuma chave sensível como `aberta`.
 - Logomarcas vêm de links externos. Se o deploy usar CSP, liberar `img-src` para esses domínios.
 

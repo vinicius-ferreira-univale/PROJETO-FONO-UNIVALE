@@ -1,6 +1,7 @@
 // Chaves de CONFIGURACOES que o sistema conhece (docs/modulos/m13-sistema.md). Chave fora desta lista é recusada.
 // grupo: seção da tela de Configurações · tipo: como a tela mostra o campo (texto, url, imagem, email, telefone, multilinha)
-// publica: qualquer usuário logado lê · aberta: lida também SEM login (tela de entrada) — só dados que podem ser públicos.
+// publica: qualquer usuário logado lê · aberta: lida também SEM login (tela de entrada) — só nomes, logos e o visual da entrada.
+// Contato do suporte e créditos NÃO são abertos (decisão do dono, 19/11): só depois de entrar.
 const { z } = require('../../shared/validate');
 
 /** Aceita o ID da pasta ou o link inteiro do Drive (".../folders/<id>?usp=...") e guarda só o ID. */
@@ -175,7 +176,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'Responsável técnico pelo sistema',
     descricao: 'Nome de quem recebe os chamados de suporte.',
     publica: true,
-    aberta: true,
     esquema: textoCurto(100),
   },
   suporte_email: {
@@ -184,7 +184,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'E-mail do suporte',
     descricao: 'Para onde vão os chamados (botão "Abrir chamado por e-mail").',
     publica: true,
-    aberta: true,
     esquema: z.string().trim().toLowerCase().email('Informe um e-mail válido.').max(100),
   },
   suporte_telefone: {
@@ -193,7 +192,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'Telefone / WhatsApp do suporte',
     descricao: 'Com DDD. O sistema guarda só os números.',
     publica: true,
-    aberta: true,
     esquema: z.string().transform((v) => v.replace(/\D/g, '')).pipe(z.string().regex(/^\d{10,13}$/, 'Informe o telefone com DDD (10 ou 11 números).')),
   },
   suporte_horario: {
@@ -202,7 +200,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'Horário de atendimento do suporte',
     descricao: 'Ex.: segunda a sexta, das 8h às 18h.',
     publica: true,
-    aberta: true,
     esquema: textoCurto(100),
   },
 
@@ -213,7 +210,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'Apresentação do projeto',
     descricao: 'Texto da página "Sobre o sistema" (curso, disciplina, projeto de extensão, ano).',
     publica: true,
-    aberta: true,
     esquema: textoCurto(1000),
   },
   creditos_professores: {
@@ -222,7 +218,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'Professores orientadores',
     descricao: 'Um nome por linha (pode incluir a função, ex.: "Maria Silva — orientadora").',
     publica: true,
-    aberta: true,
     esquema: textoCurto(1000),
   },
   creditos_alunos: {
@@ -231,7 +226,6 @@ const CATALOGO = Object.freeze({
     rotulo: 'Alunos desenvolvedores',
     descricao: 'Um nome por linha (pode incluir o período ou a função).',
     publica: true,
-    aberta: true,
     esquema: textoCurto(1000),
   },
 

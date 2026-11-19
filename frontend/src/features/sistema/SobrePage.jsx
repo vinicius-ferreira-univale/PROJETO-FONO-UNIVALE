@@ -4,8 +4,9 @@ import {
 } from '../../components/ui';
 import { useSessao } from '../auth/sessao';
 import {
-  Logomarca, linhas, linkChamado, linkWhatsApp, telefoneSuporte, useIdentidade, useNomes,
+  Logomarca, linhas, linkChamado, linkWhatsApp, telefoneSuporte, useNomes,
 } from './identidade';
+import { useConfiguracoesPublicas } from './api';
 
 const APRESENTACAO_PADRAO = 'Sistema desenvolvido como projeto de extensão do curso de Sistemas de Informação da UNIVALE para a Clínica-Escola de Fonoaudiologia.';
 
@@ -24,7 +25,8 @@ function ListaNomes({ titulo, texto }) {
 /** Sobre o sistema (13.10): marcas, créditos do desenvolvimento e canal de suporte. Todos os usuários logados. */
 export default function SobrePage() {
   const { usuario, pode } = useSessao();
-  const consulta = useIdentidade();
+  // Suporte e créditos só para quem entrou (configurações públicas); logos e nomes vêm da identidade.
+  const consulta = useConfiguracoesPublicas();
   const nomes = useNomes();
   const d = consulta.data || {};
   const chamado = linkChamado(d.suporte_email, usuario);

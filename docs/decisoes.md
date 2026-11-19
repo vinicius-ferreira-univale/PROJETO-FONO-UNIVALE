@@ -244,6 +244,7 @@
   - o chamado é um **e-mail já preenchido** (quem, tela, navegador) com aviso de LGPD, mais os botões de WhatsApp e ligação;
   - a página **"Sobre e suporte"** fica no menu Ajuda e no menu do usuário.
 - **Em aberto:** chamados registrados no próprio sistema (número, situação, resposta) seriam uma etapa nova.
+- **Ajuste (dono, 19/11 — 13.12b):** contato do suporte e créditos **só depois do login**. Saíram da tela de entrada e da rota aberta; sem login ficam só nomes, logos e o visual da entrada.
 
 ## ADR-30 — Personalização: nomes, tamanho da letra e tela de entrada (13.11)
 - **Decisão (dono, 19/11):**

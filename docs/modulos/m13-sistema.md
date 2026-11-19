@@ -32,7 +32,7 @@ Cadastros de apoio que mudam pouco: as clínicas e os exames de cada uma (ADR-20
 - **Créditos:** `creditos_apresentacao`, `creditos_professores`, `creditos_alunos`;
 - **Integrações:** `drive_pasta_raiz_id`, `vivver_url`.
 
-As chaves `aberta` (logos, suporte, créditos) são lidas **sem login** em `GET /configuracoes/identidade` (13.10, ADR-29). Elas aparecem na entrada, no menu, nas impressões e na página `/sobre`.
+As chaves `aberta` (nomes, logos e o visual da tela de entrada; **não** suporte nem créditos — 13.12b) são lidas **sem login** em `GET /configuracoes/identidade` (13.10, ADR-29). Elas aparecem na entrada, no menu, nas impressões e na página `/sobre`.
 
 ## Permissões
 `MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor), `CLINICA_GERENCIAR` (coordenação e secretaria — migrações 001/002, ADR-13).

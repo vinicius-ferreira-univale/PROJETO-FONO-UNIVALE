@@ -125,6 +125,7 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-112](R-112_2026-11-19_logomarcas-creditos-suporte.md) | 2026-11-19 | 13.10 | Logomarcas configuráveis, página Sobre e suporte (créditos + chamado por e-mail); migrações 007/008 executadas | ver git log |
 | [R-113](R-113_2026-11-19_nomes-fonte-fundo-login-rolagem.md) | 2026-11-19 | 13.11 | Nomes configuráveis, A+ da letra, fundo da tela de entrada, correção da rolagem travada | ver git log |
 | [R-114](R-114_2026-11-19_mensagem-whatsapp.md) | 2026-11-19 | 13.12 | Mensagem pelo WhatsApp: motivo, consulta e texto pronto em todo número visível; textos configuráveis | ver git log |
+| [R-115](R-115_2026-11-19_suporte-so-apos-login.md) | 2026-11-19 | 13.12b | Contato do suporte e créditos só depois do login (fora da tela de entrada e da rota aberta) | ver git log |
 
 ## Modelo
 

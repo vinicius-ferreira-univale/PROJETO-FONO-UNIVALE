@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router';
 import { Alert, Button, Card, CardBody, Field, Input, LoadingState } from '../../components/ui';
 import { cn } from '../../lib/cn';
 import { FundoLogin, estiloLogin } from '../sistema/FundoLogin';
-import { Logomarca, linkChamado, telefoneSuporte, useIdentidade, useNomes } from '../sistema/identidade';
+import { Logomarca, useIdentidade, useNomes } from '../sistema/identidade';
 import { useSessao } from './sessao';
 
 export default function LoginPage() {
@@ -92,17 +92,8 @@ export default function LoginPage() {
           </CardBody>
         </Card>
 
-        <p className={cn('mt-4 text-center text-sm', suave)}>Esqueceu a senha? Procure a coordenação da clínica.</p>
+        <p className={cn('mt-4 text-center text-sm', suave)}>Esqueceu a senha ou não consegue entrar? Procure a coordenação da clínica.</p>
 
-        {(identidade.suporte_email || identidade.suporte_telefone) && (
-          <p className={cn('mt-3 text-center text-sm', suave)}>
-            Problema para entrar? Suporte técnico
-            {identidade.suporte_responsavel && ` (${identidade.suporte_responsavel})`}:{' '}
-            {identidade.suporte_email && <a href={linkChamado(identidade.suporte_email, null)} className={cn('font-medium hover:underline', visual.textoClaro ? 'text-white' : 'text-primaria')}>{identidade.suporte_email}</a>}
-            {identidade.suporte_email && identidade.suporte_telefone && ' · '}
-            {identidade.suporte_telefone && <span className="tabular-nums">{telefoneSuporte(identidade.suporte_telefone)}</span>}
-          </p>
-        )}
         <p className={cn('mt-6 text-center text-xs', suave)}>Desenvolvido pelo curso de Sistemas de Informação da UNIVALE · projeto de extensão</p>
       </div>
     </main>

@@ -62,7 +62,7 @@ export function ItemMenu({ como: Componente = 'button', icone, perigo, className
       role="menuitem"
       {...(Componente === 'button' ? { type: 'button' } : {})}
       className={cn(
-        'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] transition-colors',
+        'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-f15 transition-colors',
         perigo ? 'text-perigo hover:bg-perigo-suave' : 'text-texto hover:bg-superficie-2',
         className,
       )}

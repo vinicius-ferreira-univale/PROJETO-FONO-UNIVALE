@@ -120,6 +120,8 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 
 **Frontend** (ver `frontend/README.md` quando existir)
 - **Somente Tailwind.** Sem CSS-in-JS, sem classes CSS customizadas, sem outra lib de UI. Classes com `cn()` de `lib/cn`.
+  Única exceção: valor configurado no banco (cor/imagem) entra por variável CSS no `style` e a classe lê a variável (ADR-30).
+- **Tamanho da letra (A+, ADR-30):** usar `text-xs…4xl` ou `text-f10…f20` (escalam com o A+); **nunca `text-[Npx]`** nas telas (só nas impressões).
   Animações/tokens novos vão no `tailwind.config.js`. Exceção: folha de estilo de **impressão** (`@media print`) das impressões oficiais.
 - Tema claro/escuro por variáveis no `tailwind.config.js` (classe `dark` troca as variáveis); telas não usam `dark:` nem cores fixas no JSX.
 - Componentes base em `src/components/ui/` (Button, Card, Field/Input/Select/Textarea, Badge, Modal, MenuSuspenso, Page/PageHeader,
@@ -137,7 +139,7 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
 - **Mobile-first**: desenhar para 360px primeiro; listas viram cards no celular; `100dvh`; safe-area; `inputMode` em números. PWA instalável.
 - **Padrão visual de listas:** barra de filtros no topo (busca + filtros que valem na hora + "Limpar filtros"), faixa de resumo da busca,
   tabela densa no computador (linhas alternadas, linha inteira clicável) e cartões no celular; alternância Lista/Cartões guardada no navegador;
-  detalhe em `Modal` ou página controlada pela URL (`/pacientes?paciente=12`). Texto principal `text-[15px]`, nada abaixo de 12 px, sem cartão vazio.
+  detalhe em `Modal` ou página controlada pela URL (`/pacientes?paciente=12`). Texto principal `text-f15`, nada abaixo de 12 px, sem cartão vazio.
   **Cadastros (Fase 12, ADR-19):** botão "+ Novo" no topo, coluna **Ações** com `AcoesLinha` (Ver / Editar / lixeira = **inativar** com `Confirmar`,
   seta circular = reativar), "Ver" em `Modal` com `Detalhes`, novo/editar em `Modal`. Paciente e documento clínico **nunca** têm lixeira.
 - **Status de documento clínico** sempre pelo mesmo componente (`BadgeSituacao`): RASCUNHO, AGUARDANDO_APROVACAO, APROVADO, CONCLUIDO.

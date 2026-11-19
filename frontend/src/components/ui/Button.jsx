@@ -9,7 +9,7 @@ const VARIANTES = {
 
 const TAMANHOS = {
   sm: 'h-9 px-3 text-sm gap-1.5',
-  md: 'h-11 px-4 text-[15px] gap-2', // 44px: alvo de toque confortável no celular
+  md: 'h-11 px-4 text-f15 gap-2', // 44px: alvo de toque confortável no celular
   lg: 'h-12 px-5 text-base gap-2',
   icone: 'h-11 w-11 p-0',
 };

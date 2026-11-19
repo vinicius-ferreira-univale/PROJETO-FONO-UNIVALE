@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { cn } from '../../lib/cn';
+import { useTamanhoFonte } from '../../lib/fonte';
 import { useTema } from '../../lib/tema';
 import { Icone } from '../ui/Icone';
 import { Modal } from '../ui/Modal';
-import { Logomarca } from '../../features/sistema/identidade';
+import { Logomarca, useNomes } from '../../features/sistema/identidade';
 import { MENU, itensPlanos } from './menu';
 
 // Estrutura de todas as telas internas (Fase 12):
@@ -46,7 +47,7 @@ function itemAtivo(itens, local) {
 function Contador({ valor, className }) {
   if (!valor) return null;
   return (
-    <span className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-perigo px-1.5 text-[11px] font-semibold leading-none text-white', className)}>
+    <span className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-perigo px-1.5 text-f11 font-semibold leading-none text-white', className)}>
       {valor > 99 ? '99+' : valor}
       <span className="sr-only"> novos</span>
     </span>
@@ -56,13 +57,13 @@ function Contador({ valor, className }) {
 const ESTILOS = {
   // Menu lateral escuro (computador)
   lateral: {
-    base: 'group relative flex min-h-10 items-center gap-3 rounded-xl px-3 text-[14.5px] transition-colors',
+    base: 'group relative flex min-h-10 items-center gap-3 rounded-xl px-3 text-f14 transition-colors',
     ativo: 'bg-superficie font-semibold text-texto shadow-elevado',
     inativo: 'text-menu-texto hover:bg-menu-hover hover:text-white',
   },
   // Dentro da janela "Mais" (celular), fundo claro
   modal: {
-    base: 'flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors',
+    base: 'flex min-h-11 items-center gap-3 rounded-xl px-3 text-f15 transition-colors',
     ativo: 'bg-primaria-suave font-semibold text-primaria',
     inativo: 'text-texto-suave hover:bg-superficie-2 hover:text-texto',
   },
@@ -96,7 +97,7 @@ function MenuCompleto({ menu, ativo, variante = 'lateral', recolhido = false, ao
         <div key={g.grupo} className={cn(i > 0 && 'mt-5')}>
           {recolhido
             ? i > 0 && <div className="mx-3 mb-3 h-px bg-menu-hover" aria-hidden="true" />
-            : <p className={cn('px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider', titulo)}>{g.grupo}</p>}
+            : <p className={cn('px-3 pb-1.5 text-f11 font-semibold uppercase tracking-wider', titulo)}>{g.grupo}</p>}
           <div className="flex flex-col gap-0.5">
             {g.itens.map((item) => (
               <LinkMenu
@@ -117,6 +118,7 @@ function MenuCompleto({ menu, ativo, variante = 'lateral', recolhido = false, ao
 }
 
 function Marca({ recolhido = false, escura = false }) {
+  const nomes = useNomes();
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria">
       <Logomarca
@@ -129,8 +131,8 @@ function Marca({ recolhido = false, escura = false }) {
         )}
       />
       <span className={cn('min-w-0 leading-tight', recolhido && 'sr-only')}>
-        <span className={cn('block truncate text-[15px] font-semibold tracking-tight', escura && 'text-white')}>APP FONO</span>
-        <span className={cn('block truncate text-[11px]', escura ? 'text-menu-suave' : 'hidden text-texto-suave sm:block')}>Clínica-Escola · UNIVALE</span>
+        <span className={cn('block truncate text-f15 font-semibold tracking-tight', escura && 'text-white')}>{nomes.aplicacao}</span>
+        <span className={cn('block truncate text-f11', escura ? 'text-menu-suave' : 'hidden text-texto-suave sm:block')} title={nomes.clinica}>{nomes.clinica}</span>
       </span>
     </Link>
   );
@@ -147,6 +149,7 @@ export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) 
   const [maisAberto, setMaisAberto] = useState(false);
   const [recolhido, setRecolhido] = useState(lerRecolhido);
   const { tema, alternar } = useTema();
+  const fonte = useTamanhoFonte();
   const local = useLocation();
   const planos = itensPlanos(menu);
   const ativo = itemAtivo(planos, local);
@@ -241,6 +244,14 @@ export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) 
                   <Contador valor={contadores['/notificacoes']} className="absolute -right-1 -top-1 ring-2 ring-superficie" />
                 </Link>
               )}
+              <div className="hidden items-center sm:flex" role="group" aria-label={`Tamanho da letra: ${fonte.rotulo}`}>
+                <button type="button" onClick={fonte.diminuir} disabled={!fonte.podeDiminuir} className={cn(BOTAO_ICONE, 'w-9 font-semibold disabled:opacity-40')} aria-label="Diminuir a letra" title={`Diminuir a letra (${fonte.rotulo})`}>
+                  <span aria-hidden="true" className="leading-none">A<span className="align-top text-[10px]">−</span></span>
+                </button>
+                <button type="button" onClick={fonte.aumentar} disabled={!fonte.podeAumentar} className={cn(BOTAO_ICONE, 'w-9 font-semibold disabled:opacity-40')} aria-label="Aumentar a letra" title={`Aumentar a letra (${fonte.rotulo})`}>
+                  <span aria-hidden="true" className="text-[18px] leading-none">A<span className="align-top text-[11px]">+</span></span>
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={alternar}

@@ -283,7 +283,7 @@ function Grupos() {
                   {g.alunos.slice(0, 4).map((a) => (
                     <span key={a.id_aluno} className="flex items-center justify-between gap-2 rounded-lg border border-borda/70 px-2.5 py-1.5 text-sm">
                       <span className="truncate">{a.nome_completo}</span>
-                      <span className="shrink-0 font-mono text-[11px] text-texto-suave">RA {a.ra}</span>
+                      <span className="shrink-0 font-mono text-f11 text-texto-suave">RA {a.ra}</span>
                     </span>
                   ))}
                   {g.alunos.length > 4 && <span className="text-xs text-texto-suave">e mais {g.alunos.length - 4}…</span>}

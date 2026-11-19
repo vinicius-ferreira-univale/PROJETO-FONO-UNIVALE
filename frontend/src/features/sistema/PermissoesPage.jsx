@@ -106,7 +106,7 @@ export default function PermissoesPage() {
             aria-selected={p.id_perfil === perfil.id_perfil}
             onClick={() => setCodigoPerfil(p.codigo)}
             className={cn(
-              'h-11 rounded-lg border text-[15px] font-medium',
+              'h-11 rounded-lg border text-f15 font-medium',
               p.id_perfil === perfil.id_perfil ? 'border-primaria bg-primaria-suave text-primaria' : 'border-borda hover:bg-superficie-2',
             )}
           >
@@ -129,7 +129,7 @@ export default function PermissoesPage() {
                 return (
                   <li key={pm.id_permissao} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
                     <div className="min-w-0">
-                      <p className="text-[15px]">{pm.descricao}</p>
+                      <p className="text-f15">{pm.descricao}</p>
                       <p className="text-xs text-texto-suave">
                         {pm.codigo}
                         {atual?.alterado_por && ` · alterada por ${atual.alterado_por} em ${dataHora(atual.data_hora_alteracao)}`}

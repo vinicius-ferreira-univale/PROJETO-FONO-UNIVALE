@@ -93,7 +93,7 @@ function FichaMembro({ item, inicial = null, onFechar }) {
       {consulta.isError && <Alert tom="perigo">{consulta.error.message}</Alert>}
       {m && (
         <div className="flex flex-col gap-4">
-          <dl className="grid gap-3 text-[15px] sm:grid-cols-2">
+          <dl className="grid gap-3 text-f15 sm:grid-cols-2">
             <div><dt className="text-xs uppercase text-texto-suave">Acesso</dt><dd><Situacao valor={m.situacao} />{Boolean(m.coordenador) && <Badge tom="primaria" className="ml-1">Coordenação</Badge>}</dd></div>
             <div><dt className="text-xs uppercase text-texto-suave">{IDENTIFICADOR[m.tipo]}</dt><dd>{texto(m.ra || m.registro_crfa || m.cargo)}</dd></div>
             <div><dt className="text-xs uppercase text-texto-suave">E-mail de login</dt><dd className="break-all">{m.email_login}</dd></div>

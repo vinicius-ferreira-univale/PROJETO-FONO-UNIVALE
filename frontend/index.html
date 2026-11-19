@@ -18,6 +18,11 @@
         try { escolhido = localStorage.getItem('app-fono:tema'); } catch (e) {}
         var escuro = escolhido ? escolhido === 'escuro' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (escuro) document.documentElement.classList.add('dark');
+        // Tamanho da letra (A+), mesmas classes de src/lib/fonte.js
+        var niveis = ['[--escala-fonte:1]', '[--escala-fonte:1.125]', '[--escala-fonte:1.25]', '[--escala-fonte:1.375]', '[--escala-fonte:1.5]'];
+        var fonte = 0;
+        try { fonte = Number(localStorage.getItem('app-fono:fonte')) || 0; } catch (e) {}
+        document.documentElement.classList.add(niveis[Math.min(Math.max(fonte, 0), niveis.length - 1)]);
       })();
     </script>
   </head>

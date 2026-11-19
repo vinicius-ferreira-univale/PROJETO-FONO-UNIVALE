@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 
 // Celular: 16 px nos campos (com menos, o iPhone dá zoom ao tocar no campo); a partir de sm, 15 px como o resto.
 const BASE_CAMPO = cn(
-  'w-full rounded-xl border bg-superficie px-3.5 text-base sm:text-[15px] text-texto placeholder:text-texto-suave/70 transition-shadow',
+  'w-full rounded-xl border bg-superficie px-3.5 text-base sm:text-f15 text-texto placeholder:text-texto-suave/70 transition-shadow',
   'focus:outline-none focus:ring-2 focus:ring-primaria/40 focus:border-primaria',
   'disabled:cursor-not-allowed disabled:bg-superficie-2 disabled:opacity-70',
 );
@@ -82,7 +82,7 @@ export function Select({ invalido, opcoes, vazio, className, children, ...props 
 /** Caixa de seleção com rótulo ao lado. */
 export function Checkbox({ rotulo, className, ...props }) {
   return (
-    <label className={cn('inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px]', className)}>
+    <label className={cn('inline-flex min-h-11 cursor-pointer items-center gap-2 text-f15', className)}>
       <input type="checkbox" className="h-5 w-5 rounded border-borda accent-[rgb(var(--cor-primaria))]" {...props} />
       {rotulo}
     </label>

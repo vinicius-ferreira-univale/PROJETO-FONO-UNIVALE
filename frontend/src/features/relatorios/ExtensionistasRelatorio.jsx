@@ -20,7 +20,7 @@ function Substituicoes({ lista }) {
         <ul className="divide-y divide-borda">
           {lista.map((s) => (
             <li key={`${s.id_atendimento}-${s.aluno_responsavel_na_data}`}>
-              <Link to={`/atendimentos/${s.id_atendimento}`} className="flex flex-col gap-0.5 px-4 py-3 text-[15px] hover:bg-fundo sm:flex-row sm:items-center sm:gap-3">
+              <Link to={`/atendimentos/${s.id_atendimento}`} className="flex flex-col gap-0.5 px-4 py-3 text-f15 hover:bg-fundo sm:flex-row sm:items-center sm:gap-3">
                 <span className="w-36 shrink-0 tabular-nums text-texto-suave">{dataHora(s.data_hora_agendada)}</span>
                 <span className="min-w-0 flex-1 font-medium">{s.paciente}</span>
                 <span className="text-sm text-texto-suave">

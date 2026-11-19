@@ -72,7 +72,7 @@ export function AtendimentosPorMes({ meses }) {
         return (
           <g key={k}>
             <line x1={esq} x2={L} y1={y(v)} y2={y(v)} className="stroke-borda" strokeWidth="1" strokeDasharray={k ? '3 3' : undefined} />
-            <text x={esq - 8} y={y(v) + 4} textAnchor="end" className="fill-texto-suave text-[11px]">{v}</text>
+            <text x={esq - 8} y={y(v) + 4} textAnchor="end" className="fill-texto-suave text-f11">{v}</text>
           </g>
         );
       })}
@@ -87,7 +87,7 @@ export function AtendimentosPorMes({ meses }) {
               const h = Math.max(base - y(m[s.chave]), m[s.chave] ? 2 : 0);
               return <rect key={s.chave} x={inicio + k * (barra + 4)} y={base - h} width={barra} height={h} rx="3" className={PREENCHER[s.tom]} />;
             })}
-            <text x={x0 + passo / 2} y={A - 6} textAnchor="middle" className="fill-texto-suave text-[12px]">{MES_CURTO(m.mes)}</text>
+            <text x={x0 + passo / 2} y={A - 6} textAnchor="middle" className="fill-texto-suave text-f12">{MES_CURTO(m.mes)}</text>
           </g>
         );
       })}
@@ -100,9 +100,9 @@ export function AtendimentosPorMes({ meses }) {
         return (
           <g pointerEvents="none">
             <rect x={x} y={topo + 6} width={largura} height={altura} rx="6" className="fill-superficie stroke-borda" strokeWidth="1" />
-            <text x={x + 12} y={topo + 26} className="fill-texto text-[12px] font-semibold">{mesAno(m.mes)}</text>
+            <text x={x + 12} y={topo + 26} className="fill-texto text-f12 font-semibold">{mesAno(m.mes)}</text>
             {SERIES.map((s, k) => (
-              <text key={s.chave} x={x + 12} y={topo + 50 + k * 22} className={cn('text-[12px]', PREENCHER[s.tom])}>{`${s.rotulo} : ${m[s.chave]}`}</text>
+              <text key={s.chave} x={x + 12} y={topo + 50 + k * 22} className={cn('text-f12', PREENCHER[s.tom])}>{`${s.rotulo} : ${m[s.chave]}`}</text>
             ))}
           </g>
         );

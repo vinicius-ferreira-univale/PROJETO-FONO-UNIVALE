@@ -12,6 +12,11 @@ const FOCAVEIS = 'a[href], button:not([disabled]), input:not([disabled]), select
  */
 // Janelas abertas, da mais antiga para a de cima: Esc e Tab valem só para a de cima (janela de escolha sobre formulário).
 const pilha = [];
+// Trava a rolagem da página só enquanto houver janela aberta. Contar pela pilha (e não guardar/restaurar o valor
+// anterior) evita a página ficar travada quando duas janelas fecham juntas em ordem trocada.
+function atualizarRolagem() {
+  document.body.classList.toggle('overflow-hidden', pilha.length > 0);
+}
 
 export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rodape, children }) {
   const caixa = useRef(null);
@@ -24,9 +29,8 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
     if (!aberto) return undefined;
     const minha = {};
     pilha.push(minha);
+    atualizarRolagem();
     const anterior = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     // Foco no primeiro campo do conteúdo (não no X do cabeçalho).
     const primeiro = caixa.current?.querySelector(`[data-corpo] :is(${FOCAVEIS})`) || caixa.current?.querySelector(FOCAVEIS);
     (primeiro || caixa.current)?.focus();
@@ -49,7 +53,7 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
     return () => {
       document.removeEventListener('keydown', teclado);
       pilha.splice(pilha.indexOf(minha), 1);
-      document.body.style.overflow = overflow;
+      atualizarRolagem();
       anterior?.focus?.();
     };
   }, [aberto]);
@@ -70,7 +74,7 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
           LARGURAS[tamanho],
         )}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-borda px-5 py-4">
+        <header className="flex shrink-0 items-start justify-between gap-3 border-b border-borda px-5 py-4">
           <div className="min-w-0">
             <h2 id={idTitulo} className="text-lg font-semibold">{titulo}</h2>
             {descricao && <p className="mt-0.5 text-sm text-texto-suave">{descricao}</p>}
@@ -86,9 +90,9 @@ export function Modal({ aberto, onFechar, titulo, descricao, tamanho = 'md', rod
             </svg>
           </button>
         </header>
-        <div data-corpo className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
+        <div data-corpo className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5">{children}</div>
         {rodape && (
-          <footer className="flex flex-col-reverse gap-2 border-t border-borda bg-superficie-2/50 px-5 py-3.5 sm:flex-row sm:justify-end">
+          <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-borda bg-superficie-2/50 px-5 py-3.5 sm:flex-row sm:justify-end">
             {rodape}
           </footer>
         )}

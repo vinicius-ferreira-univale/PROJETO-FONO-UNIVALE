@@ -129,7 +129,7 @@ export function AlternarVisao({ visao, onMudar }) {
 export function Tabela({ colunas, linhas, chave, onLinha }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-borda/80 bg-superficie shadow-cartao">
-      <table className="w-full text-left text-[15px]">
+      <table className="w-full text-left text-f15">
         <thead className="border-b border-borda bg-superficie-2/70 text-xs uppercase tracking-wide text-texto-suave">
           <tr>
             {colunas.map((c) => (

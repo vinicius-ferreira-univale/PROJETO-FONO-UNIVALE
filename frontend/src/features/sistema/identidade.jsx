@@ -1,7 +1,7 @@
 // Identidade da clínica (13.10): logomarcas, contato do suporte e créditos — configurados em Configurações e
 // lidos sem login (GET /configuracoes/identidade), porque a tela de entrada também mostra.
 import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import { cn } from '../../lib/cn';
 import { telefone } from '../../lib/format';
@@ -12,6 +12,18 @@ export function useIdentidade() {
     queryFn: async () => (await api.get('/configuracoes/identidade')).data,
     staleTime: 30 * 60_000,
   });
+}
+
+export const NOME_APLICACAO_PADRAO = 'APP FONO';
+export const NOME_CLINICA_PADRAO = 'Clínica-Escola de Fonoaudiologia · UNIVALE';
+
+/** Nome do sistema e da clínica (Configurações → Identidade visual), com os padrões. Também atualiza a aba do navegador. */
+export function useNomes() {
+  const { data } = useIdentidade();
+  const aplicacao = data?.nome_aplicacao || NOME_APLICACAO_PADRAO;
+  const clinica = data?.nome_clinica || NOME_CLINICA_PADRAO;
+  useEffect(() => { document.title = aplicacao; }, [aplicacao]);
+  return { aplicacao, clinica };
 }
 
 const LOGOS = {

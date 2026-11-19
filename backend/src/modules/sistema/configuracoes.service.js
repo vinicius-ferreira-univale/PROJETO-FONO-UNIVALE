@@ -10,10 +10,10 @@ const configuracoesService = {
   async listar() {
     const linhas = new Map((await configuracoesRepository.listar(CHAVES)).map((l) => [l.chave, l]));
     return CHAVES.map((chave) => {
-      const { rotulo, descricao, grupo, tipo } = CATALOGO[chave];
+      const { rotulo, descricao, grupo, tipo, opcoes: lista } = CATALOGO[chave];
       const linha = linhas.get(chave);
       return {
-        chave, rotulo, descricao, grupo, tipo,
+        chave, rotulo, descricao, grupo, tipo, opcoes: lista,
         valor: linha?.valor ?? null,
         alterado_por: linha?.alterado_por ?? null,
         data_hora_alteracao: linha?.data_hora_alteracao ?? null,

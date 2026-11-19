@@ -99,7 +99,7 @@ export function RegistrarFalta({ atendimento, onFechar }) {
                 role="radio"
                 aria-checked={justificada === valor}
                 onClick={() => setJustificada(valor)}
-                className={cn('h-11 rounded-lg border text-[15px] font-medium', justificada === valor ? 'border-primaria bg-primaria-suave text-primaria' : 'border-borda hover:bg-superficie-2')}
+                className={cn('h-11 rounded-lg border text-f15 font-medium', justificada === valor ? 'border-primaria bg-primaria-suave text-primaria' : 'border-borda hover:bg-superficie-2')}
               >
                 {rotulo}
               </button>

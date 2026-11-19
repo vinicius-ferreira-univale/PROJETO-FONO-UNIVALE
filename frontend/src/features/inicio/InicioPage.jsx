@@ -53,7 +53,7 @@ function AgendaDeHoje() {
             const s = SITUACAO_ATENDIMENTO[a.situacao];
             return (
               <li key={a.id_atendimento}>
-                <Link to={`/atendimentos/${a.id_atendimento}`} className="flex items-center gap-3 px-4 py-3 text-[15px] hover:bg-fundo">
+                <Link to={`/atendimentos/${a.id_atendimento}`} className="flex items-center gap-3 px-4 py-3 text-f15 hover:bg-fundo">
                   <span className="w-12 shrink-0 tabular-nums text-texto-suave">{hora(a.data_hora_agendada)}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{a.paciente}</span>

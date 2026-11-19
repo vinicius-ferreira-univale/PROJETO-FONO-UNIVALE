@@ -25,7 +25,8 @@ Cadastros de apoio que mudam pouco: as clínicas e os exames de cada uma (ADR-20
 
 ## Dados
 `CLINICAS`, `MODELOS_TEXTO`, `CONFIGURACOES`. Chaves conhecidas, por seção (catálogo em `configuracoes.catalogo.js`):
-- **Identidade visual:** `logo_instituicao_url`, `logo_curso_url`;
+- **Identidade visual:** `nome_aplicacao`, `nome_clinica`, `logo_instituicao_url`, `logo_curso_url`;
+- **Tela de entrada (13.11):** `login_fundo_tipo`, `login_fundo_cor`, `login_fundo_modelo`, `login_fundo_imagem_url`, `login_fundo_desfoque`, `login_fundo_camada`, `login_cartao_estilo`;
 - **Suporte técnico:** `suporte_responsavel`, `suporte_email`, `suporte_telefone`, `suporte_horario`;
 - **Créditos:** `creditos_apresentacao`, `creditos_professores`, `creditos_alunos`;
 - **Integrações:** `drive_pasta_raiz_id`, `vivver_url`.

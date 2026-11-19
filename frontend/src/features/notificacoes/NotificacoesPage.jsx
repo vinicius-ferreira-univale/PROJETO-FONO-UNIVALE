@@ -91,7 +91,7 @@ export default function NotificacoesPage() {
                 >
                   <span aria-hidden className={cn('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', n.nova ? 'bg-primaria' : 'bg-transparent')} />
                   <span className="min-w-0 flex-1">
-                    <span className={cn('block text-[15px]', n.nova && 'font-semibold')}>{n.mensagem}</span>
+                    <span className={cn('block text-f15', n.nova && 'font-semibold')}>{n.mensagem}</span>
                     <span className="mt-1 block text-sm text-texto-suave">
                       {n.autor} · {dataHora(n.data_hora)}{abre ? ' · tocar para abrir' : ''}
                     </span>

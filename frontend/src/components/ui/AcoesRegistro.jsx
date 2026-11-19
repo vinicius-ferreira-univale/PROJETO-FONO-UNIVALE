@@ -63,7 +63,7 @@ export function Confirmar({ titulo, mensagem, rotuloConfirmar = 'Confirmar', per
         <span className={cn('inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full', perigo ? 'bg-perigo-suave text-perigo' : 'bg-primaria-suave text-primaria')}>
           <Icone nome={perigo ? 'excluir' : 'reativar'} />
         </span>
-        <div className="text-[15px] text-texto-suave">{mensagem}</div>
+        <div className="text-f15 text-texto-suave">{mensagem}</div>
       </div>
     </Modal>
   );
@@ -76,7 +76,7 @@ export function Detalhes({ itens }) {
       {itens.map((i) => (
         <div key={i.rotulo} className={cn('min-w-0', i.largo && 'sm:col-span-2')}>
           <dt className="text-xs font-medium uppercase tracking-wide text-texto-suave">{i.rotulo}</dt>
-          <dd className="mt-1 whitespace-pre-line break-words text-[15px]">{i.valor ?? '—'}</dd>
+          <dd className="mt-1 whitespace-pre-line break-words text-f15">{i.valor ?? '—'}</dd>
         </div>
       ))}
     </dl>

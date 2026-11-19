@@ -46,7 +46,7 @@ export function ToastProvider({ children }) {
             <span className={cn('mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold', COR_ICONE[t.tom])} aria-hidden="true">
               {ICONES[t.tom]}
             </span>
-            <p className="flex-1 text-[15px]">{t.mensagem}</p>
+            <p className="flex-1 text-f15">{t.mensagem}</p>
             <button type="button" onClick={() => remover(t.id)} aria-label="Fechar aviso" className="-m-1 p-1 text-texto-suave hover:text-texto">×</button>
           </div>
         ))}

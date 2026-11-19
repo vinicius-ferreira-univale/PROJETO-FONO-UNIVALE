@@ -3,6 +3,7 @@ import { AppLayout } from '../../components/layout/AppLayout';
 import { MENU } from '../../components/layout/menu';
 import { Icone, ItemMenu, MenuSuspenso } from '../../components/ui';
 import { cn } from '../../lib/cn';
+import { useTamanhoFonte } from '../../lib/fonte';
 import { PERFIL, rotulo } from '../../lib/dominio';
 import { nomeCurto } from '../../lib/format';
 import { useNovasNotificacoes } from '../notificacoes/api';
@@ -27,6 +28,7 @@ function iniciais(nome) {
 function Usuario() {
   const { usuario, sair } = useSessao();
   const navegar = useNavigate();
+  const fonte = useTamanhoFonte();
   const perfil = usuario.perfis.includes('COORDENADOR') ? 'COORDENADOR' : usuario.perfil;
   const avatar = (
     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primaria-suave text-sm font-semibold text-primaria ring-1 ring-primaria/20">
@@ -56,6 +58,15 @@ function Usuario() {
               <p className="truncate font-semibold">{usuario.nome}</p>
               <p className="truncate text-xs text-texto-suave">{rotulo(PERFIL, perfil)}</p>
             </div>
+          </div>
+          <div className="my-1 h-px bg-borda" />
+          <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-sm">
+            <span className="text-texto-suave">Tamanho da letra</span>
+            <span className="flex items-center gap-1">
+              <button type="button" onClick={fonte.diminuir} disabled={!fonte.podeDiminuir} className="h-9 w-9 rounded-lg border border-borda font-semibold hover:bg-superficie-2 disabled:opacity-40" aria-label="Diminuir a letra">A−</button>
+              <span className="w-11 text-center tabular-nums text-texto-suave" aria-live="polite">{fonte.rotulo}</span>
+              <button type="button" onClick={fonte.aumentar} disabled={!fonte.podeAumentar} className="h-9 w-9 rounded-lg border border-borda font-semibold hover:bg-superficie-2 disabled:opacity-40" aria-label="Aumentar a letra">A+</button>
+            </span>
           </div>
           <div className="my-1 h-px bg-borda" />
           <ItemMenu como={Link} to="/minha-conta" onClick={fechar} icone={<Icone nome="usuario" className="text-texto-suave" />}>

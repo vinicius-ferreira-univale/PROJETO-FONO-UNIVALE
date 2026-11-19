@@ -4,7 +4,7 @@ import {
 } from '../../components/ui';
 import { useSessao } from '../auth/sessao';
 import {
-  Logomarca, linhas, linkChamado, linkWhatsApp, telefoneSuporte, useIdentidade,
+  Logomarca, linhas, linkChamado, linkWhatsApp, telefoneSuporte, useIdentidade, useNomes,
 } from './identidade';
 
 const APRESENTACAO_PADRAO = 'Sistema desenvolvido como projeto de extensão do curso de Sistemas de Informação da UNIVALE para a Clínica-Escola de Fonoaudiologia.';
@@ -25,6 +25,7 @@ function ListaNomes({ titulo, texto }) {
 export default function SobrePage() {
   const { usuario, pode } = useSessao();
   const consulta = useIdentidade();
+  const nomes = useNomes();
   const d = consulta.data || {};
   const chamado = linkChamado(d.suporte_email, usuario);
   const whatsapp = linkWhatsApp(d.suporte_telefone);
@@ -34,7 +35,7 @@ export default function SobrePage() {
     <Page>
       <PageHeader
         titulo="Sobre o sistema e suporte"
-        descricao="APP FONO · Clínica-Escola de Fonoaudiologia da UNIVALE"
+        descricao={`${nomes.aplicacao} · ${nomes.clinica}`}
       />
       {consulta.isPending && <LoadingState />}
       {consulta.isError && <Alert tom="perigo" titulo="Não foi possível carregar">{consulta.error.message}</Alert>}

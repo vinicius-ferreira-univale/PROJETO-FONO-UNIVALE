@@ -19,7 +19,7 @@ export function Abas({ abas, ativa, onMudar, rotulo }) {
             aria-selected={ligada}
             onClick={() => onMudar(a.id)}
             className={cn(
-              'inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-[15px] font-semibold transition-colors',
+              'inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-f15 font-semibold transition-colors',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria focus-visible:ring-offset-2 focus-visible:ring-offset-fundo',
               ligada
                 ? 'border-primaria bg-primaria text-primaria-texto shadow-elevado'

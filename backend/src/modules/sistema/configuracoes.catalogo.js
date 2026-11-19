@@ -11,9 +11,36 @@ const idPastaDrive = z.string().trim()
 const endereco = z.string().trim().url('Informe um endereço completo (https://…).').max(1000)
   .refine((v) => /^https?:\/\//i.test(v), 'O endereço deve começar com http:// ou https://.');
 
+/** Lista fechada de opções: { valor: rótulo }. A tela mostra um select; o backend só aceita estes valores. */
+const opcoes = (mapa) => ({
+  tipo: 'opcoes',
+  opcoes: Object.entries(mapa).map(([valor, rotulo]) => ({ valor, rotulo })),
+  esquema: z.enum(Object.keys(mapa), { error: 'Escolha uma das opções.' }),
+});
+
 const textoCurto = (max) => z.string().trim().min(1, 'Informe o valor.').max(max, `Use no máximo ${max} caracteres.`);
 
 const CATALOGO = Object.freeze({
+  // --- Nomes (13.11)
+  nome_aplicacao: {
+    grupo: 'Identidade visual',
+    tipo: 'texto',
+    rotulo: 'Nome do sistema',
+    descricao: 'Aparece no menu, na tela de entrada e na aba do navegador. Padrão: APP FONO.',
+    publica: true,
+    aberta: true,
+    esquema: textoCurto(40),
+  },
+  nome_clinica: {
+    grupo: 'Identidade visual',
+    tipo: 'texto',
+    rotulo: 'Nome da clínica',
+    descricao: 'Aparece abaixo do nome do sistema. Padrão: Clínica-Escola de Fonoaudiologia · UNIVALE.',
+    publica: true,
+    aberta: true,
+    esquema: textoCurto(100),
+  },
+
   // --- Identidade visual (13.10)
   logo_instituicao_url: {
     grupo: 'Identidade visual',
@@ -32,6 +59,71 @@ const CATALOGO = Object.freeze({
     publica: true,
     aberta: true,
     esquema: endereco,
+  },
+
+  // --- Tela de entrada (13.11)
+  login_fundo_tipo: {
+    grupo: 'Tela de entrada',
+    rotulo: 'Fundo da tela de entrada',
+    descricao: 'Cor do tema, cor sólida, um modelo de cores ou uma imagem.',
+    publica: true,
+    aberta: true,
+    ...opcoes({ padrao: 'Padrão (cor do tema)', cor: 'Cor sólida', modelo: 'Modelo de cores', imagem: 'Imagem' }),
+  },
+  login_fundo_cor: {
+    grupo: 'Tela de entrada',
+    tipo: 'cor',
+    rotulo: 'Cor sólida',
+    descricao: 'Usada quando o fundo é "Cor sólida".',
+    publica: true,
+    aberta: true,
+    esquema: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/, 'Escolha uma cor (#RRGGBB).').transform((v) => v.toLowerCase()),
+  },
+  login_fundo_modelo: {
+    grupo: 'Tela de entrada',
+    rotulo: 'Modelo de cores',
+    descricao: 'Usado quando o fundo é "Modelo de cores".',
+    publica: true,
+    aberta: true,
+    ...opcoes({
+      univale: 'Azul institucional', oceano: 'Oceano', aurora: 'Aurora', floresta: 'Floresta',
+      por_do_sol: 'Pôr do sol', lavanda: 'Lavanda', grafite: 'Grafite',
+    }),
+  },
+  login_fundo_imagem_url: {
+    grupo: 'Tela de entrada',
+    tipo: 'imagem',
+    rotulo: 'Imagem de fundo (link)',
+    descricao: 'Link direto de uma imagem grande (paisagem). Usada quando o fundo é "Imagem".',
+    publica: true,
+    aberta: true,
+    esquema: endereco,
+  },
+  login_fundo_desfoque: {
+    grupo: 'Tela de entrada',
+    rotulo: 'Desfoque da imagem',
+    descricao: 'Embaça a imagem de fundo.',
+    publica: true,
+    aberta: true,
+    ...opcoes({ nenhum: 'Sem desfoque', leve: 'Leve', medio: 'Médio', forte: 'Forte' }),
+  },
+  login_fundo_camada: {
+    grupo: 'Tela de entrada',
+    rotulo: 'Camada sobre o fundo',
+    descricao: 'Clareia ou escurece o fundo (deixa a imagem translúcida e o texto mais legível).',
+    publica: true,
+    aberta: true,
+    ...opcoes({
+      nenhuma: 'Nenhuma', clara_leve: 'Clara leve', clara_forte: 'Clara forte', escura_leve: 'Escura leve', escura_forte: 'Escura forte',
+    }),
+  },
+  login_cartao_estilo: {
+    grupo: 'Tela de entrada',
+    rotulo: 'Estilo do quadro de entrada',
+    descricao: 'O quadro com e-mail e senha.',
+    publica: true,
+    aberta: true,
+    ...opcoes({ solido: 'Sólido', vidro: 'Vidro (translúcido e desfocado)', plastico: 'Plástico fosco', transparente: 'Transparente' }),
   },
 
   // --- Suporte técnico (13.10)

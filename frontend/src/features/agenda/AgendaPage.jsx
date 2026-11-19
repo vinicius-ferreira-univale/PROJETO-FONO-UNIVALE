@@ -62,10 +62,10 @@ function ChipMes({ a, onAbrir }) {
     >
       <span className="flex items-center justify-between gap-1">
         <span className="font-semibold tabular-nums">{hora(a.data_hora_agendada)}</span>
-        <span className="truncate text-[11px] font-semibold uppercase">{s?.rotulo}</span>
+        <span className="truncate text-f11 font-semibold uppercase">{s?.rotulo}</span>
       </span>
       <span className="block truncate font-medium text-texto">{a.paciente.split(' ')[0]}</span>
-      {a.clinicas && <span className="block truncate text-[11px] opacity-80">{a.clinicas}</span>}
+      {a.clinicas && <span className="block truncate text-f11 opacity-80">{a.clinicas}</span>}
     </button>
   );
 }

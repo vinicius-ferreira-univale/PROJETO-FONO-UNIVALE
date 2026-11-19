@@ -66,7 +66,7 @@
   }
 
   body {
-    @apply bg-fundo text-texto antialiased text-[15px];
+    @apply bg-fundo text-texto antialiased text-f15;
     font-feature-settings: 'cv11', 'ss01';
   }
 }
@@ -78,6 +78,7 @@
   @page paisagem { size: A4 landscape; margin: 10mm; }
 
   html, body { background: #fff !important; }
+  :root { --escala-fonte: 1 !important; } /* a folha impressa não segue o A+ da tela */
   /* Com folha deitada, o documento todo fica na página "paisagem": sem isso, o fim da moldura volta para a
      página padrão (em pé) e o navegador abre uma folha em branco no final. */
   body:has([data-folha="paisagem"]) { page: paisagem; }

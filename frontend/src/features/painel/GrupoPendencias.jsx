@@ -40,7 +40,7 @@ export function GrupoPendencias({ grupo, perfil, lista, limite, id }) {
             const { selo, quando } = detalhes(grupo, item);
             return (
               <li key={`${item.documento || 'A'}-${item.id || item.id_atendimento}`}>
-                <Link to={linkDoItem(grupo, item)} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-[15px] hover:bg-fundo">
+                <Link to={linkDoItem(grupo, item)} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-f15 hover:bg-fundo">
                   {selo}
                   <span className="min-w-0 flex-1 truncate font-medium">{item.paciente}</span>
                   <span className="text-sm text-texto-suave">{quando}</span>

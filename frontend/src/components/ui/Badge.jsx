@@ -14,7 +14,7 @@ const TONS = {
 /** Etiqueta curta de estado. <Badge tom="sucesso">Ativo</Badge> */
 export function Badge({ tom = 'neutro', className, children }) {
   return (
-    <span className={cn('inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide', TONS[tom], className)}>
+    <span className={cn('inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-f11 font-bold uppercase tracking-wide', TONS[tom], className)}>
       {children}
     </span>
   );

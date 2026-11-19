@@ -70,7 +70,7 @@ function IncluirParticipante({ atendimento, onFechar }) {
               role="radio"
               aria-checked={tipo === valor}
               onClick={() => trocarTipo(valor)}
-              className={cn('h-11 rounded-lg border text-[15px] font-medium', tipo === valor ? 'border-primaria bg-primaria-suave text-primaria' : 'border-borda hover:bg-superficie-2')}
+              className={cn('h-11 rounded-lg border text-f15 font-medium', tipo === valor ? 'border-primaria bg-primaria-suave text-primaria' : 'border-borda hover:bg-superficie-2')}
             >
               {rotulo}
             </button>
@@ -186,7 +186,7 @@ export function EquipeAtendimento({ atendimento, podeGerenciar }) {
             const conteudo = (
               <>
                 <span className="min-w-0">
-                  <span className="block truncate text-[15px]">{p.nome}</span>
+                  <span className="block truncate text-f15">{p.nome}</span>
                   <span className="block text-sm text-texto-suave">
                     {p.ra ? `Aluno · RA ${p.ra}` : `Professor · ${texto(p.registro_crfa)}`}
                     {p.observacao ? ` · ${p.observacao}` : ''}

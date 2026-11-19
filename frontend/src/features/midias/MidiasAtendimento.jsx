@@ -30,7 +30,7 @@ function LinhaEnvio({ envio, onRetomar, onRemover }) {
   return (
     <li className="flex flex-col gap-1.5 px-4 py-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="min-w-0 truncate text-[15px]">{envio.arquivo.name}</span>
+        <span className="min-w-0 truncate text-f15">{envio.arquivo.name}</span>
         {envio.situacao === 'concluido' && <Badge tom="sucesso">Enviado</Badge>}
         {envio.situacao === 'enviando' && <span className="text-sm text-texto-suave">{pct}%</span>}
         {envio.situacao === 'erro' && <Badge tom="perigo">Não enviado</Badge>}

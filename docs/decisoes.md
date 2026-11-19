@@ -245,3 +245,13 @@
   - a página **"Sobre e suporte"** fica no menu Ajuda e no menu do usuário.
 - **Em aberto:** chamados registrados no próprio sistema (número, situação, resposta) seriam uma etapa nova.
 
+## ADR-30 — Personalização: nomes, tamanho da letra e tela de entrada (13.11)
+- **Decisão (dono, 19/11):**
+  - o nome do sistema e o nome da clínica são configuráveis;
+  - deve haver **A+ só da letra** (não zoom);
+  - o fundo da tela de entrada é configurável: cor sólida, modelos de cores ou imagem translúcida/embaçada, com o quadro em vidro ou plástico.
+- **Como:**
+  - nomes e fundo são chaves de `CONFIGURACOES` (lidas sem login, como as da ADR-29);
+  - a letra usa `--escala-fonte`, que multiplica todos os tamanhos de letra no `tailwind.config.js`; as telas usam `text-xs…4xl` ou `text-f10…f20` (nunca `text-[Npx]`); a impressão fica fixa em 1.
+- **Exceção ao "somente Tailwind":** valor vindo do banco (cor e imagem do fundo) entra por **variável CSS no `style`**, e a classe Tailwind lê a variável. Nenhum outro uso de `style`.
+

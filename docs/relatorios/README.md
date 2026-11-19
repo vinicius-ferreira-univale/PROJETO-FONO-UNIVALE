@@ -123,6 +123,7 @@ o que ficou pendente e o que precisa de ação do dono.
 | [R-110](R-110_2026-11-19_relatorios-escolher-colunas.md) | 2026-11-19 | 13.8 | Relatórios: escolher colunas por caixinhas; responsáveis, contatos e equipe nos dados | ver git log |
 | [R-111](R-111_2026-11-19_agendar-ra-opcional-orientacao-impressao.md) | 2026-11-19 | 13.9 | Agendar pela ficha, RA opcional (migração 007), professor agenda (008, opcional), orientação em todas as impressões | ver git log |
 | [R-112](R-112_2026-11-19_logomarcas-creditos-suporte.md) | 2026-11-19 | 13.10 | Logomarcas configuráveis, página Sobre e suporte (créditos + chamado por e-mail); migrações 007/008 executadas | ver git log |
+| [R-113](R-113_2026-11-19_nomes-fonte-fundo-login-rolagem.md) | 2026-11-19 | 13.11 | Nomes configuráveis, A+ da letra, fundo da tela de entrada, correção da rolagem travada | ver git log |
 
 ## Modelo
 

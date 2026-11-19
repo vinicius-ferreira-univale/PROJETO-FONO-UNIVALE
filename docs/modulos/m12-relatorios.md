@@ -155,3 +155,6 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
   - pacientes: responsáveis (com parentesco) e contatos, documentos (CPF, CNS), contatos do paciente, aluno responsável e RA, contagens;
   - atendimentos: equipe (professor, alunos que executaram e que acompanharam), aluno responsável, responsáveis, falta justificada, situação da evolução, quem registrou a situação e quando;
   - alunos: contatos e nomes dos pacientes.
+
+## Folha cabe na largura (13.13)
+- Na impressão, cada tabela mede a própria largura e diminui a letra (11 → 6 px) e o espaço entre colunas até caber na folha (em pé ou deitada). No limite, palavras longas quebram dentro da célula.

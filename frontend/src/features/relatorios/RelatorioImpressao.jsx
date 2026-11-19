@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { CabecalhoClinica, Folha } from '../../components/impressao/Impressao';
 import { Alert, LoadingState } from '../../components/ui';
@@ -8,27 +9,69 @@ import { relatorioPorId } from './catalogo';
 import { colunasVisiveis, lerColunas } from './colunas';
 import { semestreAtual } from './periodo';
 
-/** Tabela da folha: cabeçalho repete em cada página impressa; linhas não se partem no meio. */
+// Ajuste automático (13.13): se as colunas marcadas não cabem na largura da folha, a letra (e o espaço entre
+// colunas) diminui um nível de cada vez até caber; no último nível, palavras longas quebram dentro da célula.
+// A folha na tela tem a mesma largura útil do papel (190 mm em pé, 277 mm deitada), então o que cabe na prévia cabe
+// na impressão. Classes escritas por inteiro para o Tailwind gerar.
+const NIVEIS = [
+  'text-[11px]',
+  'text-[10px]',
+  'text-[9px] [&_td]:pr-1.5 [&_th]:pr-1.5',
+  'text-[8px] [&_td]:pr-1 [&_th]:pr-1',
+  'text-[7px] [&_td]:pr-1 [&_th]:pr-1',
+  'text-[6px] [&_td]:pr-0.5 [&_th]:pr-0.5',
+  'text-[6px] [&_td]:pr-0.5 [&_th]:pr-0.5 [&_td]:[overflow-wrap:anywhere] [&_th]:[overflow-wrap:anywhere]',
+];
+const TODAS = [...new Set(NIVEIS.flatMap((n) => n.split(' ')))];
+
+function useCaberNaLargura(dependencia) {
+  const caixa = useRef(null);
+  const tabela = useRef(null);
+  useLayoutEffect(() => {
+    const fora = caixa.current;
+    const dentro = tabela.current;
+    if (!fora || !dentro) return undefined;
+    function ajustar() {
+      dentro.classList.remove(...TODAS);
+      for (const nivel of NIVEIS) {
+        dentro.classList.remove(...TODAS);
+        dentro.classList.add(...nivel.split(' '));
+        if (dentro.scrollWidth <= fora.clientWidth + 1) break;
+      }
+    }
+    ajustar();
+    // Troca em pé/deitada (largura da folha muda) → mede de novo.
+    const observador = new ResizeObserver(ajustar);
+    observador.observe(fora);
+    return () => observador.disconnect();
+  }, [dependencia]);
+  return { caixa, tabela };
+}
+
+/** Tabela da folha: cabeçalho repete em cada página impressa; linhas não se partem no meio; encolhe para caber. */
 function TabelaFolha({ colunas, linhas }) {
+  const { caixa, tabela } = useCaberNaLargura(`${colunas.map((c) => c.titulo).join('|')}#${linhas.length}`);
   if (!linhas.length) return <p className="py-2 italic">Nenhum registro no período.</p>;
   return (
-    <table className="w-full border-collapse text-[11px]">
-      <thead className="table-header-group">
-        <tr className="border-b-2 border-tinta">
-          <th className="py-1 pr-2 text-left font-bold">#</th>
-          {colunas.map((c) => <th key={c.titulo} className={`py-1 pr-2 font-bold ${c.direita ? 'text-right' : 'text-left'}`}>{c.titulo}</th>)}
-        </tr>
-      </thead>
-      <tbody>
-        {linhas.map((l, i) => (
-          // eslint-disable-next-line react/no-array-index-key
-          <tr key={i} className="break-inside-avoid border-b border-tinta/30 even:bg-tinta/5">
-            <td className="py-1 pr-2 tabular-nums">{i + 1}</td>
-            {colunas.map((c) => <td key={c.titulo} className={`py-1 pr-2 ${c.direita ? 'text-right tabular-nums' : ''}`}>{c.valor(l)}</td>)}
+    <div ref={caixa} className="w-full">
+      <table ref={tabela} className="w-full border-collapse text-[11px]">
+        <thead className="table-header-group">
+          <tr className="border-b-2 border-tinta">
+            <th className="py-1 pr-2 text-left font-bold">#</th>
+            {colunas.map((c) => <th key={c.titulo} className={`py-1 pr-2 font-bold ${c.direita ? 'text-right' : 'text-left'}`}>{c.titulo}</th>)}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {linhas.map((l, i) => (
+            // eslint-disable-next-line react/no-array-index-key
+            <tr key={i} className="break-inside-avoid border-b border-tinta/30 even:bg-tinta/5">
+              <td className="py-1 pr-2 tabular-nums">{i + 1}</td>
+              {colunas.map((c) => <td key={c.titulo} className={`py-1 pr-2 ${c.direita ? 'text-right tabular-nums' : ''}`}>{c.valor(l)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

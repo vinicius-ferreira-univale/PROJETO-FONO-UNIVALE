@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { Alert, Button, Card, CardBody, Field, Input, LoadingState } from '../../components/ui';
+import { Logomarca, linkChamado, telefoneSuporte, useIdentidade } from '../sistema/identidade';
 import { useSessao } from './sessao';
 
 export default function LoginPage() {
   const { status, entrar } = useSessao();
+  const identidade = useIdentidade().data || {};
   const navegar = useNavigate();
   const local = useLocation();
   const voltarPara = local.state?.voltarPara || '/';
@@ -37,7 +39,14 @@ export default function LoginPage() {
     <main className="flex min-h-tela items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primaria text-xl font-bold text-primaria-texto">F</span>
+          <div className="flex items-center justify-center gap-5">
+            <Logomarca tipo="instituicao" className="h-14 max-w-[9rem]" />
+            <Logomarca
+              tipo="curso"
+              className="h-14 max-w-[9rem]"
+              reserva={<span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primaria text-xl font-bold text-primaria-texto">F</span>}
+            />
+          </div>
           <h1 className="mt-3 text-2xl font-semibold">APP FONO</h1>
           <p className="text-sm text-texto-suave">Clínica-Escola de Fonoaudiologia · UNIVALE</p>
         </div>
@@ -78,6 +87,17 @@ export default function LoginPage() {
         </Card>
 
         <p className="mt-4 text-center text-sm text-texto-suave">Esqueceu a senha? Procure a coordenação da clínica.</p>
+
+        {(identidade.suporte_email || identidade.suporte_telefone) && (
+          <p className="mt-3 text-center text-sm text-texto-suave">
+            Problema para entrar? Suporte técnico
+            {identidade.suporte_responsavel && ` (${identidade.suporte_responsavel})`}:{' '}
+            {identidade.suporte_email && <a href={linkChamado(identidade.suporte_email, null)} className="font-medium text-primaria hover:underline">{identidade.suporte_email}</a>}
+            {identidade.suporte_email && identidade.suporte_telefone && ' · '}
+            {identidade.suporte_telefone && <span className="tabular-nums">{telefoneSuporte(identidade.suporte_telefone)}</span>}
+          </p>
+        )}
+        <p className="mt-6 text-center text-xs text-texto-suave">Desenvolvido pelo curso de Sistemas de Informação da UNIVALE · projeto de extensão</p>
       </div>
     </main>
   );

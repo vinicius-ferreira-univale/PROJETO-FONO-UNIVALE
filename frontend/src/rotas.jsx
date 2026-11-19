@@ -11,6 +11,7 @@ import RelatorioImpressao from './features/relatorios/RelatorioImpressao';
 import AtendimentosPage from './features/agenda/AtendimentosPage';
 import ModelosTextoPage from './features/sistema/ModelosTextoPage';
 import ConfiguracoesPage from './features/sistema/ConfiguracoesPage';
+import SobrePage from './features/sistema/SobrePage';
 import PermissoesPage from './features/sistema/PermissoesPage';
 import ExamesPage from './features/sistema/ExamesPage';
 import ResponsaveisPage from './features/pacientes/ResponsaveisPage';
@@ -70,6 +71,7 @@ export const roteador = createBrowserRouter([
       { path: 'cadastros/responsaveis', element: <ResponsaveisPage /> },
       { path: 'sistema/modelos-texto', element: <ModelosTextoPage /> },
       { path: 'sistema/configuracoes', element: <ConfiguracoesPage /> },
+      { path: 'sobre', element: <SobrePage /> },
       { path: 'sistema/permissoes', element: <PermissoesPage /> },
       { path: '*', element: <NaoEncontradoPage /> },
     ],

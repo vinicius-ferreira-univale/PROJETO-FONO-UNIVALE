@@ -24,7 +24,13 @@ Cadastros de apoio que mudam pouco: as clínicas e os exames de cada uma (ADR-20
 - Alterar configuração grava quem alterou e quando (+ auditoria).
 
 ## Dados
-`CLINICAS`, `MODELOS_TEXTO`, `CONFIGURACOES` (chaves conhecidas: `drive_pasta_raiz_id`, `vivver_url`).
+`CLINICAS`, `MODELOS_TEXTO`, `CONFIGURACOES`. Chaves conhecidas, por seção (catálogo em `configuracoes.catalogo.js`):
+- **Identidade visual:** `logo_instituicao_url`, `logo_curso_url`;
+- **Suporte técnico:** `suporte_responsavel`, `suporte_email`, `suporte_telefone`, `suporte_horario`;
+- **Créditos:** `creditos_apresentacao`, `creditos_professores`, `creditos_alunos`;
+- **Integrações:** `drive_pasta_raiz_id`, `vivver_url`.
+
+As chaves `aberta` (logos, suporte, créditos) são lidas **sem login** em `GET /configuracoes/identidade` (13.10, ADR-29). Elas aparecem na entrada, no menu, nas impressões e na página `/sobre`.
 
 ## Permissões
 `MODELO_TEXTO_GERENCIAR` (professor e aluno), `CONFIGURACAO_GERENCIAR` (professor), `CLINICA_GERENCIAR` (coordenação e secretaria — migrações 001/002, ADR-13).

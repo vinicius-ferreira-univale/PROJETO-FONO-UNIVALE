@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Outlet, useNavigate, useSearchParams } from 'react-router';
 import { RotaProtegida } from '../../features/auth/RotaProtegida';
+import { Logomarca } from '../../features/sistema/identidade';
 import { cn } from '../../lib/cn';
 import { Button } from '../ui/Button';
 
@@ -93,12 +94,6 @@ export function Folha({ orientacao: doModelo = 'retrato', className, children })
   );
 }
 
-/** Logo opcional: os arquivos ficam em frontend/public/impressao/ (o dono coloca); sem arquivo, o espaço some. */
-function Logo({ arquivo, alt, className }) {
-  const [falhou, setFalhou] = useState(false);
-  if (falhou) return <span className={className} />;
-  return <img src={`/impressao/${arquivo}`} alt={alt} className={cn('object-contain', className)} onError={() => setFalhou(true)} />;
-}
 
 /** "FONOAUDIOLOGIA" nas três cores do modelo oficial. */
 function NomeFono() {
@@ -116,7 +111,7 @@ function NomeFono() {
 export function CabecalhoClinica({ subtitulo, clinica = false, univale = false }) {
   return (
     <header className="mb-4 grid grid-cols-[30mm_1fr_30mm] items-center gap-2">
-      <Logo arquivo="logo-fono.png" alt="Fonoaudiologia UNIVALE" className="h-[18mm] w-[30mm]" />
+      <Logomarca tipo="curso" className="h-[18mm] w-[30mm]" reserva={<span />} />
       <div className="text-center">
         <p className="text-[20px] font-light leading-tight">
           {clinica && <span className="block text-marca-escuro">CLÍNICA DE</span>}
@@ -124,7 +119,7 @@ export function CabecalhoClinica({ subtitulo, clinica = false, univale = false }
         </p>
         {subtitulo && <p className="mt-1 text-[13px] font-bold uppercase">{subtitulo}</p>}
       </div>
-      {univale ? <Logo arquivo="logo-univale.png" alt="UNIVALE" className="h-[14mm] w-[30mm]" /> : <span />}
+      {univale ? <Logomarca tipo="instituicao" className="h-[14mm] w-[30mm]" reserva={<span />} /> : <span />}
     </header>
   );
 }

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- APP FONO — BANCO COMPLETO (instalação do zero)
--- Gerado em 18/11/2026 por database/gerar_instalacao.py — NÃO editar à mão.
+-- Gerado em 19/11/2026 por database/gerar_instalacao.py — NÃO editar à mão.
 --
 -- Conteúdo, nesta ordem:
 --   01_schema.sql (tabelas, relacionamentos, views, perfis e permissões)
@@ -10,6 +10,8 @@
 --   004_permissao_equipe_ver.sql
 --   005_crud_cadastros_professor_secretaria.sql
 --   006_prontuario_opcional_instagram_anamnese_inativa.sql
+--   007_ra_aluno_opcional.sql
+--   008_professor_agenda_e_falta.sql
 --
 -- Executar SOMENTE em servidor sem o banco clinica_fonoaudiologia (ou depois de apagá-lo:
 --   DROP DATABASE clinica_fonoaudiologia;  — apaga TODOS os dados).
@@ -1050,6 +1052,66 @@ ALTER TABLE ANAMNESES ADD CONSTRAINT fk_anamneses_pessoas_inativacao FOREIGN KEY
 -- SHOW COLUMNS FROM PACIENTES LIKE 'cod_prontuario';          -- Null = YES
 -- SHOW COLUMNS FROM PESSOAS LIKE 'instagram';                 -- 1 linha
 -- SHOW COLUMNS FROM ANAMNESES LIKE '%inativacao%';            -- 3 linhas
+
+
+-- #####################################################################
+-- Migração 007_ra_aluno_opcional.sql
+-- #####################################################################
+
+-- =============================================================================
+-- Migração:      007_ra_aluno_opcional
+-- Título:        RA do aluno deixa de ser obrigatório
+-- Etapa / ref.:  13.9 / R-111
+-- Proposta em:   2026-11-19
+-- Status:        Executada
+-- Execução:      local: 2026-11-19 (dono) | produção: PENDENTE
+-- Motivo:        Pedido do dono (19/11): "RA do aluno não pode ser dado obrigatório" — o extensionista pode ser
+--                cadastrado antes de ter o RA. O UNIQUE uk_alunos_ra continua valendo: o MySQL aceita vários NULL
+--                num UNIQUE, então só RAs preenchidos precisam ser diferentes.
+-- Reversão:      ALTER TABLE ALUNOS MODIFY ra VARCHAR(30) NOT NULL;  (só depois de preencher todos os RAs vazios)
+-- =============================================================================
+
+USE clinica_fonoaudiologia;
+
+ALTER TABLE ALUNOS MODIFY ra VARCHAR(30) NULL;
+
+
+-- #####################################################################
+-- Migração 008_professor_agenda_e_falta.sql
+-- #####################################################################
+
+-- =============================================================================
+-- Migração:      008_professor_agenda_e_falta
+-- Título:        Professores (e coordenação) agendam, remarcam, cancelam e registram falta
+-- Etapa / ref.:  13.9 / R-111
+-- Proposta em:   2026-11-19
+-- Status:        Executada
+-- Execução:      local: 2026-11-19 (dono) | produção: PENDENTE
+-- Motivo:        O dono perguntou (19/11) onde se agenda o paciente: o botão "Novo atendimento" existe na Agenda,
+--                em Atendimentos e agora na ficha do paciente, mas só aparece para quem tem ATENDIMENTO_AGENDAR —
+--                hoje só a secretaria (FUNCIONARIO). A P1 (professor agenda e registra falta?) ainda espera a clínica.
+--                Esta migração libera para PROFESSOR (a coordenação soma o perfil PROFESSOR, RN06).
+--                Alternativa sem SQL: Configurações → Permissões, marcar as duas permissões no perfil Professor.
+--                NOT EXISTS: pode rodar mesmo que alguma linha já exista (sem erro de UNIQUE).
+-- Reversão:      DELETE pp FROM PERFIS_PERMISSOES pp
+--                  JOIN PERFIS pf     ON pf.id_perfil    = pp.id_perfil
+--                  JOIN PERMISSOES pm ON pm.id_permissao = pp.id_permissao
+--                 WHERE pf.codigo = 'PROFESSOR' AND pm.codigo IN ('ATENDIMENTO_AGENDAR', 'FALTA_REGISTRAR');
+-- =============================================================================
+
+USE clinica_fonoaudiologia;
+
+INSERT INTO PERFIS_PERMISSOES (id_perfil, id_permissao, escopo)
+SELECT pf.id_perfil, pm.id_permissao, 'TODOS'
+  FROM (
+            SELECT 'PROFESSOR' AS perfil, 'ATENDIMENTO_AGENDAR' AS permissao
+  UNION ALL SELECT 'PROFESSOR', 'FALTA_REGISTRAR'
+  ) m
+  JOIN PERFIS pf     ON pf.codigo = m.perfil
+  JOIN PERMISSOES pm ON pm.codigo = m.permissao
+ WHERE NOT EXISTS (
+         SELECT 1 FROM PERFIS_PERMISSOES x WHERE x.id_perfil = pf.id_perfil AND x.id_permissao = pm.id_permissao
+       );
 
 -- Fim. Conferência rápida:
 -- SELECT COUNT(*) AS tabelas FROM information_schema.TABLES WHERE TABLE_SCHEMA = 'clinica_fonoaudiologia';

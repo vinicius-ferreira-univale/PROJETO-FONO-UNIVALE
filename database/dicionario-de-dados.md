@@ -1,6 +1,6 @@
 # Dicionário de dados
 
-> **Gerado a partir de [01_schema.sql](01_schema.sql) + migrações executadas** (`migrations/APPROVED/`: 001, 002, 003, 004, 005, 006). Não editar à mão: depois de cada migração executada, rode `python database/gerar_documentacao.py`.
+> **Gerado a partir de [01_schema.sql](01_schema.sql) + migrações executadas** (`migrations/APPROVED/`: 001, 002, 003, 004, 005, 006, 007, 008). Não editar à mão: depois de cada migração executada, rode `python database/gerar_documentacao.py`.
 > Diagrama: [der.mmd](der.mmd). Regras de negócio de cada tabela: [docs/modulos/](../docs/modulos/). Índice geral: [docs/SPEC.md](../docs/SPEC.md).
 
 ## Visão por grupos
@@ -87,7 +87,7 @@ Alunos extensionistas (login).
 |---|---|---|---|---|
 | `id_aluno` **PK** | INT | não | auto_increment | Identificador do registro. |
 | `id_pessoa` **FK** | INT | não |  | `PESSOAS`. |
-| `ra` | VARCHAR(30) | não |  | Registro acadêmico do aluno. |
+| `ra` | VARCHAR(30) | sim |  | Registro acadêmico do aluno. |
 | `email_login` | VARCHAR(100) | não |  | E-mail usado para entrar no sistema. |
 | `senha_hash` | VARCHAR(255) | não |  | Hash da senha (bcrypt); nunca a senha. |
 | `ultimo_acesso` | DATETIME | sim |  | Data e hora do último login. |

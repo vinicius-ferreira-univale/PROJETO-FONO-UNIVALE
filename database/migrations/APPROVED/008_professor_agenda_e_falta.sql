@@ -3,8 +3,8 @@
 -- Título:        Professores (e coordenação) agendam, remarcam, cancelam e registram falta
 -- Etapa / ref.:  13.9 / R-111
 -- Proposta em:   2026-11-19
--- Status:        Proposta — OPCIONAL: executar só se o dono/clínica decidir (pendência P1)
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-19 (dono) | produção: PENDENTE
 -- Motivo:        O dono perguntou (19/11) onde se agenda o paciente: o botão "Novo atendimento" existe na Agenda,
 --                em Atendimentos e agora na ficha do paciente, mas só aparece para quem tem ATENDIMENTO_AGENDAR —
 --                hoje só a secretaria (FUNCIONARIO). A P1 (professor agenda e registra falta?) ainda espera a clínica.

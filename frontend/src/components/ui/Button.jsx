@@ -17,8 +17,10 @@ const TAMANHOS = {
 /**
  * Botão padrão.
  * <Button variante="primaria|secundaria|fantasma|perigo" tamanho="sm|md|lg|icone" carregando bloco>
+ * como="a" (com href) vira link com a mesma aparência.
  */
 export function Button({
+  como: Componente = 'button',
   variante = 'primaria',
   tamanho = 'md',
   carregando = false,
@@ -30,9 +32,8 @@ export function Button({
   ...props
 }) {
   return (
-    <button
-      type={type}
-      disabled={disabled || carregando}
+    <Componente
+      {...(Componente === 'button' ? { type, disabled: disabled || carregando } : {})}
       aria-busy={carregando || undefined}
       className={cn(
         'inline-flex select-none items-center justify-center rounded-xl font-medium transition-all active:scale-[0.98]',
@@ -47,7 +48,7 @@ export function Button({
     >
       {carregando && <Spinner />}
       {children}
-    </button>
+    </Componente>
   );
 }
 

@@ -4,6 +4,7 @@ import { cn } from '../../lib/cn';
 import { useTema } from '../../lib/tema';
 import { Icone } from '../ui/Icone';
 import { Modal } from '../ui/Modal';
+import { Logomarca } from '../../features/sistema/identidade';
 import { MENU, itensPlanos } from './menu';
 
 // Estrutura de todas as telas internas (Fase 12):
@@ -118,9 +119,15 @@ function MenuCompleto({ menu, ativo, variante = 'lateral', recolhido = false, ao
 function Marca({ recolhido = false, escura = false }) {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaria">
-      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primaria to-primaria-forte text-sm font-bold text-primaria-texto shadow-elevado ring-1 ring-white/15">
-        F
-      </span>
+      <Logomarca
+        tipo="curso"
+        className="h-9 w-9 shrink-0 rounded-xl bg-white p-0.5 shadow-elevado ring-1 ring-white/15"
+        reserva={(
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primaria to-primaria-forte text-sm font-bold text-primaria-texto shadow-elevado ring-1 ring-white/15">
+            F
+          </span>
+        )}
+      />
       <span className={cn('min-w-0 leading-tight', recolhido && 'sr-only')}>
         <span className={cn('block truncate text-[15px] font-semibold tracking-tight', escura && 'text-white')}>APP FONO</span>
         <span className={cn('block truncate text-[11px]', escura ? 'text-menu-suave' : 'hidden text-texto-suave sm:block')}>Clínica-Escola · UNIVALE</span>
@@ -186,6 +193,11 @@ export function AppLayout({ menu = MENU, areaUsuario = null, contadores = {} }) 
         <div className={cn('flex-1 overflow-y-auto py-5', recolhido ? 'px-2.5' : 'px-3')}>
           <MenuCompleto menu={menu} ativo={ativo} recolhido={recolhido} contadores={contadores} />
         </div>
+        {!recolhido && (
+          <Link to="/sobre" className="mx-3 mb-3 flex shrink-0 items-center justify-center rounded-xl bg-white px-3 py-2 transition-opacity hover:opacity-90" title="Sobre o sistema e suporte">
+            <Logomarca tipo="instituicao" className="h-8 max-w-full" reserva={<span className="text-xs font-semibold text-menu">UNIVALE</span>} />
+          </Link>
+        )}
         {recolhido && (
           <div className="shrink-0 border-t border-white/10 p-2">
             <button

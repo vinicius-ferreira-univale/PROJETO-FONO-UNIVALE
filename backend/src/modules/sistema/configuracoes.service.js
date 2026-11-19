@@ -10,10 +10,10 @@ const configuracoesService = {
   async listar() {
     const linhas = new Map((await configuracoesRepository.listar(CHAVES)).map((l) => [l.chave, l]));
     return CHAVES.map((chave) => {
-      const { rotulo, descricao } = CATALOGO[chave];
+      const { rotulo, descricao, grupo, tipo } = CATALOGO[chave];
       const linha = linhas.get(chave);
       return {
-        chave, rotulo, descricao,
+        chave, rotulo, descricao, grupo, tipo,
         valor: linha?.valor ?? null,
         alterado_por: linha?.alterado_por ?? null,
         data_hora_alteracao: linha?.data_hora_alteracao ?? null,
@@ -24,6 +24,13 @@ const configuracoesService = {
   /** Só as chaves que qualquer usuário logado pode ler, como { chave: valor }. */
   async publicas() {
     const chaves = CHAVES.filter((c) => CATALOGO[c].publica);
+    const linhas = await configuracoesRepository.listar(chaves);
+    return Object.fromEntries(chaves.map((c) => [c, linhas.find((l) => l.chave === c)?.valor ?? null]));
+  },
+
+  /** Identidade (logos), suporte e créditos: lidos sem login (tela de entrada). Só chaves marcadas `aberta`. */
+  async identidade() {
+    const chaves = CHAVES.filter((c) => CATALOGO[c].aberta);
     const linhas = await configuracoesRepository.listar(chaves);
     return Object.fromEntries(chaves.map((c) => [c, linhas.find((l) => l.chave === c)?.valor ?? null]));
   },

@@ -3,8 +3,8 @@
 -- Título:        RA do aluno deixa de ser obrigatório
 -- Etapa / ref.:  13.9 / R-111
 -- Proposta em:   2026-11-19
--- Status:        Proposta
--- Execução:      local: PENDENTE | produção: PENDENTE
+-- Status:        Executada
+-- Execução:      local: 2026-11-19 (dono) | produção: PENDENTE
 -- Motivo:        Pedido do dono (19/11): "RA do aluno não pode ser dado obrigatório" — o extensionista pode ser
 --                cadastrado antes de ter o RA. O UNIQUE uk_alunos_ra continua valendo: o MySQL aceita vários NULL
 --                num UNIQUE, então só RAs preenchidos precisam ser diferentes.

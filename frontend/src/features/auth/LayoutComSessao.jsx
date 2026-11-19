@@ -61,6 +61,9 @@ function Usuario() {
           <ItemMenu como={Link} to="/minha-conta" onClick={fechar} icone={<Icone nome="usuario" className="text-texto-suave" />}>
             Minha conta
           </ItemMenu>
+          <ItemMenu como={Link} to="/sobre" onClick={fechar} icone={<Icone nome="ajuda" className="text-texto-suave" />}>
+            Sobre e suporte
+          </ItemMenu>
           <ItemMenu
             perigo
             icone={<Icone nome="sair" />}

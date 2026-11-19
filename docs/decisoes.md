@@ -232,3 +232,16 @@
   - colunas de dados pessoais (CPF, CNS, contatos) começam desmarcadas;
   - fica a decidir se a lista com esses dados grava registro de acesso por paciente.
 - **Complemento (dono, 19/11 — 13.9):** a escolha **em pé / deitada** vale para **todas** as impressões (evolução, PTD, PTG, anamneses, relatórios). Ela fica na barra de cima; o modelo oficial só define a orientação inicial.
+
+## ADR-29 — Identidade, créditos e suporte configuráveis (13.10)
+- **Decisão (dono, 19/11):**
+  - as logomarcas da **UNIVALE** (instituição) e da **Clínica de Fonoaudiologia** (curso) vêm de **links externos** configurados em Configurações;
+  - deve haver um espaço de **créditos** para o curso de Sistemas de Informação, os alunos e os professores;
+  - deve haver um **canal de suporte** (e-mail e telefone) do responsável técnico.
+- **Como:**
+  - tudo são chaves de `CONFIGURACOES`, sem tabela nova;
+  - a leitura `GET /configuracoes/identidade` é **sem login**, porque a tela de entrada mostra logos e suporte. Ela devolve só chaves marcadas `aberta` no catálogo;
+  - o chamado é um **e-mail já preenchido** (quem, tela, navegador) com aviso de LGPD, mais os botões de WhatsApp e ligação;
+  - a página **"Sobre e suporte"** fica no menu Ajuda e no menu do usuário.
+- **Em aberto:** chamados registrados no próprio sistema (número, situação, resposta) seriam uma etapa nova.
+

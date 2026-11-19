@@ -96,5 +96,5 @@ Para saber o que falta rodar: **abrir `migrations/PENDING/`**. Pasta vazia = ban
 | 004 | [004_permissao_equipe_ver.sql](migrations/APPROVED/004_permissao_equipe_ver.sql) | Consultar a equipe sem alterar (professores e secretaria) | 12.9 | Executada | 2026-11-18 | Pendente |
 | 005 | [005_crud_cadastros_professor_secretaria.sql](migrations/APPROVED/005_crud_cadastros_professor_secretaria.sql) | Professores/coordenação e secretaria fazem o CRUD dos cadastros | 12.13 | Executada | 2026-11-18 | Pendente |
 | 006 | [006_prontuario_opcional_instagram_anamnese_inativa.sql](migrations/APPROVED/006_prontuario_opcional_instagram_anamnese_inativa.sql) | Prontuário opcional, Instagram da pessoa, anamnese inativada (com motivo) | 12.15 | Executada | 2026-11-18 | Pendente |
-| 007 | [007_ra_aluno_opcional.sql](migrations/PENDING/007_ra_aluno_opcional.sql) | RA do aluno deixa de ser obrigatório | 13.9 | Proposta | Pendente | Pendente |
-| 008 | [008_professor_agenda_e_falta.sql](migrations/PENDING/008_professor_agenda_e_falta.sql) | (Opcional, P1) Professores agendam e registram falta | 13.9 | Proposta | Pendente | Pendente |
+| 007 | [007_ra_aluno_opcional.sql](migrations/APPROVED/007_ra_aluno_opcional.sql) | RA do aluno deixa de ser obrigatório | 13.9 | Executada | 2026-11-19 | Pendente |
+| 008 | [008_professor_agenda_e_falta.sql](migrations/APPROVED/008_professor_agenda_e_falta.sql) | Professores agendam e registram falta (decisão do dono, P1) | 13.9 | Executada | 2026-11-19 | Pendente |

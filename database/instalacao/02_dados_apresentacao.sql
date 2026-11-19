@@ -1,6 +1,6 @@
 -- =====================================================================
 -- APP FONO — DADOS DE APRESENTAÇÃO (todos FICTÍCIOS — nenhum paciente real, LGPD)
--- Gerado em 18/11/2026 por database/gerar_instalacao.py — NÃO editar à mão.
+-- Gerado em 19/11/2026 por database/gerar_instalacao.py — NÃO editar à mão.
 --
 -- Rodar UMA vez, logo depois do 01_banco_completo.sql, num banco vazio.
 -- As datas dos atendimentos de demonstração são relativas ao dia da execução:

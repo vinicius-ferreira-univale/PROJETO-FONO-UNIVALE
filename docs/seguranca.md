@@ -41,3 +41,8 @@
 ## Encontrados neste projeto
 - `database/04_senhas_dev.sql` — senha conhecida (`123456`) para os usuários fictícios: **nunca** executar fora do ambiente de desenvolvimento.
 - `docs/legado/reuniao/notas_reuniao_28-10-2026.docx` — conferir se contém dados pessoais antes de tornar o repositório público.
+
+## Identidade visual e suporte (13.10)
+- `GET /api/configuracoes/identidade` é **pública** de propósito (tela de entrada). Só devolve chaves `aberta` do catálogo: logos, suporte e créditos. Não incluir nenhuma chave sensível como `aberta`.
+- Logomarcas vêm de links externos. Se o deploy usar CSP, liberar `img-src` para esses domínios.
+

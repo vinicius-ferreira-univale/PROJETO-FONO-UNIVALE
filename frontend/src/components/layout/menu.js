@@ -45,6 +45,12 @@ export const MENU = [
       { rota: '/sistema/configuracoes', rotulo: 'Configurações', icone: 'sistema', permissao: 'CONFIGURACAO_GERENCIAR' },
     ],
   },
+  {
+    grupo: 'Ajuda',
+    itens: [
+      { rota: '/sobre', rotulo: 'Sobre e suporte', icone: 'ajuda', permissao: null },
+    ],
+  },
 ];
 
 /** Lista plana (para a barra do celular e o "Mais"). */

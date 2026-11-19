@@ -11,6 +11,7 @@ import { ExtensionistasRelatorio } from './ExtensionistasRelatorio';
 import { FaltasRelatorio } from './FaltasRelatorio';
 import { PacientesRelatorio } from './PacientesRelatorio';
 import { PainelPeriodoRelatorio } from './PainelPeriodoRelatorio';
+import { colunasLembradas, lembrarColunas } from './colunas';
 import { semestreAtual } from './periodo';
 import { RelatorioTabela } from './RelatorioTabela';
 
@@ -31,12 +32,14 @@ export default function RelatoriosPage() {
   const doGrupo = RELATORIOS.filter((r) => r.grupo === atual.grupo);
   // Tabela (o mesmo que sai na impressão) é o padrão; "Gráficos e detalhes" mostra as telas com gráficos e links.
   const verGraficos = params.get('ver') === 'graficos';
+  // Colunas escolhidas: da URL; sem nada na URL, as que ficaram guardadas no navegador para este relatório.
+  const colunas = params.has('colunas') ? params.get('colunas') : colunasLembradas(relatorio);
 
   function mudar(chave, valor) {
     const novos = new URLSearchParams(params);
     if (valor) novos.set(chave, valor);
     else novos.delete(chave);
-    if (chave === 'relatorio') { novos.delete('situacao'); novos.delete('dias'); }
+    if (chave === 'relatorio') { novos.delete('situacao'); novos.delete('dias'); novos.delete('colunas'); }
     setParams(novos, { replace: true });
   }
 
@@ -45,6 +48,7 @@ export default function RelatoriosPage() {
     const p = new URLSearchParams({ relatorio, inicio: periodo.inicio, fim: periodo.fim });
     if (situacao) p.set('situacao', situacao);
     if (relatorio === 'pacientes-sem-atendimento') p.set('dias', String(dias));
+    if (colunas) p.set('colunas', colunas);
     navegar(`/imprimir/relatorios?${p}`);
   }
 
@@ -110,6 +114,13 @@ export default function RelatoriosPage() {
           onSituacao={(v) => mudar('situacao', v)}
           dias={dias}
           onDias={(d) => mudar('dias', String(d))}
+          colunas={colunas}
+          onColunas={(texto) => {
+            lembrarColunas(relatorio, texto);
+            const novos = new URLSearchParams(params);
+            novos.set('colunas', texto);
+            setParams(novos, { replace: true });
+          }}
         />
       )}
       {verGraficos && relatorio === 'visao-painel' && <PainelPeriodoRelatorio {...comum} />}

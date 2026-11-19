@@ -37,7 +37,24 @@ const relatoriosRepository = {
   async pacientes({ inicio, fim, agora, escopo }) {
     return db.query(
       `SELECT pc.id_paciente, pe.nome_completo AS paciente, pc.cod_prontuario, pc.situacao, pe.data_nascimento,
-              pe.data_hora_cadastro, pal.nome_completo AS aluno_responsavel,
+              pe.data_hora_cadastro, pal.nome_completo AS aluno_responsavel, pal_al.ra AS ra_aluno_responsavel,
+              pe.cpf, pc.cns, pc.local_fisico_prontuario, pe.email, pe.telefone, pe.whatsapp, pe.instagram,
+              (SELECT GROUP_CONCAT(CONCAT(prs.nome_completo, IF(rp.grau_parentesco IS NULL, '', CONCAT(' (', rp.grau_parentesco, ')')))
+                       ORDER BY prs.nome_completo SEPARATOR '; ')
+                 FROM RESPONSAVEIS_PACIENTES rp
+                 JOIN RESPONSAVEIS rs ON rs.id_responsavel = rp.id_responsavel AND rs.situacao = 'ATIVO'
+                 JOIN PESSOAS prs ON prs.id_pessoa = rs.id_pessoa
+                WHERE rp.id_paciente = pc.id_paciente) AS responsaveis,
+              (SELECT GROUP_CONCAT(CONCAT(prs.nome_completo, ': ', COALESCE(prs.whatsapp, prs.telefone, 'sem telefone'))
+                       ORDER BY prs.nome_completo SEPARATOR '; ')
+                 FROM RESPONSAVEIS_PACIENTES rp
+                 JOIN RESPONSAVEIS rs ON rs.id_responsavel = rp.id_responsavel AND rs.situacao = 'ATIVO'
+                 JOIN PESSOAS prs ON prs.id_pessoa = rs.id_pessoa
+                WHERE rp.id_paciente = pc.id_paciente) AS contatos_responsaveis,
+              (SELECT COUNT(*) FROM ATENDIMENTOS a
+                WHERE a.id_paciente = pc.id_paciente AND a.situacao = 'FALTOU'
+                  AND a.data_hora_agendada BETWEEN ? AND ?) AS faltas_periodo,
+              (SELECT COUNT(*) FROM ATENDIMENTOS a WHERE a.id_paciente = pc.id_paciente AND a.situacao = 'REALIZADO') AS realizados_total,
               (SELECT MAX(a.data_hora_agendada) FROM ATENDIMENTOS a
                 WHERE a.id_paciente = pc.id_paciente AND a.situacao = 'REALIZADO') AS ultimo_atendimento,
               (SELECT MIN(a.data_hora_agendada) FROM ATENDIMENTOS a
@@ -48,11 +65,11 @@ const relatoriosRepository = {
          FROM PACIENTES pc
          JOIN PESSOAS pe ON pe.id_pessoa = pc.id_pessoa
          LEFT JOIN PACIENTES_ALUNOS pa ON pa.id_paciente = pc.id_paciente AND pa.responsavel_atual = 1
-         LEFT JOIN ALUNOS al ON al.id_aluno = pa.id_aluno
-         LEFT JOIN PESSOAS pal ON pal.id_pessoa = al.id_pessoa
+         LEFT JOIN ALUNOS pal_al ON pal_al.id_aluno = pa.id_aluno
+         LEFT JOIN PESSOAS pal ON pal.id_pessoa = pal_al.id_pessoa
         WHERE ${escopo.sql}
         ORDER BY pe.nome_completo`,
-      [agora, inicio, fim, ...escopo.params],
+      [inicio, fim, agora, inicio, fim, ...escopo.params],
     );
   },
 
@@ -62,7 +79,12 @@ const relatoriosRepository = {
    */
   async alunos({ inicio, fim }) {
     return db.query(
-      `SELECT al.id_aluno, pe.nome_completo AS aluno, al.ra, al.situacao,
+      `SELECT al.id_aluno, pe.nome_completo AS aluno, al.ra, al.situacao, pe.email, pe.telefone, pe.whatsapp,
+              (SELECT GROUP_CONCAT(pp.nome_completo ORDER BY pp.nome_completo SEPARATOR ', ')
+                 FROM PACIENTES_ALUNOS pa
+                 JOIN PACIENTES pc ON pc.id_paciente = pa.id_paciente
+                 JOIN PESSOAS pp ON pp.id_pessoa = pc.id_pessoa
+                WHERE pa.id_aluno = al.id_aluno AND pa.responsavel_atual = 1 AND pc.situacao = 'ATIVO') AS nomes_pacientes,
               (SELECT GROUP_CONCAT(CONCAT(g.grupo, ' (', pl.periodo, ')') ORDER BY pl.data_inicio DESC SEPARATOR ', ')
                  FROM MATRICULAS m
                  JOIN GRUPOS g ON g.id_grupo = m.id_grupo
@@ -138,6 +160,64 @@ const relatoriosRepository = {
           AND ${escopo.sql}
         ORDER BY a.data_hora_agendada`,
       [agora, inicio, fim, agora, ...escopo.params],
+    );
+  },
+
+  /**
+   * Atendimentos do período para relatório (13.8): além da agenda, alunos da equipe, aluno responsável pelo paciente,
+   * contatos e responsáveis do paciente. Sem o motivo da falta/cancelamento (LGPD; fica em `cancelamentos`).
+   */
+  async atendimentos({ inicio, fim, escopo, situacao, idClinica }) {
+    const condicoes = [escopo.sql, 'a.data_hora_agendada BETWEEN ? AND ?'];
+    const params = [...escopo.params, inicio, fim];
+    if (situacao) { condicoes.push('a.situacao = ?'); params.push(situacao); }
+    if (idClinica) {
+      condicoes.push('EXISTS (SELECT 1 FROM ATENDIMENTOS_CLINICAS fc WHERE fc.id_atendimento = a.id_atendimento AND fc.id_clinica = ?)');
+      params.push(idClinica);
+    }
+    return db.query(
+      `SELECT a.id_atendimento, a.id_paciente, a.data_hora_agendada, a.data_hora_atendimento, a.situacao, a.falta_justificada,
+              a.data_hora_situacao, pe.nome_completo AS paciente, pc.cod_prontuario, pe.data_nascimento,
+              pe.telefone, pe.whatsapp, pal.nome_completo AS aluno_responsavel,
+              (SELECT GROUP_CONCAT(c.clinica ORDER BY c.clinica SEPARATOR ', ')
+                 FROM ATENDIMENTOS_CLINICAS ac JOIN CLINICAS c ON c.id_clinica = ac.id_clinica
+                WHERE ac.id_atendimento = a.id_atendimento) AS clinicas,
+              (SELECT pp.nome_completo FROM ATENDIMENTOS_PARTICIPANTES ap
+                 JOIN PROFESSORES pr ON pr.id_professor = ap.id_professor
+                 JOIN PESSOAS pp ON pp.id_pessoa = pr.id_pessoa
+                WHERE ap.id_atendimento = a.id_atendimento AND ap.tipo_participacao = 'SUPERVISIONOU' LIMIT 1) AS professor_responsavel,
+              (SELECT GROUP_CONCAT(px.nome_completo ORDER BY px.nome_completo SEPARATOR ', ') FROM ATENDIMENTOS_PARTICIPANTES ap
+                 JOIN ALUNOS ax ON ax.id_aluno = ap.id_aluno
+                 JOIN PESSOAS px ON px.id_pessoa = ax.id_pessoa
+                WHERE ap.id_atendimento = a.id_atendimento AND ap.tipo_participacao = 'EXECUTOU') AS alunos_executaram,
+              (SELECT GROUP_CONCAT(px.nome_completo ORDER BY px.nome_completo SEPARATOR ', ') FROM ATENDIMENTOS_PARTICIPANTES ap
+                 JOIN ALUNOS ax ON ax.id_aluno = ap.id_aluno
+                 JOIN PESSOAS px ON px.id_pessoa = ax.id_pessoa
+                WHERE ap.id_atendimento = a.id_atendimento AND ap.tipo_participacao = 'ACOMPANHOU') AS alunos_acompanharam,
+              (SELECT GROUP_CONCAT(CONCAT(prs.nome_completo, IF(rp.grau_parentesco IS NULL, '', CONCAT(' (', rp.grau_parentesco, ')')))
+                       ORDER BY prs.nome_completo SEPARATOR '; ')
+                 FROM RESPONSAVEIS_PACIENTES rp
+                 JOIN RESPONSAVEIS rs ON rs.id_responsavel = rp.id_responsavel AND rs.situacao = 'ATIVO'
+                 JOIN PESSOAS prs ON prs.id_pessoa = rs.id_pessoa
+                WHERE rp.id_paciente = pc.id_paciente) AS responsaveis,
+              (SELECT GROUP_CONCAT(CONCAT(prs.nome_completo, ': ', COALESCE(prs.whatsapp, prs.telefone, 'sem telefone'))
+                       ORDER BY prs.nome_completo SEPARATOR '; ')
+                 FROM RESPONSAVEIS_PACIENTES rp
+                 JOIN RESPONSAVEIS rs ON rs.id_responsavel = rp.id_responsavel AND rs.situacao = 'ATIVO'
+                 JOIN PESSOAS prs ON prs.id_pessoa = rs.id_pessoa
+                WHERE rp.id_paciente = pc.id_paciente) AS contatos_responsaveis,
+              (SELECT e.situacao FROM EVOLUCOES e WHERE e.id_atendimento = a.id_atendimento LIMIT 1) AS situacao_evolucao,
+              ps.nome_completo AS registrado_por
+         FROM ATENDIMENTOS a
+         JOIN PACIENTES pc ON pc.id_paciente = a.id_paciente
+         JOIN PESSOAS pe ON pe.id_pessoa = pc.id_pessoa
+         LEFT JOIN PACIENTES_ALUNOS pa ON pa.id_paciente = pc.id_paciente AND pa.responsavel_atual = 1
+         LEFT JOIN ALUNOS pal_al ON pal_al.id_aluno = pa.id_aluno
+         LEFT JOIN PESSOAS pal ON pal.id_pessoa = pal_al.id_pessoa
+         LEFT JOIN PESSOAS ps ON ps.id_pessoa = a.id_pessoa_situacao
+        WHERE ${condicoes.join(' AND ')}
+        ORDER BY a.data_hora_agendada, pe.nome_completo`,
+      params,
     );
   },
 

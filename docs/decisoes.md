@@ -227,3 +227,7 @@
 - **Complemento (dono, 19/11 — 13.7):**
   - a tela mostra primeiro a **tabela igual à folha** (montada pelo mesmo catálogo); gráficos e cartões ficam em "Gráficos e detalhes";
   - na folha, quem imprime escolhe **em pé (retrato) ou deitada (paisagem)**; o catálogo só sugere a orientação inicial.
+- **Complemento (dono, 19/11 — 13.8):**
+  - quem usa **escolhe as colunas** por caixinhas; a tabela da tela e a folha saem iguais;
+  - colunas de dados pessoais (CPF, CNS, contatos) começam desmarcadas;
+  - fica a decidir se a lista com esses dados grava registro de acesso por paciente.

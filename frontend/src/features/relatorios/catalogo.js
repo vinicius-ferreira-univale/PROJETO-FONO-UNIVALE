@@ -1,7 +1,9 @@
 // Catálogo dos relatórios (13.1): nome, aba e o que vai para a impressão/PDF de cada um.
 // Relatório novo = uma entrada aqui + a tela dele (RelatoriosPage) + a rota da API. A impressão é a mesma para todos.
 import { SITUACAO_ATENDIMENTO, SITUACAO_DOCUMENTO, SITUACAO_PACIENTE, TIPO_FORMULARIO, rotulo } from '../../lib/dominio';
-import { data, dataHora, idade, nomeCurto, prontuario, texto } from '../../lib/format';
+import {
+  cpf, data, dataHora, diaSemana, idade, instagram, nomeCurto, prontuario, telefone, texto,
+} from '../../lib/format';
 import { AGRUPAMENTOS, agruparPor, presenca } from './agrupar';
 import { useRelatorioAcademico, useRelatorioAtendimentos, useRelatorioComparativo, useRelatorioCancelamentos, useRelatorioDocumentos, useRelatorioExtensionistas, useRelatorioFaltas, useRelatorioPacientes } from './api';
 import { novosNoPeriodo, porFaixa, porSituacao, semAtendimento } from './pacientes';
@@ -12,6 +14,7 @@ import {
 } from './documentos';
 
 const situacaoTexto = (s) => SITUACAO_ATENDIMENTO[s]?.rotulo || s;
+const situacaoDoc = (s) => SITUACAO_DOCUMENTO[s]?.rotulo || s;
 
 /** Contagem por situação, na ordem do domínio (para totais e resumo). */
 export function contarPorSituacao(lista) {
@@ -28,6 +31,9 @@ export const GRUPOS = [
 ];
 
 const pct = (v) => (v === null ? '—' : `${v}%`);
+const ou = (v) => (v === null || v === undefined || v === '' ? '—' : v);
+const fone = (v) => (v ? telefone(v) : '—');
+const simNao = (v) => (v ? 'Sim' : 'Não');
 
 /** Seção da folha para um agrupamento (clínica, professor, dia, horário). */
 const secaoAgrupada = (dados, tipo, titulo) => ({
@@ -58,28 +64,44 @@ const resumoGeral = (dados) => {
 };
 
 /** Colunas da folha para listas de pacientes (13.3). */
+// Colunas com `extra: true` começam desmarcadas; quem usa marca nas caixinhas (13.8).
 const colunasPacientes = (ultima = 'ultimo') => [
   { titulo: 'Paciente', valor: (p) => p.paciente },
   { titulo: 'Prontuário', valor: (p) => prontuario(p.cod_prontuario) },
+  { titulo: 'Local do prontuário', valor: (p) => ou(p.local_fisico_prontuario), extra: true },
+  { titulo: 'Nascimento', valor: (p) => (p.data_nascimento ? data(p.data_nascimento) : '—'), extra: true },
   { titulo: 'Idade', valor: (p) => (p.data_nascimento ? idade(p.data_nascimento) : '—') },
+  { titulo: 'CPF', valor: (p) => (p.cpf ? cpf(p.cpf) : '—'), extra: true },
+  { titulo: 'CNS', valor: (p) => ou(p.cns), extra: true },
   { titulo: 'Situação', valor: (p) => SITUACAO_PACIENTE[p.situacao]?.rotulo || p.situacao },
+  { titulo: 'Responsáveis', valor: (p) => ou(p.responsaveis) },
+  { titulo: 'Contato dos responsáveis', valor: (p) => ou(p.contatos_responsaveis), extra: true },
+  { titulo: 'Telefone', valor: (p) => fone(p.telefone), extra: true },
+  { titulo: 'WhatsApp', valor: (p) => fone(p.whatsapp), extra: true },
+  { titulo: 'E-mail', valor: (p) => ou(p.email), extra: true },
+  { titulo: 'Instagram', valor: (p) => (p.instagram ? instagram(p.instagram) : '—'), extra: true },
   { titulo: 'Aluno responsável', valor: (p) => (p.aluno_responsavel ? nomeCurto(p.aluno_responsavel) : '—') },
-  ultima === 'cadastro'
-    ? { titulo: 'Cadastrado em', valor: (p) => data(p.data_hora_cadastro) }
-    : { titulo: 'Último atend.', valor: (p) => (p.ultimo_atendimento ? data(p.ultimo_atendimento) : 'nunca') },
+  { titulo: 'RA do aluno', valor: (p) => ou(p.ra_aluno_responsavel), extra: true },
+  { titulo: 'Cadastrado em', valor: (p) => data(p.data_hora_cadastro), extra: ultima !== 'cadastro' },
+  { titulo: 'Último atend.', valor: (p) => (p.ultimo_atendimento ? data(p.ultimo_atendimento) : 'nunca'), extra: ultima === 'cadastro' },
   { titulo: 'Próximo', valor: (p) => (p.proximo_atendimento ? data(p.proximo_atendimento) : '—') },
   { titulo: 'Realizados no período', valor: (p) => p.realizados_periodo, direita: true },
+  { titulo: 'Faltas no período', valor: (p) => p.faltas_periodo, direita: true, extra: true },
+  { titulo: 'Realizados (desde o início)', valor: (p) => p.realizados_total, direita: true, extra: true },
 ];
 
 const colunasAlunos = [
   { titulo: 'Aluno', valor: (a) => a.aluno },
   { titulo: 'RA', valor: (a) => a.ra },
+  { titulo: 'E-mail', valor: (a) => ou(a.email), extra: true },
+  { titulo: 'Telefone', valor: (a) => fone(a.telefone), extra: true },
+  { titulo: 'WhatsApp', valor: (a) => fone(a.whatsapp), extra: true },
+  { titulo: 'Pacientes (nomes)', valor: (a) => ou(a.nomes_pacientes), extra: true },
   { titulo: 'Grupo (período)', valor: (a) => a.grupos || 'sem matrícula ativa' },
   { titulo: 'Pacientes atuais', valor: (a) => a.pacientes_atuais, direita: true },
   { titulo: 'Atendimentos no período', valor: (a) => a.atendimentos_periodo, direita: true },
 ];
 
-const situacaoDoc = (s) => SITUACAO_DOCUMENTO[s]?.rotulo || s;
 const secaoTempo = (dados, chave, titulo, rotuloGrupo) => ({
   titulo,
   colunas: [
@@ -147,11 +169,24 @@ export const RELATORIOS = [
     secoes: (dados) => [{
       colunas: [
         { titulo: 'Data/hora', valor: (a) => dataHora(a.data_hora_agendada) },
+        { titulo: 'Dia da semana', valor: (a) => diaSemana(a.data_hora_agendada), extra: true },
+        { titulo: 'Realizado em', valor: (a) => (a.data_hora_atendimento ? dataHora(a.data_hora_atendimento) : '—'), extra: true },
         { titulo: 'Paciente', valor: (a) => a.paciente },
         { titulo: 'Prontuário', valor: (a) => prontuario(a.cod_prontuario) },
+        { titulo: 'Idade', valor: (a) => (a.data_nascimento ? idade(a.data_nascimento) : '—'), extra: true },
+        { titulo: 'Telefone do paciente', valor: (a) => fone(a.whatsapp || a.telefone), extra: true },
+        { titulo: 'Responsáveis', valor: (a) => ou(a.responsaveis), extra: true },
+        { titulo: 'Contato dos responsáveis', valor: (a) => ou(a.contatos_responsaveis), extra: true },
         { titulo: 'Professor', valor: (a) => (a.professor_responsavel ? nomeCurto(a.professor_responsavel) : '—') },
+        { titulo: 'Aluno responsável', valor: (a) => (a.aluno_responsavel ? nomeCurto(a.aluno_responsavel) : '—'), extra: true },
+        { titulo: 'Alunos que executaram', valor: (a) => ou(a.alunos_executaram), extra: true },
+        { titulo: 'Alunos que acompanharam', valor: (a) => ou(a.alunos_acompanharam), extra: true },
         { titulo: 'Clínica', valor: (a) => a.clinicas || '—' },
         { titulo: 'Situação', valor: (a) => situacaoTexto(a.situacao) },
+        { titulo: 'Falta justificada', valor: (a) => (a.situacao === 'FALTOU' ? simNao(a.falta_justificada) : '—'), extra: true },
+        { titulo: 'Evolução', valor: (a) => (a.situacao_evolucao ? situacaoDoc(a.situacao_evolucao) : 'Sem evolução'), extra: true },
+        { titulo: 'Situação registrada por', valor: (a) => (a.registrado_por ? nomeCurto(a.registrado_por) : '—'), extra: true },
+        { titulo: 'Situação registrada em', valor: (a) => (a.data_hora_situacao ? dataHora(a.data_hora_situacao) : '—'), extra: true },
       ],
       linhas: dados,
     }],
@@ -205,6 +240,7 @@ export const RELATORIOS = [
         { titulo: 'Situação', valor: (c) => situacaoTexto(c.situacao) },
         { titulo: 'Motivo', valor: (c) => texto(c.justificativa_situacao) },
         { titulo: 'Registrado por', valor: (c) => (c.registrado_por ? nomeCurto(c.registrado_por) : '—') },
+        { titulo: 'Registrado em', valor: (c) => (c.data_hora_situacao ? dataHora(c.data_hora_situacao) : '—'), extra: true },
       ],
       linhas: dados,
     }],

@@ -6,6 +6,7 @@ import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
 import { agoraISO, data, dataHora } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { relatorioPorId } from './catalogo';
+import { colunasVisiveis, lerColunas } from './colunas';
 import { semestreAtual } from './periodo';
 
 /** Tabela da folha: cabeçalho repete em cada página impressa; linhas não se partem no meio. */
@@ -33,7 +34,7 @@ function TabelaFolha({ colunas, linhas }) {
 }
 
 /** Conteúdo depois de carregar (o hook do relatório é escolhido pela URL; a chave do componente muda junto). */
-function Conteudo({ relatorio, periodo, situacao, dias, orientacao }) {
+function Conteudo({ relatorio, periodo, situacao, dias, orientacao, colunas }) {
   const { usuario } = useSessao();
   const consulta = relatorio.useDados(periodo, { situacao });
   if (consulta.isPending) return <LoadingState />;
@@ -63,7 +64,7 @@ function Conteudo({ relatorio, periodo, situacao, dias, orientacao }) {
         // eslint-disable-next-line react/no-array-index-key
         <section key={i} className="mb-4">
           {s.titulo && <h2 className="mb-1 text-[13px] font-bold uppercase">{s.titulo}</h2>}
-          <TabelaFolha colunas={s.colunas} linhas={s.linhas} />
+          <TabelaFolha colunas={colunasVisiveis(s, i, lerColunas(colunas))} linhas={s.linhas} />
         </section>
       ))}
       <p className="mt-6 text-[10px]">Documento interno da Clínica-Escola de Fonoaudiologia — contém dados pessoais (LGPD): não compartilhar fora da clínica.</p>
@@ -113,7 +114,7 @@ export default function RelatorioImpressao() {
   return (
     <>
       <EscolherOrientacao orientacao={orientacao} onMudar={mudarOrientacao} />
-      <Conteudo key={relatorio.id} relatorio={relatorio} periodo={periodo} situacao={params.get('situacao') || ''} dias={Number(params.get('dias')) || 90} orientacao={orientacao} />
+      <Conteudo key={relatorio.id} relatorio={relatorio} periodo={periodo} situacao={params.get('situacao') || ''} dias={Number(params.get('dias')) || 90} orientacao={orientacao} colunas={params.get('colunas') || ''} />
     </>
   );
 }

@@ -4,7 +4,6 @@ const { filtroEscopoPaciente } = require('../../shared/escopo');
 const { agora, periodo } = require('../../shared/utils/datas');
 const auditoria = require('../auditoria/auditoria.service');
 const relatoriosRepository = require('./relatorios.repository');
-const atendimentosRepository = require('../atendimentos/atendimentos.repository');
 
 const MAX_DIAS = 400; // um ano letivo com folga
 const LIMITE_FALTAS = 3; // RN24: limite interno de faltas não justificadas por semestre
@@ -54,14 +53,13 @@ const relatoriosService = {
    */
   async atendimentos(usuario, filtros) {
     const { inicio, fim } = intervalo(filtros);
-    const lista = await atendimentosRepository.listar({
+    return relatoriosRepository.atendimentos({
       escopo: filtroEscopoPaciente(usuario, 'RELATORIO_VER', 'a.id_paciente'),
       inicio,
       fim,
       idClinica: filtros.id_clinica,
       situacao: filtros.situacao,
     });
-    return lista.map(({ justificativa_situacao: _motivo, ...a }) => a);
   },
 
   /** Pacientes (13.3): situação, aluno responsável, último/próximo atendimento e realizados no período. */

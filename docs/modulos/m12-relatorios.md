@@ -146,3 +146,12 @@ Tela `Relatórios → Extensionistas` (etapa 8.11): busca por aluno ou RA, a tab
 - Usa duas vezes `GET /api/relatorios/atendimentos` (período e anterior), numa consulta só no frontend. Não tem rota nova.
 - A folha de impressão traz a tabela de comparação, a de meses e as de clínicas e professores.
 - **Exportação CSV/Excel (13.6b):** aguarda o dono, porque a planilha leva dados de pacientes para fora do sistema (LGPD).
+
+## Escolher colunas (13.8)
+- Na visão "Tabela", a seção **"Colunas do relatório"** lista todas as colunas do relatório em caixinhas.
+- Marcar ou desmarcar remonta a tabela, e a impressão sai igual (`?colunas=` na URL). A escolha fica guardada no navegador, por relatório.
+- No catálogo, uma coluna com `extra: true` começa desmarcada. Dados pessoais (CPF, CNS, contatos) são sempre `extra`.
+- Dados disponíveis:
+  - pacientes: responsáveis (com parentesco) e contatos, documentos (CPF, CNS), contatos do paciente, aluno responsável e RA, contagens;
+  - atendimentos: equipe (professor, alunos que executaram e que acompanharam), aluno responsável, responsáveis, falta justificada, situação da evolução, quem registrou a situação e quando;
+  - alunos: contatos e nomes dos pacientes.

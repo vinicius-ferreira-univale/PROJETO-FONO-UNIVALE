@@ -8,6 +8,7 @@ import { SITUACAO_CADASTRO } from '../../lib/dominio';
 import { cpf, data, plural, prontuario, telefone, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useListaResponsaveis, useResponsavel, useSalvarResponsavel } from './api';
+import { BotaoWhatsApp } from '../sistema/whatsapp';
 
 const VAZIO = { nome_completo: '', cpf: '', data_nascimento: '', whatsapp: '', telefone: '', email: '' };
 
@@ -76,7 +77,7 @@ function VerResponsavel({ id, onEditar, onFechar }) {
           <Detalhes itens={[
             { rotulo: 'Situação', valor: <Badge tom={SITUACAO_CADASTRO[r.situacao]?.tom}>{SITUACAO_CADASTRO[r.situacao]?.rotulo}</Badge> },
             { rotulo: 'CPF', valor: cpf(r.cpf) },
-            { rotulo: 'WhatsApp', valor: telefone(r.whatsapp) },
+            { rotulo: 'WhatsApp', valor: <BotaoWhatsApp numero={r.whatsapp} destinatario={r.nome_completo} /> },
             { rotulo: 'Telefone', valor: telefone(r.telefone) },
             { rotulo: 'E-mail', valor: texto(r.email) },
             { rotulo: 'Nascimento', valor: r.data_nascimento ? data(r.data_nascimento) : '—' },
@@ -158,7 +159,7 @@ export default function ResponsaveisPage() {
   );
   const colunas = [
     { titulo: 'Nome', render: (r) => <span className="font-medium">{r.nome_completo}</span> },
-    { titulo: 'WhatsApp', render: (r) => <span className="tabular-nums">{telefone(r.whatsapp)}</span> },
+    { titulo: 'WhatsApp', render: (r) => <BotaoWhatsApp numero={r.whatsapp} destinatario={r.nome_completo} /> },
     { titulo: 'Pacientes', render: (r) => <Badge tom="primaria">{plural(r.pacientes, 'paciente')}</Badge> },
     { titulo: 'Situação', render: situacao },
     { titulo: 'Ações', render: acoes, direita: true, className: 'w-36' },

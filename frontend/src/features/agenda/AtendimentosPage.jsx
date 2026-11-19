@@ -9,6 +9,7 @@ import { SITUACAO_ATENDIMENTO, opcoes } from '../../lib/dominio';
 import { dataHora, diaSemana, hojeISO, nomeCurto, prontuario } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useAgenda } from './api';
+import { BotaoWhatsApp } from '../sistema/whatsapp';
 
 /**
  * Atendimentos em lista (12.16): os mesmos da Agenda, para achar uma consulta pelo paciente sem procurar o dia.
@@ -41,14 +42,22 @@ export default function AtendimentosPage() {
   const abrir = (a) => navegar(`/atendimentos/${a.id_atendimento}`);
   const selo = (a) => <Badge tom={SITUACAO_ATENDIMENTO[a.situacao]?.tom}>{SITUACAO_ATENDIMENTO[a.situacao]?.rotulo}</Badge>;
   // Atendimento não tem lixeira nem "editar" genérico: tudo é feito na tela dele (ADR-19).
-  const acoes = (a) => <AcoesLinha nome={a.paciente} onVer={() => abrir(a)} />;
+  const whatsapp = (a) => (
+    <BotaoWhatsApp numero={a.whatsapp_paciente} paciente={a.paciente} atendimento={a} motivoInicial={{ AGENDADO: 'lembrete', FALTOU: 'falta' }[a.situacao] || 'contato'} rotulo="" className="h-9 w-9 justify-center hover:bg-sucesso-suave" />
+  );
+  const acoes = (a) => (
+    <span className="inline-flex items-center gap-1">
+      {a.whatsapp_paciente && whatsapp(a)}
+      <AcoesLinha nome={a.paciente} onVer={() => abrir(a)} />
+    </span>
+  );
   const colunas = [
     { titulo: 'Data/hora', render: (a) => (<><span className="block tabular-nums">{dataHora(a.data_hora_agendada)}</span><span className="text-xs capitalize text-texto-suave">{diaSemana(a.data_hora_agendada)}</span></>), className: 'w-44' },
     { titulo: 'Paciente', render: (a) => (<><span className="block font-medium">{a.paciente}</span><span className="text-xs text-texto-suave">Pront. {prontuario(a.cod_prontuario)}</span></>) },
     { titulo: 'Professor', render: (a) => (a.professor_responsavel ? nomeCurto(a.professor_responsavel) : <span className="text-texto-suave">—</span>) },
     { titulo: 'Clínica', render: (a) => a.clinicas || <span className="text-texto-suave">—</span> },
     { titulo: 'Situação', render: selo },
-    { titulo: 'Ações', render: acoes, direita: true, className: 'w-20' },
+    { titulo: 'Ações', render: acoes, direita: true, className: 'w-28' },
   ];
   const temFiltro = Boolean(busca || situacao || params.get('inicio') || params.get('fim'));
 

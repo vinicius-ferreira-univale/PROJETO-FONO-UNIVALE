@@ -126,6 +126,48 @@ const CATALOGO = Object.freeze({
     ...opcoes({ solido: 'Sólido', vidro: 'Vidro (translúcido e desfocado)', plastico: 'Plástico fosco', transparente: 'Transparente' }),
   },
 
+  // --- Mensagens de WhatsApp (13.12): texto de cada motivo; marcadores trocados na hora de enviar.
+  msg_whatsapp_lembrete: {
+    grupo: 'Mensagens de WhatsApp',
+    tipo: 'multilinha',
+    rotulo: 'Lembrete de consulta',
+    descricao: 'Marcadores: {nome} (quem recebe), {paciente}, {dia}, {data}, {hora}, {clinica}, {nome_clinica}. Enquanto não for salvo, o sistema usa o texto padrão.',
+    publica: true,
+    esquema: textoCurto(1000),
+  },
+  msg_whatsapp_confirmacao: {
+    grupo: 'Mensagens de WhatsApp',
+    tipo: 'multilinha',
+    rotulo: 'Confirmação de agendamento',
+    descricao: 'Marcadores: {nome} (quem recebe), {paciente}, {dia}, {data}, {hora}, {clinica}, {nome_clinica}. Enquanto não for salvo, o sistema usa o texto padrão.',
+    publica: true,
+    esquema: textoCurto(1000),
+  },
+  msg_whatsapp_remarcacao: {
+    grupo: 'Mensagens de WhatsApp',
+    tipo: 'multilinha',
+    rotulo: 'Remarcação',
+    descricao: 'Marcadores: {nome} (quem recebe), {paciente}, {dia}, {data}, {hora}, {clinica}, {nome_clinica}. Enquanto não for salvo, o sistema usa o texto padrão.',
+    publica: true,
+    esquema: textoCurto(1000),
+  },
+  msg_whatsapp_falta: {
+    grupo: 'Mensagens de WhatsApp',
+    tipo: 'multilinha',
+    rotulo: 'Falta na consulta',
+    descricao: 'Marcadores: {nome} (quem recebe), {paciente}, {dia}, {data}, {hora}, {clinica}, {nome_clinica}. Enquanto não for salvo, o sistema usa o texto padrão.',
+    publica: true,
+    esquema: textoCurto(1000),
+  },
+  msg_whatsapp_contato: {
+    grupo: 'Mensagens de WhatsApp',
+    tipo: 'multilinha',
+    rotulo: 'Contato geral',
+    descricao: 'Marcadores: {nome} (quem recebe), {paciente}, {dia}, {data}, {hora}, {clinica}, {nome_clinica}. Enquanto não for salvo, o sistema usa o texto padrão.',
+    publica: true,
+    esquema: textoCurto(1000),
+  },
+
   // --- Suporte técnico (13.10)
   suporte_responsavel: {
     grupo: 'Suporte técnico',

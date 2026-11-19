@@ -7,6 +7,10 @@ import { SITUACAO_ATENDIMENTO } from '../../lib/dominio';
 import { data, dataHora, diaSemana, hora, prontuario } from '../../lib/format';
 import { useSessao } from '../auth/sessao';
 import { useAcoesAtendimento, useAtendimento } from './api';
+import { BotaoWhatsApp } from '../sistema/whatsapp';
+
+/** Motivo já sugerido na janela do WhatsApp pela situação da consulta. */
+const motivoWhatsApp = (a) => ({ AGENDADO: 'lembrete', FALTOU: 'falta' }[a.situacao] || 'contato');
 import { EscolherClinicas } from './EscolherClinicas';
 import { EquipeAtendimento } from './EquipeAtendimento';
 import { AlertaFaltas, Realizar, RegistrarFalta } from './SessaoAtendimento';
@@ -180,6 +184,25 @@ export default function AtendimentoPage() {
           <CardBody>
             <Link to={`/pacientes/${a.id_paciente}`} className="font-medium text-primaria hover:underline">{a.paciente}</Link>
             <p className="text-sm text-texto-suave">Prontuário {prontuario(a.cod_prontuario)}</p>
+            {(a.whatsapp_paciente || a.contatos?.some((c) => c.whatsapp)) && (
+              <div className="mt-3 border-t border-borda pt-3">
+                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-texto-suave">Avisar pelo WhatsApp</p>
+                <ul className="flex flex-col gap-1.5 text-sm">
+                  {a.whatsapp_paciente && (
+                    <li className="flex flex-wrap items-center gap-x-2">
+                      <span>Paciente:</span>
+                      <BotaoWhatsApp numero={a.whatsapp_paciente} paciente={a.paciente} atendimento={a} motivoInicial={motivoWhatsApp(a)} />
+                    </li>
+                  )}
+                  {(a.contatos || []).filter((c) => c.whatsapp).map((c) => (
+                    <li key={`${c.nome_completo}-${c.whatsapp}`} className="flex flex-wrap items-center gap-x-2">
+                      <span>{c.nome_completo}{c.grau_parentesco ? ` (${c.grau_parentesco})` : ''}:</span>
+                      <BotaoWhatsApp numero={c.whatsapp} destinatario={c.nome_completo} paciente={a.paciente} atendimento={a} motivoInicial={motivoWhatsApp(a)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </CardBody>
         </Card>
 

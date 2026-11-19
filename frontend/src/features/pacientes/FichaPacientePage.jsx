@@ -12,6 +12,7 @@ import { SituacaoPaciente } from './SituacaoPaciente';
 import { PtgEditor } from '../ptgs/PtgEditor';
 import { AnamnesesDoPaciente } from '../anamneses/AnamnesesDoPaciente';
 import { AgendarForm } from '../agenda/AgendarForm';
+import { BotaoWhatsApp } from '../sistema/whatsapp';
 
 function Dado({ rotulo, children }) {
   return (
@@ -72,7 +73,7 @@ export default function FichaPacientePage() {
               <Dado rotulo="Prontuário"><span className="tabular-nums">{prontuario(p.cod_prontuario)}</span></Dado>
               <Dado rotulo="Local do prontuário">{texto(p.local_fisico_prontuario)}</Dado>
               <Dado rotulo="Cartão Nacional de Saúde"><span className="tabular-nums">{texto(p.cns)}</span></Dado>
-              <Dado rotulo="WhatsApp">{telefone(p.whatsapp)}</Dado>
+              <Dado rotulo="WhatsApp"><BotaoWhatsApp numero={p.whatsapp} paciente={p.nome_completo} idPaciente={p.id_paciente} /></Dado>
               <Dado rotulo="Telefone">{telefone(p.telefone)}</Dado>
               <Dado rotulo="Instagram">{instagram(p.instagram)}</Dado>
               <Dado rotulo="E-mail">{texto(p.email)}</Dado>

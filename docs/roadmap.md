@@ -217,6 +217,7 @@ Catálogo proposto em [m12-relatorios.md](modulos/m12-relatorios.md#catálogo-pr
 | 13.9 | Botão Agendar na ficha; RA do aluno opcional (migração 007); professor agenda/registra falta (migração 008, opcional — P1); em pé/deitada em todas as impressões | Front + Back | ADR-25, ADR-28 | ☑️ (007 e 008 executadas) | R-111 |
 | 13.10 | Logomarcas da UNIVALE e da clínica por link (Configurações); página Sobre e suporte com créditos e chamado por e-mail/WhatsApp | Front + Back | ADR-29 | ☑️ | R-112 |
 | 13.11 | Nome do sistema/clínica configuráveis; A−/A+ só da letra; fundo da tela de entrada (cor, modelos, imagem com desfoque/camada, quadro vidro/plástico); correção da rolagem travada pelas janelas | Front + Back | ADR-30 | ☑️ | R-113 |
+| 13.12 | WhatsApp com um clique: motivo (lembrete, confirmação, remarcação, falta, contato), consulta e texto pronto; textos em Configurações | Front + Back | ADR-31 | ☑️ | R-114 |
 
 ## Futuro 💭
 - Subpasta do Drive por paciente (P5).

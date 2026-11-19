@@ -255,3 +255,12 @@
   - a letra usa `--escala-fonte`, que multiplica todos os tamanhos de letra no `tailwind.config.js`; as telas usam `text-xs…4xl` ou `text-f10…f20` (nunca `text-[Npx]`); a impressão fica fixa em 1.
 - **Exceção ao "somente Tailwind":** valor vindo do banco (cor e imagem do fundo) entra por **variável CSS no `style`**, e a classe Tailwind lê a variável. Nenhum outro uso de `style`.
 
+## ADR-31 — Mensagem pelo WhatsApp por motivo (13.12)
+- **Decisão (dono, 19/11):** todo número de WhatsApp visível abre uma mensagem com um clique; o usuário escolhe o motivo e o texto vem pronto (ex.: lembrete da consulta).
+- **Como:**
+  - o sistema abre `wa.me` com o texto (não envia nada sozinho, não usa API do WhatsApp);
+  - há 5 motivos: lembrete, confirmação, remarcação, falta e contato geral; os textos ficam em `CONFIGURACOES` (`msg_whatsapp_*`) e têm marcadores;
+  - o texto pode ser editado antes de abrir.
+- **LGPD:** os modelos são só administrativos (agenda e contato). A janela avisa para não escrever dado clínico. A regra "não compartilhar dados clínicos por WhatsApp" do HARNESS continua.
+- **Em aberto:** registrar no sistema quem mandou mensagem e quando (etapa nova, se a clínica quiser).
+

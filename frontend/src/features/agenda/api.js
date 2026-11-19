@@ -6,6 +6,7 @@ export function useAgenda(filtros) {
     queryKey: ['atendimentos', 'agenda', filtros],
     queryFn: async () => (await api.get('/atendimentos', filtros)).data,
     placeholderData: keepPreviousData,
+    enabled: Boolean(filtros), // null = não buscar (ex.: janela do WhatsApp já com a consulta)
   });
 }
 

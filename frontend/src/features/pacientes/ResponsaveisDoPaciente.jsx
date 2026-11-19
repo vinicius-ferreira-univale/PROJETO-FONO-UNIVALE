@@ -8,6 +8,7 @@ import { cpf, telefone, texto } from '../../lib/format';
 import { useAtrasado } from '../../lib/useAtrasado';
 import { useSessao } from '../auth/sessao';
 import { useListaResponsaveis, useVinculosResponsavel } from './api';
+import { BotaoWhatsApp } from '../sistema/whatsapp';
 
 /** Opções do select; um valor antigo fora da lista (texto livre de antes da 12.15) continua aparecendo. */
 const opcoesParentesco = (atual) => [...GRAUS_PARENTESCO, ...(atual && !GRAUS_PARENTESCO.includes(atual) ? [atual] : [])]
@@ -317,8 +318,9 @@ export function ResponsaveisDoPaciente({ paciente, className }) {
                   {r.nome_completo}
                   {r.grau_parentesco && <span className="font-normal text-texto-suave"> · {r.grau_parentesco}</span>}
                 </p>
-                <p className="text-sm text-texto-suave">
-                  {[r.whatsapp && `WhatsApp ${telefone(r.whatsapp)}`, r.telefone && `Tel. ${telefone(r.telefone)}`, r.cpf && `CPF ${cpf(r.cpf)}`].filter(Boolean).join(' · ') || 'Sem contato cadastrado'}
+                <p className="flex flex-wrap items-center gap-x-2 text-sm text-texto-suave">
+                  {r.whatsapp && <BotaoWhatsApp numero={r.whatsapp} destinatario={r.nome_completo} paciente={paciente.nome_completo} idPaciente={paciente.id_paciente} className="text-sm" />}
+                  <span>{[r.telefone && `Tel. ${telefone(r.telefone)}`, r.cpf && `CPF ${cpf(r.cpf)}`].filter(Boolean).join(' · ') || (r.whatsapp ? '' : 'Sem contato cadastrado')}</span>
                 </p>
                 {r.observacao && <p className="text-sm text-texto-suave">{texto(r.observacao)}</p>}
               </div>

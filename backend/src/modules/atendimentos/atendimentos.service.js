@@ -7,6 +7,7 @@ const { agora, periodo } = require('../../shared/utils/datas');
 const auditoria = require('../auditoria/auditoria.service');
 const pacientesRepository = require('../pacientes/pacientes.repository');
 const clinicasRepository = require('../sistema/clinicas.repository');
+const responsaveisPacientesRepository = require('../pacientes/responsaveisPacientes.repository');
 const atendimentosRepository = require('./atendimentos.repository');
 const atendimentosClinicasRepository = require('./atendimentosClinicas.repository');
 const atendimentosParticipantesRepository = require('./atendimentosParticipantes.repository');
@@ -80,12 +81,17 @@ const atendimentosService = {
       if (erro.status === 404 || erro.status === 403) throw notFound('Atendimento não encontrado.');
       throw erro;
     });
-    const [clinicas, equipe] = await Promise.all([
+    const [clinicas, equipe, responsaveis] = await Promise.all([
       atendimentosClinicasRepository.listar(idAtendimento),
       atendimentosParticipantesRepository.listar(idAtendimento),
+      responsaveisPacientesRepository.listarDoPaciente(atendimento.id_paciente),
     ]);
     await auditoria.registrarAcesso(ctx, 'ATENDIMENTOS', idAtendimento);
-    return { ...atendimento, lista_clinicas: clinicas, equipe };
+    // Contatos para avisar pelo WhatsApp (13.12): só responsáveis ativos, só nome, parentesco e WhatsApp.
+    const contatos = responsaveis
+      .filter((r) => r.situacao === 'ATIVO')
+      .map((r) => ({ nome_completo: r.nome_completo, grau_parentesco: r.grau_parentesco, whatsapp: r.whatsapp }));
+    return { ...atendimento, lista_clinicas: clinicas, equipe, contatos };
   },
 
   async agendar({ id_paciente, data_hora_agendada, clinicas }, ctx) {

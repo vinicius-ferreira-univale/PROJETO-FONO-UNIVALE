@@ -144,4 +144,4 @@ HARNESS.md  este arquivo · CLAUDE.md e AGENTS.md = atalhos para as ferramentas 
   seta circular = reativar), "Ver" em `Modal` com `Detalhes`, novo/editar em `Modal`. Paciente e documento clínico **nunca** têm lixeira.
 - **Status de documento clínico** sempre pelo mesmo componente (`BadgeSituacao`): RASCUNHO, AGUARDANDO_APROVACAO, APROVADO, CONCLUIDO.
 - **Copiar:** só onde a regra pede (botão **Copiar evolução** → texto puro para o Vivver). **Não** oferecer compartilhar por WhatsApp
-  dados clínicos (LGPD).
+  dados clínicos (LGPD). Número de WhatsApp na tela = `BotaoWhatsApp` (motivos administrativos com texto pronto, ADR-31).

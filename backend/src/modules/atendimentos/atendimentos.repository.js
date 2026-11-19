@@ -4,7 +4,7 @@ const db = require('../../config/db');
 const SELECT_ATENDIMENTO = `
   SELECT a.id_atendimento, a.id_paciente, a.data_hora_agendada, a.data_hora_atendimento, a.situacao,
          a.falta_justificada, a.justificativa_situacao, a.id_pessoa_situacao, a.data_hora_situacao,
-         pe.nome_completo AS paciente, pc.cod_prontuario,
+         pe.nome_completo AS paciente, pc.cod_prontuario, pe.whatsapp AS whatsapp_paciente,
          (SELECT GROUP_CONCAT(c.clinica ORDER BY c.clinica SEPARATOR ', ')
             FROM ATENDIMENTOS_CLINICAS ac JOIN CLINICAS c ON c.id_clinica = ac.id_clinica
            WHERE ac.id_atendimento = a.id_atendimento) AS clinicas,

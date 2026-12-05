@@ -6,9 +6,9 @@
 
 USE clinica_fonoaudiologia;
 
-UPDATE PROFESSORES SET senha_hash = '$2b$10$sq9e9/rhJDjqQl42KdWGy.1T1Ei/9M9RbsIzQir0j7ojPYpAJ26Ae' WHERE email_login = 'aline@exemplo.edu';
-UPDATE PROFESSORES SET senha_hash = '$2b$10$sq9e9/rhJDjqQl42KdWGy.1T1Ei/9M9RbsIzQir0j7ojPYpAJ26Ae' WHERE email_login = 'marcos@exemplo.edu';
-UPDATE ALUNOS SET senha_hash = '$2b$10$sq9e9/rhJDjqQl42KdWGy.1T1Ei/9M9RbsIzQir0j7ojPYpAJ26Ae' WHERE email_login = 'patrick@aluno.exemplo.edu';
-UPDATE ALUNOS SET senha_hash = '$2b$10$sq9e9/rhJDjqQl42KdWGy.1T1Ei/9M9RbsIzQir0j7ojPYpAJ26Ae' WHERE email_login = 'vinicius@aluno.exemplo.edu';
-UPDATE ALUNOS SET senha_hash = '$2b$10$sq9e9/rhJDjqQl42KdWGy.1T1Ei/9M9RbsIzQir0j7ojPYpAJ26Ae' WHERE email_login = 'miguel@aluno.exemplo.edu';
-UPDATE FUNCIONARIOS SET senha_hash = '$2b$10$sq9e9/rhJDjqQl42KdWGy.1T1Ei/9M9RbsIzQir0j7ojPYpAJ26Ae' WHERE email_login = 'joana@exemplo.edu';
+UPDATE PROFESSORES SET senha_hash = '$2b$10$wlTBpyGLjLFzYGXGXhhnKu2cibceE8AlXlKwZPFtrnqkP1dhLYwGu' WHERE email_login = 'aline@exemplo.edu';
+UPDATE PROFESSORES SET senha_hash = '$2b$10$wlTBpyGLjLFzYGXGXhhnKu2cibceE8AlXlKwZPFtrnqkP1dhLYwGu' WHERE email_login = 'marcos@exemplo.edu';
+UPDATE ALUNOS SET senha_hash = '$2b$10$wlTBpyGLjLFzYGXGXhhnKu2cibceE8AlXlKwZPFtrnqkP1dhLYwGu' WHERE email_login = 'patrick@aluno.exemplo.edu';
+UPDATE ALUNOS SET senha_hash = '$2b$10$wlTBpyGLjLFzYGXGXhhnKu2cibceE8AlXlKwZPFtrnqkP1dhLYwGu' WHERE email_login = 'vinicius@aluno.exemplo.edu';
+UPDATE ALUNOS SET senha_hash = '$2b$10$wlTBpyGLjLFzYGXGXhhnKu2cibceE8AlXlKwZPFtrnqkP1dhLYwGu' WHERE email_login = 'miguel@aluno.exemplo.edu';
+UPDATE FUNCIONARIOS SET senha_hash = '$2b$10$wlTBpyGLjLFzYGXGXhhnKu2cibceE8AlXlKwZPFtrnqkP1dhLYwGu' WHERE email_login = 'joana@exemplo.edu';

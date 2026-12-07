@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 # APP FONO — Clínica-Escola de Fonoaudiologia UNIVALE
-=======
-# PROJETO-FONO-UNIVALE
->>>>>>> 21faa05c4859bc3ec4150b344beb7285698b7bde
 
 Sistema web (PWA) para a clínica-escola: **agenda**, **prontuário**, **documentos clínicos com aprovação do professor**
 (evolução, PTD, PTG, anamneses) e **mídias no Google Drive**. A evolução aprovada é copiada para o Vivver (SUS).
